@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GCN v1130-0745 | 🏷️ 11/30 원장님 뷰 — 문의 박스 칩에 예약 구분 배지: '📌 오늘 예약 있는 아이 추가 문의'의 각 아이 이름 옆에 같은 날 예약 탭의 매칭 행 구분(F열)대로 `📅 예약`(확정·수술) / `⏳ 비예약대기`(비대기) / `💊 처방` 배지를 붙이고, 칸 머리에 한 줄 범례를 둔다 — 오늘 검증: 곰(차영랑) ⏳ 비예약대기 · 연우(이솔내) 📅 예약(09:00 확정 / 08:00 처방 중 진료 줄 우선) · 데니(김슬이) ⏳ 비예약대기 · 칸(안경은 이용설)은 기존 `💬 답변용 · 진료 아님` 태그 그대로 · 시각이 적힌 문의는 같은 시각 행을 먼저 고르고, 진료(확정·비대기) > 처방 순으로 고른다 · 캐시 v1130-0745 -->
 <!-- GCN v1130-0730 | 💬 11/30 원장님 뷰 — '답변용' 카드 신설(안경은 님 · 칸): 오늘 진료 예약 환자가 아니라 답변만 필요한 보호자 문의를 진료 카드와 섞이지 않게 따로 '💬 답변용 — 오늘 진료 아님' 칸에 카드로 세우고, 배지 `💬 답변용 (진료 아님)`·구분 `답변`으로 표시 · 카톡 메모 원문(11/25 23:15 오른쪽으로 도는 증상·머리 기울기·안구진탕 / 11/26 오전 완화)·카톡 캡처 1장·영상 4개(보행 2·눈 확대 2, 카드에서 바로 재생) · 문의 탭 14행(구분 답변만)·lumps/index.json 칸|안경은 이용설 · 캐시 v1130-0730 -->
 <!-- GCN v1130-0640 | 🩺 11/30 원장님 뷰 — 곰(차영랑) 진료신청 카드 신설: 예약·문의 시트에 11/30 비대기(오전·시각 미정) 행 + 진료신청 원문·보호자 글 2개(11/24~26 서울대 응급 히스토리·11/26 응급의학과 처치내역)·꼭 듣고 싶은 말씀 + 보호자 영상 2개(밥·물 14초·산책 23초, 카드에서 바로 재생) · 연우(이솔내) 09:00 카드에 11/28 보호자 카톡(미용·안정제 후 고체음식 거부, 유동식만)·카톡 캡처 추가 · 혹 기록 없는 아이도 사진·영상 box 표시(📷 보호자 사진·영상), 영상별 이름(videoLabels), 📝 문의 항목 기본 펼침 · lumps/index.json 곰|차영랑·연우|이솔내 · 캐시 v1130-0640 -->
 <!-- GCN v1128-시술체크 | ➕ 시술 체크(플러스·마이너스) 신설 — 예약표 각 아이 줄 이름 밑에서 항목별 + (진행·추가) / − (진행 안 함) 원터치, 같은 버튼 다시 누르면 해제(미체크), 누가·몇 시에 눌렀는지 기록, 날짜 머리 ⛔ 미시행 모아보기(그 날 − 만 · 복사 · GTN 연결), ⚙️ 항목 관리(코드 수정 없이 추가·삭제 · 기본 8개 = 리브렐라·사이토포인트·넵트라·렙트라·불소도포·스케일링·레이저·FMT, 판매·예약 데이터 근거) · 저장은 이 기기(localStorage), 기기 간 공유는 Apps Script 'proc' 액션 배포 뒤 PROC_SYNC=true |  -->
@@ -92,6 +93,13 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .chip .tg{display:inline-block;background:#fff;border:1px solid #E5D9F7;border-radius:999px;padding:0 6px;margin-left:4px;font-size:.8em;color:var(--purple)}
 .chip .tg.r{color:#B91C1C;border-color:#FBCFE8}
 .chip .tg.g{color:#047857;border-color:#A7F3D0}
+/* 🏷 문의 칩 예약 구분 배지 — 이름 옆에서 오는 아이(예약)와 예약 없이 오는 아이(비예약대기)를 한눈에 가른다 */
+.chip .rk{display:inline-block;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:.78em;font-weight:900;border:1.5px solid;vertical-align:1px;white-space:nowrap}
+.chip .rk.res{background:#ECFDF5;color:#065F46;border-color:#6EE7B7}
+.chip .rk.wait{background:#FFEDD5;color:#9A3412;border-color:#FB923C}
+.chip .rk.rx{background:#F5F3FF;color:#5B21B6;border-color:#C4B5FD}
+.chip .rk.q{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+.inqcap{font-size:.78em;font-weight:700;color:var(--mut);margin:-2px 0 6px;word-break:keep-all}
 .inqbody{margin-top:8px;border:2px solid var(--purple);border-radius:12px;background:#fff;padding:10px 12px;display:none}
 .inqbody.show{display:block}
 .inqbody .q{margin:0 0 6px;font-weight:900;color:#0f172a;white-space:pre-wrap;word-break:keep-all}
@@ -1848,6 +1856,46 @@ function badgeEl(text){
   d.textContent=t; return d;
 }
 
+/* 🏷 문의 칩 예약 구분 — 이름 옆에 `📅 예약` / `⏳ 비예약대기` / `💊 처방`을 붙여 오고 안 오고를 한눈에 가른다.
+   근거는 같은 날 예약 탭에서 아이·보호자가 맞는 행의 구분(F열). 문의에 시각이 적혀 있으면 그 시각 행을 먼저 고르고,
+   같은 아이가 처방 줄과 진료 줄에 같이 있어도 진료(확정·비대기) 쪽을 먼저 본다(예: 연우 09:00 확정 / 08:00 처방). */
+function ownerSame(a,b){
+  var A=String(a||'').replace(/[\s\]]+/g,''), B=String(b||'').replace(/[\s\]]+/g,'');
+  if(!A||!B) return false;
+  if(A===B || A.indexOf(B)>=0 || B.indexOf(A)>=0) return true;
+  var pa=String(a||'').split(/[\s,·]+/).map(nzOwner).filter(Boolean);
+  var pb=String(b||'').split(/[\s,·]+/).map(nzOwner).filter(Boolean);
+  for(var i=0;i<pa.length;i++){ if(pb.indexOf(pa[i])>=0) return true; }
+  return false;
+}
+function inqKindRank(x){ var g=String((x&&x['구분'])||''); return /비대기|비예약/.test(g)?1:(/처방/.test(g)?2:0); }
+function inqAppt(r){
+  var ds=String(r['날짜']||'').slice(0,10), nm=nzName(r['아이']);
+  if(!ds||!nm) return null;
+  var same=(S.data||[]).filter(function(x){
+    return String(x['날짜']||'').slice(0,10)===ds && nzName(x['아이'])===nm && ownerSame(x['보호자'], r['보호자']);
+  });
+  if(!same.length) return null;
+  var ts=r['시각']?tmin(r['시각']):null;
+  same.sort(function(a,b){
+    var am=(ts!=null && tmin(a['시각'])===ts)?0:1, bm=(ts!=null && tmin(b['시각'])===ts)?0:1;
+    if(am!==bm) return am-bm;
+    var ar=inqKindRank(a), br=inqKindRank(b);
+    if(ar!==br) return ar-br;
+    return tmin(a['시각'])-tmin(b['시각']);
+  });
+  return same[0];
+}
+function inqKindOf(r){
+  if(isAns(r)) return null;   /* 💬 답변용은 기존 태그(진료 아님) 그대로 둔다 */
+  var a=inqAppt(r);
+  if(!a) return (String(r['구분']||'')==='예약있음') ? {c:'q', t:'❓ 예약 확인', tip:'오늘 예약 탭에서 같은 아이·보호자 행을 찾지 못했습니다 — 원무과 확인 필요'} : null;
+  var g=String(a['구분']||''), tm=String(a['시각']||'');
+  if(/처방/.test(g))            return {c:'rx',   t:'💊 처방',     tip:tm+' 처방 수령'+(/비대기/.test(g)?' · 비대기':'' )};
+  if(/비대기|비예약/.test(g))   return {c:'wait', t:'⏳ 비예약대기', tip:tm+' · 예약 없이 오는 아이(비대기)'};
+  return {c:'res', t:'📅 예약', tip:tm+' 확정 예약'+(isSurg(a)?' · 수술':'' )};
+}
+
 function inquiryBox(dateIso){
   if(dateIso!==iso(TODAY)) return null;
   if(S.view!=='doc') return null;
@@ -1863,6 +1911,7 @@ function inquiryBox(dateIso){
     var t=el('div','inqsec'+(grp[2]?' amber':''));
     t.textContent=grp[0]+' '+grp[1].length+'건';
     box.appendChild(t);
+    if(grp[2]) box.appendChild(el('div','inqcap','📅 예약 = 확정 예약으로 오는 아이 · ⏳ 비예약대기 = 예약 없이 오는 아이(비대기) · 💊 처방 = 처방만 받으러 오는 아이'));
     var wrap=el('div','chips');
     grp[1].forEach(function(r,i){
       var b=el('button','chip'+(grp[2]?' amber':''));
@@ -1870,6 +1919,8 @@ function inquiryBox(dateIso){
       var head=el('b');
       if(grp[2]&&r['시각']) head.appendChild(document.createTextNode('⏰'+r['시각']+' '));
       head.appendChild(document.createTextNode(r['아이']+' ('+r['보호자']+')'));
+      var kb=null, kk=inqKindOf(r);
+      if(kk){ kb=el('span','rk '+kk.c, kk.t); if(kk.tip) kb.title=kk.tip; head.appendChild(kb); }
       if(r['태그']){
         String(r['태그']).split(/[·,]/).forEach(function(tg){
           tg=tg.trim(); if(!tg)return;
