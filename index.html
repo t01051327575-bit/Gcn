@@ -534,7 +534,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1125-1915'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1130-0640'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1370,7 +1370,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1125-1915',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1130-0640',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1125-2115',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];})])
@@ -2323,9 +2323,13 @@ function cardEl(r){
     if(cr.length) rows.push(['🔴','이전 이상', cr.join(' · '), false]);
     var dn=docNames(r);
     if(dn.length) rows.push(['📎','검사·임상 자료', dn.join(' · ')+(r['자료건수']?' ('+r['자료건수']+'건)':''), false]);
-    if(rows.length){
+    /* 사진·영상만 있는 아이(혹 기록 없음)도 카드에 media box를 띄운다 */
+    var lmi=lumpGet(r);
+    var hasFig=!!(lmi && (lmi.old || lmi.new || lmi.paper || lmi.chat));
+    var hasVid=!!(lmi && lmi.videos && ((typeof lmi.videos==='string')? lmi.videos : lmi.videos.length));
+    if(rows.length || hasFig || hasVid){
       var hb=el('div','dept hok');
-      hb.appendChild(el('div','hokttl','🩺 ② 혹·이전 이상'));
+      hb.appendChild(el('div','hokttl', rows.length?'🩺 ② 혹·이전 이상':'📷 보호자 사진·영상'));
       rows.forEach(function(L){
         var rw=el('div','hokrow');
         rw.appendChild(el('b','hoklab',L[0]+' '+L[1]));
@@ -2338,7 +2342,6 @@ function cardEl(r){
         hb.appendChild(rw);
       });
       /* 🖼 혹 위치 그림: 🟣 기존(차트) · □ 신규(GHN) · 🟡 종이 표시도 · 📷 보호자 카톡 사진 — 누르면 크게 열림 */
-      var lmi=lumpGet(r);
       if(lmi && (lmi.old || lmi.new || lmi.paper || lmi.chat || lmi.videos)){
         var fw=el('div','lumpfigs');
         [['old','🟣 기존 혹'],['new','□ 신규(GHN)'],['paper','🟡 종이 표시도'],['chat','📷 보호자 카톡']].forEach(function(P){
@@ -2366,14 +2369,15 @@ function cardEl(r){
         hb.appendChild(fw);
         hb.appendChild(el('div','lumpcap','🖼 그림을 누르면 크게 열립니다 — 🟣 기존 혹 기록 / □ 보호자가 이번에 GHN으로 체크한 혹·병변 위치 / 🟡 보호자가 종이에 직접 그려 온 병변 위치 표시도 / 📷 보호자가 카톡으로 보낸 병변 사진'));
       }
-      /* 🎥 보호자 보행 영상 — 카드에서 바로 재생(모바일·PC) */
-      if(lmi && lmi.videos){
+      /* 🎥 보호자 영상 — 카드에서 바로 재생(모바일·PC) · videoLabels가 있으면 영상별 이름 */
+      if(hasVid){
         var vids=(typeof lmi.videos==='string')?[lmi.videos]:lmi.videos;
         if(vids && vids.length){
           var vw=el('div','lumpfigs lumpvids');
           vids.forEach(function(f,vi){
             var vsrc=/^https?:/i.test(f) ? f : 'lumps/'+f+'?v='+LUMPV;
-            var vlab='🎥 보호자 보행 영상'+(vids.length>1?' '+(vi+1):'');
+            var vlab0=(lmi.videoLabels && lmi.videoLabels[vi]) ? lmi.videoLabels[vi] : ('보호자 보행 영상'+(vids.length>1?' '+(vi+1):''));
+            var vlab='🎥 '+vlab0;
             var vcell=el('div','lumpfig');
             vcell.appendChild(el('div','flab',vlab));
             var vd=document.createElement('video');
@@ -2387,7 +2391,7 @@ function cardEl(r){
             vw.appendChild(vcell);
           });
           hb.appendChild(vw);
-          hb.appendChild(el('div','lumpcap','🎥 보호자 보행 영상 — 재생 버튼을 누르면 카드에서 바로 재생됩니다.'));
+          hb.appendChild(el('div','lumpcap','🎥 보호자 영상 — 재생 버튼을 누르면 카드에서 바로 재생됩니다.'));
         }
       }
       c.appendChild(hb);
@@ -2418,7 +2422,7 @@ function cardEl(r){
       body:function(){ var d=el('div'); iqPre.forEach(function(x){ d.appendChild(el('div','accitem',x)); }); return d; }}));
   }
   if(iqMsg.length){
-    c.appendChild(accBox({key:'msg|'+ck, cls:'gray', title:'💬 보호자 문의·메모', count:iqMsg.length+'건', def:false,
+    c.appendChild(accBox({key:'msg|'+ck, cls:'gray', title:'💬 보호자 문의·메모', count:iqMsg.length+'건', def:iqMsg.some(function(x){return /📝/.test(x);}),
       body:function(){ var d=el('div'); iqMsg.forEach(function(x){ d.appendChild(el('div','accitem',x)); }); return d; }}));
   }
   /* 원무과 전용 요소(보호자 요청·원무과 준비·확인·준비 체크)는 원장님 뷰(doc)에서 숨김 */
