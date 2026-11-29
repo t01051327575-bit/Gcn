@@ -101,6 +101,12 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .card.non{--bar:#F59E0B;border-left-color:#F59E0B;background:#FFFDF7}
 .card.rx{border-left-color:#8B5CF6;background:#FCFBFF}
 .card.vet{border-left-color:var(--green);background:#FFFFFF}
+/* 🔪 수술 예정 카드는 확정 진료(초록)와 한눈에 다르게 — 코랄 레드 테두리 + 연한 로즈 배경 */
+.card.surg{--bar:#D9485F;border-color:#F3C6CE;border-left-color:#D9485F;background:#FFF7F8}
+.card.surg .time{color:#9F1239}
+.card.surg .memo{border-left:0}
+.kind.ks{color:#9F1239;border-color:#F5A9B6;background:#FFE4EA}
+.bdg.surg{background:#FFE4EA;color:#B42318;border-color:#F5A9B6}
 .chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .time{font-weight:900;font-size:1.12em;color:#0f172a;font-variant-numeric:tabular-nums}
 .nm{font-weight:900;font-size:1.08em}
@@ -2283,9 +2289,20 @@ function procManageModal(){
   $('#mask').classList.add('show');
 }
 
+/* 🔪 수술 예정 줄 판별 — 진료내용에 '수술(' 처럼 당일 수술이 잡힌 표기만 잡는다.
+   '수술부위 체크'(과거 수술 추적)·'수술전 검사' 같은 표기는 수술 당일이 아니므로 제외. */
+var SURG_RE=/(^|[■●◆▶|>\s/ㆍ·])수술\s*[(（]/m;
+function isSurg(r){
+  if(!r) return false;
+  if(/^\s*수술/.test(String(r['구분']||''))) return true;
+  var t=String(r['진료내용']||'')+'\n'+String(r['검사·진료']||'')+'\n'+String(r['원무과확인']||'');
+  return SURG_RE.test(t);
+}
+
 function cardEl(r){
   var kind=r['구분']||'비대기';
-  var c=el('article','card '+(kind==='확정'?'vet':(kind==='비대기'?'non':'rx')));
+  var surg=isSurg(r);
+  var c=el('article','card '+(kind==='확정'?'vet':(kind==='비대기'?'non':'rx'))+(surg?' surg':''));
   var head=el('div','chead');
   head.appendChild(el('span','time',esc(r['시각'])));
   head.appendChild(el('span','nm',esc(r['아이'])));
@@ -2297,9 +2314,10 @@ function cardEl(r){
   var pbox=procBoxEl(r);
   if(pbox) c.appendChild(pbox);
 
-  if(r['배지']){
+  if(surg || r['배지']){
     var bw=el('div','badges');
-    String(r['배지']).split('|').forEach(function(t){var b=badgeEl(t); if(b) bw.appendChild(b);});
+    if(surg) bw.appendChild(el('span','bdg surg','🩺 수술'));
+    if(r['배지']) String(r['배지']).split('|').forEach(function(t){var b=badgeEl(t); if(b) bw.appendChild(b);});
     if(bw.childNodes.length) c.appendChild(bw);
   }
   var gop=groomOpinionEl(r);
