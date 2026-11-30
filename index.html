@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GCN v1130-1125 | ⏰ 11/30 💬 답변용 릴리(이원정 박건주) 카드 — 보호자가 올린 10:41~10:56 최종 카톡으로 교체: ① lumps/lily_chat_1130.jpg 를 새 캡처(1000px·118KB)로 교체 ② chatLabels 마지막 항목 `11/30 10:41~10:56 최종 카톡 (속불편·구토없음·식욕저하)` · chatL 갱신 ③ today.json inq 본문에서 '입력창에 작성 — 전송 전' 삭제 → 10:53 접수 답변 전송 완료 · 10:54 보호자 감사 · 10:55 보호자 약 먹고부터 속 불편 · 10:55 병원 구토 확인 질문 · 10:56 보호자 구토 없음/아침마다 밥 남김/어제 저녁 거의 안 먹음 을 대화 원문과 '📌 추가 확인' 박스로 반영 ④ 요약·근거답변(구토 없음 확인 → 남은 확인 항목 정리, 약 부작용 가능성 함께 볼 것) 갱신 · 배지·강조 박스·문의 칩 태그는 그대로 · LUMPV v1130-1125 -->
 <!-- GCN v1130-1110 | ⏰ 11/30 💬 답변용 카드 릴리(이원정 박건주) 신설 — 11/30 10:41 보호자 카톡(식욕 저하·어제 저녁 약 중단·등 혹 딱딱하나 작아짐·기침 호전·내일 약만 수령 요청) + 카톡 캡처 lumps/lily_chat_1130.jpg(chatLabels로 사진마다 설명) ① today.json inq 신설(구분 '답변만') ② 카드 배지 `⏰ 오늘 중 처방·준비 확인 필요`·문의 칩 태그 `💊 오늘 약 준비 확인` ③ answerBox가 행의 `배지`·`오늘중`·`오늘중메모`를 읽어 카드 배지 맨 앞과 카드 위 강조 박스로 표시(11/24 조제 7일분이 오늘 마지막 → 오늘 처방 방향을 정해야 내일 수령 준비 가능) ④ 12/1 09:10 릴리·09:00/09:10 로즈 비대기 검사(★6시간 금식)·불소 일정 조정 포인트를 근거답변에 정리 · LUMPV v1130-1110 -->
 <!-- GCN v1130-1052 | 📄 11/30 곰(차영량) 비대기 카드 — 4/27 한양동물메디컬센터 과거 혈액·요검사 추가: ① lumps/gom_blood_0427.pdf(원본 2p) + 200dpi PNG 2장(gom_blood_0427_p1·p2.png) ② lumps/index.json 곱|차영량 docMore 신설 → 11/25 서울대 박스는 그대로 두고 아래에 회색 '과거 검사(7개월 전 기저치)' 박스(BUN 61·Cre 2.0·요단백 30·ALP 39·Alb 3.2 / 11/25와 추이 비교) + [📄 4/27 한양 혈액·요검사 PDF 열기] ③ index.html docBoxEl을 docGroupEl 기반으로 나눠 docMore 여러 박스 대원 ④ today.json inqAdd(곱·차영량) 본문·근거답변·요약·태그에 4/27 비교 수치와 원장님 판단 포인트 이어 붙임 · LUMPV v1130-1052 2026-11-30 -->
 <!-- GCN v1130-1105 | 📄 11/30 원장님 뷰 — 곰(차영랑) 비대기 카드에 11/25 서울대 동물병원 혈액검사 결과 반영: ① lumps/gom_blood_1125.pdf(원본 3p) + 1~3p를 200dpi PNG로 렌더(gom_blood_1125_p1~p3.png) ② lumps/index.json 곰|차영랑 docs·docLabels·docSummary·docFile 신설 → 카드 본문 바로 아래 '📄 검사 자료' 박스(수치 요약 3줄 → [📄 11/25 서울대 혈액검사 PDF 열기] → 페이지 그림 3장, 누르면 원본이 새 탭에 크게 열림) ③ today.json inqAdd(곰·차영랑) — 문의 본문·근거답변·요약·태그에 CBC·혈청화학·CRP·LAC·cPL 수치와 확인할 것 이어 붙임 2026-11-30 -->
@@ -639,7 +640,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1130-1110'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1130-1125'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1475,11 +1476,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1130-1110',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1130-1125',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1125-2115',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1130-1110',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1130-1125',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
