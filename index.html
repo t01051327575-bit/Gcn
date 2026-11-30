@@ -1,3 +1,4 @@
+<!-- GCN v1130-1940 | 🩺 11/30 혹 모음 진료사진 누락 복구 — ① lumps/index.json 에 11/30 6마리 47장(구름·조민지 / 송이·김미나 / 유나·김미나 / 홍삼·이봉진 / 레이·한상우 / 연우·이솔내) 등록, 공지방 소견을 카드 note로 함께 ② 지난주 소급 102장(27마리·11/16~11/25, 드라이브 01_환자_검사·진료사진 신설 뒤 등록 누락분) 등록 ③ 24장은 내용이 같은 사진이 이미 카드에 있어 중복 등록 안 함 ④ 드라이브 감시 check.sh 두 개가 하위 폴더를 재귀 조회하도록 고침(03_검사과_공유/01_환자_검사·진료사진 명시 + 폴더 ID 오류는 실패로 알림) · 캐시 v1130-1940 -->
 <!-- GCN v1130-1430 | 📊 11/30 14:30 원무과 업로드(예약데이터 13:53 · 판매 11/26~11/30 12:54 · 공지방 카톡 12:50) 반영 — next.json = 261130_예약데이터_오시지않음추가(492행→447건 · 284마리 · 11/30~2027-01-27 · 이전 462건 중 지난 날짜 11/25~11/29 30건 정리, 신규 4마리 곰이·데니·홍삼·마랑) · 예약 시트 11/30·12/01 시각 정정 18행(단추·몽이·단풍·레이·여름이·송이·유나·다온 / 뽀순·폼·루이·동동이·토비·모카·조세핀·Yeppy·위루) + 신규 6행(11/30 홍삼, 12/01 쁘띠·데니·로로·마랑) + 미내원 X 2건(마랑 08:30 · 로로 10:00 → 12/01 13:00 이동) · 결제이력 22,766→22,840행(+74: 11/26 3건·11/30 71건, 0원 출고 14건 제외) · 코멘트 +8(11/30 연우 2·미숙이·이콩지·클로이·홍삼·곰이·레이) · today.json·혹모음 수동 카드(클로이·릴리·칸·푸·곰)·이미지·영상은 그대로 · 캐시 v1130-1430 -->
 <!DOCTYPE html>
 <!-- GCN v1130-1125 | ⏰ 11/30 💬 답변용 릴리(이원정 박건주) 카드 — 보호자가 올린 10:41~10:56 최종 카톡으로 교체: ① lumps/lily_chat_1130.jpg 를 새 캡처(1000px·118KB)로 교체 ② chatLabels 마지막 항목 `11/30 10:41~10:56 최종 카톡 (속불편·구토없음·식욕저하)` · chatL 갱신 ③ today.json inq 본문에서 '입력창에 작성 — 전송 전' 삭제 → 10:53 접수 답변 전송 완료 · 10:54 보호자 감사 · 10:55 보호자 약 먹고부터 속 불편 · 10:55 병원 구토 확인 질문 · 10:56 보호자 구토 없음/아침마다 밥 남김/어제 저녁 거의 안 먹음 을 대화 원문과 '📌 추가 확인' 박스로 반영 ④ 요약·근거답변(구토 없음 확인 → 남은 확인 항목 정리, 약 부작용 가능성 함께 볼 것) 갱신 · 배지·강조 박스·문의 칩 태그는 그대로 · LUMPV v1130-1125 -->
@@ -641,7 +642,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1130-1125'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1130-1940'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1477,7 +1478,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1130-1125',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1130-1940',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1130-1430',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
