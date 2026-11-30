@@ -155,9 +155,6 @@ body.render #holder{border-radius:0;margin:0;width:1080px;height:1920px;box-shad
 @media (max-width:900px){.ed-main{grid-template-columns:1fr}
   .ed-preview{position:sticky;top:0;z-index:6;background:#F3EEE9;padding:6px 0 10px;
     box-shadow:0 14px 20px -18px rgba(60,30,45,.5)}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .tab{padding:9px 4px;font-size:12.5px;min-width:0}
-  .tab small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .editor{padding:16px 14px 48px}
   .ed-head h1{font-size:21px}}
 .ed-preview{--pv:.34;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -210,6 +207,14 @@ a.dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .guide b{color:#C9507F;font-weight:850}
 .guide>div{margin-top:4px}
 @media (max-width:900px){.guide{display:none}}
+
+@media (max-width:900px){
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;min-width:auto;padding:10px 14px;font-size:13px;white-space:nowrap}
+  .tab small{display:inline;margin:0 0 0 6px;font-size:11px;vertical-align:1px}
+}
 </style>
 </head>
 <body>
