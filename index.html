@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GCN v1130-1105 | 📄 11/30 원장님 뷰 — 곰(차영랑) 비대기 카드에 11/25 서울대 동물병원 혈액검사 결과 반영: ① lumps/gom_blood_1125.pdf(원본 3p) + 1~3p를 200dpi PNG로 렌더(gom_blood_1125_p1~p3.png) ② lumps/index.json 곰|차영랑 docs·docLabels·docSummary·docFile 신설 → 카드 본문 바로 아래 '📄 검사 자료' 박스(수치 요약 3줄 → [📄 11/25 서울대 혈액검사 PDF 열기] → 페이지 그림 3장, 누르면 원본이 새 탭에 크게 열림) ③ today.json inqAdd(곰·차영랑) — 문의 본문·근거답변·요약·태그에 CBC·혈청화학·CRP·LAC·cPL 수치와 확인할 것 이어 붙임 2026-11-30 -->
 <!-- GCN v1130-1045 | 🎥 11/30 10:23~10:24 보호자 추가 영상 반영 — 💬 답변용 칸(안경은 이용설) 카드에 금요일(11/27)·일요일(11/29) 증상 영상 5편과 카톡 캡처 2장을 더한다: ① lumps/index.json 칸|안경은 이용설 videos 4→9 · videoLabels로 영상마다 설명(기존 11/25 보행 2·눈 확대 2 그대로 + 11/27 금요일 밤 3 / 11/29 일요일 오전 2) ② 칸 파일 5편은 폰 원본 HEVC 10bit HDR을 H.264 High yuv420p bt709 +faststart로 변환(kan_video_5~9.mp4, 카드에서 바로 재생) ③ chat에 kan_chat_1130_1023.jpg(금요일 마지막 0:13 영상+“여기까지가 금요일 증상이구요”)/kan_chat_1130_1024.jpg(일요일 오전 눈 확대+“이 정도도 증상 나온걸로 볼 수 있는지 궁금합니당”) 추가 ④ today.json inqAdd 본문·근거답변에 5편·질문 원문 반영(시트 행은 그대로) · 캐시 v1130-1045 -->
 <!-- GCN v1130-1035 | ➕ 11/30 10:16 보호자 추가 카톡 반영 — 💬 답변용 칸(안경은 이용설) 카드에 11/27(금)·11/29(일) 증상 메모를 덧붙인다: ① today.json `inqAdd`(날짜·아이·보호자로 같은 문의 행을 찾아 본문·근거답변·요약·태그 뒤에 이어 붙임 — 시트 행은 그대로) ② 카드 배지 `➕ 11/30 추가` ③ lumps/index.json 칸|안경은 이용설 chat에 kan_chat_1130.jpg 추가 + chatLabels로 사진마다 설명(11/26 카톡 / 11/30 10:16 카톡) ④ 기존 영상 4개·11/25·11/26 메모는 그대로 · 캐시 v1130-1035 -->
 <!-- GCN v1130-1000 | 📌 11/30 — ① 검색이 next.json(차트 예약)까지 함께 찾는다: '클로' 검색이 📅 예약·일정 0건 → 2건(예약표 1 · 차트 예약 1) · 카드·검색 카드·일정 모달·주간 칸 어디서든 ■A/■필요/■정기/■경과/■수술/■걱정/■검사/■처방을 차트 메모(next.json)·예약표 진료내용에서 뽑아 '📌 A 기록' 박스로 바로 표시(■A·■필요·■걱정은 펼침, 정기·경과 등은 접기) · 카드 본문에서 ■줄은 A 박스와 겹치지 않게 뺀다 · 검색 카드에 다음/최근 예약·최신 코멘트 1건 미리보기 ② 🪟 상단 🩺 혹모음·📋 GHN 접수함을 새 탭이 아니라 GCN 안 창(iframe)으로: 혹모음은 같은 도메인이라 그대로 열리고 lumps.html?q=아이이름으로 바로 그 아이만 · GHN은 ChatGPT 로그인(frame-ancestors CSP)으로 창 안이 막혀 [↗ 새 창에서 열기]+아이 GHN 사전체크 요약을 안내, [창 안에서 열어 보기] 재시도 버튼 ③ 검색 카드·상세 모달에 📋 GHN·🩺 혹모음 버튼 ④ today.json — 원무과 예약표 업로드 전 오늘 현장대기·추가 문의를 앱에서 먼저 표시(시트는 건드리지 않음 · 같은 날짜·시각·아이면 예약표 우선) · 오늘 10:30 클로이(한유나) 비대기: 리버스스니징 의심 영상 3개(H.264 변환)·카톡 캡처 2장(카드에서 바로 재생) + ■경과/■필요/■정기 · 캐시 v1130-1000 -->
@@ -217,6 +218,14 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .lumpcap{font-size:.84em;font-weight:800;color:#047857;margin-top:2px;line-height:1.35}
 .lumpvids .lumpfig{flex:1 1 260px;max-width:360px}
 .lumpvids video{display:block;width:100%;max-height:360px;height:auto;object-fit:contain;background:#000;border-radius:10px}
+/* 📄 검사 자료 — 보호자가 가져온 검사 결과지(혈액검사 등) 요약 → PDF 열기 → 페이지 그림 */
+.dept.docs{background:#EFF6FF;border:2px solid #93C5FD;border-left:6px solid #2563EB;color:#1E3A8A;font-weight:800;font-size:.93em;padding:8px 11px;white-space:normal;word-break:keep-all}
+.docsttl{font-weight:900;font-size:.99em;color:#1D4ED8;margin-bottom:2px}
+.docsub{font-weight:800;font-size:.88em;color:#3B82F6;line-height:1.4}
+.docsrow{margin:3px 0;line-height:1.5;color:#1E3A8A}
+.docbtn{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:999px;background:#2563EB;color:#fff!important;font:900 .9em 'Noto Sans KR';text-decoration:none}
+.docfigs .lumpimg{max-height:420px;border-color:#93C5FD}
+.docfigs .flab{color:#1D4ED8}
 #lumpbox{position:fixed;inset:0;background:rgba(3,25,18,.92);display:none;z-index:9999;padding:14px;align-items:center;justify-content:center;flex-direction:column;gap:8px}
 #lumpbox.on{display:flex}
 #lumpbox img{max-width:100%;max-height:calc(100% - 44px);border-radius:12px;background:#fff}
@@ -615,7 +624,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1130-1045'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1130-1105'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1451,11 +1460,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1130-1045',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1130-1105',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1125-2115',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1130-1045',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1130-1105',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -1754,6 +1763,51 @@ function ghLink(r){
   return '';
 }
 function lumpOf(r){ return LUMP[(r['아이']||'')+'|'+(r['보호자']||'')] || null; }
+/* =====================================================================
+   📄 검사 자료 — 보호자가 가져온 검사 결과지(혈액검사 등)를 카드에서 바로
+   lumps/index.json 등록값: docs(페이지 그림 파일) · docLabels(그림마다 이름) ·
+   docSummary(수치 요약 줄) · docNote(확인 포인트) · docFile(PDF) · docFileLabel · docTitle · docSub · docD
+   → 요약 수치 → [PDF 열기] → 페이지 그림(누르면 원본이 새 탭에 크게 열림)
+   ===================================================================== */
+function docBoxEl(r){
+  var lmi=lumpGet(r); if(!lmi) return null;
+  var files=(typeof lmi.docs==='string')?[lmi.docs]:(lmi.docs||[]);
+  var pdf=lmi.docFile?String(lmi.docFile):'';
+  var sum=(lmi.docSummary||[]).filter(function(x){ return x!=null && String(x).trim()!==''; });
+  if(!files.length && !pdf && !sum.length) return null;
+  var b=el('div','dept docs');
+  b.appendChild(el('div','docsttl', lmi.docTitle || '📄 검사 자료'));
+  if(lmi.docSub) b.appendChild(el('div','docsub', String(lmi.docSub)));
+  sum.forEach(function(L){
+    if(typeof L==='string'){ b.appendChild(el('div','docsrow','· '+L)); return; }
+    var rw=el('div','docsrow');
+    if(L.lab) rw.appendChild(el('b',null,String(L.lab)+' '));
+    rw.appendChild(document.createTextNode(String(L.txt||'')));
+    b.appendChild(rw);
+  });
+  if(lmi.docNote) b.appendChild(el('div','docsrow','🔎 '+String(lmi.docNote)));
+  if(pdf){
+    var pa=el('a','docbtn', lmi.docFileLabel || '📄 검사 결과지 PDF 열기');
+    pa.href=/^https?:/i.test(pdf)? pdf : 'lumps/'+pdf+'?v='+LUMPV;
+    pa.target='_blank'; pa.rel='noopener noreferrer';
+    b.appendChild(pa);
+  }
+  if(files.length){
+    var fw=el('div','lumpfigs docfigs');
+    files.forEach(function(f,fi){
+      var src=/^https?:/i.test(f)? f : 'lumps/'+f+'?v='+LUMPV;
+      var lab=(lmi.docLabels && lmi.docLabels[fi]) ? lmi.docLabels[fi] : ('검사 결과지 '+(fi+1)+'p');
+      var cell=el('div','lumpfig');
+      cell.appendChild(el('div','flab','📄 '+lab));
+      var a=el('a'); a.href=src; a.target='_blank'; a.rel='noopener noreferrer';
+      var im=el('img','lumpimg'); im.src=src; im.alt=lab+' 그림'; im.loading='lazy';
+      a.appendChild(im); cell.appendChild(a); fw.appendChild(cell);
+    });
+    b.appendChild(fw);
+    b.appendChild(el('div','docsub','📄 누르면 원본 페이지가 새 탭에 크게 열립니다(확대 가능) — 수치표는 [PDF 열기]가 가장 선명합니다.'));
+  }
+  return b;
+}
 function clipText(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>n? s.slice(0,n-1)+'…' : s; }
 /* 🖼 혹 위치 그림 확대(라이트박스) — 목록에서 그림을 누르면 화면 가득 열리고, 누르거나 Esc로 닫힌다 */
 function openLump(src,lab){
@@ -2843,6 +2897,9 @@ function cardEl(r){
     if(aRecBoxEl) memoTxt=memoTxt.split('\n').filter(function(L){ return !/^\s*■/.test(L); }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
     if(memoTxt){ var memo=el('div','memo',memoTxt); c.appendChild(memo); }
   }
+  /* 📄 검사 자료 — 보호자가 가져온 검사 결과지(11/25 서울대 혈액검사 등)를 카드 본문 바로 아래에서 */
+  var dbx=docBoxEl(r);
+  if(dbx) c.appendChild(dbx);
   /* ✂️ 미용 체크 — 미용사가 보낸 12곳 체크 결과(GBN 접수) */
   var gbx=groomBoxEl(r);
   if(gbx) c.appendChild(gbx);
