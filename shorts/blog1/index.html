@@ -172,7 +172,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .btn.dark{background:#2E2937;color:#fff;border:none}
 .btn:active{transform:translateY(1px)}
 
-.panel{display:flex;flex-direction:column;gap:16px}
+.panel{display:flex;flex-direction:column;gap:16px;min-width:0;max-width:100%}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tab{flex:1 1 auto;min-width:calc(20% - 8px);border-radius:14px;padding:12px 8px;background:#fff;
   border:1.5px solid #E7DDD8;font-size:14px;font-weight:800;color:#7E7381;text-align:center;transition:.15s}
@@ -209,7 +209,8 @@ a.dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 @media (max-width:900px){.guide{display:none}}
 
 @media (max-width:900px){
-  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;
+  .ed-main{grid-template-columns:minmax(0,1fr)}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;max-width:100%;
     -webkit-overflow-scrolling:touch;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;min-width:auto;padding:10px 14px;font-size:13px;white-space:nowrap}
