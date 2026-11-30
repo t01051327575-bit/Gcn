@@ -1,3 +1,4 @@
+<!-- GCN v1130-2020 | 🩺 11/30 원장님 뷰 — 카드에 날짜별 진료사진 표시(lumps/index.json extra): ① lumpExtraFigs() 신설 → extra 의 사진·영상을 날짜 내림차순으로 카드 ② 섹션에 최신 8장까지 썸네일(누르면 크게 열기), 그 아래 [🩺 혹 모음에서 이 아이 진료사진 전체 보기] 링크로 전부 확인 ② 사진만 있고 혹 기록이 없던 아이도 📷 상자를 띄우도록 hasFig 보정 ③ 11/30 6마리 47장 + 지난주 소급 102장이 원장님 카드에 바로 보이게 · 캐시 v1130-2020 -->
 <!-- GCN v1130-1940 | 🩺 11/30 혹 모음 진료사진 누락 복구 — ① lumps/index.json 에 11/30 6마리 47장(구름·조민지 / 송이·김미나 / 유나·김미나 / 홍삼·이봉진 / 레이·한상우 / 연우·이솔내) 등록, 공지방 소견을 카드 note로 함께 ② 지난주 소급 102장(27마리·11/16~11/25, 드라이브 01_환자_검사·진료사진 신설 뒤 등록 누락분) 등록 ③ 24장은 내용이 같은 사진이 이미 카드에 있어 중복 등록 안 함 ④ 드라이브 감시 check.sh 두 개가 하위 폴더를 재귀 조회하도록 고침(03_검사과_공유/01_환자_검사·진료사진 명시 + 폴더 ID 오류는 실패로 알림) · 캐시 v1130-1940 -->
 <!-- GCN v1130-1430 | 📊 11/30 14:30 원무과 업로드(예약데이터 13:53 · 판매 11/26~11/30 12:54 · 공지방 카톡 12:50) 반영 — next.json = 261130_예약데이터_오시지않음추가(492행→447건 · 284마리 · 11/30~2027-01-27 · 이전 462건 중 지난 날짜 11/25~11/29 30건 정리, 신규 4마리 곰이·데니·홍삼·마랑) · 예약 시트 11/30·12/01 시각 정정 18행(단추·몽이·단풍·레이·여름이·송이·유나·다온 / 뽀순·폼·루이·동동이·토비·모카·조세핀·Yeppy·위루) + 신규 6행(11/30 홍삼, 12/01 쁘띠·데니·로로·마랑) + 미내원 X 2건(마랑 08:30 · 로로 10:00 → 12/01 13:00 이동) · 결제이력 22,766→22,840행(+74: 11/26 3건·11/30 71건, 0원 출고 14건 제외) · 코멘트 +8(11/30 연우 2·미숙이·이콩지·클로이·홍삼·곰이·레이) · today.json·혹모음 수동 카드(클로이·릴리·칸·푸·곰)·이미지·영상은 그대로 · 캐시 v1130-1430 -->
 <!DOCTYPE html>
@@ -1247,6 +1248,23 @@ function lumpGet(r){
   }
   if(typeof v==='string') v={old:v};
   return v||null;
+}
+/* 카드에 붙일 '날짜별 진료사진' — lumps/index.json 의 extra(날짜·분류별 사진 묶음)를 평평하게 펼침 */
+function lumpExtraFigs(lmi){
+  var out=[];
+  if(!lmi || !lmi.extra || !lmi.extra.length) return out;
+  lmi.extra.forEach(function(g){
+    if(!g) return;
+    var files=(typeof g.files==='string')?[g.files]:((g.files||[]).slice());
+    var ds=String(g.d||'');
+    var shortD=ds.length>=10? ds.slice(5,7)+'/'+ds.slice(8,10) : '';
+    var lab0=String(g.label||'진료사진');
+    files.forEach(function(f,i){
+      out.push({f:f, d:ds, lab:lab0+' ('+(shortD||ds||'날짜 없음')+')'+(files.length>1? ' '+(i+1)+'/'+files.length:'')});
+    });
+  });
+  out.sort(function(a,b){ return String(b.d).localeCompare(String(a.d)); });
+  return out;
 }
 var CK_KEY = 'gcn_desk_prep_v1';
 
@@ -2959,8 +2977,10 @@ function cardEl(r){
     if(dn.length) rows.push(['📎','검사·임상 자료', dn.join(' · ')+(r['자료건수']?' ('+r['자료건수']+'건)':''), false]);
     /* 사진·영상만 있는 아이(혹 기록 없음)도 카드에 media box를 띄운다 */
     var lmi=lumpGet(r);
+    var xfigs=lumpExtraFigs(lmi);
     var hasFig=!!(lmi && (lmi.old || lmi.new || lmi.paper || lmi.chat));
     var hasVid=!!(lmi && lmi.videos && ((typeof lmi.videos==='string')? lmi.videos : lmi.videos.length));
+    if(xfigs.length) hasFig=true;
     if(rows.length || hasFig || hasVid){
       var hb=el('div','dept hok');
       hb.appendChild(el('div','hokttl', rows.length?'🩺 ② 혹·이전 이상':'📷 보호자 사진·영상'));
@@ -2976,7 +2996,7 @@ function cardEl(r){
         hb.appendChild(rw);
       });
       /* 🖼 혹 위치 그림: 🟣 기존(차트) · □ 신규(GHN) · 🟡 종이 표시도 · 📷 보호자 카톡 사진 — 누르면 크게 열림 */
-      if(lmi && (lmi.old || lmi.new || lmi.paper || lmi.chat || lmi.videos)){
+      if(lmi && (lmi.old || lmi.new || lmi.paper || lmi.chat || lmi.videos || xfigs.length)){
         var fw=el('div','lumpfigs');
         [['old','🟣 기존 혹'],['new','□ 신규(GHN)'],['paper','🟡 종이 표시도'],['chat','📷 보호자 카톡']].forEach(function(P){
           var fs=lmi[P[0]]; if(!fs) return;
@@ -3002,7 +3022,37 @@ function cardEl(r){
             fw.appendChild(cell);
           });
         });
+        /* 🩺 날짜별 진료사진(카톡·수술·검사 사진) — lumps/index.json 의 extra. 최신 8장까지 카드에, 나머지는 혹 모음에서 */
+        if(xfigs.length){
+          xfigs.slice(0,8).forEach(function(x){
+            var xsrc=/^https?:/i.test(x.f) ? x.f : 'lumps/'+x.f+'?v='+LUMPV;
+            var xcell=el('div','lumpfig');
+            xcell.appendChild(el('div','flab','🩺 '+x.lab));
+            var xlink=el('a');
+            xlink.href=xsrc; xlink.target='_blank'; xlink.rel='noopener noreferrer';
+            if(/\.(mp4|mov|webm)$/i.test(x.f)){
+              var xvd=document.createElement('video');
+              xvd.controls=true; xvd.setAttribute('playsinline',''); xvd.setAttribute('webkit-playsinline','');
+              xvd.setAttribute('preload','metadata'); xvd.setAttribute('aria-label','🩺 '+x.lab);
+              xvd.src=xsrc;
+              xcell.appendChild(xvd);
+            }else{
+              var xim=el('img','lumpimg'); xim.src=xsrc; xim.alt='🩺 '+x.lab+' 그림'; xim.loading='lazy';
+              xim.addEventListener('click',function(ev){ ev.preventDefault(); openLump(xsrc,'🩺 '+x.lab); });
+              xlink.appendChild(xim);
+              xcell.appendChild(xlink);
+            }
+            fw.appendChild(xcell);
+          });
+        }
         hb.appendChild(fw);
+        if(xfigs.length){
+          var xmore=el('div','lumpcap');
+          var xa=el('a','', (xfigs.length>8? '＋'+(xfigs.length-8)+'장 더 — ' : '')+'🩺 혹 모음에서 이 아이 진료사진 전체 보기 ('+xfigs.length+'장)');
+          xa.href='lumps.html?q='+encodeURIComponent(r['아이']||''); xa.target='_blank'; xa.rel='noopener noreferrer';
+          xmore.appendChild(xa);
+          hb.appendChild(xmore);
+        }
         hb.appendChild(el('div','lumpcap','🖼 그림을 누르면 크게 열립니다 — 🟣 기존 혹 기록 / □ 보호자가 이번에 GHN으로 체크한 혹·병변 위치 / 🟡 보호자가 종이에 직접 그려 온 병변 위치 표시도 / 📷 보호자가 카톡으로 보낸 병변 사진'));
       }
       /* 🎥 보호자 영상 — 카드에서 바로 재생(모바일·PC) · videoLabels가 있으면 영상별 이름 */
