@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GCN v1130-1052 | 📄 11/30 곰(차영량) 비대기 카드 — 4/27 한양동물메디컬센터 과거 혈액·요검사 추가: ① lumps/gom_blood_0427.pdf(원본 2p) + 200dpi PNG 2장(gom_blood_0427_p1·p2.png) ② lumps/index.json 곱|차영량 docMore 신설 → 11/25 서울대 박스는 그대로 두고 아래에 회색 '과거 검사(7개월 전 기저치)' 박스(BUN 61·Cre 2.0·요단백 30·ALP 39·Alb 3.2 / 11/25와 추이 비교) + [📄 4/27 한양 혈액·요검사 PDF 열기] ③ index.html docBoxEl을 docGroupEl 기반으로 나눠 docMore 여러 박스 대원 ④ today.json inqAdd(곱·차영량) 본문·근거답변·요약·태그에 4/27 비교 수치와 원장님 판단 포인트 이어 붙임 · LUMPV v1130-1052 2026-11-30 -->
 <!-- GCN v1130-1105 | 📄 11/30 원장님 뷰 — 곰(차영랑) 비대기 카드에 11/25 서울대 동물병원 혈액검사 결과 반영: ① lumps/gom_blood_1125.pdf(원본 3p) + 1~3p를 200dpi PNG로 렌더(gom_blood_1125_p1~p3.png) ② lumps/index.json 곰|차영랑 docs·docLabels·docSummary·docFile 신설 → 카드 본문 바로 아래 '📄 검사 자료' 박스(수치 요약 3줄 → [📄 11/25 서울대 혈액검사 PDF 열기] → 페이지 그림 3장, 누르면 원본이 새 탭에 크게 열림) ③ today.json inqAdd(곰·차영랑) — 문의 본문·근거답변·요약·태그에 CBC·혈청화학·CRP·LAC·cPL 수치와 확인할 것 이어 붙임 2026-11-30 -->
 <!-- GCN v1130-1045 | 🎥 11/30 10:23~10:24 보호자 추가 영상 반영 — 💬 답변용 칸(안경은 이용설) 카드에 금요일(11/27)·일요일(11/29) 증상 영상 5편과 카톡 캡처 2장을 더한다: ① lumps/index.json 칸|안경은 이용설 videos 4→9 · videoLabels로 영상마다 설명(기존 11/25 보행 2·눈 확대 2 그대로 + 11/27 금요일 밤 3 / 11/29 일요일 오전 2) ② 칸 파일 5편은 폰 원본 HEVC 10bit HDR을 H.264 High yuv420p bt709 +faststart로 변환(kan_video_5~9.mp4, 카드에서 바로 재생) ③ chat에 kan_chat_1130_1023.jpg(금요일 마지막 0:13 영상+“여기까지가 금요일 증상이구요”)/kan_chat_1130_1024.jpg(일요일 오전 눈 확대+“이 정도도 증상 나온걸로 볼 수 있는지 궁금합니당”) 추가 ④ today.json inqAdd 본문·근거답변에 5편·질문 원문 반영(시트 행은 그대로) · 캐시 v1130-1045 -->
 <!-- GCN v1130-1035 | ➕ 11/30 10:16 보호자 추가 카톡 반영 — 💬 답변용 칸(안경은 이용설) 카드에 11/27(금)·11/29(일) 증상 메모를 덧붙인다: ① today.json `inqAdd`(날짜·아이·보호자로 같은 문의 행을 찾아 본문·근거답변·요약·태그 뒤에 이어 붙임 — 시트 행은 그대로) ② 카드 배지 `➕ 11/30 추가` ③ lumps/index.json 칸|안경은 이용설 chat에 kan_chat_1130.jpg 추가 + chatLabels로 사진마다 설명(11/26 카톡 / 11/30 10:16 카톡) ④ 기존 영상 4개·11/25·11/26 메모는 그대로 · 캐시 v1130-1035 -->
@@ -226,6 +227,14 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .docbtn{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:999px;background:#2563EB;color:#fff!important;font:900 .9em 'Noto Sans KR';text-decoration:none}
 .docfigs .lumpimg{max-height:420px;border-color:#93C5FD}
 .docfigs .flab{color:#1D4ED8}
+/* 과거 검사(기저치) — 최신 검사와 헷갈리지 않게 회색 계열 */
+.dept.docs.past{background:#F8FAFC;border-color:#CBD5E1;border-left-color:#64748B;color:#334155}
+.dept.docs.past .docsttl{color:#475569}
+.dept.docs.past .docsub{color:#64748B}
+.dept.docs.past .docsrow{color:#334155}
+.dept.docs.past .docbtn{background:#475569}
+.dept.docs.past .docfigs .lumpimg{border-color:#CBD5E1}
+.dept.docs.past .docfigs .flab{color:#475569}
 #lumpbox{position:fixed;inset:0;background:rgba(3,25,18,.92);display:none;z-index:9999;padding:14px;align-items:center;justify-content:center;flex-direction:column;gap:8px}
 #lumpbox.on{display:flex}
 #lumpbox img{max-width:100%;max-height:calc(100% - 44px);border-radius:12px;background:#fff}
@@ -624,7 +633,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1130-1105'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1130-1052'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1767,17 +1776,18 @@ function lumpOf(r){ return LUMP[(r['아이']||'')+'|'+(r['보호자']||'')] || n
    📄 검사 자료 — 보호자가 가져온 검사 결과지(혈액검사 등)를 카드에서 바로
    lumps/index.json 등록값: docs(페이지 그림 파일) · docLabels(그림마다 이름) ·
    docSummary(수치 요약 줄) · docNote(확인 포인트) · docFile(PDF) · docFileLabel · docTitle · docSub · docD
+   · docMore([{docTitle…docs}] — 최신 검사 뒤에 붙는 과거 검사 박스, docPast:true면 회색)
    → 요약 수치 → [PDF 열기] → 페이지 그림(누르면 원본이 새 탭에 크게 열림)
    ===================================================================== */
-function docBoxEl(r){
-  var lmi=lumpGet(r); if(!lmi) return null;
-  var files=(typeof lmi.docs==='string')?[lmi.docs]:(lmi.docs||[]);
-  var pdf=lmi.docFile?String(lmi.docFile):'';
-  var sum=(lmi.docSummary||[]).filter(function(x){ return x!=null && String(x).trim()!==''; });
+function docGroupEl(g){
+  if(!g) return null;
+  var files=(typeof g.docs==='string')?[g.docs]:(g.docs||[]);
+  var pdf=g.docFile?String(g.docFile):'';
+  var sum=(g.docSummary||[]).filter(function(x){ return x!=null && String(x).trim()!==''; });
   if(!files.length && !pdf && !sum.length) return null;
-  var b=el('div','dept docs');
-  b.appendChild(el('div','docsttl', lmi.docTitle || '📄 검사 자료'));
-  if(lmi.docSub) b.appendChild(el('div','docsub', String(lmi.docSub)));
+  var b=el('div','dept docs'+(g.docPast?' past':''));
+  b.appendChild(el('div','docsttl', g.docTitle || '📄 검사 자료'));
+  if(g.docSub) b.appendChild(el('div','docsub', String(g.docSub)));
   sum.forEach(function(L){
     if(typeof L==='string'){ b.appendChild(el('div','docsrow','· '+L)); return; }
     var rw=el('div','docsrow');
@@ -1785,9 +1795,9 @@ function docBoxEl(r){
     rw.appendChild(document.createTextNode(String(L.txt||'')));
     b.appendChild(rw);
   });
-  if(lmi.docNote) b.appendChild(el('div','docsrow','🔎 '+String(lmi.docNote)));
+  if(g.docNote) b.appendChild(el('div','docsrow','🔎 '+String(g.docNote)));
   if(pdf){
-    var pa=el('a','docbtn', lmi.docFileLabel || '📄 검사 결과지 PDF 열기');
+    var pa=el('a','docbtn', g.docFileLabel || '📄 검사 결과지 PDF 열기');
     pa.href=/^https?:/i.test(pdf)? pdf : 'lumps/'+pdf+'?v='+LUMPV;
     pa.target='_blank'; pa.rel='noopener noreferrer';
     b.appendChild(pa);
@@ -1796,7 +1806,7 @@ function docBoxEl(r){
     var fw=el('div','lumpfigs docfigs');
     files.forEach(function(f,fi){
       var src=/^https?:/i.test(f)? f : 'lumps/'+f+'?v='+LUMPV;
-      var lab=(lmi.docLabels && lmi.docLabels[fi]) ? lmi.docLabels[fi] : ('검사 결과지 '+(fi+1)+'p');
+      var lab=(g.docLabels && g.docLabels[fi]) ? g.docLabels[fi] : ('검사 결과지 '+(fi+1)+'p');
       var cell=el('div','lumpfig');
       cell.appendChild(el('div','flab','📄 '+lab));
       var a=el('a'); a.href=src; a.target='_blank'; a.rel='noopener noreferrer';
@@ -1807,6 +1817,19 @@ function docBoxEl(r){
     b.appendChild(el('div','docsub','📄 누르면 원본 페이지가 새 탭에 크게 열립니다(확대 가능) — 수치표는 [PDF 열기]가 가장 선명합니다.'));
   }
   return b;
+}
+/* 검사 자료 박스 — 등록값이 한 벌(docs·docTitle…)이면 그 박스 하나,
+   docMore 배열이 있으면 최신 검사 뒤에 과거 검사 박스를 차례로 붙인다(예: 4/27 한양 기저치). */
+function docBoxEl(r){
+  var lmi=lumpGet(r); if(!lmi) return null;
+  var box=[];
+  var first=docGroupEl(lmi); if(first) box.push(first);
+  (lmi.docMore||[]).forEach(function(g){ var b2=docGroupEl(g||{}); if(b2) box.push(b2); });
+  if(!box.length) return null;
+  if(box.length===1) return box[0];
+  var w=el('div','docset');
+  box.forEach(function(b3){ w.appendChild(b3); });
+  return w;
 }
 function clipText(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>n? s.slice(0,n-1)+'…' : s; }
 /* 🖼 혹 위치 그림 확대(라이트박스) — 목록에서 그림을 누르면 화면 가득 열리고, 누르거나 Esc로 닫힌다 */
