@@ -1772,6 +1772,8 @@ var A_CANON={'처방제확인':'처방','처방제':'처방','추천FMT':'FMT','
 var A_ORDER=['A','필요','걱정','정기','경과','수술','검사','처방','뚜아','검역','FMT'];
 var A_MKLAB={A:'■A',필요:'■필요',걱정:'■걱정',정기:'■정기',경과:'■경과',수술:'■수술',검사:'■검사',처방:'■처방',뚜아:'■뚜아',검역:'■검역',FMT:'■FMT'};
 function aNorm(s){ return String(s==null?'':s).normalize('NFKC').replace(/[\s\/|·ㆍ\[\]()>*^]+/g,'').toLowerCase(); }
+/* 보호자 표기가 '김경란' ↔ '김경란허예은'처럼 앞부분만 같아도 같은 아이로 본다(2자 이상) */
+function aOwnerNear(a,b){ var A=aNorm(a), B=aNorm(b); if(!A||!B) return false; if(A===B) return true; if(A.length<2||B.length<2) return false; return A.indexOf(B)===0||B.indexOf(A)===0; }
 function aParse(text){
   var s=String(text||'').replace(/\r/g,''), out=[], seen={};
   var segs=s.split('■');
@@ -1824,10 +1826,14 @@ function aRec(nm,ow){
   if(!A_IDX) A_IDX=aBuild();
   var k0=aNorm(nm)+'|'+aNorm(ow), g=A_IDX[k0];
   if(!g){
-    /* 보호자 표기가 공백·/·괄호로 달라도 같은 아이면 잇는다(이름이 유일할 때만) */
-    var t=aNorm(nm), hits=[];
-    for(var kk in A_IDX){ if(kk.slice(0,kk.lastIndexOf('|'))===t) hits.push(A_IDX[kk]); }
-    if(hits.length===1) g=hits[0];
+    var t=aNorm(nm), near=[], hits=[];
+    for(var kk in A_IDX){
+      if(kk.slice(0,kk.lastIndexOf('|'))!==t) continue;
+      hits.push(A_IDX[kk]);
+      if(aOwnerNear(ow, A_IDX[kk].owner)) near.push(A_IDX[kk]);
+    }
+    if(near.length===1) g=near[0];              /* 보호자 표기가 조금 달라도 같은 집이면 잇는다 */
+    else if(hits.length===1) g=hits[0];         /* 이름이 유일할 때만 */
   }
   if(!g) return null;
   if(k0 in A_MEMO) return A_MEMO[k0];
@@ -1890,16 +1896,27 @@ function aRecBox(nm,ow,opt){
 /* 📅 아이의 다음·최근 예약 (차트 예약 next.json + 예약 시트) */
 function aApptRows(nm,ow){
   var out=[], seen={}, t=aNorm(nm), i;
-  nextList(nm,ow).forEach(function(e){
+  function push(e){
     var d=String(e[0]||'').slice(0,10); if(!d) return;
     var rec={date:d,time:e[1]||'',memo:e[2]||'',kind:e[3]||'',doctor:e[4]||'',cls:e[5]||'',src:'차트'};
     rec.cls=apptCls(rec);
     if(rec.cls==='업체') return;
     var k=d+'|'+String(rec.time); if(seen[k]) return; seen[k]=1;
     out.push(rec);
-  });
+  }
+  nextList(nm,ow).forEach(push);
+  if(!out.length){
+    /* 보호자 표기가 달라(nextList 불일치) 같은 아이 이름·비슷한 보호자로 한 번 더 찾는다 */
+    Object.keys(NEXT||{}).forEach(function(k){
+      var ci=k.lastIndexOf('|'), n2=ci<0?k:k.slice(0,ci), o2=ci<0?'':k.slice(ci+1);
+      if(aNorm(nzName(n2))!==t) return;
+      if(ow && !aOwnerNear(ow,o2)) return;
+      (NEXT[k]||[]).forEach(push);
+    });
+  }
   (S.data||[]).forEach(function(r){
     if(aNorm(nzName(r['아이']))!==t) return;
+    if(ow && String(r['보호자']||'') && !aOwnerNear(ow, r['보호자'])) return;
     var d=String(r['날짜']||'').slice(0,10); if(!d) return;
     var k=d+'|'+String(r['시각']||'');
     if(seen[k]){
