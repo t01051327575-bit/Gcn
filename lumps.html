@@ -704,6 +704,14 @@ document.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight')$('znext').click();
   }
 });
+/* GCN 안 창에서 넘겨 준 아이 이름으로 바로 검색 — lumps.html?q=클로이 */
+(function(){
+  try{
+    var p=new URLSearchParams(location.search);
+    var q=(p.get('q')||p.get('pet')||'').trim();
+    if(q){ var i=document.getElementById('q'); if(i) i.value=q; }
+  }catch(e){}
+})();
 load();
 </script>
 </body>

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GCN v1130-1000 | 📌 11/30 — ① 검색이 next.json(차트 예약)까지 함께 찾는다: '클로' 검색이 📅 예약·일정 0건 → 2건(예약표 1 · 차트 예약 1) · 카드·검색 카드·일정 모달·주간 칸 어디서든 ■A/■필요/■정기/■경과/■수술/■걱정/■검사/■처방을 차트 메모(next.json)·예약표 진료내용에서 뽑아 '📌 A 기록' 박스로 바로 표시(■A·■필요·■걱정은 펼침, 정기·경과 등은 접기) · 카드 본문에서 ■줄은 A 박스와 겹치지 않게 뺀다 · 검색 카드에 다음/최근 예약·최신 코멘트 1건 미리보기 ② 🪟 상단 🩺 혹모음·📋 GHN 접수함을 새 탭이 아니라 GCN 안 창(iframe)으로: 혹모음은 같은 도메인이라 그대로 열리고 lumps.html?q=아이이름으로 바로 그 아이만 · GHN은 ChatGPT 로그인(frame-ancestors CSP)으로 창 안이 막혀 [↗ 새 창에서 열기]+아이 GHN 사전체크 요약을 안내, [창 안에서 열어 보기] 재시도 버튼 ③ 검색 카드·상세 모달에 📋 GHN·🩺 혹모음 버튼 ④ today.json — 원무과 예약표 업로드 전 오늘 현장대기·추가 문의를 앱에서 먼저 표시(시트는 건드리지 않음 · 같은 날짜·시각·아이면 예약표 우선) · 오늘 10:30 클로이(한유나) 비대기: 리버스스니징 의심 영상 3개(H.264 변환)·카톡 캡처 2장(카드에서 바로 재생) + ■경과/■필요/■정기 · 캐시 v1130-1000 -->
 <!-- GCN v1130-0745 | 🏷️ 11/30 원장님 뷰 — 문의 박스 칩에 예약 구분 배지: '📌 오늘 예약 있는 아이 추가 문의'의 각 아이 이름 옆에 같은 날 예약 탭의 매칭 행 구분(F열)대로 `📅 예약`(확정·수술) / `⏳ 비예약대기`(비대기) / `💊 처방` 배지를 붙이고, 칸 머리에 한 줄 범례를 둔다 — 오늘 검증: 곰(차영랑) ⏳ 비예약대기 · 연우(이솔내) 📅 예약(09:00 확정 / 08:00 처방 중 진료 줄 우선) · 데니(김슬이) ⏳ 비예약대기 · 칸(안경은 이용설)은 기존 `💬 답변용 · 진료 아님` 태그 그대로 · 시각이 적힌 문의는 같은 시각 행을 먼저 고르고, 진료(확정·비대기) > 처방 순으로 고른다 · 캐시 v1130-0745 -->
 <!-- GCN v1130-0730 | 💬 11/30 원장님 뷰 — '답변용' 카드 신설(안경은 님 · 칸): 오늘 진료 예약 환자가 아니라 답변만 필요한 보호자 문의를 진료 카드와 섞이지 않게 따로 '💬 답변용 — 오늘 진료 아님' 칸에 카드로 세우고, 배지 `💬 답변용 (진료 아님)`·구분 `답변`으로 표시 · 카톡 메모 원문(11/25 23:15 오른쪽으로 도는 증상·머리 기울기·안구진탕 / 11/26 오전 완화)·카톡 캡처 1장·영상 4개(보행 2·눈 확대 2, 카드에서 바로 재생) · 문의 탭 14행(구분 답변만)·lumps/index.json 칸|안경은 이용설 · 캐시 v1130-0730 -->
 <!-- GCN v1130-0640 | 🩺 11/30 원장님 뷰 — 곰(차영랑) 진료신청 카드 신설: 예약·문의 시트에 11/30 비대기(오전·시각 미정) 행 + 진료신청 원문·보호자 글 2개(11/24~26 서울대 응급 히스토리·11/26 응급의학과 처치내역)·꼭 듣고 싶은 말씀 + 보호자 영상 2개(밥·물 14초·산책 23초, 카드에서 바로 재생) · 연우(이솔내) 09:00 카드에 11/28 보호자 카톡(미용·안정제 후 고체음식 거부, 유동식만)·카톡 캡처 추가 · 혹 기록 없는 아이도 사진·영상 box 표시(📷 보호자 사진·영상), 영상별 이름(videoLabels), 📝 문의 항목 기본 펼침 · lumps/index.json 곰|차영랑·연우|이솔내 · 캐시 v1130-0640 -->
@@ -468,6 +469,44 @@ td.ttslot.today{background:#FFFDF5}
 label.sw{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-weight:900;font-size:.92em;color:#334155;cursor:pointer}
 label.sw input{width:20px;height:20px;accent-color:var(--green)}
 label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
+
+/* ===== 📌 A 기록 · 차트 핵심 (next.json·예약 시트 어디에 있든 카드에서 바로) 2026-11-30 ===== */
+.dept.arec{background:#FFF1F2;border:2px solid #FDA4AF;border-left:6px solid #E11D48;color:#881337;font-weight:800;font-size:.93em;padding:7px 10px;word-break:keep-all;white-space:normal}
+.arechd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:2px}
+.arecttl{font-weight:900;font-size:.98em;color:#9F1239}
+.arecsrc{font-size:.8em;font-weight:800;color:#BE123C;opacity:.9}
+.aitem{margin:2px 0;line-height:1.45;white-space:pre-wrap;word-break:keep-all}
+.aitem .aMk{color:#BE123C;font-weight:900;margin-right:2px}
+.aitem.aA{background:#FFE4E6;border-radius:6px;padding:2px 6px}
+.arecmore{margin-top:3px}
+.arecmore>summary{cursor:pointer;font-weight:900;color:#9F1239;font-size:.9em;list-style:none}
+.arecmore>summary::-webkit-details-marker{display:none}
+.arecmore>summary:before{content:'▸ '}
+.arecmore[open]>summary:before{content:'▾ '}
+/* 📅 아이 예약 요약 (검색 카드) */
+.dept.nxsum{background:#EEF2FF;border:1px solid #C7D2FE;border-left:5px solid #4F46E5;color:#312E81;font-weight:800;font-size:.9em;padding:6px 9px}
+.dept.nxsum .nxline{margin:1px 0;line-height:1.45;word-break:keep-all}
+.pcm{margin:4px 0;font-size:.9em;font-weight:800;color:#334155;background:#F8FAFC;border:1px solid var(--line);border-left:4px solid #94A3B8;border-radius:8px;padding:5px 8px;word-break:keep-all}
+/* ===== 🪟 GCN 안 창(iframe) — 혹모음·GHN을 페이지 안에서 ===== */
+.btn.b-red{background:#FEF2F2;border-color:#FCA5A5;color:#B91C1C}
+.btn.b-red:hover{border-color:#EF4444}
+.wmask{z-index:80}
+.wmodal{max-width:1100px;width:98%;max-height:92vh;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.wbar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#F8FAFC;flex-wrap:wrap}
+.wbar b{font-size:.96em;font-weight:900;color:#0f172a;flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbar .btn{font-size:.85em;padding:5px 11px}
+.wstat{padding:6px 12px;font-size:.86em;font-weight:800;color:#B45309;background:#FFFBEB;border-bottom:1px solid #FDE68A}
+.wframe{flex:1 1 auto;min-height:430px;background:#fff;position:relative}
+.wframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wfall{padding:8px 12px;border-top:1px solid var(--line);background:#FFF7ED;font-size:.88em;font-weight:700;color:#7C2D12;max-height:38vh;overflow:auto;word-break:keep-all}
+.wframe.blocked{display:none}
+.wfall{font-size:.92em}
+.wfall .bigbtn{display:inline-block;margin:6px 6px 0 0;border:2px solid #EA580C;background:#fff;color:#9A3412;border-radius:999px;padding:8px 18px;font-weight:900;font-size:1em;text-decoration:none}
+.wfall .bigbtn.alt{border-color:#CBD5E1;color:#334155}
+.wfall .wttl2{font-weight:900;font-size:1em;color:#9A3412;margin-bottom:3px}
+.wfall a{color:#B45309;font-weight:900}
+.wfall .wbtnline{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+@media(max-width:700px){ .wframe{min-height:56vh} }
 </style>
 </head>
 <body>
@@ -492,11 +531,11 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" href="lumps.html?v=1125-1205" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1130-0730" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
-      <a class="lnk ghn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
+      <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
-      <span class="ctlnote">새 탭으로 열려요</span>
+      <span class="ctlnote">🪟 창으로 바로 열려요 (필요하면 ↗ 새 창)</span>
     </div>
     <div class="row">
       <span class="lbl">📅 예약 날짜별 모아보기</span>
@@ -547,6 +586,19 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
 <div class="mask" id="mask">
   <div class="modal" id="modal"><button class="close" id="mclose">✕</button><div id="mbody"></div></div>
 </div>
+<div class="mask wmask" id="wmask">
+  <div class="modal wmodal">
+    <div class="wbar">
+      <b id="wttl">GCN 창</b>
+      <a class="btn b-gray" id="wopen" href="#" target="_blank" rel="noopener noreferrer">↗ 새 창에서 열기</a>
+      <button class="btn b-gray" id="wreload" type="button">↻ 새로고침</button>
+      <button class="btn b-red" id="wclose" type="button">✕ 닫기</button>
+    </div>
+    <div class="wstat" id="wstat" hidden>불러오는 중…</div>
+    <div class="wframe"><iframe id="wframe" title="GCN 창" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="wfall" id="wfall" hidden></div>
+  </div>
+</div>
 
 <script>
 /* ================= 설정 ================= */
@@ -561,7 +613,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1130-0730'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1130-1000'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1397,10 +1449,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1130-0730',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1130-1000',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1125-2115',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
-    fetchSheet('미용소견').catch(function(){return [];})])
+    fetchSheet('미용소견').catch(function(){return [];}),
+    fetch('today.json?v=1130-1000',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -1419,8 +1472,39 @@ function load(){
     LUMP = res[3] || {};
     LUMPIMG = res[4] || {};
     NEXT = res[5] || {};
+    aReset();   /* 📌 A 기록 색인 다시 만들기 */
     GROOMROWS = (res[6]||[]).filter(function(r){ return r['아이']; });
     GROOMOPS = (res[7]||[]).filter(function(r){ return r['아이']; });
+    /* 📌 today.json — 원무과 예약표 업로드 전 오늘 현장대기·추가 문의를 앱에서 먼저 보이게(시트는 그대로 둠) */
+    (function(){
+      var ov=res[8]||{}, addRows=[], addInq=[];
+      function keyOf(r){ return String(r['날짜']||'').slice(0,10)+'|'+String(r['시각']||'')+'|'+aNorm(nzName(r['아이']))+'|'+aNorm(r['보호자']); }
+      var seen={};
+      [].concat(S.data||[], S.xdata||[]).forEach(function(r){ seen[keyOf(r)]=1; });
+      (ov.rows||[]).forEach(function(r0){
+        var r={};
+        for(var k in r0) r[k]=r0[k];
+        r['날짜']=String(r['날짜']||'').slice(0,10);
+        r['시각']=normTime(r['시각']);
+        if(!r['아이']||!r['날짜']) return;
+        var k2=keyOf(r); if(seen[k2]) return;
+        seen[k2]=1; r.__overlay=true; addRows.push(r);
+      });
+      var seenI={};
+      (S.inq||[]).forEach(function(r){ seenI[String(r['날짜']||'').slice(0,10)+'|'+aNorm(nzName(r['아이']))+'|'+String(r['구분']||'')]=1; });
+      (ov.inq||[]).forEach(function(r0){
+        var r={};
+        for(var k in r0) r[k]=r0[k];
+        r['날짜']=String(r['날짜']||'').slice(0,10);
+        if(!r['아이']||!r['날짜']) return;
+        var k2=String(r['날짜']).slice(0,10)+'|'+aNorm(nzName(r['아이']))+'|'+String(r['구분']||'');
+        if(seenI[k2]) return;
+        seenI[k2]=1; r.__overlay=true; addInq.push(r);
+      });
+      if(addRows.length) S.data=S.data.concat(addRows);
+      if(addInq.length) S.inq=(S.inq||[]).concat(addInq);
+      aReset();
+    })();
     if(!S.date) S.date = iso(TODAY);
     render();
     if(PROC_SYNC) procCloudPull().then(function(ch){ if(ch) render(); });
@@ -1676,6 +1760,292 @@ function nextList(nm,ow){
     if(nzName(kk.slice(0,i))===t && nzOwner(kk.slice(i+1))===ow) out=out.concat(NEXT[kk]);
   }
   return out;
+}
+/* =====================================================================
+   📌 ■A · 차트 핵심 기록 — 2026-11-30 신설
+   차트 예약 메모(next.json) · 예약 시트 진료내용 어디에 있든
+   ■A/■필요/■정기/■경과/■수술/■걱정/■검사/■처방 줄을 뽑아
+   카드·검색·모달에서 누르지 않고 바로 보이게 한다.
+   ===================================================================== */
+var A_RE=/^(처방제확인|처방제|추천FMT|필요시|정기|경과|수술|걱정|검사|검역|뚜아|처방|FMT|필요|정|경|수|걱|검|처|뚜|A)(?![가-힣])/;
+var A_CANON={'처방제확인':'처방','처방제':'처방','추천FMT':'FMT','필요시':'필요','정':'정기','경':'경과','수':'수술','걱':'걱정','검':'검사','처':'처방','뚜':'뚜아'};
+var A_ORDER=['A','필요','걱정','정기','경과','수술','검사','처방','뚜아','검역','FMT'];
+var A_MKLAB={A:'■A',필요:'■필요',걱정:'■걱정',정기:'■정기',경과:'■경과',수술:'■수술',검사:'■검사',처방:'■처방',뚜아:'■뚜아',검역:'■검역',FMT:'■FMT'};
+function aNorm(s){ return String(s==null?'':s).normalize('NFKC').replace(/[\s\/|·ㆍ\[\]()>*^]+/g,'').toLowerCase(); }
+function aParse(text){
+  var s=String(text||'').replace(/\r/g,''), out=[], seen={};
+  var segs=s.split('■');
+  for(var i=1;i<segs.length;i++){
+    var seg=segs[i], m=seg.match(A_RE);
+    if(!m) continue;
+    var mk=A_CANON[m[1]]||m[1];
+    var body=String(seg.slice(m[1].length)).split('\n')[0];
+    body=body.replace(/^[\s:：\-·\/]+/,'').replace(/\s+/g,' ').replace(/[\s·,;]+$/,'').trim();
+    if(!body) continue;
+    if(body.charAt(0)==='(' && body.charAt(body.length-1)===')'){
+      var dep2=0, okb=true;
+      for(var q2=0;q2<body.length;q2++){
+        if(body.charAt(q2)==='(') dep2++;
+        else if(body.charAt(q2)===')'){ dep2--; if(dep2===0 && q2<body.length-1){ okb=false; break; } }
+      }
+      if(okb) body=body.slice(1,-1).trim();
+    }
+    if(!body) continue;
+    var k=mk+'|'+body;
+    if(seen[k]) continue; seen[k]=1;
+    out.push({mk:mk,body:body});
+  }
+  return out;
+}
+var A_IDX=null, A_MEMO={};
+function aReset(){ A_IDX=null; A_MEMO={}; }
+function aBuild(){
+  var m={};
+  function put(nm,ow,date,src,text){
+    nm=nzName(nm||''); ow=String(ow||'');
+    if(!nm || !text) return;
+    var k=aNorm(nm)+'|'+aNorm(ow);
+    var g=m[k];
+    if(!g){ g=m[k]={name:nm,owner:ow,srcs:[]}; }
+    var d=String(date||'').slice(0,10);
+    for(var i=0;i<g.srcs.length;i++){ if(g.srcs[i].text===text && g.srcs[i].date===d) return; }
+    g.srcs.push({date:d,src:src,text:String(text)});
+  }
+  Object.keys(NEXT||{}).forEach(function(k){
+    var ci=k.lastIndexOf('|'), nm=ci<0?k:k.slice(0,ci), ow=ci<0?'':k.slice(ci+1);
+    (NEXT[k]||[]).forEach(function(e){ put(nm,ow,e[0],'차트',e[2]); });
+  });
+  [].concat(S.data||[], S.xdata||[]).forEach(function(r){
+    put(r['아이'], r['보호자'], r['날짜'], '예약', String(r['진료내용']||'')+'\n'+String(r['검사·진료']||''));
+  });
+  return m;
+}
+function aRec(nm,ow){
+  if(!A_IDX) A_IDX=aBuild();
+  var k0=aNorm(nm)+'|'+aNorm(ow), g=A_IDX[k0];
+  if(!g){
+    /* 보호자 표기가 공백·/·괄호로 달라도 같은 아이면 잇는다(이름이 유일할 때만) */
+    var t=aNorm(nm), hits=[];
+    for(var kk in A_IDX){ if(kk.slice(0,kk.lastIndexOf('|'))===t) hits.push(A_IDX[kk]); }
+    if(hits.length===1) g=hits[0];
+  }
+  if(!g) return null;
+  if(k0 in A_MEMO) return A_MEMO[k0];
+  var items=[], idx={};
+  g.srcs.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).forEach(function(sr){
+    aParse(sr.text).forEach(function(it){
+      var cur=idx[it.mk];
+      if(!cur){ cur=idx[it.mk]={mk:it.mk,body:it.body,srcs:[]}; items.push(cur); }
+      if(it.body.length>cur.body.length) cur.body=it.body;
+      var lab=sr.src+(sr.date?' '+md(parseISO(sr.date)):'');
+      if(cur.srcs.indexOf(lab)<0) cur.srcs.push(lab);
+    });
+  });
+  if(!items.length){ A_MEMO[k0]=null; return null; }
+  items.sort(function(a,b){ return A_ORDER.indexOf(a.mk)-A_ORDER.indexOf(b.mk); });
+  var srcs=[];
+  g.srcs.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).forEach(function(sr){
+    var lab=sr.src+(sr.date?' '+md(parseISO(sr.date)):'');
+    if(srcs.indexOf(lab)<0) srcs.push(lab);
+  });
+  var res={name:nm,owner:ow,items:items,srcs:srcs.slice(0,4)};
+  A_MEMO[k0]=res;
+  return res;
+}
+function hasARec(nm,ow){ var a=aRec(nm,ow); return !!(a && a.items.length); }
+function hasAMark(nm,ow){ var a=aRec(nm,ow); return !!(a && a.items.some(function(x){return x.mk==='A';})); }
+function aItemEl(it){
+  var d=el('div','aitem'+(it.mk==='A'?' aA':''));
+  d.appendChild(el('b','aMk',A_MKLAB[it.mk]||('■'+it.mk)));
+  d.appendChild(document.createTextNode(' '+it.body));
+  return d;
+}
+function aRecBox(nm,ow,opt){
+  opt=opt||{};
+  var a=aRec(nm,ow);
+  if(!a || !a.items.length) return null;
+  var box=el('div','dept arec');
+  var hasA=a.items.some(function(x){return x.mk==='A';});
+  var hd=el('div','arechd');
+  hd.appendChild(el('b','arecttl', hasA?'📌 A 기록 · 특이사항':'📌 차트 핵심 기록'));
+  if(a.srcs.length) hd.appendChild(el('span','arecsrc',a.srcs.join(' · ')));
+  box.appendChild(hd);
+  var main=[], rest=[];
+  a.items.forEach(function(it){ if(it.mk==='A'||it.mk==='필요'||it.mk==='걱정') main.push(it); else rest.push(it); });
+  main.forEach(function(it){ box.appendChild(aItemEl(it)); });
+  if(rest.length){
+    var det=document.createElement('details');
+    det.className='arecmore';
+    if(opt.flat || rest.length<=2) det.open=true;
+    var sm=document.createElement('summary');
+    function paintSum(){ sm.textContent=rest.map(function(x){return A_MKLAB[x.mk]||x.mk;}).join('·')+' '+rest.length+'개 '+(det.open?'접기':'보기'); }
+    paintSum();
+    det.appendChild(sm);
+    rest.forEach(function(it){ det.appendChild(aItemEl(it)); });
+    det.addEventListener('toggle',paintSum);
+    box.appendChild(det);
+  }
+  return box;
+}
+/* 📅 아이의 다음·최근 예약 (차트 예약 next.json + 예약 시트) */
+function aApptRows(nm,ow){
+  var out=[], seen={}, t=aNorm(nm), i;
+  nextList(nm,ow).forEach(function(e){
+    var d=String(e[0]||'').slice(0,10); if(!d) return;
+    var rec={date:d,time:e[1]||'',memo:e[2]||'',kind:e[3]||'',doctor:e[4]||'',cls:e[5]||'',src:'차트'};
+    rec.cls=apptCls(rec);
+    if(rec.cls==='업체') return;
+    var k=d+'|'+String(rec.time); if(seen[k]) return; seen[k]=1;
+    out.push(rec);
+  });
+  (S.data||[]).forEach(function(r){
+    if(aNorm(nzName(r['아이']))!==t) return;
+    var d=String(r['날짜']||'').slice(0,10); if(!d) return;
+    var k=d+'|'+String(r['시각']||'');
+    if(seen[k]){
+      for(i=0;i<out.length;i++){ if(out[i].date===d && out[i].time===String(r['시각']||'')) out[i].src='예약표'; }
+      return;
+    }
+    seen[k]=1;
+    out.push({date:d,time:r['시각']||'',memo:r['진료내용']||'',kind:'',doctor:'',cls:(r['구분']||'비대기'),src:'예약표'});
+  });
+  return out;
+}
+function aApptSummary(nm,ow){
+  var rows=aApptRows(nm,ow), t=iso(TODAY);
+  var fut=rows.filter(function(x){return x.date>=t;}).sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:String(a.time).localeCompare(b.time)); });
+  var past=rows.filter(function(x){return x.date<t;}).sort(function(a,b){ return b.date<a.date?-1:(b.date>a.date?1:String(b.time).localeCompare(a.time)); });
+  var box=el('div','dept nxsum');
+  if(fut.length){
+    var n=fut[0];
+    var lab=(n.cls==='예약'?'📅 확정 예약':(n.cls==='처방'?'💊 처방 수령':'⏳ 비대기(예약 없이 내원)'));
+    box.appendChild(el('div','nxline','📅 다음 예약 '+fmtMD(n.date)+' '+(n.time||'시각 미정')+' · '+lab+(n.src==='차트'?' · 차트 예약':' · 예약표')));
+  }else{
+    box.appendChild(el('div','nxline','📅 다음 예약 없음 (차트 예약·예약표 모두)'));
+  }
+  if(past.length){
+    var p=past[0];
+    box.appendChild(el('div','nxline','🕘 최근 예약 '+fmtMD(p.date)+' '+(p.time||'')+' · '+(p.cls||'')));
+  }
+  var last=fut[0]||past[0];
+  if(last && last.memo){
+    var first=String(last.memo).split('\n').filter(function(x){return String(x).trim();})[0]||'';
+    if(first) box.appendChild(el('div','nxline','🗒 '+(last.date>=t?'예정 메모':'최근 메모')+' '+clipText(first,120)));
+  }
+  return box;
+}
+/* 예약 시트에 없는 차트 예약(next.json)을 카드로 그리기 위한 가짜 행 */
+function nextPseudo(nm,ow,e){
+  var rec={date:String(e[0]||'').slice(0,10),time:e[1]||'',memo:e[2]||'',kind:e[3]||'',doctor:e[4]||'',cls:e[5]||''};
+  var cls=apptCls(rec);
+  var kind=(cls==='예약'?'확정':(cls==='처방'?'처방':'비대기'));
+  var first=String(e[2]||'').split('\n').filter(function(x){return String(x).trim();})[0]||'(내용 없음)';
+  return {'날짜':rec.date,'시각':rec.time,'아이':nm,'보호자':ow,'구분':kind,'배지':'',
+    '진료내용':clipText(first,150),'__next':true,'__memo':e[2]||'','__cls':cls,'__doctor':e[4]||''};
+}
+/* 그 아이의 GHN 건강관리표 결과 링크(자료링크에 있으면) — 없으면 접수함 주소 */
+function ghnLinkFor(nm,ow){
+  var t=aNorm(nm), best='';
+  [].concat(S.data||[], S.xdata||[], S.inq||[]).forEach(function(r){
+    if(aNorm(nzName(r['아이']))!==t) return;
+    var u=ghLink(r); if(u) best=u;
+  });
+  return best;
+}
+/* ================= 🪟 GCN 안 창 — 혹모음·GHN을 페이지 안 큰 창으로 =================
+   · lumps.html(혹 기록 모음)은 같은 도메인이라 창 안에서 그대로 열린다(?q=아이 이름으로 바로 그 아이).
+   · GHN(ChatGPT Sites)은 ChatGPT 로그인이 필요하고 frame-ancestors(CSP)로 창 안 로드가 막힌다 →
+     기본은 [↗ 새 창에서 열기] 안내 + 아이 GHN 사전체크 요약, 원하면 [창 안에서 열어 보기]로 시도. */
+var GHN_STAFF='https://pet-previsit-checklist.t01051327575.chatgpt.site/staff';
+var WIN_ON=false, WIN_URL='';
+function ghnFallbackEl(nm,ow){
+  var box=el('div');
+  box.appendChild(el('div','wttl2','📋 GHN 접수함은 ChatGPT 로그인이 필요해 GCN 창 안에서는 열리지 않습니다 (frame-ancestors 차단).'));
+  box.appendChild(el('div',null,'새 창(새 탭)으로 열면 그대로 보입니다.'));
+  var b1=el('a','bigbtn','↗ GHN 접수함 새 창으로 열기'); b1.href=GHN_STAFF; b1.target='_blank'; b1.rel='noopener noreferrer';
+  box.appendChild(b1);
+  if(nm){
+    var u=ghnLinkFor(nm,ow);
+    if(u){
+      var b2=el('a','bigbtn alt','🩺 '+nm+' GHN 결과지 바로 열기'); b2.href=u; b2.target='_blank'; b2.rel='noopener noreferrer';
+      box.appendChild(b2);
+    }
+    var rows=(S.inq||[]).filter(function(r){ var d=String(r['날짜']||'').slice(0,10); return d>=iso(addDays(TODAY,-45)) && aNorm(nzName(r['아이']))===aNorm(nm); });
+    var pre=[];
+    rows.forEach(function(r){ inqPre(r).forEach(function(x){ if(pre.indexOf(x)<0) pre.push(x); }); });
+    if(pre.length) box.appendChild(el('div',null,'· '+nm+' GHN 사전체크: '+pre.join(' / ')));
+  }
+  var bt=el('button','bigbtn alt','🪟 그래도 창 안에서 열어 보기'); bt.type='button';
+  bt.addEventListener('click',winLoadFrame);
+  box.appendChild(bt);
+  return box;
+}
+function openWindow(title,url,opt){
+  opt=opt||{};
+  var wm=$('#wmask');
+  if(!wm){ window.open(url,'_blank','noopener'); return; }
+  WIN_URL=url;
+  $('#wttl').textContent=title||'GCN 창';
+  $('#wopen').href=url;
+  var st=$('#wstat'), fa=$('#wfall'), wf=wm.querySelector('.wframe');
+  fa.innerHTML=''; fa.hidden=true; fa.className='wfall';
+  wm.classList.add('show'); WIN_ON=true;
+  if(opt.fallback){
+    fa.hidden=false;
+    if(typeof opt.fallback==='string') fa.innerHTML=opt.fallback; else fa.appendChild(opt.fallback);
+  }
+  if(wf) wf.classList.remove('blocked');
+  var fr=$('#wframe'); try{ fr.onload=null; fr.src='about:blank'; }catch(e){}
+  if(opt.deferred){
+    if(wf) wf.classList.add('blocked');
+    st.hidden=false;
+    st.textContent='🔐 로그인·보안 설정으로 창 안에서 열리지 않을 수 있습니다 — [↗ 새 창에서 열기]로 바로 보실 수 있습니다.';
+    return;
+  }
+  st.hidden=false; st.textContent='불러오는 중…';
+  setTimeout(winLoadFrame,30);
+}
+function winLoadFrame(){
+  var fr=$('#wframe'); if(!fr) return;
+  var wf=document.querySelector('.wframe'), st=$('#wstat'), fa=$('#wfall');
+  if(wf) wf.classList.remove('blocked');
+  st.hidden=false; st.textContent='창 안에서 여는 중…';
+  var done=false;
+  function showBlocked(msg){
+    st.hidden=false; st.textContent=msg;
+    if(wf) wf.classList.add('blocked');
+    if(fa) fa.hidden=false;
+  }
+  function landed(){
+    done=true;
+    st.hidden=true;
+    var blocked=false;
+    try{
+      var doc=fr.contentDocument;
+      if(doc){
+        var href=''; try{ href=String(fr.contentWindow.location.href||''); }catch(e){ href=''; }
+        var bd=doc.body;
+        if(!bd || !bd.childNodes.length || href==='about:blank') blocked=true;
+      }
+    }catch(e){ blocked=false; }
+    if(blocked) showBlocked('⚠ 창 안에서 열리지 않았습니다(로그인·보안 설정) — [↗ 새 창에서 열기]로 여세요.');
+  }
+  fr.onload=landed;
+  fr.src=WIN_URL;
+  setTimeout(function(){ if(!done && WIN_ON) showBlocked('⚠ 8초 안에 열리지 않았습니다 — [↗ 새 창에서 열기]로 여세요.'); },8000);
+}
+function closeWindow(){
+  var wm=$('#wmask'); if(wm) wm.classList.remove('show');
+  WIN_ON=false;
+  var fr=$('#wframe'); if(fr){ try{ fr.onload=null; fr.src='about:blank'; }catch(e){} }
+}
+function openLumpWin(nm){
+  var u='lumps.html?v='+LUMPV+(nm?('&q='+encodeURIComponent(nm)):'');
+  openWindow((nm?'🩺 혹모음 — '+nm:'🩺 혹모음 · GCN 혹 기록 모음'),u);
+}
+function openGhnWin(nm,ow){
+  var u=ghnLinkFor(nm||'',ow||'')||GHN_STAFF;
+  openWindow((nm?'📋 GHN — '+nm:'📋 GHN 접수함'),u,{fallback:ghnFallbackEl(nm||'',ow||''),deferred:true});
 }
 /* 구분 — 1번 장봉환 원장님 탭만 '예약', 나머지 탭은 전부 '비대기'
    (next.json 6번째 값이 있으면 그것을 쓰고, 없으면 예약담당자 이름으로 판별) */
@@ -2400,7 +2770,7 @@ function cardEl(r){
   head.appendChild(kd);
   c.appendChild(head);
   /* ➕ 시술 체크 — 진료실 무전을 듣고 + (진행·추가) / − (진행 안 함)을 이름 줄 바로 밑에서 (긴 진료내용에 밀리지 않게) */
-  var pbox=procBoxEl(r);
+  var pbox=r.__next?null:procBoxEl(r);   /* 차트 예약(검색) 줄에는 시술 체크를 두지 않는다 */
   if(pbox) c.appendChild(pbox);
 
   if(surg || r['배지']){
@@ -2409,11 +2779,28 @@ function cardEl(r){
     if(r['배지']) String(r['배지']).split('|').forEach(function(t){var b=badgeEl(t); if(b) bw.appendChild(b);});
     if(bw.childNodes.length) c.appendChild(bw);
   }
+  /* 📌 원무과 예약표 업로드 전 today.json으로 먼저 올린 오늘 현장대기 줄 */
+  if(r.__overlay){
+    var ovb=el('div','badges');
+    ovb.appendChild(el('span','bdg new','📌 오늘 추가 · 현장대기'));
+    c.appendChild(ovb);
+  }
+  /* 📅 예약표에 아직 없고 차트 예약(next.json)에만 있는 줄 */
+  if(r.__next){
+    var nwb=el('div','badges');
+    nwb.appendChild(el('span','bdg new','📅 차트 예약(예약표 미등록)'+(r.__doctor?' · '+tabLabel(r.__doctor):'')));
+    c.appendChild(nwb);
+  }
+  /* 📌 A 기록 — 차트 예약 메모·예약표 진료내용 어디에 있든 카드에서 바로 (2026-11-30) */
+  var aRecBoxEl=aRecBox(r['아이'],r['보호자']);
+  if(aRecBoxEl) c.appendChild(aRecBoxEl);
   var gop=groomOpinionEl(r);
   if(gop) c.appendChild(gop);
   if(r['진료내용']){
-    var memo=el('div','memo',r['진료내용']);
-    c.appendChild(memo);
+    /* ■A·■필요·■정기… 줄은 위 A 기록 박스가 그대로 보여 주므로 카드 본문에서는 뺀다(중복 방지) */
+    var memoTxt=String(r['진료내용']);
+    if(aRecBoxEl) memoTxt=memoTxt.split('\n').filter(function(L){ return !/^\s*■/.test(L); }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    if(memoTxt){ var memo=el('div','memo',memoTxt); c.appendChild(memo); }
   }
   /* ✂️ 미용 체크 — 미용사가 보낸 12곳 체크 결과(GBN 접수) */
   var gbx=groomBoxEl(r);
@@ -2698,23 +3085,38 @@ function markActive(){
   document.querySelectorAll('[data-size]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-size')===S.size);});
 }
 function renderSearch(){
-  var q=S.q, out=$('#out');
+  var q=S.q, out=$('#out'), ql=q.toLowerCase();
   out.innerHTML='';
   var panel=el('div');
-  panel.appendChild(el('div','mstat','🔍 “'+q+'” 검색 결과 · 날짜와 상관없이 예약·코멘트·검사지·조제·결제이력 전체에서 찾습니다'));
-  var ql=q.toLowerCase();
+  panel.appendChild(el('div','mstat','🔍 “'+q+'” 검색 결과 · 날짜와 상관없이 예약·차트 예약·코멘트·검사지·조제·결제이력 전체에서 찾습니다'));
   var hits=S.data.filter(function(r){
     return ((r['아이']||'')+(r['보호자']||'')+(r['진료내용']||'')+(r['준비①']||'')+(r['안내②']||'')+(r['미용③']||'')+(r['보호자요청']||'')).toLowerCase().indexOf(ql)>=0;
   });
-  hits.sort(function(a,b){return String(b['날짜']).localeCompare(String(a['날짜']))||tmin(a['시각'])-tmin(b['시각']);});
-  panel.appendChild(el('div','inqsec','📅 예약·일정 '+hits.length+'건'));
-  if(!hits.length) panel.appendChild(el('div','memo','예약·일정에서 찾은 기록이 없습니다.'));
+  /* 📅 차트 예약(next.json)도 같이 검색 — 예약표에 아직 없어도 다음 예약이 0건으로 보이지 않게 */
+  var seen={}, nexts=[];
+  hits.forEach(function(r){ seen[aNorm(nzName(r['아이']))+'|'+aNorm(r['보호자'])+'|'+String(r['날짜']).slice(0,10)+'|'+String(r['시각']||'')]=1; });
+  Object.keys(NEXT||{}).forEach(function(k){
+    var ci=k.lastIndexOf('|'), nm=ci<0?k:k.slice(0,ci), ow=ci<0?'':k.slice(ci+1);
+    (NEXT[k]||[]).forEach(function(e){
+      var memo=String(e[2]||'');
+      if((nm+' '+ow+' '+memo).toLowerCase().indexOf(ql)<0) return;
+      var d=String(e[0]||'').slice(0,10); if(!d) return;
+      var key=aNorm(nzName(nm))+'|'+aNorm(ow)+'|'+d+'|'+String(e[1]||'');
+      if(seen[key]) return;
+      seen[key]=1;
+      nexts.push(nextPseudo(nm,ow,e));
+    });
+  });
+  var all=hits.concat(nexts);
+  all.sort(function(a,b){return String(b['날짜']).localeCompare(String(a['날짜']))||tmin(a['시각'])-tmin(b['시각']);});
+  panel.appendChild(el('div','inqsec','📅 예약·일정 '+all.length+'건'+(nexts.length?' (예약표 '+hits.length+' · 차트 예약 '+nexts.length+')':'')));
+  if(!all.length) panel.appendChild(el('div','memo','예약·일정에서 찾은 기록이 없습니다.'));
   var lastDate=null;
-  hits.slice(0,20).forEach(function(r){
+  all.slice(0,20).forEach(function(r){
     if(r['날짜']!==lastDate){ lastDate=r['날짜']; panel.appendChild(el('div','mdate',fmtMD(lastDate)+' · '+r['날짜'])); }
     panel.appendChild(cardEl(r));
   });
-  if(hits.length>20) panel.appendChild(el('div','memo','예약은 최근 20건만 표시했습니다. (전체 '+hits.length+'건)'));
+  if(all.length>20) panel.appendChild(el('div','memo','예약은 최근 20건만 표시했습니다. (전체 '+all.length+'건)'));
 
   var box=el('div'); panel.appendChild(box);
   box.appendChild(el('div','loading','코멘트·검사지·조제·결제이력에서 찾는 중…'));
@@ -2723,27 +3125,37 @@ function renderSearch(){
     if(S.q!==token) return;
     box.innerHTML='';
     var agg={}, order=[];
-    function add(name,owner,tab){
+    function add(name,owner,tab,row){
       var k=name+'|'+(owner||'');
-      if(!agg[k]){agg[k]={name:name,owner:owner||'',c:{}};order.push(k);}
+      if(!agg[k]){agg[k]={name:name,owner:owner||'',c:{},lastCm:null};order.push(k);}
       agg[k].c[tab]=(agg[k].c[tab]||0)+1;
+      if(tab==='코멘트' && row){
+        var d=String(row['날짜']||'');
+        if(!agg[k].lastCm || d>String(agg[k].lastCm['날짜']||'')) agg[k].lastCm=row;
+      }
     }
     var failed=false;
     SEARCH_TABS.forEach(function(tab,i){
       if(res[i]===null){ failed=true; return; }
-      (res[i]||[]).forEach(function(x){ if(x['아이']) add(x['아이'],x['보호자'],tab); });
+      (res[i]||[]).forEach(function(x){ if(x['아이']) add(x['아이'],x['보호자'],tab,x); });
     });
-    hits.forEach(function(r){
+    all.forEach(function(r){
       var k=r['아이']+'|'+(r['보호자']||'');
-      if(!agg[k]){agg[k]={name:r['아이'],owner:r['보호자']||'',c:{}};order.push(k);}
+      if(!agg[k]){agg[k]={name:r['아이'],owner:r['보호자']||'',c:{},lastCm:null};order.push(k);}
     });
     panel.appendChild(el('div','inqsec','🗂 아이별 상세 기록 '+order.length+'명'+(failed?' (일부 탭 조회 실패)':'')));
     if(!order.length) panel.appendChild(el('div','memo','코멘트·검사지·조제·결제이력에서 찾은 아이가 없습니다.'));
     order.slice(0,40).forEach(function(k){
       var a=agg[k];
       var card=el('div','pcard');
-      var ttl=el('div','pttl',a.name+' ('+a.owner+')');
-      card.appendChild(ttl);
+      card.appendChild(el('div','pttl',a.name+' ('+a.owner+')'));
+      /* 📅 예약 정보 — 다음·최근 예약을 카드에서 바로 (차트 예약 + 예약표) */
+      card.appendChild(aApptSummary(a.name,a.owner));
+      /* 📌 A 기록 — ■A·■필요·■정기…를 누르지 않고 바로 */
+      var ab=aRecBox(a.name,a.owner,{flat:true});
+      if(ab) card.appendChild(ab);
+      /* ✍️ 최신 코멘트 1건 미리보기 */
+      if(a.lastCm) card.appendChild(el('div','pcm','✍️ 최신 코멘트 '+fmtMD(a.lastCm['날짜'])+' — '+clipText(a.lastCm['코멘트'],130)));
       card.appendChild(el('div','memo',SEARCH_TABS.map(function(tab){return tab+' '+(a.c[tab]||0);}).join(' · ')));
       var tools=el('div','tools');
       var pr={'아이':a.name,'보호자':a.owner,'날짜':'','시각':'','구분':'검색'};
@@ -2752,6 +3164,13 @@ function renderSearch(){
         b.addEventListener('click',function(){openModal(tab,pr);});
         tools.appendChild(b);
       });
+      /* 🪟 GHN · 혹모음 — 그 자리에서 창으로 열어 본다 */
+      var gb=el('button','btn b-green','📋 GHN'); gb.type='button';
+      gb.addEventListener('click',function(){openGhnWin(a.name,a.owner);});
+      tools.appendChild(gb);
+      var lbb=el('button','btn b-gray','🩺 혹모음'); lbb.type='button';
+      lbb.addEventListener('click',function(){openLumpWin(a.name);});
+      tools.appendChild(lbb);
       card.appendChild(tools);
       panel.appendChild(card);
     });
@@ -2876,6 +3295,7 @@ function wBlock(e,ds){
   var bib=el('span','bib');
   bib.appendChild(el('span','bi',WCAT_LAB[e.cat]||'진료'));
   wBadges(e).forEach(function(t){ bib.appendChild(el('span','bi',t)); });
+  if(hasAMark(e.name,e.owner)) bib.appendChild(el('span','bi arecbi','📌A'));   /* ■A(특이사항) 기록이 있는 아이만 표시 */
   l1.appendChild(bib);
   b.appendChild(l1);
   b.appendChild(el('span','bo',(e.owner||'')+(e.chart?' · 차트':'')));
@@ -3350,20 +3770,51 @@ function openModal(kind,r){
   body.innerHTML='';
   body.appendChild(el('h3',null,title+' · '+r['아이']+' ('+r['보호자']+')'));
   body.appendChild(el('div','sub',(r['날짜']?r['날짜']+' ':'')+(r['시각']?r['시각']+' · ':'')+(r['구분']||'')));
+  /* 📌 A 기록 + 🪟 GHN·혹모음 — 모달에서도 누르지 않고 바로 */
+  var mab=aRecBox(r['아이'],r['보호자'],{flat:true});
+  if(mab) body.appendChild(mab);
+  var mlinks=el('div','tools');
+  var mgb=el('button','btn b-green','📋 GHN'); mgb.type='button';
+  mgb.addEventListener('click',function(){openGhnWin(r['아이'],r['보호자']);});
+  mlinks.appendChild(mgb);
+  var mlb=el('button','btn b-gray','🩺 혹모음'); mlb.type='button';
+  mlb.addEventListener('click',function(){openLumpWin(r['아이']);});
+  mlinks.appendChild(mlb);
+  body.appendChild(mlinks);
   var gom=groomOpinionModalEl(r);
   if(gom) body.appendChild(gom);
   $('#mask').classList.add('show');
   if(kind==='일정'){
     var same=S.data.filter(function(x){return x['아이']===r['아이']&&x['보호자']===r['보호자'];})
       .sort(function(a,b){return String(b['날짜']).localeCompare(String(a['날짜']))||tmin(b['시각'])-tmin(a['시각']);});
-    if(!same.length){ body.appendChild(el('div','mstat','이 아이의 예약 기록이 시트에 없습니다.')); return; }
-    body.appendChild(el('div','mstat','🗓 예약·일정 '+same.length+'건'));
+    /* 📅 차트 예약(next.json)도 함께 — 예약표에 아직 없어도 다음 예약을 보여 준다 */
+    var seenA={}, nex=[];
+    same.forEach(function(x){ seenA[String(x['날짜']).slice(0,10)+'|'+String(x['시각']||'')]=1; });
+    nextList(r['아이'],nzOwner(r['보호자'])).forEach(function(e){
+      var d=String(e[0]||'').slice(0,10); if(!d) return;
+      if(seenA[d+'|'+String(e[1]||'')]) return;
+      var rec={date:d,time:e[1]||'',memo:e[2]||'',kind:e[3]||'',doctor:e[4]||'',cls:e[5]||''};
+      rec.cls=apptCls(rec);
+      if(rec.cls==='업체') return;
+      seenA[d+'|'+String(e[1]||'')]=1;
+      nex.push(rec);
+    });
+    nex.sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(a.time).localeCompare(String(b.time));});
+    if(!same.length && !nex.length){ body.appendChild(el('div','mstat','이 아이의 예약 기록이 예약표·차트 예약에 없습니다.')); return; }
+    body.appendChild(el('div','mstat','🗓 예약·일정 '+(same.length+nex.length)+'건'+(nex.length?' (예약표 '+same.length+' · 차트 예약 '+nex.length+')':'')));
     var grp=el('div','mgrp');
     same.forEach(function(x){
       var line=el('div','mline');
       line.appendChild(el('span','mqty',fmtMD(x['날짜'])+' '+x['시각']));
       line.appendChild(el('span','mitem',x['진료내용']||'(내용 없음)'));
       line.appendChild(el('span','mtag',x['구분']||'비대기'));
+      grp.appendChild(line);
+    });
+    nex.forEach(function(x){
+      var line=el('div','mline');
+      line.appendChild(el('span','mqty',fmtMD(x.date)+' '+x.time));
+      line.appendChild(el('span','mitem',clipText(String(x.memo||'').split('\n')[0]||'(내용 없음)',120)));
+      line.appendChild(el('span','mtag','차트 '+(x.cls==='예약'?'확정':x.cls)));
       grp.appendChild(line);
     });
     body.appendChild(grp);
@@ -3395,6 +3846,15 @@ function openModal(kind,r){
   });
 }
 $('#mclose').addEventListener('click',function(){$('#mask').classList.remove('show');});
+/* 🪟 GCN 안 창 — 닫기·새로고침·바깥 클릭·Esc */
+(function(){
+  var wc=document.getElementById('wclose'); if(wc) wc.addEventListener('click',closeWindow);
+  var wr=document.getElementById('wreload'); if(wr) wr.addEventListener('click',function(){ var fr=document.getElementById('wframe'); if(fr && fr.src){ var u=fr.src; fr.src=u; } });
+  var wm=document.getElementById('wmask'); if(wm) wm.addEventListener('click',function(e){ if(e.target===wm) closeWindow(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeWindow(); });
+  var a1=document.getElementById('lnkLump'); if(a1) a1.addEventListener('click',function(e){ e.preventDefault(); openLumpWin(''); });
+  var a2=document.getElementById('lnkGhn'); if(a2) a2.addEventListener('click',function(e){ e.preventDefault(); openGhnWin('',''); });
+})();
 $('#mask').addEventListener('click',function(e){if(e.target===$('#mask'))$('#mask').classList.remove('show');});
 
 /* ================= 이벤트 ================= */
