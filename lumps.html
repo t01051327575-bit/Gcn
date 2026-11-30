@@ -499,7 +499,7 @@ function load(){
   $('grid').innerHTML='<div class="empty">불러오는 중…</div>';
   $('err').innerHTML=''; $('loadstate').textContent='기본 기록 불러오는 중…';
   P=[];BY={};
-  var pBase=jget('lumps/data.json?v=1125-1200');
+  var pBase=jget('lumps/data.json?v=1130-1957');
   var pIdx=jget('lumps/index.json?v=1130-1940');
   var pNext=jget('next.json?v=1125-2100');
   Promise.all([pBase,pIdx,pNext]).then(function(res){
