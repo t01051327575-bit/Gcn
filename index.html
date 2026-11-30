@@ -1479,8 +1479,12 @@ function load(){
     (function(){
       var ov=res[8]||{}, addRows=[], addInq=[];
       function keyOf(r){ return String(r['날짜']||'').slice(0,10)+'|'+String(r['시각']||'')+'|'+aNorm(nzName(r['아이']))+'|'+aNorm(r['보호자']); }
-      var seen={};
-      [].concat(S.data||[], S.xdata||[]).forEach(function(r){ seen[keyOf(r)]=1; });
+      var seen={}, dayPet={};
+      [].concat(S.data||[], S.xdata||[]).forEach(function(r){
+        seen[keyOf(r)]=1;
+        /* 같은 날 그 아이가 이미 예약표에 있으면(시각이 '오전'처럼 달라도) 오버레이는 겹쳐 넣지 않는다 */
+        if(!/처방/.test(String(r['구분']||''))) dayPet[String(r['날짜']||'').slice(0,10)+'|'+aNorm(nzName(r['아이']))]=1;
+      });
       (ov.rows||[]).forEach(function(r0){
         var r={};
         for(var k in r0) r[k]=r0[k];
@@ -1488,6 +1492,7 @@ function load(){
         r['시각']=normTime(r['시각']);
         if(!r['아이']||!r['날짜']) return;
         var k2=keyOf(r); if(seen[k2]) return;
+        if(dayPet[r['날짜']+'|'+aNorm(nzName(r['아이']))]) return;
         seen[k2]=1; r.__overlay=true; addRows.push(r);
       });
       var seenI={};
