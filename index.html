@@ -1,3 +1,4 @@
+<!-- GCN v1201-1148 | ✅ 12/1 답변 완료 표기 구분 — 곰(차영랑)·레이(설정윤)는 원장님 답변이 이미 나간 건, 칸(안경은)·루니(정윤영)는 대기: ① today.json inq의 곰·레이에 `replied:true`·`답변메모`·`답변일` 추가 ② 📞 오늘 답변할 보호자 문의 제목 `(4건 · 대기 2 · 완료 2)` + 묶음 머리말도 `(대기·완료)` 건수 ③ 칩 맨 앞에 `✅ 답변 완료`(초록)·`⏳ 답변 대기`(노랑) 배지, 답변 완료 칩은 연한 초록으로 ④ 답변 완료 칩은 미답변보다 아래로 정렬(대기 먼저) ⑤ 💬 답변용 카드도 제목 건수 구분 + `✅ 답변 완료` 배지 맨 앞·초록 실선 카드·`✅ 답변 완료 N건 — 기록·확인용` 머리말로 아래 묶음, 완료 건은 ⏰ 오늘중 강조 박스 숨김 ⑥ isReplied() 신설(시트에 답변여부·상태 칸이 생겨도 "답변 완료"를 읽음) · 캐시 v1201-1148 -->
 <!-- GCN v1201-1138 | 🩺 12/1 위루(염규식) 병변위치표시도 즉시 반영 — 12/1 10:59 드라이브 업로드분(03_검사과_공유/03_혹이미지 · fileId 1kxQS1iVzN8g0R-s_8hWvhdl_ouJFKFqQ)을 12:00 정기 감시 전에 반영: ① lumps/wiru_mark_1201.jpg(원본 1536x2048·435KB, md5 대조 완료) ② lumps/index.json 위루|염규식 신설 — extra 12/1 병변 위치 표시도(붉은 점 10곳·테두리 동그라미 2곳: 등쪽 목덜미 1·어깨뼈 사이 4·허리~옆구리 3+옆구리 동그라미 / 배쪽 귀 밑 동그라미·아랫배·뒷발가락) ③ 10:10 위루 진료 카드의 📷 보호자 사진·영상 상자와 혹 모음(lumps.html?q=위루)에 표시 ④ 12:00 정기 감시 중복 방지 — scheduled-actions state/seen_ids.json에 파일 ID 등록 · 캐시 v1201-1138 -->
 <!-- GCN v1201-1145 | 💊 12/1 정윤영 님·루니 기침·기관지확장제 문의 즉시 반영 — ① today.json inq에 루니|정윤영 12/1 답변용 카드 신설(요약·본문 — 보호자 원문 2건 11:09~11:11 · 근거답변 — 11/11 기관지확장제 30일분·12/9 처방 수령·12/7 08:50 비대기 내원·■걱정 4/16 기침지속, 질문이 ㉠ 약과 무관한 증상인지 ㉡ 약 먹어도 계속되는지 두 갈래라 확인 필요, 잔여일수·조제 재고·12/7 청진 확인 포인트) ② 배지 `⏰ 원장님 소견 · 약 수령 확인` + 오늘중 박스 ③ lumps/index.json 루니|정윤영 신설(extra 12/1 문의 기록) ④ 12초 기침 영상 파일은 미수신 — 받으면 카드에 붙임 · 캐시 v1201-1145 -->
 <!-- GCN v1201-1125 | 🎥💬 12/1 안경은 님·칸(11/20) 일요일 오전 증상 문의 즉시 반영 — 원장님 뷰 💬 답변용 카드 신설: ① 12/1 11:13 도착한 보호자 영상 1편(12초, 폰 원본 HEVC 10bit HLG·회전 -90°)을 회전을 화면에 구워 H.264 High yuv420p bt709 720x1280 +faststart로 변환(kan_video_1201_sunday_eye.mp4) → lumps/index.json 칸|안경은 이용설 videos 맨 앞·videoLabels `12/1 일요일 증상 문의 — 눈 가까이·머리 기울임(12초)`, videoN에 문의 요지 ② extra 최신순 상단에 12/1 문의 기록(보호자 원문·영상 2편 재전송·12/1 추가 영상·12/16→12/15 오전 변경 확인 중) ③ today.json inq에 칸|안경은 12/1 답변용 카드(요약·본문·근거답변 — 약하게 보여도 안구진탕은 증상으로 기록·복약 직전 재발 양상·12/16 검사 앞당김 검토·12/15 변경 시 금식 검사 일정) ④ 배지 `⏰ 원장님 소견 · 12/16 예약 변경 확인` + 오늘중 박스 · 캐시 v1201-1125 -->
@@ -115,6 +116,12 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .chip .rk.wait{background:#FFEDD5;color:#9A3412;border-color:#FB923C}
 .chip .rk.rx{background:#F5F3FF;color:#5B21B6;border-color:#C4B5FD}
 .chip .rk.q{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+/* ✅ 답변 완료 / ⏳ 답변 대기 — 원장님 답변이 이미 나간 문의는 초록 배지·연한 초록 칩으로, 미답변은 노란 배지로 한눈에 가른다 */
+.chip .rk.doneb{background:#DCFCE7;color:#047857;border-color:#34D399;margin:0 6px 0 0;font-size:.8em}
+.chip .rk.waitb{background:#FEF9C3;color:#854D0E;border-color:#FDE68A;margin:0 6px 0 0;font-size:.8em}
+.chip.done{border-color:#6EE7B7;background:#F0FDF4}
+.chip.done b{color:#065F46}
+.chip.done>span{color:#3F6212}
 .inqcap{font-size:.78em;font-weight:700;color:var(--mut);margin:-2px 0 6px;word-break:keep-all}
 .inqbody{margin-top:8px;border:2px solid var(--purple);border-radius:12px;background:#fff;padding:10px 12px;display:none}
 .inqbody.show{display:block}
@@ -137,6 +144,13 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .ansbox .anscap{font-size:.85em;font-weight:700;color:#1E40AF;margin:0 0 4px;word-break:keep-all}
 .ansbox .card{margin:8px 0 2px}
 .chip .tg.an{color:#1E40AF;border-color:#93C5FD;background:#DBEAFE}
+/* ✅ 답변 완료 — 답변용 카드도 초록 실선으로 바뀌고, 답변 완료 묶음 머리말(.ansdone)로 대기 건과 갈라 둔다 */
+.bdg.done{background:#DCFCE7;color:#065F46;border-color:#34D399;font-weight:900}
+.card.ans.done{border:2px solid #6EE7B7;border-left:5px solid #059669;background:#F0FDF4}
+.card.ans.done .time{color:#047857}
+.card.ans.done .kind.kans{color:#065F46;border-color:#6EE7B7;background:#DCFCE7}
+.ansdone{background:#ECFDF5;border:2px solid #6EE7B7;border-left:6px solid #059669;border-radius:12px;padding:7px 11px;margin:12px 0 2px;color:#065F46;font-size:.95em;word-break:keep-all}
+.ansdone b{display:block;font-weight:900;color:#047857}
 /* ⏰ 오늘 중 처방·준비 확인 필요 — 답변용 카드 위에 붙는 강조 박스(오늘 결정하지 않으면 내일 수령 준비가 안 되는 건) */
 .ansurg{background:#FFFBEB;border:2px solid #F59E0B;border-left:6px solid #DC2626;border-radius:12px;padding:8px 11px;margin:10px 0 0;color:#7C2D12;font-size:.95em;word-break:keep-all}
 .ansurg b{display:block;color:#B91C1C;font-weight:900;font-size:1.02em;margin-bottom:3px}
@@ -649,7 +663,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1201-1138'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1201-1148'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1540,11 +1554,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1138',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1148',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1130-1430',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1138',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1148',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -2411,6 +2425,7 @@ function badgeEl(text){
   if(/A\s*혹|A\+/.test(t)) d.classList.add('a');
   if(/🆕/.test(t)) d.classList.add('new');
   if(/🎥/.test(t)) d.classList.add('vid');
+  if(/✅/.test(t)) d.classList.add('done');
   if(/답변용/.test(t)) d.classList.add('ans');
   if(/⏰/.test(t)) d.classList.add('urg');
   d.textContent=t; return d;
@@ -2461,22 +2476,35 @@ function inquiryBox(dateIso){
   if(S.view!=='doc') return null;
   var list=S.inq.filter(function(r){return String(r['날짜']).slice(0,10)===dateIso;});
   var box=el('div','inqbox');
-  var h=el('h3',null,'📞 오늘 답변할 보호자 문의 ('+list.length+'건 · 이름을 누르면 내용·근거 답변이 펼쳐져요)');
+  var nDone=list.filter(isReplied).length, nWait=list.length-nDone;
+  var h=el('h3',null,'📞 오늘 답변할 보호자 문의 ('+list.length+'건 · 대기 '+nWait+' · 완료 '+nDone+' · 이름을 누르면 내용·근거 답변이 펼쳐져요)');
   box.appendChild(h);
   if(!list.length){ box.appendChild(el('div','memo','오늘 들어온 보호자 문의 없음')); return box; }
   var g0=list.filter(function(r){return r['구분']!=='예약있음';});
   var g1=list.filter(function(r){return r['구분']==='예약있음';});
   [['📭 오늘 예약 없는 문의',g0,false],['📌 오늘 예약 있는 아이 추가 문의',g1,true]].forEach(function(grp){
     if(!grp[1].length) return;
+    /* ✅ 답변 완료 건은 미답변(⏳)보다 아래로 — 답변할 건을 먼저 본다 */
+    var rowsG=grp[1].slice().sort(function(a,b){ return (isReplied(a)?1:0)-(isReplied(b)?1:0); });
+    var gDone=rowsG.filter(isReplied).length, gWait=rowsG.length-gDone;
     var t=el('div','inqsec'+(grp[2]?' amber':''));
-    t.textContent=grp[0]+' '+grp[1].length+'건';
+    t.textContent=grp[0]+' '+rowsG.length+'건 (대기 '+gWait+' · 완료 '+gDone+')';
     box.appendChild(t);
     if(grp[2]) box.appendChild(el('div','inqcap','📅 예약 = 확정 예약으로 오는 아이 · ⏳ 비예약대기 = 예약 없이 오는 아이(비대기) · 💊 처방 = 처방만 받으러 오는 아이'));
     var wrap=el('div','chips');
-    grp[1].forEach(function(r,i){
-      var b=el('button','chip'+(grp[2]?' amber':''));
+    rowsG.forEach(function(r,i){
+      var rp=isReplied(r);
+      var b=el('button','chip'+(grp[2]?' amber':'')+(rp?' done':''));
       b.type='button';
       var head=el('b');
+      /* ✅ 답변 완료 / ⏳ 답변 대기 — 칩 맨 앞에서 미답변과 한눈에 갈린다 */
+      if(rp){
+        var sb=el('span','rk doneb','✅ 답변 완료');
+        sb.title=String(r['답변메모']||('원장님 답변이 이미 나간 문의 — 기록 확인용'));
+        head.appendChild(sb);
+      } else {
+        head.appendChild(el('span','rk waitb','⏳ 답변 대기'));
+      }
       if(grp[2]&&r['시각']) head.appendChild(document.createTextNode('⏰'+r['시각']+' '));
       head.appendChild(document.createTextNode(r['아이']+' ('+r['보호자']+')'));
       var kb=null, kk=inqKindOf(r);
@@ -2543,29 +2571,52 @@ function inquiryBox(dateIso){
    진료 카드(확정·비대기·처방)와 섞이지 않도록 따로 세우고, 배지 `💬 답변용 (진료 아님)`로 분명히 표시한다.
    카드 내용은 문의 행의 본문(보호자 메모 원문)을 그대로 쓰고, 사진·영상은 lumps/index.json에서 가져온다. */
 function isAns(r){ return /답변/.test(String((r&&r['구분'])||'')); }
+/* ✅ 답변 완료 — 원장님 답변이 이미 나간 문의. today.json 행의 `replied:true`(또는 `답변일`)를 먼저 보고,
+   시트에 `답변여부`/`상태` 같은 칸이 생기면 그 "답변 완료" 표기도 같이 읽는다. */
+function isReplied(r){
+  if(!r) return false;
+  var v=r['replied'];
+  if(v===true||v===1) return true;
+  if(typeof v==='string' && /^(true|y|yes|1|완료|답변완료|done)$/i.test(v.trim())) return true;
+  if(String(r['답변여부']||'').trim() && /완료|나감|done|^o$|^y$/i.test(String(r['답변여부']).trim())) return true;
+  if(/답변\s*완료/.test(String(r['상태']||''))) return true;
+  return false;
+}
 function answerBox(dateIso){
   if(dateIso!==iso(TODAY)) return null;
   if(S.view!=='doc' && S.view!=='all') return null;
   var list=S.inq.filter(function(r){ return String(r['날짜']).slice(0,10)===dateIso && isAns(r); });
   if(!list.length) return null;
+  var aDone=list.filter(isReplied).length, aWait=list.length-aDone;
   var box=el('div','ansbox');
-  box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 아님 ('+list.length+'건 · 답변만 필요)'));
-  box.appendChild(el('div','anscap','진료 예약 환자가 아닙니다 — 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'));
-  list.forEach(function(q){
+  box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 아님 ('+list.length+'건 · 대기 '+aWait+' · 완료 '+aDone+')'));
+  box.appendChild(el('div','anscap','진료 예약 환자가 아닙니다 — 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'+(aDone?(' ✅ 답변 완료 '+aDone+'건은 원장님 답변이 이미 나간 건이라 맨 아래 초록 카드로 모았습니다.'):'')));
+  /* ✅ 답변 완료 건은 미답변(⏳)보다 아래로 — 답변할 건을 먼저 본다 */
+  var rowsQ=list.slice().sort(function(a,b){ return (isReplied(a)?1:0)-(isReplied(b)?1:0); });
+  var doneHdr=false;
+  rowsQ.forEach(function(q){
+    var rp=isReplied(q);
+    if(rp && !doneHdr){
+      var dh=el('div','ansdone');
+      dh.appendChild(el('b',null,'✅ 답변 완료 '+aDone+'건 — 원장님 답변이 이미 나간 건입니다(기록·확인용)'));
+      box.appendChild(dh); doneHdr=true;
+    }
     var row={
       '날짜':q['날짜'], '시각':'답변', '아이':q['아이'], '보호자':q['보호자'], '구분':'답변',
-      /* 행에 적어 둔 강조 배지(예: ⏰ 오늘 중 처방·준비 확인 필요)는 맨 앞에 */
-      '배지':(q['배지']?String(q['배지'])+'|':'')+'💬 답변용 (진료 아님)|🔔 답변만 필요'+(q.__addNote?'|➕ 11/30 추가 연락':''),
+      /* 행에 적어 둔 강조 배지(예: ⏰ 오늘 중 처방·준비 확인 필요)는 맨 앞에 — ✅ 답변 완료가 있으면 그것이 더 앞 */
+      '배지':(rp?'✅ 답변 완료|':'')+(q['배지']?String(q['배지'])+'|':'')+'💬 답변용 (진료 아님)|🔔 답변만 필요'+(q.__addNote?'|➕ 11/30 추가 연락':''),
       '진료내용':'💬 진료 예약 환자 아님 — 보호자 카톡 문의, 답변만 필요\n\n'+String(q['본문']||'')
     };
-    /* ⏰ 오늘 중 결정해야 하는 건 — 카드 바로 위에 사유·준비할 것을 한 상자로 */
-    if(q['오늘중']){
+    /* ⏰ 오늘 중 결정해야 하는 건 — 카드 바로 위에 사유·준비할 것을 한 상자로(이미 답변이 나간 건은 띄우지 않는다) */
+    if(q['오늘중'] && !rp){
       var ub=el('div','ansurg');
       ub.appendChild(el('b',null,'⏰ '+String(q['오늘중'])));
       if(q['오늘중메모']) ub.appendChild(el('div','ansurgmemo',String(q['오늘중메모'])));
       box.appendChild(ub);
     }
-    box.appendChild(cardEl(row));
+    var card=cardEl(row);
+    if(rp){ card.classList.add('done'); if(q['답변메모']) card.title=String(q['답변메모']); }
+    box.appendChild(card);
   });
   return box;
 }
