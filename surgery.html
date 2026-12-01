@@ -1551,8 +1551,7 @@ function refreshLumpForCur(){
   var pet=(CUR.info.pet||'').trim();
   if(!pet){LASTLUMP=null;if($('lastLump')){$('lastLump').hidden=true;$('lastLump').innerHTML=''};return}
   loadLumpData().then(function(){drawLastLump(pet,CUR.info.guardian||'')}).catch(function(){});
-}
-var LUMPT=null;
+}var LUMPT=null;
 function scheduleLumpRefresh(){
   clearTimeout(LUMPT);
   LUMPT=setTimeout(function(){refreshLumpForCur()},500);
@@ -1684,6 +1683,8 @@ function bootSurg(){
     bootCands().then(function(list){window.__CAND=list;renderPick(list);toast('예정 수술자 '+list.length+'건')})
       .catch(function(){toast('예약을 불러오지 못했습니다')});
   });
+  /* 이어서 작성 중인 기록으로 바로 열린 경우에도 ② 마지막 혹 이미지를 먼저 찾아 둔다 */
+  if((CUR.info.pet||'').trim())refreshLumpForCur();
   loadLumpData().catch(function(){return null}).then(function(){return bootCands()}).then(function(list){
     window.__CAND=list;
     renderPick(list);
