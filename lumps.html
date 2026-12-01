@@ -265,12 +265,60 @@ function overlayRecs(ov){
   one(ov.old, ov.oldD||ov.d, ov.oldL||'기존 혹 위치 표시도', ov.oldN);
   one(ov.paper, ov.paperD||ov.d, ov.paperL||'보호자 종이 표시도', ov.paperN);
   one(ov.new, ov.newD||ov.d, ov.newL||'GHN 건강관리표 혹 표시', ov.newN);
-  if(ov.chat&&ov.chat.length) out.push(mk(ov.chat.slice(),[],ov.chatD||ov.d,ov.chatL||'보호자 카톡 사진',ov.chatN));
+  if(ov.chat&&ov.chat.length){
+    /* 📷 보호자 카톡·사진은 날짜별로 나눠 기록을 만든다 — 최신 날짜(11/30)가 11/25보다 위에 오게.
+       날짜는 파일명(_1130)·설명(chatLabels)에서 읽고, 못 읽으면 chatD로 본다. */
+    var chatFiles=(typeof ov.chat==='string')?[ov.chat]:ov.chat.slice();
+    var cg={}, corder=[];
+    chatFiles.forEach(function(f,fi){
+      var lb=(ov.chatLabels&&ov.chatLabels[fi])?String(ov.chatLabels[fi]):'';
+      var dk=figDayNum(f+' '+lb, ov.chatD||ov.d);
+      var day=dk?Math.floor(dk/10000):0;   /* 날짜 단위(YYYYMMDD)로 묶는다 — 시각은 정렬에만 */
+      var d=day?(String(day).slice(0,4)+'-'+String(day).slice(4,6)+'-'+String(day).slice(6,8)):(String(ov.chatD||ov.d||'').slice(0,10));
+      if(!cg[d]){ cg[d]=[]; corder.push(d); }
+      cg[d].push(f);
+    });
+    corder.sort(function(a,b){ return String(b).localeCompare(String(a)); });
+    corder.forEach(function(d,i2){
+      out.push(mk(cg[d].slice(),[],d,ov.chatL||'보호자 카톡 사진', i2===0?ov.chatN:''));
+    });
+  }
   if(ov.videos&&ov.videos.length) out.push(mk([],[],ov.videoD||ov.d,ov.videoL||'보호자 영상',ov.videoN,ov.videos.slice()));
   (ov.extra||[]).forEach(function(x){
     out.push(mk((x.files||[]).slice(),(x.videos||[]).slice(),x.d||'',x.label||'추가 기록',x.note,x.marks));
   });
   return out;
+}
+/* 기록 안 사진도 최신순 — 칩(날짜)이 섞여 합쳐졌을 때(옛 기록 + 새 카톡) 같은 날짜 기록 안에서도 최신 사진이 앞에 */
+function sortRecFiles(p){
+  (p.recs||[]).forEach(function(r){
+    if(r.files&&r.files.length>1){
+      r.files=figsDesc(r.files.map(function(f){return {f:f,key:f};}), r.d).map(function(o){return o.f;});
+    }
+  });
+}
+/* 💡 사진 파일명·설명에 적힌 날짜 — index.html과 같은 규칙 */
+function figDayNum(s, refISO){
+  var t=String(s==null?'':s);
+  if(!t) return 0;
+  var refY=parseInt(String(refISO||'').slice(0,4),10)||2026;
+  var day=0;
+  var m=t.match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})/);
+  if(m){ var mm=+m[2], dd=+m[3]; if(mm>=1&&mm<=12&&dd>=1&&dd<=31) day=(+m[1])*10000+mm*100+dd; }
+  if(!day){ m=t.match(/(?:^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})(?!\d)/); if(m){ var m2=+m[1], d2=+m[2]; if(m2>=1&&m2<=12&&d2>=1&&d2<=31) day=refY*10000+m2*100+d2; } }
+  if(!day){ m=t.match(/[_\-](\d{2})(\d{2})(?!\d)/); if(m){ var m3=+m[1], d3=+m[2]; if(m3>=1&&m3<=12&&d3>=1&&d3<=31) day=refY*10000+m3*100+d3; } }
+  if(!day) return 0;
+  var tm=t.match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/);
+  var mins=0;
+  if(tm){ var hh=+tm[1], mi=+tm[2]; if(hh<=23&&mi<=59) mins=hh*60+mi; }
+  return day*10000+mins;
+}
+function figsDesc(items, refISO){
+  var base=figDayNum(String(refISO||''), refISO);
+  return (items||[]).map(function(it,i){
+    var kk=(it && typeof it==='object' && it.key!=null) ? it.key : it;
+    return {it:it, i:i, k: figDayNum(kk, refISO)||base||0};
+  }).sort(function(a,b){ return (b.k-a.k)||(a.i-b.i); }).map(function(o){ return o.it; });
 }
 function mk(files,videos,d,label,note,marks){
   return {d:d||'',zd:d||'',files:files||[],videos:videos||[],label:label||'',notes:(note?[{d:'',t:note}]:[]),
@@ -500,7 +548,7 @@ function load(){
   $('err').innerHTML=''; $('loadstate').textContent='기본 기록 불러오는 중…';
   P=[];BY={};
   var pBase=jget('lumps/data.json?v=1130-1957');
-  var pIdx=jget('lumps/index.json?v=1130-1940');
+  var pIdx=jget('lumps/index.json?v=1201-0920');
   var pNext=jget('next.json?v=1125-2100');
   Promise.all([pBase,pIdx,pNext]).then(function(res){
     var data=res[0], idx=res[1]||{}, njs=res[2]||{};
@@ -541,6 +589,7 @@ function load(){
     });
     P.forEach(function(p){
       p.recs.sort(function(a,b){return String(b.d||'0000').localeCompare(String(a.d||'0000'))});
+      sortRecFiles(p);
       var extra=nxLookup(p);
       if(extra.length){
         var rows=extra.map(function(row){
@@ -635,7 +684,7 @@ function loadLive(){
       });
     }
     LIVE.ok=true;
-    P.forEach(function(p){p.recs.sort(function(a,b){return String(b.d||'0000').localeCompare(String(a.d||'0000'))})});
+    P.forEach(function(p){p.recs.sort(function(a,b){return String(b.d||'0000').localeCompare(String(a.d||'0000'))}); sortRecFiles(p);});
     if(touched) render(); else $('loadstate').textContent='';
     $('loadstate').textContent='실시간 반영 · 예약 '+LIVE.appts+'건 · 문의 '+LIVE.inq+'건 · 코멘트 '+LIVE.cmt+'건 · 미용 소견 '+(LIVE.gop||0)+'건';
   }).catch(function(){

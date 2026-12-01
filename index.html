@@ -1,3 +1,4 @@
+<!-- GCN v1201-0920 | 🔽 최신 데이터 맨 위(내림차순) 정렬 수정 — ① 📷 보호자 사진·영상: 카톡 사진·영상·진료사진(extra)을 파일명(_1130)·설명(chatLabels)에 적힌 날짜·시각으로 내림차순 정렬(figDayNum·figsDesc 신설) → 11/30 10:41 최종 카톡이 11/25 사진·11/24 기록 위로, chatLabels도 사진과 함께 이동해 설명 어긋남 없음 ② 🎥 보호자 영상도 videoLabels 날짜로 최신순 ③ 검색 패널 예약·일정은 같은 날 늦은 시각이 위 ④ lumps/index.json chat 배열도 최신순으로 정리(릴리 11/30→11/25→11/25, 칸 11/30 10:24→10:23→10:16→11/26) · 캐시 v1201-0920 -->
 <!-- GCN v1130-2020 | 🩺 11/30 원장님 뷰 — 카드에 날짜별 진료사진 표시(lumps/index.json extra): ① lumpExtraFigs() 신설 → extra 의 사진·영상을 날짜 내림차순으로 카드 ② 섹션에 최신 8장까지 썸네일(누르면 크게 열기), 그 아래 [🩺 혹 모음에서 이 아이 진료사진 전체 보기] 링크로 전부 확인 ② 사진만 있고 혹 기록이 없던 아이도 📷 상자를 띄우도록 hasFig 보정 ③ 11/30 6마리 47장 + 지난주 소급 102장이 원장님 카드에 바로 보이게 · 캐시 v1130-2020 -->
 <!-- GCN v1130-1940 | 🩺 11/30 혹 모음 진료사진 누락 복구 — ① lumps/index.json 에 11/30 6마리 47장(구름·조민지 / 송이·김미나 / 유나·김미나 / 홍삼·이봉진 / 레이·한상우 / 연우·이솔내) 등록, 공지방 소견을 카드 note로 함께 ② 지난주 소급 102장(27마리·11/16~11/25, 드라이브 01_환자_검사·진료사진 신설 뒤 등록 누락분) 등록 ③ 24장은 내용이 같은 사진이 이미 카드에 있어 중복 등록 안 함 ④ 드라이브 감시 check.sh 두 개가 하위 폴더를 재귀 조회하도록 고침(03_검사과_공유/01_환자_검사·진료사진 명시 + 폴더 ID 오류는 실패로 알림) · 캐시 v1130-1940 -->
 <!-- GCN v1130-1430 | 📊 11/30 14:30 원무과 업로드(예약데이터 13:53 · 판매 11/26~11/30 12:54 · 공지방 카톡 12:50) 반영 — next.json = 261130_예약데이터_오시지않음추가(492행→447건 · 284마리 · 11/30~2027-01-27 · 이전 462건 중 지난 날짜 11/25~11/29 30건 정리, 신규 4마리 곰이·데니·홍삼·마랑) · 예약 시트 11/30·12/01 시각 정정 18행(단추·몽이·단풍·레이·여름이·송이·유나·다온 / 뽀순·폼·루이·동동이·토비·모카·조세핀·Yeppy·위루) + 신규 6행(11/30 홍삼, 12/01 쁘띠·데니·로로·마랑) + 미내원 X 2건(마랑 08:30 · 로로 10:00 → 12/01 13:00 이동) · 결제이력 22,766→22,840행(+74: 11/26 3건·11/30 71건, 0원 출고 14건 제외) · 코멘트 +8(11/30 연우 2·미숙이·이콩지·클로이·홍삼·곰이·레이) · today.json·혹모음 수동 카드(클로이·릴리·칸·푸·곰)·이미지·영상은 그대로 · 캐시 v1130-1430 -->
@@ -1250,12 +1251,42 @@ function lumpGet(r){
   return v||null;
 }
 /* 카드에 붙일 '날짜별 진료사진' — lumps/index.json 의 extra(날짜·분류별 사진 묶음)를 평평하게 펼침 */
+/* 📅 사진·영상 최신순 정렬용 날짜 — 파일명(lily_chat_1130.jpg·20261130)·설명(11/30 10:41)에서 읽어 YYYYMMDD 숫자로 돌려준다. 못 읽으면 0.
+   8자리(20261130) → 11/30 → 파일명 _1130 순으로 본다. */
+function figDayNum(s, refISO){
+  var t=String(s==null?'':s);
+  if(!t) return 0;
+  var refY=parseInt(String(refISO||'').slice(0,4),10)||2026;
+  var day=0;
+  var m=t.match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})/);
+  if(m){ var mm=+m[2], dd=+m[3]; if(mm>=1&&mm<=12&&dd>=1&&dd<=31) day=(+m[1])*10000+mm*100+dd; }
+  if(!day){ m=t.match(/(?:^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})(?!\d)/); if(m){ var m2=+m[1], d2=+m[2]; if(m2>=1&&m2<=12&&d2>=1&&d2<=31) day=refY*10000+m2*100+d2; } }
+  if(!day){ m=t.match(/[_\-](\d{2})(\d{2})(?!\d)/); if(m){ var m3=+m[1], d3=+m[2]; if(m3>=1&&m3<=12&&d3>=1&&d3<=31) day=refY*10000+m3*100+d3; } }
+  if(!day) return 0;
+  /* 같은 날이면 더 늦은 시각이 앞 — 날짜*10000 + (시*60+분) */
+  var tm=t.match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/);
+  var mins=0;
+  if(tm){ var hh=+tm[1], mi=+tm[2]; if(hh<=23&&mi<=59) mins=hh*60+mi; }
+  return day*10000+mins;
+}
+/* 최신 날짜·시간이 맨 앞(내림차순) — 기존 순서를 뒤집는 게 아니라 날짜로 줄 세운다.
+   날짜를 못 읽는 항목은 기준일(refISO)로 보고, 같은 날짜끼리는 원래 순서를 지킨다(안정 정렬).
+   항목은 {key:'파일명+설명'} 처럼 key를 주거나 문자열이면 그 자체를 읽는다. */
+function figsDesc(items, refISO){
+  var base=figDayNum(String(refISO||''), refISO);
+  return (items||[]).map(function(it,i){
+    var kk=(it && typeof it==='object' && it.key!=null) ? it.key : it;
+    return {it:it, i:i, k: figDayNum(kk, refISO)||base||0};
+  }).sort(function(a,b){ return (b.k-a.k)||(a.i-b.i); }).map(function(o){ return o.it; });
+}
 function lumpExtraFigs(lmi){
   var out=[];
   if(!lmi || !lmi.extra || !lmi.extra.length) return out;
   lmi.extra.forEach(function(g){
     if(!g) return;
     var files=(typeof g.files==='string')?[g.files]:((g.files||[]).slice());
+    /* 한 묶음 안에 날짜가 섞여 있어도 최신 사진이 앞에 오게 */
+    files=figsDesc(files.map(function(f){ return {f:f, key:f}; }), g.d).map(function(o){ return o.f; });
     var ds=String(g.d||'');
     var shortD=ds.length>=10? ds.slice(5,7)+'/'+ds.slice(8,10) : '';
     var lab0=String(g.label||'진료사진');
@@ -1498,7 +1529,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1130-1940',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-0920',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1130-1430',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
@@ -3004,6 +3035,15 @@ function cardEl(r){
           var fs=lmi[P[0]]; if(!fs) return;
           if(typeof fs==='string') fs=[fs];
           var isChat=(P[0]==='chat');
+          /* 📷 최신순 — 파일명(_1130)·설명(11/30 10:41)에 적힌 날짜로 내림차순. chatLabels도 사진과 같은 순서로 함께 움직여
+             설명과 사진이 어긋나지 않게 한다(11/30 최종 카톡이 11/25 사진 위로). */
+          var labs=[];
+          var ord=figsDesc(fs.map(function(f,i){
+            var lb=(isChat && lmi.chatLabels && lmi.chatLabels[i]) ? String(lmi.chatLabels[i]) : '';
+            return {f:f, lab:lb, key:f+' '+lb};
+          }), isChat?(lmi.chatD||lmi.d):(lmi[P[0]+'D']||lmi.d));
+          fs=ord.map(function(o){return o.f;});
+          labs=ord.map(function(o){return o.lab;});
           /* 카톡 대화 스샷(_talk)은 '대화'로 따로 표기하고, 병변 사진 번호는 사진끼리만 매긴다 */
           var chts=isChat?fs.filter(function(f){return !/_talk/i.test(f);}):[];
           fs.forEach(function(f,fi){
@@ -3012,7 +3052,7 @@ function cardEl(r){
             var src=/^https?:/i.test(f) ? f : 'lumps/'+f+'?v='+LUMPV;
             var lab=isTalk?'📷 보호자 카톡 대화':(P[1]+(isChat?' 사진'+(chts.length>1?' '+(chts.indexOf(f)+1):''):' 위치'+(fs.length>1?' '+(fi+1):'')));
             /* 📷 카톡 사진마다 설명(chatLabels)이 있으면 그 설명을 쓴다 — 어느 날 온 카톡인지 바로 보이게 */
-            if(isChat && lmi.chatLabels && lmi.chatLabels[fi]) lab='📷 '+lmi.chatLabels[fi];
+            if(isChat && labs[fi]) lab='📷 '+labs[fi];
             var cell=el('div','lumpfig');
             cell.appendChild(el('div','flab',lab));
             var link=el('a');
@@ -3062,9 +3102,15 @@ function cardEl(r){
         var vids=(typeof lmi.videos==='string')?[lmi.videos]:lmi.videos;
         if(vids && vids.length){
           var vw=el('div','lumpfigs lumpvids');
-          vids.forEach(function(f,vi){
+          /* 🎥 영상도 최신순 — videoLabels에 적힌 날짜(11/29·11/27·11/25)로 내림차순, 같은 날짜는 원래 순서 그대로 */
+          var vord=figsDesc(vids.map(function(f,i){
+            var lb=(lmi.videoLabels && lmi.videoLabels[i]) ? String(lmi.videoLabels[i]) : '';
+            return {f:f, lab:lb, key:f+' '+lb};
+          }), lmi.videoD||lmi.d);
+          vord.forEach(function(vv,vi){
+            var f=vv.f;
             var vsrc=/^https?:/i.test(f) ? f : 'lumps/'+f+'?v='+LUMPV;
-            var vlab0=(lmi.videoLabels && lmi.videoLabels[vi]) ? lmi.videoLabels[vi] : ('보호자 보행 영상'+(vids.length>1?' '+(vi+1):''));
+            var vlab0=vv.lab ? vv.lab : ('보호자 보행 영상'+(vord.length>1?' '+(vi+1):''));
             var vlab='🎥 '+vlab0;
             var vcell=el('div','lumpfig');
             vcell.appendChild(el('div','flab',vlab));
@@ -3306,7 +3352,8 @@ function renderSearch(){
     });
   });
   var all=hits.concat(nexts);
-  all.sort(function(a,b){return String(b['날짜']).localeCompare(String(a['날짜']))||tmin(a['시각'])-tmin(b['시각']);});
+  /* 최근 날짜 → 같은 날은 늦은 시각이 맨 위 */
+  all.sort(function(a,b){return String(b['날짜']).localeCompare(String(a['날짜']))||tmin(b['시각'])-tmin(a['시각']);});
   panel.appendChild(el('div','inqsec','📅 예약·일정 '+all.length+'건'+(nexts.length?' (예약표 '+hits.length+' · 차트 예약 '+nexts.length+')':'')));
   if(!all.length) panel.appendChild(el('div','memo','예약·일정에서 찾은 기록이 없습니다.'));
   var lastDate=null;
@@ -3997,7 +4044,7 @@ function openModal(kind,r){
       seenA[d+'|'+String(e[1]||'')]=1;
       nex.push(rec);
     });
-    nex.sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(a.time).localeCompare(String(b.time));});
+    nex.sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(b.time).localeCompare(String(a.time));});
     if(!same.length && !nex.length){ body.appendChild(el('div','mstat','이 아이의 예약 기록이 예약표·차트 예약에 없습니다.')); return; }
     body.appendChild(el('div','mstat','🗓 예약·일정 '+(same.length+nex.length)+'건'+(nex.length?' (예약표 '+same.length+' · 차트 예약 '+nex.length+')':'')));
     var grp=el('div','mgrp');
