@@ -1309,7 +1309,7 @@ function buildSheet(){
   var C=CUR,i=C.info,L=C.lumps,cs=C.consent,g=[];
   g.push('<div class="sheet">');
   g.push('<div class="sh-head"><div class="sh-h1">굿모닝펫동물병원<span>분당</span></div>'+
-    '<div class="sh-t">수술 · 마취 기록지</div><div class="sh-d">출력 '+esc(todayISO()+' '+nowHM())+'</div></div>');
+    '<div class="sh-t">수술 · 마취 기록지</div><div class="sh-d">출력 '+esc(todayISO()+' '+nowHM())+' · 1쪽</div></div>');
 
   /* 기본정보 */
   var pairs=infoPairs(i),rows=[];
@@ -1369,12 +1369,11 @@ function buildSheet(){
   }
 
   g.push('<div class="sh-foot"><span>굿모닝펫동물병원 · 수술·마취 기록지 · '+esc(i.pet||'환자')+' '+esc(i.date||'')+'</span><span class="who">유희진 진심경영멘토</span></div>');
-  g.push('<div class="pgno">1쪽</div>');
   g.push('</div>');
 
   /* 동의서 (2장) */
   g.push('<div class="sheet">');
-  g.push('<div class="sh-head"><div class="sh-h1">굿모닝펫동물병원<span>분당</span></div><div class="sh-t" style="color:#B0243F">수술 · 마취 동의서</div><div class="sh-d">'+esc(cs.date||i.date||'')+'</div></div>');
+  g.push('<div class="sh-head"><div class="sh-h1">굿모닝펫동물병원<span>분당</span></div><div class="sh-t" style="color:#B0243F">수술 · 마취 동의서</div><div class="sh-d">'+esc(cs.date||i.date||'')+' · 2쪽</div></div>');
   g.push('<div class="sh-sec"><table>'+
     '<tr><td class="k">환자 이름</td><td>'+esc(i.pet||'')+'</td><td class="k">보호자</td><td>'+esc(cs.gname||i.guardian||'')+'</td></tr>'+
     '<tr><td class="k">품종·나이</td><td>'+esc((i.breed||'')+(i.age?' · '+i.age:''))+'</td><td class="k">체중</td><td>'+esc(i.weight?i.weight+' kg':'')+'</td></tr>'+
@@ -1399,7 +1398,6 @@ function buildSheet(){
       '<div class="cap">'+esc(cs.vetname||i.vet||'')+' · '+esc(cs.date||i.date||'')+'</div></div>'+
     '</div>');
   g.push('<div class="sh-foot"><span>굿모닝펫동물병원 · 수술·마취 동의서 · '+esc(i.pet||'환자')+'</span><span class="who">유희진 진심경영멘토</span></div>');
-  g.push('<div class="pgno">2쪽</div>');
   g.push('</div>');
   return g.join('');
 }
