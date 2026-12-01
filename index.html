@@ -1,3 +1,4 @@
+<!-- GCN v1202-0735b | 🩺 시루 12/2 11:10 진료 카드가 보이게 — 원무과가 12/1 18:35 차트·예약표 등록을 확인했지만 GCN 예약 시트에는 아직 올라오지 않아 today.json rows에 `2026-12-02 11:10 시루(강지현) 확정` 오버레이 1줄 추가(시트에 같은 줄이 올라오면 Overlay는 자동으로 빠짐) · 캐시 today v1202-0735 -->
 <!-- GCN v1202-0735 | 🩺 12/2 시루(강지현) — 12/1 17:59 도착한 최신 혈액검사 6p(295.7KB · 12/1 09:31 혈액가스·09:45 fSAA 5 정상 포함) 반영: ① lumps/siru_blood_1201.pdf 원본 + 1~6p 200dpi PNG(siru_blood_1201_p1~p6.png) ② lumps/index.json `시루|강지현` 검사자료 박스를 최신 6p로 — docSummary에 fSAA 36.3→54.8→44.6→9.4→5.0 추이·12/1 혈액가스(pH 7.43↑·PCO2 54.8↑·HCO3 36.5↑·SO2 81.1↓)·BUN/Cre 추이, docNote에 확인 포인트 ③ 기존 11/27 3p는 docMore(docPast)로 보존, extra의 혈액 3p 중복 묶음만 제거(X-ray 4장·판독 표시·답변 카톡은 그대로) ④ 오늘 진료에서 바로 보이도록 `docNow` — docBoxEl이 docNow 있는 검사자료는 접지 않고 펼침 ⑤ 캐시 lumps v1202-0735 -->
 <!-- GCN v1201-1945 | 💡 12/1 권장항목 14건 누적 반영 (원무과 @gusmo4 전달 스샷) — ① lumps/recommendations.json 신설: 원무과가 12/1 보호자 카톡방에 보낸 권장항목(급여관리·재검·보강접종) 스샷 14건을 아이|보호자 기준으로 누적(date·recheck·vaccine·care·presc·rec·watch·buy·raw_text·imgs) ② 스샷 14장을 ASCII 이름(lumps/rec_1201_01_pong.jpg ~ 14_hodu.jpg)으로 저장, 카드에서 썸네일 클릭 시 크게 열림 ③ 카드마다 `💡 권장항목 (누적)` 노란 박스 — 오늘 카드·다음 예약 카드·검색 카드·상세 모달 모두, 재검/접종/급여/처방/추천/주의를 배지로 한눈에 + 원문 접기 ④ 이름이 같고 보호자가 다른 아이(망고·나수영 ↔ 망고·최윤정, 폴·안지원 ↔ 폴·양미선)가 섞이지 않게 아이+보호자(앞부분 일치)로만 매칭 ⑤ 상단 바로가기에 `💡 권장항목 14` → recommend.html(모아보기·구입/안내 체크·다음 예약순 정렬) ⑥ 캐시 rec v1201-1945 -->
 <!-- GCN v1201-1845 | ✂️ 12/1 지시 — 「곰·레이 원장님 답변 카톡을 각각 따로」: ① 원본 lumps/gom_rei_answer_1201.jpg(461x521)는 두 답변이 한 장에 있어 곰 카드에도 레이 답변이 보였다 → 두 덩어리 사이 빈 줄(y=291)에서 잘라 곰 위·레이 아래로 분리, 원본은 보관만 하고 참조 해제 ② 곰|차영랑 extra 12/1 files `gom_answer_1201.jpg`(461x291) + label `12/1 원장님 답변 카톡(곰)`(카드에서 🩺 자동 표시) ③ 레이|설정윤 extra 12/1 files `rei_answer_1201.jpg`(461x230) + label `12/1 원장님 답변 카톡(레이)`(카드에서 🩺 자동 표시) ④ 자를 때 말풍선 머리(`나에게 답장`·아이 이름)와 끝줄(`좋아 보입니다.` / `처방해드리겠습니다.`·시각)이 잘리지 않게 여백 포함, 두 장 모두 눈으로 검수 ⑤ 캐시 lumps/today/next v1201-1845 -->
@@ -1690,7 +1691,7 @@ function load(){
     fetch('next.json?v=1201-1845',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('today.json?v=1202-0735',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/recommendations.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
