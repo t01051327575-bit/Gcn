@@ -1,3 +1,4 @@
+<!-- GCN v1201-1410 | 📊 12/1 12:41 원무과 예약데이터(261201) 반영 — ① 예약 시트 12/01 시각 정정 9행(토비 08:00·라키 08:40·릴리 08:50·로즈 09:00·다크·두부 09:10·뽀순 09:10·라온 09:30·코카 09:40), 루이 08:00→16:00 확정 ② 12/02 정정(복숭아 10:30 확정·몽구 10:40)·신규(12/01 콩이 10:00 확정, 12/02 담비 09:00) ③ next.json 재생성(276마리·441건 · 12/01~2027-01-27) — 차트 예약·전달 메모·검색·월간 최신 ④ 칸(안경은) 다음 예약 12/16 → 12/15(화) 08:30 변경 완료로 카드 배지·태그 갱신 ⑤ 설정 버전 v1201-1410 · 갱신 2026-12-01 14:10 · 캐시 next v1201-1410 / today v1201-1415 -->
 <!-- GCN v1201-1340 | 🗂 12/1 원장님 뷰 — ① 어제 이전 기록은 접기 단추 뒤로: 과거 검사 자료(11/25 서울대·4/27 한양 등)는 '📄 지난 검사 자료' 한 줄로 접고, 어제 이전 카톡 사진·영상은 '🗂 오늘 이전 사진·영상' 한 줄로 접어 둔다(누르면 펼침·새로고침해도 유지, 오늘 것만 먼저 보임) ② 오른쪽 글자 잘림 수정: 카드 안 <video>가 원본 폭(720px)으로 그려져 페이지가 오른쪽으로 밀리던 것이 원인 — 모든 영상 width:100%/max-width:100% + 카드·문의 줄·문서 박스에 min-width:0·overflow-wrap:anywhere ③ ✅ 칸(안경은) 원장님 소견 회신 완료 반영(대기 0 · 완료 4), 회신문을 근거답변 맨 앞에 저장 ④ today.json 캐시 v1201-1340 -->
 <!-- GCN v1201-1235 | 📅 검색 예약·일정 빠른 날짜 순 + 이번·다음 예약만 접기 (12/1 장봉환 원장님 피드백) — ① 검색 패널 📅 예약·일정 정렬을 최신순 → 빠른 날짜 순으로 바꿈(apptSeqBy·apptSeq 신설): 오늘 이후 예정은 날짜 오름차순·같은 날은 이른 시각부터(12/1 → 12/16 → 1/4 → 1/26), 지난 기록은 지금처럼 최신순 ② 검색 결과에는 이번·다음 예약만 먼저 — 오늘 예약이 있으면 오늘 + 다음 1건, 오늘 예약이 없으면 가장 빠른 예약 1건만 (카드 위에 📍 이번 예약(오늘) · 📅 다음 예약 · 📅 가장 빠른 예약 · 🕘 최근 예약 라벨) ③ 나머지는 [📅 나머지 예약 N건 보기] 단추로 접어 두고, 누르면 펼침 · 다시 누르면 '📅 나머지 예약 접기'(펼칠 때 그리는 지연 렌더) ④ 20건 자르던 제한 삭제 — 접기 안에 전건 ⑤ 아이 일정 창(🗓 예약·일정 N건)도 같은 규칙으로 한 줄기 정렬(예약표·차트 예약 합쳐 빠른 날짜 순 → 지난 기록 최신순) · 캐시 v1201-1235 -->
 <!-- GCN v1201-1150 | 🎥 영상 오귀속 긴급 수정 — 12/1 11:13 도착한 12초 영상이 칸(안경은)이 아니라 루니(정윤영)의 기침 영상으로 확인: ① lumps/index.json `칸|안경은 이용설` videos·videoLabels에서 12/1 영상 삭제 → 기존 9편(11/25 2·11/26 2·11/27 3·11/29 2)만, videoL `10개→9개`, videoN·extra 12/1 기록에서 12/1 추가 영상 문구 삭제 ② 파일 rename lumps/kan_video_1201_sunday_eye.mp4 → lumps/runi_video_1201_cough.mp4(git mv, 원본 그대로) · `루니|정윤영` videos 신설 · videoD 2026-12-01 · videoLabels `12/1 기침 영상(12초)` · videoL `보호자 영상 1개(기침 — 12/1 오전, 12초)` · videoN에 문의 요지 ③ today.json 칸 본문·오늘중메모에서 12초 영상 문구 삭제, 루니 본문·오늘중메모는 `파일 수신 후 붙임` → `카드 🎥 보호자 영상에서 바로 재생` ④ 캐시 v1201-1150 (칸 카드에서 사라지고 루니 카드에서 바로 재생되는지 라이브 확인) -->
@@ -126,6 +127,12 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .chip.done b{color:#065F46}
 .chip.done>span{color:#3F6212}
 .inqcap{font-size:.78em;font-weight:700;color:var(--mut);margin:-2px 0 6px;word-break:keep-all}
+/* 📞 지난 문의 · ✅ 원장님 답변 완료 — 오늘 목록에서 빠진 완료 문의를 그 아이의 다음 예약일 카드에서 기록으로 */
+.inqpast{border-left:4px solid #34D399;background:#F0FDF4;border-radius:8px;padding:7px 10px;margin:6px 0}
+.inqpastt{font-weight:900;color:#047857;font-size:.9em;margin-bottom:3px}
+.inqpasts{font-weight:700;color:#065F46;font-size:.92em;margin-bottom:4px;word-break:keep-all;overflow-wrap:anywhere}
+.inqpast .q{background:#fff;border:1px solid #D1FAE5;border-radius:8px;padding:6px 8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:.93em}
+.inqpast .a{background:#ECFDF5;border-left:4px solid #059669;border-radius:8px;padding:6px 8px;margin-top:5px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:.93em}
 .inqbody{margin-top:8px;border:2px solid var(--purple);border-radius:12px;background:#fff;padding:10px 12px;display:none}
 .inqbody.show{display:block}
 .inqbody .q{margin:0 0 6px;font-weight:900;color:#0f172a;white-space:pre-wrap;word-break:keep-all}
@@ -1589,10 +1596,10 @@ function load(){
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/index.json?v=1201-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1130-1430',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1340',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1415',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -2534,95 +2541,113 @@ function inquiryBox(dateIso){
   if(dateIso!==iso(TODAY)) return null;
   if(S.view!=='doc') return null;
   var list=S.inq.filter(function(r){return String(r['날짜']).slice(0,10)===dateIso;});
+  var done=list.filter(isReplied), wait=list.filter(function(r){ return !isReplied(r); });
   var box=el('div','inqbox');
-  var nDone=list.filter(isReplied).length, nWait=list.length-nDone;
-  var h=el('h3',null,'📞 오늘 답변할 보호자 문의 ('+list.length+'건 · 대기 '+nWait+' · 완료 '+nDone+' · 이름을 누르면 내용·근거 답변이 펼쳐져요)');
+  var h=el('h3',null,'📞 오늘 답변할 보호자 문의 — '
+    +(wait.length? ('대기 '+wait.length+'건') : '대기 중인 문의 없음')
+    +(done.length? (' · ✅ 완료 '+done.length+'건은 아래 단추에 접어 둠') : '')
+    +(wait.length? ' · 이름을 누르면 내용·근거 답변이 펼쳐져요' : ''));
   box.appendChild(h);
   if(!list.length){ box.appendChild(el('div','memo','오늘 들어온 보호자 문의 없음')); return box; }
-  var g0=list.filter(function(r){return r['구분']!=='예약있음';});
-  var g1=list.filter(function(r){return r['구분']==='예약있음';});
-  [['📭 오늘 예약 없는 문의',g0,false],['📌 오늘 예약 있는 아이 추가 문의',g1,true]].forEach(function(grp){
-    if(!grp[1].length) return;
-    /* ✅ 답변 완료 건은 미답변(⏳)보다 아래로 — 답변할 건을 먼저 본다 */
-    var rowsG=grp[1].slice().sort(function(a,b){ return (isReplied(a)?1:0)-(isReplied(b)?1:0); });
-    var gDone=rowsG.filter(isReplied).length, gWait=rowsG.length-gDone;
-    var t=el('div','inqsec'+(grp[2]?' amber':''));
-    t.textContent=grp[0]+' '+rowsG.length+'건 (대기 '+gWait+' · 완료 '+gDone+')';
-    box.appendChild(t);
-    if(grp[2]) box.appendChild(el('div','inqcap','📅 예약 = 확정 예약으로 오는 아이 · ⏳ 비예약대기 = 예약 없이 오는 아이(비대기) · 💊 처방 = 처방만 받으러 오는 아이'));
-    var wrap=el('div','chips');
-    rowsG.forEach(function(r,i){
-      var rp=isReplied(r);
-      var b=el('button','chip'+(grp[2]?' amber':'')+(rp?' done':''));
-      b.type='button';
-      var head=el('b');
-      /* ✅ 답변 완료 / ⏳ 답변 대기 — 칩 맨 앞에서 미답변과 한눈에 갈린다 */
-      if(rp){
-        var sb=el('span','rk doneb','✅ 답변 완료');
-        sb.title=String(r['답변메모']||('원장님 답변이 이미 나간 문의 — 기록 확인용'));
-        head.appendChild(sb);
-      } else {
-        head.appendChild(el('span','rk waitb','⏳ 답변 대기'));
-      }
-      if(grp[2]&&r['시각']) head.appendChild(document.createTextNode('⏰'+r['시각']+' '));
-      head.appendChild(document.createTextNode(r['아이']+' ('+r['보호자']+')'));
-      var kb=null, kk=inqKindOf(r);
-      if(kk){ kb=el('span','rk '+kk.c, kk.t); if(kk.tip) kb.title=kk.tip; head.appendChild(kb); }
-      if(r['태그']){
-        String(r['태그']).split(/[·,]/).forEach(function(tg){
-          tg=tg.trim(); if(!tg)return;
-          var s=el('span','tg'+(/사진|영상/.test(tg)?' r':'')); s.textContent=tg; head.appendChild(s);
-        });
-      }
-      if(isAns(r)){ var an=el('span','tg an','💬 답변용 · 진료 아님'); head.appendChild(an); }
-      b.appendChild(head);
-      var sub=el('span',null,'· '+(r['요약']||''));
-      b.appendChild(sub);
-      b.addEventListener('click',function(){
-        var open=$('.inqbody[data-i="'+i+'-'+grp[0]+'"]',box);
-        var all=box.querySelectorAll('.inqbody'); all.forEach(function(x){x.classList.remove('show');});
-        if(open) open.classList.toggle('show');
+  if(!wait.length){
+    box.appendChild(el('div','memo','✅ 오늘 들어온 문의 '+done.length+'건 모두 원장님 답변까지 끝났습니다 — 완료 기록은 아래 [✅ 답변 완료 보기] 단추와 각 아이의 다음 예약일 카드에서 확인하실 수 있습니다.'));
+  }
+  /* 칩 하나 + 그 칩을 눌렀을 때 펼쳐지는 본문(내용·근거 답변·사진) 한 벌 */
+  function makeChip(r, key, amber){
+    var rp=isReplied(r);
+    var b=el('button','chip'+(amber?' amber':'')+(rp?' done':''));
+    b.type='button';
+    var head=el('b');
+    if(rp){
+      var sb=el('span','rk doneb','✅ 답변 완료');
+      sb.title=String(r['답변메모']||('원장님 답변이 이미 나간 문의 — 기록 확인용'));
+      head.appendChild(sb);
+    } else {
+      head.appendChild(el('span','rk waitb','⏳ 답변 대기'));
+    }
+    if(amber&&r['시각']) head.appendChild(document.createTextNode('⏰'+r['시각']+' '));
+    head.appendChild(document.createTextNode(r['아이']+' ('+r['보호자']+')'));
+    var kk=inqKindOf(r);
+    if(kk){ var kb=el('span','rk '+kk.c, kk.t); if(kk.tip) kb.title=kk.tip; head.appendChild(kb); }
+    if(r['태그']){
+      String(r['태그']).split(/[·,]/).forEach(function(tg){
+        tg=tg.trim(); if(!tg)return;
+        var s=el('span','tg'+(/사진|영상/.test(tg)?' r':'')); s.textContent=tg; head.appendChild(s);
       });
-      wrap.appendChild(b);
-      var bd=el('div','inqbody'); bd.setAttribute('data-i',i+'-'+grp[0]);
-      if(r['본문']){var q=el('div','q',r['본문']); bd.appendChild(q);}
-      if(r['근거답변']){var a=el('div','a','💡 근거 기반 답변\n'+r['근거답변']); bd.appendChild(a);}
-      /* 📷 보호자 카톡 사진·신규 혹 — 예약 있는 아이 추가 문의에서도 문의 박스에서 바로 확인 */
-      var lmiQ=lumpGet(r);
-      if(lmiQ && (lmiQ.chat || lmiQ.new)){
-        var qpairs=[];
-        [['chat','📷 보호자 카톡 사진'],['new','□ 신규(GHN) 혹·병변 표시']].forEach(function(T){
-          var qfs=lmiQ[T[0]]; if(!qfs) return;
-          if(typeof qfs==='string') qfs=[qfs];
-          var isC=(T[0]==='chat');
-          /* 카톡 대화 스샷(_talk)은 '대화'로 따로 표기하고, 병변 사진 번호는 사진끼리만 매긴다 */
-          var chts=isC?qfs.filter(function(f){return !/_talk/i.test(f);}):[];
-          qfs.forEach(function(f,fi){
-            var isTalk=isC&&/_talk/i.test(f);
-            var qn=isC?(chts.length>1?' '+(chts.indexOf(f)+1):''):(qfs.length>1?' '+(fi+1):'');
-            qpairs.push([f, isTalk?'📷 보호자 카톡 대화':T[1]+qn]);
-          });
+    }
+    if(isAns(r)) head.appendChild(el('span','tg an','💬 답변용 · 진료 아님'));
+    b.appendChild(head);
+    b.appendChild(el('span',null,'· '+(r['요약']||'')));
+    var bd=el('div','inqbody'); bd.setAttribute('data-i',key);
+    if(r['본문']){var q=el('div','q',r['본문']); bd.appendChild(q);}
+    if(r['근거답변']){var a=el('div','a','💡 근거 기반 답변\n'+r['근거답변']); bd.appendChild(a);}
+    /* 📷 보호자 카톡 사진·신규 혹 — 문의 박스에서도 바로 확인 */
+    var lmiQ=lumpGet(r);
+    if(lmiQ && (lmiQ.chat || lmiQ.new)){
+      var qpairs=[];
+      [['chat','📷 보호자 카톡 사진'],['new','□ 신규(GHN) 혹·병변 표시']].forEach(function(T){
+        var qfs=lmiQ[T[0]]; if(!qfs) return;
+        if(typeof qfs==='string') qfs=[qfs];
+        var isC=(T[0]==='chat');
+        var chts=isC?qfs.filter(function(f){return !/_talk/i.test(f);}):[];
+        qfs.forEach(function(f,fi){
+          var isTalk=isC&&/_talk/i.test(f);
+          var qn=isC?(chts.length>1?' '+(chts.indexOf(f)+1):''):(qfs.length>1?' '+(fi+1):'');
+          qpairs.push([f, isTalk?'📷 보호자 카톡 대화':T[1]+qn]);
         });
-        if(qpairs.length){
-          var qfw=el('div','lumpfigs');
-          qpairs.forEach(function(P){
-            var qf=P[0], qlab=P[1];
-            var qsrc=/^https?:/i.test(qf) ? qf : 'lumps/'+qf+'?v='+LUMPV;
-            var qcell=el('div','lumpfig');
-            qcell.appendChild(el('div','flab',qlab));
-            var qa=el('a'); qa.href=qsrc; qa.target='_blank'; qa.rel='noopener noreferrer';
-            var qim=el('img','lumpimg'); qim.src=qsrc; qim.alt=qlab+' 그림'; qim.loading='lazy';
-            qim.addEventListener('click',function(ev){ ev.preventDefault(); openLump(qsrc,qlab); });
-            qa.appendChild(qim); qcell.appendChild(qa); qfw.appendChild(qcell);
-          });
-          bd.appendChild(qfw);
-          bd.appendChild(el('div','lumpcap','📷 보호자가 보낸 사진·혹 표시 — 누르면 크게 열립니다.'));
-        }
+      });
+      if(qpairs.length){
+        var qfw=el('div','lumpfigs');
+        qpairs.forEach(function(P){
+          var qf=P[0], qlab=P[1];
+          var qsrc=/^https?:/i.test(qf) ? qf : 'lumps/'+qf+'?v='+LUMPV;
+          var qcell=el('div','lumpfig');
+          qcell.appendChild(el('div','flab',qlab));
+          var qa=el('a'); qa.href=qsrc; qa.target='_blank'; qa.rel='noopener noreferrer';
+          var qim=el('img','lumpimg'); qim.src=qsrc; qim.alt=qlab+' 그림'; qim.loading='lazy';
+          qim.addEventListener('click',function(ev){ ev.preventDefault(); openLump(qsrc,qlab); });
+          qa.appendChild(qim); qcell.appendChild(qa); qfw.appendChild(qcell);
+        });
+        bd.appendChild(qfw);
+        bd.appendChild(el('div','lumpcap','📷 보호자가 보낸 사진·혹 표시 — 누르면 크게 열립니다.'));
       }
-      box.appendChild(bd);
+    }
+    b.addEventListener('click',function(){
+      var open=bd.classList.contains('show');
+      Array.prototype.forEach.call(document.querySelectorAll('.inqbody'),function(x){x.classList.remove('show');});
+      if(!open) bd.classList.add('show');
     });
-    box.appendChild(wrap);
-  });
+    return {chip:b, body:bd};
+  }
+  /* ⏳ 아직 답변 전인 문의만 목록에 세운다 */
+  if(wait.length){
+    var g0=wait.filter(function(r){return r['구분']!=='예약있음';});
+    var g1=wait.filter(function(r){return r['구분']==='예약있음';});
+    [['📭 오늘 예약 없는 문의',g0,false],['📌 오늘 예약 있는 아이 추가 문의',g1,true]].forEach(function(grp){
+      if(!grp[1].length) return;
+      var t=el('div','inqsec'+(grp[2]?' amber':''));
+      t.textContent=grp[0]+' '+grp[1].length+'건 (대기 '+grp[1].length+')';
+      box.appendChild(t);
+      if(grp[2]) box.appendChild(el('div','inqcap','📅 예약 = 확정 예약으로 오는 아이 · ⏳ 비예약대기 = 예약 없이 오는 아이(비대기) · 💊 처방 = 처방만 받으러 오는 아이'));
+      var wrap=el('div','chips'); var bodies=[];
+      grp[1].forEach(function(r,i){ var p2=makeChip(r,i+'-'+grp[0],grp[2]); wrap.appendChild(p2.chip); bodies.push(p2.body); });
+      box.appendChild(wrap);
+      bodies.forEach(function(b2){ box.appendChild(b2); });
+    });
+  }
+  /* ✅ 답변 완료 — 오늘 할 일이 아니라 기록이다. 기본은 접어 두고 단추로만 확인(삭제하지 않는다) */
+  if(done.length){
+    box.appendChild(accBox({key:'inqdone|'+dateIso, cls:'gray',
+      title:'✅ 답변 완료 '+done.length+'건 — 오늘 할 일 아님(기록 확인용)',
+      count:'펼치기', def:false,
+      body:function(){
+        var w=el('div'); var wrap=el('div','chips'); var bodies=[];
+        done.forEach(function(r,i){ var p2=makeChip(r,'done-'+i,false); wrap.appendChild(p2.chip); bodies.push(p2.body); });
+        w.appendChild(wrap); bodies.forEach(function(b2){ w.appendChild(b2); });
+        w.appendChild(el('div','lumpcap','📅 답변 완료 기록은 그 아이의 다음 예약일 카드에도 「📞 지난 문의 · ✅ 답변 완료」로 남습니다.'));
+        return w;
+      }}));
+  }
   return box;
 }
 
@@ -2646,37 +2671,40 @@ function answerBox(dateIso){
   if(S.view!=='doc' && S.view!=='all') return null;
   var list=S.inq.filter(function(r){ return String(r['날짜']).slice(0,10)===dateIso && isAns(r); });
   if(!list.length) return null;
-  var aDone=list.filter(isReplied).length, aWait=list.length-aDone;
+  var done=list.filter(isReplied), wait=list.filter(function(q){ return !isReplied(q); });
   var box=el('div','ansbox');
-  box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 아님 ('+list.length+'건 · 대기 '+aWait+' · 완료 '+aDone+')'));
-  box.appendChild(el('div','anscap','진료 예약 환자가 아닙니다 — 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'+(aDone?(' ✅ 답변 완료 '+aDone+'건은 원장님 답변이 이미 나간 건이라 맨 아래 초록 카드로 모았습니다.'):'')));
-  /* ✅ 답변 완료 건은 미답변(⏳)보다 아래로 — 답변할 건을 먼저 본다 */
-  var rowsQ=list.slice().sort(function(a,b){ return (isReplied(a)?1:0)-(isReplied(b)?1:0); });
-  var doneHdr=false;
-  rowsQ.forEach(function(q){
-    var rp=isReplied(q);
-    if(rp && !doneHdr){
-      var dh=el('div','ansdone');
-      dh.appendChild(el('b',null,'✅ 답변 완료 '+aDone+'건 — 원장님 답변이 이미 나간 건입니다(기록·확인용)'));
-      box.appendChild(dh); doneHdr=true;
-    }
+  box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 아님 ('
+    +(wait.length? ('대기 '+wait.length+'건') : '대기 중인 문의 없음')
+    +(done.length? (' · ✅ 완료 '+done.length+'건은 접어 둠') : '')+')'));
+  box.appendChild(el('div','anscap','진료 예약 환자가 아닙니다 — 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'
+    +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「📞 지난 문의 · ✅ 답변 완료」로 남습니다.'):'')));
+  /* 카드 한 장 — rp=true면 ✅ 답변 완료 표기(초록 테두리) */
+  function ansCardOf(q, rp){
     var row={
       '날짜':q['날짜'], '시각':'답변', '아이':q['아이'], '보호자':q['보호자'], '구분':'답변',
-      /* 행에 적어 둔 강조 배지(예: ⏰ 오늘 중 처방·준비 확인 필요)는 맨 앞에 — ✅ 답변 완료가 있으면 그것이 더 앞 */
       '배지':(rp?'✅ 답변 완료|':'')+(q['배지']?String(q['배지'])+'|':'')+'💬 답변용 (진료 아님)|🔔 답변만 필요'+(q.__addNote?'|➕ 11/30 추가 연락':''),
       '진료내용':'💬 진료 예약 환자 아님 — 보호자 카톡 문의, 답변만 필요\n\n'+String(q['본문']||'')
     };
-    /* ⏰ 오늘 중 결정해야 하는 건 — 카드 바로 위에 사유·준비할 것을 한 상자로(이미 답변이 나간 건은 띄우지 않는다) */
-    if(q['오늘중'] && !rp){
+    var card=cardEl(row);
+    if(rp){ card.classList.add('done'); if(q['답변메모']) card.title=String(q['답변메모']); }
+    return card;
+  }
+  /* ⏳ 답변 전인 건만 오늘 카드로 세운다 */
+  wait.forEach(function(q){
+    if(q['오늘중']){
       var ub=el('div','ansurg');
       ub.appendChild(el('b',null,'⏰ '+String(q['오늘중'])));
       if(q['오늘중메모']) ub.appendChild(el('div','ansurgmemo',String(q['오늘중메모'])));
       box.appendChild(ub);
     }
-    var card=cardEl(row);
-    if(rp){ card.classList.add('done'); if(q['답변메모']) card.title=String(q['답변메모']); }
-    box.appendChild(card);
+    box.appendChild(ansCardOf(q,false));
   });
+  /* ✅ 답변 완료 — 기록은 지우지 않고, 기본은 접어 둔다 */
+  if(done.length){
+    box.appendChild(accBox({key:'ansdone|'+dateIso, cls:'gray',
+      title:'✅ 답변 완료 '+done.length+'건 — 오늘 할 일 아님(기록 확인용)', count:'펼치기', def:false,
+      body:function(){ var w=el('div'); done.forEach(function(q){ w.appendChild(ansCardOf(q,true)); }); return w; }}));
+  }
   return box;
 }
 
@@ -3065,6 +3093,42 @@ function isSurg(r){
   return SURG_RE.test(t);
 }
 
+/* 📞 지난 문의 · ✅ 답변 완료 — 오늘 「오늘 답변할 보호자 문의」에서 빠진 완료 문의를
+   그 아이의 다른 날짜 카드(다음 예약일·검색 카드)에서 기록으로 보여 준다. 기록은 지우지 않는다(12/1 지시). */
+function inqPastOf(r){
+  var ds=String((r&&r['날짜'])||'').slice(0,10);
+  var out=[];
+  (S.inq||[]).forEach(function(q){
+    if(nzName(q['아이']||'')!==nzName(r['아이']||'')) return;
+    if(nzOwner(q['보호자']||'')!==nzOwner(r['보호자']||'')) return;
+    if(String(q['날짜']||'').slice(0,10)===ds) return;   /* 그 날 카드는 위 문의 박스가 이미 보여 준다 */
+    if(!isReplied(q)) return;                            /* 답변 전 건은 오늘 목록에서 다룬다 */
+    out.push(q);
+  });
+  out.sort(function(a,b){ return String(b['날짜']).localeCompare(String(a['날짜'])); });
+  return out;
+}
+function inqHistoryEl(r){
+  if(!r || !r['아이']) return null;
+  var list=inqPastOf(r); if(!list.length) return null;
+  var f=list[0], fd=String(f['날짜']).slice(0,10);
+  var ttl='📞 지난 문의 '+fd.slice(5,7)+'/'+fd.slice(8,10)+' '+String(f['아이']||'')+' · ✅ 원장님 답변 완료'
+    +(list.length>1?(' 외 '+(list.length-1)+'건'):'');
+  return accBox({key:'inqpast|'+(r['아이']||'')+'|'+(r['보호자']||'')+'|'+fd, cls:'doc',
+    title:ttl, count:list.length+'건 · 지난 기록', def:false,
+    body:function(){
+      var w=el('div');
+      list.forEach(function(q){
+        var bd=el('div','inqpast');
+        bd.appendChild(el('div','inqpastt', String(q['날짜']).slice(0,10)+(q['시각']?(' '+q['시각']):'')+' · '+String(q['보호자']||'')+' · ✅ 답변 완료'));
+        if(q['요약']) bd.appendChild(el('div','inqpasts',String(q['요약'])));
+        if(q['본문']) bd.appendChild(el('div','q',String(q['본문'])));
+        if(q['근거답변']) bd.appendChild(el('div','a','💡 근거 기반 답변\n'+String(q['근거답변'])));
+        w.appendChild(bd);
+      });
+      return w;
+    }});
+}
 function cardEl(r){
   var kind=r['구분']||'비대기';
   var surg=isSurg(r);
@@ -3110,6 +3174,9 @@ function cardEl(r){
     if(aRecBoxEl) memoTxt=memoTxt.split('\n').filter(function(L){ return !/^\s*■/.test(L); }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
     if(memoTxt){ var memo=el('div','memo',memoTxt); c.appendChild(memo); }
   }
+  /* 📞 지난 문의 · ✅ 답변 완료 — 오늘 목록에서 빠진 완료 문의를 이 카드(다음 예약일·검색)에서 기록으로 */
+  var iqp=inqHistoryEl(r);
+  if(iqp) c.appendChild(iqp);
   /* 📄 검사 자료 — 보호자가 가져온 검사 결과지(11/25 서울대 혈액검사 등)를 카드 본문 바로 아래에서 */
   var dbx=docBoxEl(r);
   if(dbx) c.appendChild(dbx);
