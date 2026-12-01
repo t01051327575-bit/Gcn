@@ -1455,7 +1455,8 @@ function surgNameOf(m){
   for(var i=0;i<lines.length;i++){
     var s=String(lines[i]||'').replace(/^[■●◆▶\s]+/,'').replace(/\s+/g,' ').trim();
     if(!s)continue;
-    if(/수술|중성화|발치|결석|종양|유선|자궁|스케일링|제거/.test(s))return s.length>40?s.slice(0,40)+'…':s;
+    /* 짧고 수술 동작이 분명한 줄만 수술명으로 — 검사·정기 목록을 그대로 옮겨 오지 않는다 */
+    if(s.length<=26&&/(중성화|절제|적출|발치|스케일링|제거)/.test(s))return s;
   }
   return '';
 }
@@ -1640,7 +1641,12 @@ function bootCands(){
       var k=normName(x.pet)+'|'+normName(x.owner)+'|'+x.date;
       if(seen[k])return;seen[k]=1;out.push(x);
     });
-    out.sort(function(a,b){return (a.date+' '+a.time).localeCompare(b.date+' '+b.time)});
+    out.forEach(function(c){ c.strong=/수술\s*[(（]/.test(c.memo||'')||/중성화/.test(c.memo||''); });
+    out.sort(function(a,b){
+      var k=(a.date+' '+a.time).localeCompare(b.date+' '+b.time);
+      if(k)return k;
+      return (b.strong?1:0)-(a.strong?1:0);
+    });
     return out.slice(0,30);
   });
 }
@@ -1664,7 +1670,8 @@ function renderPick(list){
   sel.innerHTML=list.map(function(c,i){return '<option value="'+i+'">'+esc(candLabel(c))+'</option>'}).join('');
   go.disabled=false;
   var tn=list.filter(function(c){return c.date===td}).length;
-  $('spCnt').textContent=(tn?'오늘 '+tn+'명':'오늘은 없음')+' · 예정 '+list.length+'건';
+  var sn=list.filter(function(c){return c.date===td&&c.strong}).length;
+  $('spCnt').textContent=(tn?'오늘 '+tn+'명':'오늘은 없음')+(sn?'(수술 표기 '+sn+')':'')+' · 예정 '+list.length+'건';
   $('surgNote').textContent='고르고 [불러오기] — ① 날짜·환자·보호자·수술명·담당(장봉환)과 ② 마지막 혹 이미지를 채웁니다.';
   $('surgNote').className='sp-n';
 }
