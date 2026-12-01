@@ -1,5 +1,6 @@
-<!-- GCN v1201-1700 | 🗂 12/1 지시 — 「칸이만 이전 기록이 이렇게 나오네 / 다른 아이들도 동일하게 나와야지」 반영: ① 카드 `🩺 ② 혹·이전 이상` 의 `🗂 오늘 이전 사진·영상 (지난 기록)` 접기 판정을 `isPastCell()` 로 통일 — 묶음 날짜(newD·paperD·oldD·chatD·videoD·g.d)를 먼저 보고 없을 때만 파일명(_1130)·설명(11/30 10:41)에서 날짜를 읽는다. 파일명에 날짜가 없어 `dayOf()===0` 로 펼쳐지던 릴리·리아·정하늘·나무 같은 아이들의 지난 사진도 접힌다 ② 「📞 오늘 답변할 보호자 문의」 칩(chipMediaBody)에도 같은 규칙 — 오늘 자료만 머리말 아래 바로 보이고 지난 자료는 같은 접기 단추 안으로(시루·칸·곰·루니·레이) ③ 오늘 접수된 자료는 그대로 펼침: 시루 11/27 X-ray·혈액검사(12/1 접수)·위루·코카·루니 12/1 영상 ④ 접힌 접기 안 영상은 그 단추를 펼칠 때만 받는다(data-src, 안쪽 접기 고려) ⑤ 12/1 시루(강지현) 원장님 소견·답변 기록 — 판독 표시 X-ray(파란 화살표) 추가·✅ 답변 완료(원장님 소견 원문) · 캐시 lumps/today/next v1201-1700 -->
-<!-- GCN v1201-1640 | 🩺 12/1 시루(강지현) 검사자료 즉시 반영 — 희진 님 사촌 언니(현장 표현 ‘실장님 사촌 언니’)가 보낸 시루 자료를 원장님 뷰 맨 위 답변 대기 카드로: ① lumps/index.json `시루|강지현` 신설 — videos `siru_video_1201.mp4`(videoLabels `12/1 산소케이지 안 시루(14초)`) · extra 12/1 두 묶음(X-ray 4장 = VD 흉부·우측 횡와 흉부·횡와 복부·VD 복부·골반 / 혈액검사 결과지 3p) 총 7장 · pdf `lumps/siru_blood_1127.pdf` + docFile·docSummary(혈액가스·proBNP·fSAA·CBC·화학·fPL)·docNote · note에 `11/28(토)부터 서울동물메디컬센터(경기 광주 신현로89) 입원·산소처치 중`·`희진 님 사촌 언니(강지현)·서류상 보호자 이우현 010-3158-9969`·수치 요약 ② today.json inq 맨 위에 `시루 (강지현)` ⏳ 답변 대기 신설(요약·본문·근거답변 — 입원·산소처치, 증상 과호흡·축 처짐·식욕부진, 수치와 확인 포인트 ⑦개) ③ 폰 원본 HEVC 10bit HLG·회전 -90° 영상을 회전 굽고 H.264 720x1280 bt709 +faststart로 변환, PDF 3p를 200dpi PNG로 렌더 ④ 캐시 lumps·today·next v1201-1700 -->
+<!-- GCN v1201-1705 | 💬 시루 3차 소견 · 🔪 수술 기록지 프리필 (12/1 지시) — ① today.json 시루(강지현) 근거답변·답변메모와 lumps/index.json note 끝에 원장님 3차 추가 소견(폐수종 진행 여부·스스로 식사·기력·심장 초음파로 심근비대/혈류속도 확인·급성 천식이면 약물 처치 경과, 폐렴·천식·폐수종 폐포패턴 감별, 감별 안 했으면 복합처방) 원문 그대로 이어 붙임 ② 수술 예정 줄에 `🔪 수술 기록지` 단추 — surgery.html?date=&name=&owner=&surg= 로 그 환자 ① 수술 전 칸·② 마지막 누적 혹 이미지 미리 채움 ③ 오늘~30일 수술 줄을 localStorage(gcn_surg_cand_v1)에 남겨 surgery.html 「🩺 예정 수술자 불러오기」가 예약표 기준으로도 뜨게 ④ 캐시 v1201-1705 -->
+<!-- GCN v1201-1705 | 🗂 12/1 지시 — 「칸이만 이전 기록이 이렇게 나오네 / 다른 아이들도 동일하게 나와야지」 반영: ① 카드 `🩺 ② 혹·이전 이상` 의 `🗂 오늘 이전 사진·영상 (지난 기록)` 접기 판정을 `isPastCell()` 로 통일 — 묶음 날짜(newD·paperD·oldD·chatD·videoD·g.d)를 먼저 보고 없을 때만 파일명(_1130)·설명(11/30 10:41)에서 날짜를 읽는다. 파일명에 날짜가 없어 `dayOf()===0` 로 펼쳐지던 릴리·리아·정하늘·나무 같은 아이들의 지난 사진도 접힌다 ② 「📞 오늘 답변할 보호자 문의」 칩(chipMediaBody)에도 같은 규칙 — 오늘 자료만 머리말 아래 바로 보이고 지난 자료는 같은 접기 단추 안으로(시루·칸·곰·루니·레이) ③ 오늘 접수된 자료는 그대로 펼침: 시루 11/27 X-ray·혈액검사(12/1 접수)·위루·코카·루니 12/1 영상 ④ 접힌 접기 안 영상은 그 단추를 펼칠 때만 받는다(data-src, 안쪽 접기 고려) ⑤ 12/1 시루(강지현) 원장님 소견·답변 기록 — 판독 표시 X-ray(파란 화살표) 추가·✅ 답변 완료(원장님 소견 원문) · 캐시 lumps/today/next v1201-1705 -->
+<!-- GCN v1201-1640 | 🩺 12/1 시루(강지현) 검사자료 즉시 반영 — 희진 님 사촌 언니(현장 표현 ‘실장님 사촌 언니’)가 보낸 시루 자료를 원장님 뷰 맨 위 답변 대기 카드로: ① lumps/index.json `시루|강지현` 신설 — videos `siru_video_1201.mp4`(videoLabels `12/1 산소케이지 안 시루(14초)`) · extra 12/1 두 묶음(X-ray 4장 = VD 흉부·우측 횡와 흉부·횡와 복부·VD 복부·골반 / 혈액검사 결과지 3p) 총 7장 · pdf `lumps/siru_blood_1127.pdf` + docFile·docSummary(혈액가스·proBNP·fSAA·CBC·화학·fPL)·docNote · note에 `11/28(토)부터 서울동물메디컬센터(경기 광주 신현로89) 입원·산소처치 중`·`희진 님 사촌 언니(강지현)·서류상 보호자 이우현 010-3158-9969`·수치 요약 ② today.json inq 맨 위에 `시루 (강지현)` ⏳ 답변 대기 신설(요약·본문·근거답변 — 입원·산소처치, 증상 과호흡·축 처짐·식욕부진, 수치와 확인 포인트 ⑦개) ③ 폰 원본 HEVC 10bit HLG·회전 -90° 영상을 회전 굽고 H.264 720x1280 bt709 +faststart로 변환, PDF 3p를 200dpi PNG로 렌더 ④ 캐시 lumps·today·next v1201-1705 -->
 <!-- GCN v1201-1620 | 🎥📷 12/1 지시 — 「📞 오늘 답변할 보호자 문의」에서 칩을 펼치면 보호자 영상·사진이 그 자리에서 바로 뜬다(지금까지 글만 나오고 영상이 안 보임): ① makeChip 펼침 본문에 chipMediaBody 신설 — lumps/index.json 의 videos 를 `🎥 보호자 영상 N편` 머리말과 함께 <video controls playsinline preload=metadata> 로(영상마다 videoLabels 설명, 최신순), 접힌 칩이 영상을 미리 받지 않도록 src 는 펼치는 순간 채움 ② 사진은 카톡(chatLabels 설명 포함)·신규 혹·종이 표시도·기존 혹·imgs·extra 묶음을 `📷 보호자 사진 N장` 으로 최신순 표시(색인 칸에 섞인 mp4 는 영상으로) ③ 대기 칩과 `✅ 답변 완료` 접기 안의 칩 모두 같은 함수를 쓰므로 4건(칸·루니·곰·레이) 한 번에 적용 — 루니 칩을 펼치면 runi_video_1201_cough.mp4 실제 로드·재생 ④ 칸 폭 제한(.chipmedia·video·img max-width:100%; height:auto, .inqbody min-width:0)으로 가로 넘침 0px ⑤ 사진·영상이 없는 문의는 "등록된 사진·영상 없음" 한 줄 ⑥ 캐시 lumps v1201-1620 / today v1201-1620 / next v1201-1620 -->
 <!-- GCN v1201-1600 | 💬📅 12/1 지시 — 「진료 아님」 칸에 다음 예약일: ① `📞 오늘 답변할 보호자 문의`(완료 건 접기 포함)·`💬 답변용` 카드의 각 환자 배지가 `💬 답변용 · 진료 아님` 대신 next.json(차트 예약)에서 자동 조회한 그 아이의 오늘 이후 가장 가까운 예약을 표시 — `📅 다음 예약 12/15(화) 08:30` / 비대기면 `📅 다음 예약 12/7(월) 08:50 비대기` / 처방이면 `… 처방` / 없으면 `💬 답변용 · 다음 예약 없음`. 이름은 '곰'↔'곰이'처럼 뒤에 '이'만 붙은 표기를 같은 아이로 보고 보호자명(공백 무시)까지 맞춰 찾으므로 앞으로 들어오는 모든 답변용 문의에 자동 연동 ② 🩺 원장님 답변 전문을 보호자 카톡 원문보다 위에 초록 테두리로 크게 — 다음 예약일 카드(`💬 지난 카톡 문의·답변`)·답변 완료 칩(요지 한 줄 추가)에서 진료하면서 무슨 말씀하셨는지 바로 보임 · 답변은 접지도 자르지도 않고 전문 그대로 ③ ①답변 완료 4건 접기 · ②지난 카톡 문의·답변 기본 펼침 · ③어제 이전 자료 접기·가로 넘침 0px 유지 · 캐시 today v1201-1600 / next v1201-1600 / 캐시 끊기 -->
 <!-- GCN v1201-1520 | 💬 12/1 지난 문의·답변은 다음 예약일 카드에서 기본 펼침 — 카드에 `💬 지난 카톡 문의·답변 (12/1 · ✅ 답변 완료)` 블록으로 보호자 문의 원문과 원장님 답변 전문을 함께 보여 준다(다음 진료 때 그대로 이어 설명). 접어 두고 싶으면 단추로 닫으면 그 상태가 유지된다. · 캐시 today v1201-1415 -->
@@ -183,6 +184,8 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .card.surg .memo{border-left:0}
 .kind.ks{color:#B91C1C;border-color:#FCA5A5;background:#FEE2E2}
 .bdg.surg{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5}
+.bdg.surgdoc{background:#0F766E;color:#fff;border-color:#0F766E;text-decoration:none;cursor:pointer}
+.bdg.surgdoc:hover{background:#0B5F57}
 .chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .time{font-weight:900;font-size:1.12em;color:#0f172a;font-variant-numeric:tabular-nums}
 .nm{font-weight:900;font-size:1.08em}
@@ -623,7 +626,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1700" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1705" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -705,7 +708,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1201-1700'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1201-1705'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1640,11 +1643,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1700',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1201-1700',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1705',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1705',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1700',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1705',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -1719,6 +1722,7 @@ function load(){
       aReset();
     })();
     if(!S.date) S.date = iso(TODAY);
+    dumpSurgCands();
     render();
     if(PROC_SYNC) procCloudPull().then(function(ch){ if(ch) render(); });
   }).catch(function(e){
@@ -3285,6 +3289,45 @@ function isSurg(r){
   var t=String(r['진료내용']||'')+'\n'+String(r['검사·진료']||'')+'\n'+String(r['원무과확인']||'');
   return SURG_RE.test(t);
 }
+/* 🔪 수술 기록지 링크 — 이 줄의 환자로 surgery.html ① 수술 전 칸을 미리 채워 연다 (12/1 지시) */
+var SURG_KW_RE=/수술|중성화|제거|발치|스케일링|결석|종양|유선|자궁|마취/;
+function surgNameOf(r){
+  var t=String((r&&r['진료내용'])||'')+'\n'+String((r&&r['검사·진료'])||'')+'\n'+String((r&&r['원무과확인'])||'');
+  var m=/수술\s*[(（]\s*([^)）]{1,60})\s*[)）]/.exec(t);
+  if(m) return m[1].replace(/\s+/g,' ').trim();
+  var lines=t.split(/[\n·|]/);
+  for(var i=0;i<lines.length;i++){
+    var s=String(lines[i]||'').replace(/^[■●◆▶\s]+/,'').replace(/\s+/g,' ').trim();
+    if(!s) continue;
+    if(/수술|중성화|발치|결석|종양|유선|자궁|스케일링|제거/.test(s)) return s.length>40?s.slice(0,40)+'…':s;
+  }
+  var k=String((r&&r['구분'])||'').replace(/\s+/g,' ').trim();
+  if(/^수술/.test(k)) return k;
+  return '';
+}
+function surgUrl(r){
+  var p='date='+encodeURIComponent(String((r&&r['날짜'])||'').slice(0,10))
+    +'&name='+encodeURIComponent((r&&r['아이'])||'')
+    +'&owner='+encodeURIComponent((r&&r['보호자'])||'');
+  var sg=surgNameOf(r);
+  if(sg) p+='&surg='+encodeURIComponent(sg);
+  return 'surgery.html?'+p;
+}
+/* surgery.html 「🩺 예정 수술자 불러오기」가 바로 읽을 수 있게, 오늘~30일 수술 줄을 이 기기에 남긴다 */
+function dumpSurgCands(){
+  try{
+    var td=iso(TODAY),end=iso(addDays(TODAY,30)),list=[];
+    (S.data||[]).forEach(function(r){
+      var d=String(r['날짜']||'').slice(0,10);
+      if(!d||d<td||d>end) return;
+      var t=String(r['진료내용']||'')+' '+String(r['검사·진료']||'')+' '+String(r['원무과확인']||'');
+      if(!(isSurg(r)||SURG_KW_RE.test(t))) return;
+      list.push({date:d,time:r['시각']||'',pet:r['아이']||'',owner:r['보호자']||'',surg:surgNameOf(r),memo:String(r['진료내용']||'').slice(0,200)});
+    });
+    list.sort(function(a,b){return (a.date+' '+a.time).localeCompare(b.date+' '+b.time)});
+    localStorage.setItem('gcn_surg_cand_v1',JSON.stringify({at:new Date().toISOString(),list:list.slice(0,40)}));
+  }catch(e){}
+}
 
 /* 📞 지난 문의 · ✅ 답변 완료 — 오늘 「오늘 답변할 보호자 문의」에서 빠진 완료 문의를
    그 아이의 다른 날짜 카드(다음 예약일·검색 카드)에서 기록으로 보여 준다. 기록은 지우지 않는다(12/1 지시). */
@@ -3345,6 +3388,13 @@ function cardEl(r){
     var bw=el('div','badges');
     if(surg) bw.appendChild(el('span','bdg surg','🩺 수술'));
     if(r['배지']) String(r['배지']).split('|').forEach(function(t){var b=badgeEl(t); if(b) bw.appendChild(b);});
+    if(surg){
+      var sa=document.createElement('a');
+      sa.className='bdg surgdoc'; sa.href=surgUrl(r); sa.target='_blank'; sa.rel='noopener noreferrer';
+      sa.title='수술·마취 기록지 — 이 환자로 ① 수술 전 기본정보·② 마지막 혹 이미지를 미리 채워 엽니다';
+      sa.textContent='🔪 수술 기록지';
+      bw.appendChild(sa);
+    }
     if(bw.childNodes.length) c.appendChild(bw);
   }
   /* 📌 원무과 예약표 업로드 전 today.json으로 먼저 올린 오늘 현장대기 줄 */
