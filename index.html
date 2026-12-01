@@ -1,3 +1,4 @@
+<!-- GCN v1201-1640 | 🩺 12/1 시루(강지현) 검사자료 즉시 반영 — 희진 님 사촌 언니(현장 표현 ‘실장님 사촌 언니’)가 보낸 시루 자료를 원장님 뷰 맨 위 답변 대기 카드로: ① lumps/index.json `시루|강지현` 신설 — videos `siru_video_1201.mp4`(videoLabels `12/1 산소케이지 안 시루(14초)`) · extra 12/1 두 묶음(X-ray 4장 = VD 흉부·우측 횡와 흉부·횡와 복부·VD 복부·골반 / 혈액검사 결과지 3p) 총 7장 · pdf `lumps/siru_blood_1127.pdf` + docFile·docSummary(혈액가스·proBNP·fSAA·CBC·화학·fPL)·docNote · note에 `11/28(토)부터 서울동물메디컬센터(경기 광주 신현로89) 입원·산소처치 중`·`희진 님 사촌 언니(강지현)·서류상 보호자 이우현 010-3158-9969`·수치 요약 ② today.json inq 맨 위에 `시루 (강지현)` ⏳ 답변 대기 신설(요약·본문·근거답변 — 입원·산소처치, 증상 과호흡·축 처짐·식욕부진, 수치와 확인 포인트 ⑦개) ③ 폰 원본 HEVC 10bit HLG·회전 -90° 영상을 회전 굽고 H.264 720x1280 bt709 +faststart로 변환, PDF 3p를 200dpi PNG로 렌더 ④ 캐시 lumps·today·next v1201-1640 -->
 <!-- GCN v1201-1620 | 🎥📷 12/1 지시 — 「📞 오늘 답변할 보호자 문의」에서 칩을 펼치면 보호자 영상·사진이 그 자리에서 바로 뜬다(지금까지 글만 나오고 영상이 안 보임): ① makeChip 펼침 본문에 chipMediaBody 신설 — lumps/index.json 의 videos 를 `🎥 보호자 영상 N편` 머리말과 함께 <video controls playsinline preload=metadata> 로(영상마다 videoLabels 설명, 최신순), 접힌 칩이 영상을 미리 받지 않도록 src 는 펼치는 순간 채움 ② 사진은 카톡(chatLabels 설명 포함)·신규 혹·종이 표시도·기존 혹·imgs·extra 묶음을 `📷 보호자 사진 N장` 으로 최신순 표시(색인 칸에 섞인 mp4 는 영상으로) ③ 대기 칩과 `✅ 답변 완료` 접기 안의 칩 모두 같은 함수를 쓰므로 4건(칸·루니·곰·레이) 한 번에 적용 — 루니 칩을 펼치면 runi_video_1201_cough.mp4 실제 로드·재생 ④ 칸 폭 제한(.chipmedia·video·img max-width:100%; height:auto, .inqbody min-width:0)으로 가로 넘침 0px ⑤ 사진·영상이 없는 문의는 "등록된 사진·영상 없음" 한 줄 ⑥ 캐시 lumps v1201-1620 / today v1201-1620 / next v1201-1620 -->
 <!-- GCN v1201-1600 | 💬📅 12/1 지시 — 「진료 아님」 칸에 다음 예약일: ① `📞 오늘 답변할 보호자 문의`(완료 건 접기 포함)·`💬 답변용` 카드의 각 환자 배지가 `💬 답변용 · 진료 아님` 대신 next.json(차트 예약)에서 자동 조회한 그 아이의 오늘 이후 가장 가까운 예약을 표시 — `📅 다음 예약 12/15(화) 08:30` / 비대기면 `📅 다음 예약 12/7(월) 08:50 비대기` / 처방이면 `… 처방` / 없으면 `💬 답변용 · 다음 예약 없음`. 이름은 '곰'↔'곰이'처럼 뒤에 '이'만 붙은 표기를 같은 아이로 보고 보호자명(공백 무시)까지 맞춰 찾으므로 앞으로 들어오는 모든 답변용 문의에 자동 연동 ② 🩺 원장님 답변 전문을 보호자 카톡 원문보다 위에 초록 테두리로 크게 — 다음 예약일 카드(`💬 지난 카톡 문의·답변`)·답변 완료 칩(요지 한 줄 추가)에서 진료하면서 무슨 말씀하셨는지 바로 보임 · 답변은 접지도 자르지도 않고 전문 그대로 ③ ①답변 완료 4건 접기 · ②지난 카톡 문의·답변 기본 펼침 · ③어제 이전 자료 접기·가로 넘침 0px 유지 · 캐시 today v1201-1600 / next v1201-1600 / 캐시 끊기 -->
 <!-- GCN v1201-1520 | 💬 12/1 지난 문의·답변은 다음 예약일 카드에서 기본 펼침 — 카드에 `💬 지난 카톡 문의·답변 (12/1 · ✅ 답변 완료)` 블록으로 보호자 문의 원문과 원장님 답변 전문을 함께 보여 준다(다음 진료 때 그대로 이어 설명). 접어 두고 싶으면 단추로 닫으면 그 상태가 유지된다. · 캐시 today v1201-1415 -->
@@ -621,7 +622,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1620" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1640" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -703,7 +704,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1201-1620'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1201-1640'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1618,11 +1619,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1201-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1640',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1640',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1640',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
