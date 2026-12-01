@@ -1,3 +1,4 @@
+<!-- GCN v1201-1520 | 💬 12/1 지난 문의·답변은 다음 예약일 카드에서 기본 펼침 — 카드에 `💬 지난 카톡 문의·답변 (12/1 · ✅ 답변 완료)` 블록으로 보호자 문의 원문과 원장님 답변 전문을 함께 보여 준다(다음 진료 때 그대로 이어 설명). 접어 두고 싶으면 단추로 닫으면 그 상태가 유지된다. · 캐시 today v1201-1415 -->
 <!-- GCN v1201-1450 | ✅ 12/1 답변 완료 운영 규칙 — ① 오늘 「답변할 보호자 문의」·「💬 답변용」은 ⏳답변 전 건만 세운다: 완료 건은 기본 화면에서 빼고 `✅ 답변 완료 N건 — 오늘 할 일 아님(기록 확인용)` 접기 단추로만 확인(모두 완료면 "대기 중인 문의 없음" 한 줄) ② 완료 기록은 지우지 않고 그 아이의 다음 예약일 카드·검색 카드에 `📞 지난 문의 12/01 아이 · ✅ 원장님 답변 완료` 접기 박스로 보존(보호자 문의 원문·원장님 소견 원문 그대로) ③ 칸(안경은) 다음 예약 12/15(화) 08:30 변경 완료 반영 ④ 캐시 today v1201-1415 / next v1201-1410 -->
 <!-- GCN v1201-1410 | 📊 12/1 12:41 원무과 예약데이터(261201) 반영 — ① 예약 시트 12/01 시각 정정 9행(토비 08:00·라키 08:40·릴리 08:50·로즈 09:00·다크·두부 09:10·뽀순 09:10·라온 09:30·코카 09:40), 루이 08:00→16:00 확정 ② 12/02 정정(복숭아 10:30 확정·몽구 10:40)·신규(12/01 콩이 10:00 확정, 12/02 담비 09:00) ③ next.json 재생성(276마리·441건 · 12/01~2027-01-27) — 차트 예약·전달 메모·검색·월간 최신 ④ 칸(안경은) 다음 예약 12/16 → 12/15(화) 08:30 변경 완료로 카드 배지·태그 갱신 ⑤ 설정 버전 v1201-1410 · 갱신 2026-12-01 14:10 · 캐시 next v1201-1410 / today v1201-1415 -->
 <!-- GCN v1201-1340 | 🗂 12/1 원장님 뷰 — ① 어제 이전 기록은 접기 단추 뒤로: 과거 검사 자료(11/25 서울대·4/27 한양 등)는 '📄 지난 검사 자료' 한 줄로 접고, 어제 이전 카톡 사진·영상은 '🗂 오늘 이전 사진·영상' 한 줄로 접어 둔다(누르면 펼침·새로고침해도 유지, 오늘 것만 먼저 보임) ② 오른쪽 글자 잘림 수정: 카드 안 <video>가 원본 폭(720px)으로 그려져 페이지가 오른쪽으로 밀리던 것이 원인 — 모든 영상 width:100%/max-width:100% + 카드·문의 줄·문서 박스에 min-width:0·overflow-wrap:anywhere ③ ✅ 칸(안경은) 원장님 소견 회신 완료 반영(대기 0 · 완료 4), 회신문을 근거답변 맨 앞에 저장 ④ today.json 캐시 v1201-1340 -->
@@ -1600,7 +1601,7 @@ function load(){
     fetch('next.json?v=1201-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1415',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1520',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -3113,18 +3114,19 @@ function inqHistoryEl(r){
   if(!r || !r['아이']) return null;
   var list=inqPastOf(r); if(!list.length) return null;
   var f=list[0], fd=String(f['날짜']).slice(0,10);
-  var ttl='📞 지난 문의 '+fd.slice(5,7)+'/'+fd.slice(8,10)+' '+String(f['아이']||'')+' · ✅ 원장님 답변 완료'
+  var ttl='💬 지난 카톡 문의·답변 ('+fd.slice(5,7)+'/'+fd.slice(8,10)+' · ✅ 답변 완료)'
     +(list.length>1?(' 외 '+(list.length-1)+'건'):'');
+  /* 다음 진료 때 원장님이 답변 내용을 바로 이어서 설명하실 수 있게 — 기본 펼침(접어 두면 단추로 닫힌다) */
   return accBox({key:'inqpast|'+(r['아이']||'')+'|'+(r['보호자']||'')+'|'+fd, cls:'doc',
-    title:ttl, count:list.length+'건 · 지난 기록', def:false,
+    title:ttl, count:list.length+'건 · 지난 기록', def:true,
     body:function(){
       var w=el('div');
       list.forEach(function(q){
         var bd=el('div','inqpast');
         bd.appendChild(el('div','inqpastt', String(q['날짜']).slice(0,10)+(q['시각']?(' '+q['시각']):'')+' · '+String(q['보호자']||'')+' · ✅ 답변 완료'));
         if(q['요약']) bd.appendChild(el('div','inqpasts',String(q['요약'])));
-        if(q['본문']) bd.appendChild(el('div','q',String(q['본문'])));
-        if(q['근거답변']) bd.appendChild(el('div','a','💡 근거 기반 답변\n'+String(q['근거답변'])));
+        if(q['본문']) bd.appendChild(el('div','q','💬 보호자 문의·카톡 원문\n'+String(q['본문'])));
+        if(q['근거답변']) bd.appendChild(el('div','a','🩺 원장님 답변 (보호자 회신 완료)\n'+String(q['근거답변'])));
         w.appendChild(bd);
       });
       return w;
