@@ -479,7 +479,7 @@ details.more summary{font-size:.84em;font-weight:900;color:#475569;cursor:pointe
     · 번호(1~10)는 혹 위치 표시도 그림에 적힌 번호를 그대로 따릅니다. 그림이 없으면 ‘그 외 부위’에 적습니다.<br>
     · 생체징후 표의 ⚠ 표시는 앞 기록과 5분 넘게 벌어진 구간을 알려 주는 표시입니다.<br>
     · 인쇄는 A4 1~2장(1장: 기본정보·혹·약물·생체징후 / 2장: 동의서)으로 나옵니다. 브라우저 인쇄 창에서 ‘PDF로 저장’을 고르면 PDF가 됩니다.<br>
-    <span class="who">진심경영멘토 유희진 · 경영부원장</span>
+    <span class="who">굿모닝펫동물병원 유희진 진심경영멘토</span>
   </div>
 </div>
 
@@ -1163,7 +1163,7 @@ function buildSheet(){
     }).join(''):'<tr><td colspan="9" style="height:26px">기록 없음</td></tr>')+
     '</table>'+(vs.length?'':'')+'</div>');
 
-  g.push('<div class="sh-foot"><span>굿모닝펫동물병원 · 수술·마취 기록지 · '+esc(i.pet||'환자')+' '+esc(i.date||'')+'</span><span class="who">진심경영멘토 유희진 · 경영부원장</span></div>');
+  g.push('<div class="sh-foot"><span>굿모닝펫동물병원 · 수술·마취 기록지 · '+esc(i.pet||'환자')+' '+esc(i.date||'')+'</span><span class="who">유희진 진심경영멘토</span></div>');
   g.push('<div class="pgno">1쪽</div>');
   g.push('</div>');
 
@@ -1192,7 +1192,7 @@ function buildSheet(){
     '<div class="sigcell"><div class="l">수의사 서명</div><div class="ln">'+(cs.vsig?'<img src="'+cs.vsig+'" alt="수의사 서명">':'')+'</div>'+
       '<div class="cap">'+esc(cs.vetname||i.vet||'')+' · '+esc(cs.date||i.date||'')+'</div></div>'+
     '</div>');
-  g.push('<div class="sh-foot"><span>굿모닝펫동물병원 · 수술·마취 동의서 · '+esc(i.pet||'환자')+'</span><span class="who">진심경영멘토 유희진 · 경영부원장</span></div>');
+  g.push('<div class="sh-foot"><span>굿모닝펫동물병원 · 수술·마취 동의서 · '+esc(i.pet||'환자')+'</span><span class="who">유희진 진심경영멘토</span></div>');
   g.push('<div class="pgno">2쪽</div>');
   g.push('</div>');
   return g.join('');
