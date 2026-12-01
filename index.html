@@ -1,3 +1,4 @@
+<!-- GCN v1201-1620 | 🎥📷 12/1 지시 — 「📞 오늘 답변할 보호자 문의」에서 칩을 펼치면 보호자 영상·사진이 그 자리에서 바로 뜬다(지금까지 글만 나오고 영상이 안 보임): ① makeChip 펼침 본문에 chipMediaBody 신설 — lumps/index.json 의 videos 를 `🎥 보호자 영상 N편` 머리말과 함께 <video controls playsinline preload=metadata> 로(영상마다 videoLabels 설명, 최신순), 접힌 칩이 영상을 미리 받지 않도록 src 는 펼치는 순간 채움 ② 사진은 카톡(chatLabels 설명 포함)·신규 혹·종이 표시도·기존 혹·imgs·extra 묶음을 `📷 보호자 사진 N장` 으로 최신순 표시(색인 칸에 섞인 mp4 는 영상으로) ③ 대기 칩과 `✅ 답변 완료` 접기 안의 칩 모두 같은 함수를 쓰므로 4건(칸·루니·곰·레이) 한 번에 적용 — 루니 칩을 펼치면 runi_video_1201_cough.mp4 실제 로드·재생 ④ 칸 폭 제한(.chipmedia·video·img max-width:100%; height:auto, .inqbody min-width:0)으로 가로 넘침 0px ⑤ 사진·영상이 없는 문의는 "등록된 사진·영상 없음" 한 줄 ⑥ 캐시 lumps v1201-1620 / today v1201-1620 / next v1201-1620 -->
 <!-- GCN v1201-1600 | 💬📅 12/1 지시 — 「진료 아님」 칸에 다음 예약일: ① `📞 오늘 답변할 보호자 문의`(완료 건 접기 포함)·`💬 답변용` 카드의 각 환자 배지가 `💬 답변용 · 진료 아님` 대신 next.json(차트 예약)에서 자동 조회한 그 아이의 오늘 이후 가장 가까운 예약을 표시 — `📅 다음 예약 12/15(화) 08:30` / 비대기면 `📅 다음 예약 12/7(월) 08:50 비대기` / 처방이면 `… 처방` / 없으면 `💬 답변용 · 다음 예약 없음`. 이름은 '곰'↔'곰이'처럼 뒤에 '이'만 붙은 표기를 같은 아이로 보고 보호자명(공백 무시)까지 맞춰 찾으므로 앞으로 들어오는 모든 답변용 문의에 자동 연동 ② 🩺 원장님 답변 전문을 보호자 카톡 원문보다 위에 초록 테두리로 크게 — 다음 예약일 카드(`💬 지난 카톡 문의·답변`)·답변 완료 칩(요지 한 줄 추가)에서 진료하면서 무슨 말씀하셨는지 바로 보임 · 답변은 접지도 자르지도 않고 전문 그대로 ③ ①답변 완료 4건 접기 · ②지난 카톡 문의·답변 기본 펼침 · ③어제 이전 자료 접기·가로 넘침 0px 유지 · 캐시 today v1201-1600 / next v1201-1600 / 캐시 끊기 -->
 <!-- GCN v1201-1520 | 💬 12/1 지난 문의·답변은 다음 예약일 카드에서 기본 펼침 — 카드에 `💬 지난 카톡 문의·답변 (12/1 · ✅ 답변 완료)` 블록으로 보호자 문의 원문과 원장님 답변 전문을 함께 보여 준다(다음 진료 때 그대로 이어 설명). 접어 두고 싶으면 단추로 닫으면 그 상태가 유지된다. · 캐시 today v1201-1415 -->
 <!-- GCN v1201-1450 | ✅ 12/1 답변 완료 운영 규칙 — ① 오늘 「답변할 보호자 문의」·「💬 답변용」은 ⏳답변 전 건만 세운다: 완료 건은 기본 화면에서 빼고 `✅ 답변 완료 N건 — 오늘 할 일 아님(기록 확인용)` 접기 단추로만 확인(모두 완료면 "대기 중인 문의 없음" 한 줄) ② 완료 기록은 지우지 않고 그 아이의 다음 예약일 카드·검색 카드에 `📞 지난 문의 12/01 아이 · ✅ 원장님 답변 완료` 접기 박스로 보존(보호자 문의 원문·원장님 소견 원문 그대로) ③ 칸(안경은) 다음 예약 12/15(화) 08:30 변경 완료 반영 ④ 캐시 today v1201-1415 / next v1201-1410 -->
@@ -276,6 +277,16 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .lumpfig video,.lumpfigs video{display:block;width:100%;max-width:100%;height:auto;max-height:360px;object-fit:contain;background:#000;border-radius:10px}
 /* 📐 오른쪽 글자 잘림 방지 — 긴 주소·파일명·붙여 쓴 문장도 칸 안에서 줄바꿈되게 */
 .card,.inqbox,.ansbox,.dept,.lumpfigs,.lumpfig,.memo,.sec .bd,.docsrow,.docsub,.hokrow,.chip,.chip b{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+/* 🎥📷 문의 칩 펼침 안 보호자 영상·사진 — 칸 폭을 넘지 않게(가로 넘침 0px) */
+.inqbody,.chipmedia{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
+.chipmedia{margin-top:8px}
+.chipmedia .mdtl{font-size:.9em;font-weight:900;color:#065F46;margin:8px 0 3px;line-height:1.35;word-break:keep-all}
+.chipmedia .lumpfigs{max-width:100%;min-width:0}
+.chipmedia .lumpfig{max-width:100%}
+.chipmedia .lumpfigs.lumpvids .lumpfig{max-width:360px}
+.chipmedia img{max-width:100%;height:auto}
+/* 세로로 찍은 보호자 영상을 칸 폭 전체에 늘리면 검은 여백만 커진다 — 원본 비율 그대로 높이 480px 까지(세로 영상 270px 폭) */
+.chipmedia video{width:auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;background:#000;border-radius:10px;display:block}
 /* 📄 검사 자료 — 보호자가 가져온 검사 결과지(혈액검사 등) 요약 → PDF 열기 → 페이지 그림 */
 .dept.docs{background:#EFF6FF;border:2px solid #93C5FD;border-left:6px solid #2563EB;color:#1E3A8A;font-weight:800;font-size:.93em;padding:8px 11px;white-space:normal;word-break:keep-all}
 .docsttl{font-weight:900;font-size:.99em;color:#1D4ED8;margin-bottom:2px}
@@ -610,7 +621,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1130-1045" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1620" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -692,7 +703,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1201-1150'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1201-1620'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1607,11 +1618,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1201-1600',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1600',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -2596,6 +2607,96 @@ function inqKindOf(r){
   return {c:'res', t:'📅 예약', tip:tm+' 확정 예약'+(isSurg(a)?' · 수술':'' )};
 }
 
+/* 🎥📷 문의 칩을 펼쳤을 때 그 자리에서 보이는 보호자 영상·사진 (12/1 지시).
+   지금까지 칩 본문에는 보호자 카톡 사진만 있었고 영상은 카드에서만 재생돼,
+   「✅ 답변 완료」 안의 루니(정윤영) 칩을 펼쳐도 기침 영상이 보이지 않았다.
+   lumps/index.json 의 videos(영상)와 chat·new·old·paper·imgs·extra(사진)를 최신순으로 그린다.
+   영상은 <video controls playsinline> 이고, 접힌 칩이 영상을 미리 받지 않도록 src는 펼칠 때 채운다.
+   모든 요소는 칸 폭(max-width:100%; height:auto)을 넘지 않아 가로 넘침이 생기지 않는다. */
+var VIDRE=/\.(mp4|mov|webm|m4v)(\?|$)/i;
+function chipVideoCell(src, lab){
+  var cell=el('div','lumpfig');
+  cell.appendChild(el('div','flab',lab));
+  var vd=document.createElement('video');
+  vd.controls=true;
+  vd.setAttribute('playsinline','');
+  vd.setAttribute('webkit-playsinline','');
+  vd.setAttribute('preload','metadata');
+  vd.setAttribute('aria-label',lab);
+  vd.title=lab;
+  vd.setAttribute('data-src',src);   /* 펼치는 순간 채운다 — 접힌 칩은 영상을 받지 않는다 */
+  cell.appendChild(vd);
+  return cell;
+}
+function chipPicCell(src, lab){
+  var cell=el('div','lumpfig');
+  cell.appendChild(el('div','flab',lab));
+  var a=el('a'); a.href=src; a.target='_blank'; a.rel='noopener noreferrer';
+  var im=el('img','lumpimg'); im.src=src; im.alt=lab+' 그림'; im.loading='lazy';
+  im.addEventListener('click',function(ev){ ev.preventDefault(); openLump(src,lab); });
+  a.appendChild(im); cell.appendChild(a);
+  return cell;
+}
+function chipMediaBody(r){
+  var lmi=lumpGet(r); if(!lmi) return null;
+  var vcells=[], pcells=[];
+  /* 🎥 보호자 영상 — videoLabels에 적힌 날짜로 최신순, 여러 편이면 편마다 설명 */
+  var vids=(typeof lmi.videos==='string')?[lmi.videos]:((lmi.videos||[]).slice());
+  figsDesc(vids.map(function(f,i){
+    var lb=(lmi.videoLabels && lmi.videoLabels[i])? String(lmi.videoLabels[i]) : '';
+    return {f:f, lab:lb, key:f+' '+lb};
+  }), lmi.videoD||lmi.d).forEach(function(vv,vi){
+    var vsrc=/^https?:/i.test(vv.f)? vv.f : 'lumps/'+vv.f+'?v='+LUMPV;
+    var vlab=vv.lab? vv.lab : ('보호자 영상'+(vids.length>1? ' '+(vi+1):''));
+    vcells.push(chipVideoCell(vsrc,'🎥 '+vlab));
+  });
+  /* 📷 보호자 사진 — 카톡(설명 있으면 그 설명)·신규 혹·종이 표시도·기존 혹 */
+  [['chat','📷 보호자 카톡 사진'],['new','□ 신규(GHN) 혹·병변'],['paper','🟡 종이 표시도'],['old','🟣 기존 혹'],['imgs','📷 보호자 사진']].forEach(function(P){
+    var fs=lmi[P[0]]; if(!fs) return;
+    if(typeof fs==='string') fs=[fs];
+    var isChat=(P[0]==='chat');
+    var ord=figsDesc(fs.map(function(f,i){
+      var lb=(isChat && lmi.chatLabels && lmi.chatLabels[i])? String(lmi.chatLabels[i]) : '';
+      return {f:f, lab:lb, key:f+' '+lb};
+    }), isChat?(lmi.chatD||lmi.d):(lmi[P[0]+'D']||lmi.d));
+    fs=ord.map(function(o){return o.f;});
+    var labs=ord.map(function(o){return o.lab;});
+    var chts=isChat? fs.filter(function(f){return !/_talk/i.test(f);}) : [];
+    fs.forEach(function(f,fi){
+      var src=/^https?:/i.test(f)? f : 'lumps/'+f+'?v='+LUMPV;
+      if(VIDRE.test(f)){   /* 사진 칸에 섞여 들어온 영상도 플레이어로 */
+        vcells.push(chipVideoCell(src,'🎥 '+(labs[fi]||P[1])));
+        return;
+      }
+      var lab=/_talk/i.test(f)? '📷 보호자 카톡 대화'
+        : ((isChat && labs[fi])? '📷 '+labs[fi]
+        : P[1]+(isChat? (chts.length>1? ' '+(chts.indexOf(f)+1) : '') : (fs.length>1? ' '+(fi+1) : '')));
+      pcells.push(chipPicCell(src,lab));
+    });
+  });
+  /* 🩺 extra 묶음(날짜별 진료사진·영상) — 영상은 모두, 사진은 최근 것부터 */
+  lumpExtraFigs(lmi).forEach(function(x){
+    var xsrc=/^https?:/i.test(x.f)? x.f : 'lumps/'+x.f+'?v='+LUMPV;
+    if(VIDRE.test(x.f)){ vcells.push(chipVideoCell(xsrc,'🎥 '+x.lab)); return; }
+    if(pcells.length<12) pcells.push(chipPicCell(xsrc,'🩺 '+x.lab));
+  });
+  if(!vcells.length && !pcells.length) return null;
+  var out=el('div','chipmedia');
+  if(vcells.length){
+    out.appendChild(el('div','mdtl','🎥 보호자 영상 '+(vcells.length>1? vcells.length+'편' : '1편')+' — 재생 버튼을 누르면 여기서 바로 재생됩니다.'));
+    var vw=el('div','lumpfigs lumpvids');
+    vcells.forEach(function(c){ vw.appendChild(c); });
+    out.appendChild(vw);
+  }
+  if(pcells.length){
+    out.appendChild(el('div','mdtl','📷 보호자 사진 '+(pcells.length>1? pcells.length+'장' : '1장')+' — 누르면 크게 열립니다.'));
+    var pw=el('div','lumpfigs');
+    pcells.forEach(function(c){ pw.appendChild(c); });
+    out.appendChild(pw);
+  }
+  return out;
+}
+
 function inquiryBox(dateIso){
   if(dateIso!==iso(TODAY)) return null;
   if(S.view!=='doc') return null;
@@ -2648,41 +2749,22 @@ function inquiryBox(dateIso){
     if(filled){var af=el('div','a ansfirst','🩺 원장님 답변 (보호자 회신 완료)\n'+r['근거답변']); bd.appendChild(af);}
     if(r['본문']){var q=el('div','q',r['본문']); bd.appendChild(q);}
     if(r['근거답변'] && !filled){var a=el('div','a','💡 근거 기반 답변\n'+r['근거답변']); bd.appendChild(a);}
-    /* 📷 보호자 카톡 사진·신규 혹 — 문의 박스에서도 바로 확인 */
-    var lmiQ=lumpGet(r);
-    if(lmiQ && (lmiQ.chat || lmiQ.new)){
-      var qpairs=[];
-      [['chat','📷 보호자 카톡 사진'],['new','□ 신규(GHN) 혹·병변 표시']].forEach(function(T){
-        var qfs=lmiQ[T[0]]; if(!qfs) return;
-        if(typeof qfs==='string') qfs=[qfs];
-        var isC=(T[0]==='chat');
-        var chts=isC?qfs.filter(function(f){return !/_talk/i.test(f);}):[];
-        qfs.forEach(function(f,fi){
-          var isTalk=isC&&/_talk/i.test(f);
-          var qn=isC?(chts.length>1?' '+(chts.indexOf(f)+1):''):(qfs.length>1?' '+(fi+1):'');
-          qpairs.push([f, isTalk?'📷 보호자 카톡 대화':T[1]+qn]);
-        });
-      });
-      if(qpairs.length){
-        var qfw=el('div','lumpfigs');
-        qpairs.forEach(function(P){
-          var qf=P[0], qlab=P[1];
-          var qsrc=/^https?:/i.test(qf) ? qf : 'lumps/'+qf+'?v='+LUMPV;
-          var qcell=el('div','lumpfig');
-          qcell.appendChild(el('div','flab',qlab));
-          var qa=el('a'); qa.href=qsrc; qa.target='_blank'; qa.rel='noopener noreferrer';
-          var qim=el('img','lumpimg'); qim.src=qsrc; qim.alt=qlab+' 그림'; qim.loading='lazy';
-          qim.addEventListener('click',function(ev){ ev.preventDefault(); openLump(qsrc,qlab); });
-          qa.appendChild(qim); qcell.appendChild(qa); qfw.appendChild(qcell);
-        });
-        bd.appendChild(qfw);
-        bd.appendChild(el('div','lumpcap','📷 보호자가 보낸 사진·혹 표시 — 누르면 크게 열립니다.'));
-      }
+    /* 🎥📷 보호자 영상·사진 — 칩을 펼치면 그 자리에서 바로 재생·확인(12/1 지시) */
+    var mdb=chipMediaBody(r);
+    if(mdb) bd.appendChild(mdb);
+    else if(/사진|영상/.test(String(r['태그']||''))){
+      bd.appendChild(el('div','lumpcap','📷 이 문의에 등록된 보호자 사진·영상이 아직 없습니다(카톡 글만) — 받으면 여기에 바로 뜹니다.'));
     }
     b.addEventListener('click',function(){
       var open=bd.classList.contains('show');
       Array.prototype.forEach.call(document.querySelectorAll('.inqbody'),function(x){x.classList.remove('show');});
-      if(!open) bd.classList.add('show');
+      if(!open){
+        bd.classList.add('show');
+        /* 펼친 순간 영상을 받아 첫 화면을 띄운다 — 접힌 칩은 영상을 미리 받지 않는다 */
+        Array.prototype.forEach.call(bd.querySelectorAll('video[data-src]'),function(v){
+          if(!v.getAttribute('src')) v.setAttribute('src',v.getAttribute('data-src'));
+        });
+      }
     });
     return {chip:b, body:bd};
   }
