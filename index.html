@@ -1,7 +1,8 @@
-<!-- GCN v1201-1735 | 🖥 12/1 지시 — 「PC에선 화면을 늘렸다 줄였다가」 : .wrap 최대폭 1080px 고정 → width 100%·max-width min(98vw,1800px) 로 창 폭에 맞춰 유동(넓은 모니터 여백 없이, 800·390px 에서는 가로 넘침 없이) · 캐시 v1201-1735 -->
-<!-- GCN v1201-1735 | 💬 시루 3차 소견 · 🔪 수술 기록지 프리필 (12/1 지시) — ① today.json 시루(강지현) 근거답변·답변메모와 lumps/index.json note 끝에 원장님 3차 추가 소견(폐수종 진행 여부·스스로 식사·기력·심장 초음파로 심근비대/혈류속도 확인·급성 천식이면 약물 처치 경과, 폐렴·천식·폐수종 폐포패턴 감별, 감별 안 했으면 복합처방) 원문 그대로 이어 붙임 ② 수술 예정 줄에 `🔪 수술 기록지` 단추 — surgery.html?date=&name=&owner=&surg= 로 그 환자 ① 수술 전 칸·② 마지막 누적 혹 이미지 미리 채움 ③ 오늘~30일 수술 줄을 localStorage(gcn_surg_cand_v1)에 남겨 surgery.html 「🩺 예정 수술자 불러오기」가 예약표 기준으로도 뜨게 ④ 캐시 v1201-1735 (수술자 후보에서 `수술 x`·지난 수술 이력·`제거완료` 줄 제외, 인쇄 그래프 높이 60mm 고정으로 A4 1쪽에 함께) -->
-<!-- GCN v1201-1735 | 🗂 12/1 지시 — 「칸이만 이전 기록이 이렇게 나오네 / 다른 아이들도 동일하게 나와야지」 반영: ① 카드 `🩺 ② 혹·이전 이상` 의 `🗂 오늘 이전 사진·영상 (지난 기록)` 접기 판정을 `isPastCell()` 로 통일 — 묶음 날짜(newD·paperD·oldD·chatD·videoD·g.d)를 먼저 보고 없을 때만 파일명(_1130)·설명(11/30 10:41)에서 날짜를 읽는다. 파일명에 날짜가 없어 `dayOf()===0` 로 펼쳐지던 릴리·리아·정하늘·나무 같은 아이들의 지난 사진도 접힌다 ② 「📞 오늘 답변할 보호자 문의」 칩(chipMediaBody)에도 같은 규칙 — 오늘 자료만 머리말 아래 바로 보이고 지난 자료는 같은 접기 단추 안으로(시루·칸·곰·루니·레이) ③ 오늘 접수된 자료는 그대로 펼침: 시루 11/27 X-ray·혈액검사(12/1 접수)·위루·코카·루니 12/1 영상 ④ 접힌 접기 안 영상은 그 단추를 펼칠 때만 받는다(data-src, 안쪽 접기 고려) ⑤ 12/1 시루(강지현) 원장님 소견·답변 기록 — 판독 표시 X-ray(파란 화살표) 추가·✅ 답변 완료(원장님 소견 원문) · 캐시 lumps/today/next v1201-1735 -->
-<!-- GCN v1201-1640 | 🩺 12/1 시루(강지현) 검사자료 즉시 반영 — 희진 님 사촌 언니(현장 표현 ‘실장님 사촌 언니’)가 보낸 시루 자료를 원장님 뷰 맨 위 답변 대기 카드로: ① lumps/index.json `시루|강지현` 신설 — videos `siru_video_1201.mp4`(videoLabels `12/1 산소케이지 안 시루(14초)`) · extra 12/1 두 묶음(X-ray 4장 = VD 흉부·우측 횡와 흉부·횡와 복부·VD 복부·골반 / 혈액검사 결과지 3p) 총 7장 · pdf `lumps/siru_blood_1127.pdf` + docFile·docSummary(혈액가스·proBNP·fSAA·CBC·화학·fPL)·docNote · note에 `11/28(토)부터 서울동물메디컬센터(경기 광주 신현로89) 입원·산소처치 중`·`희진 님 사촌 언니(강지현)·서류상 보호자 이우현 010-3158-9969`·수치 요약 ② today.json inq 맨 위에 `시루 (강지현)` ⏳ 답변 대기 신설(요약·본문·근거답변 — 입원·산소처치, 증상 과호흡·축 처짐·식욕부진, 수치와 확인 포인트 ⑦개) ③ 폰 원본 HEVC 10bit HLG·회전 -90° 영상을 회전 굽고 H.264 720x1280 bt709 +faststart로 변환, PDF 3p를 200dpi PNG로 렌더 ④ 캐시 lumps·today·next v1201-1735 -->
+<!-- GCN v1201-1755 | 🩺 12/1 지시 — 「녹색칸에 혹체크 이미지를 같이 나오게」(10:50 백설 · 윤지영 카드 사진) : ① 카드 `🩺 ② 혹·이전 이상` 녹색 칸 안에 혹 체크·위치 그림(🟣 기존 혹 · □ 신규(GHN) · 🟡 종이 표시도, 그리고 extra로 들어온 병변 위치 표시도)을 `🗂 오늘 이전 사진·영상` 접기를 열지 않아도 바로 썸네일(.hokfigs)로 표시 — 최신(오늘 접수분) 먼저, 지난 그림은 같은 줄에 작은 썸네일+`(지난)`+날짜(12/1) 표시, 누르면 크게 열림 ② 한 줄 flex(1 1 260px·최대 480px·높이 320px)라 사진이 많은 아이도 카드가 길어지지 않음 ③ 보호자 카톡 사진·영상·검사사진은 종전대로 오늘 것만 펼치고 지난 것은 접기 안으로 ④ 백설(윤지영) GHN 건강관리표 마킹 등록 — 12/1 14:35 접수분(등쪽 왼쪽 귀 피부병변 '새로 생김') lumps/baekseol_ghn_1201.png + 원본 시트 baekseol_ghn_sheet_1201.png ⑤ 같은 날 접수된 택이(송준) 마킹도 함께 등록 — 배쪽 왼쪽 고관절(taeki_ghn_1201.png · 원본 시트) ⑥ 캐시 v1201-1755 -->
+<!-- GCN v1201-1755 | 🖥 12/1 지시 — 「PC에선 화면을 늘렸다 줄였다가」 : .wrap 최대폭 1080px 고정 → width 100%·max-width min(98vw,1800px) 로 창 폭에 맞춰 유동(넓은 모니터 여백 없이, 800·390px 에서는 가로 넘침 없이) · 캐시 v1201-1755 -->
+<!-- GCN v1201-1755 | 💬 시루 3차 소견 · 🔪 수술 기록지 프리필 (12/1 지시) — ① today.json 시루(강지현) 근거답변·답변메모와 lumps/index.json note 끝에 원장님 3차 추가 소견(폐수종 진행 여부·스스로 식사·기력·심장 초음파로 심근비대/혈류속도 확인·급성 천식이면 약물 처치 경과, 폐렴·천식·폐수종 폐포패턴 감별, 감별 안 했으면 복합처방) 원문 그대로 이어 붙임 ② 수술 예정 줄에 `🔪 수술 기록지` 단추 — surgery.html?date=&name=&owner=&surg= 로 그 환자 ① 수술 전 칸·② 마지막 누적 혹 이미지 미리 채움 ③ 오늘~30일 수술 줄을 localStorage(gcn_surg_cand_v1)에 남겨 surgery.html 「🩺 예정 수술자 불러오기」가 예약표 기준으로도 뜨게 ④ 캐시 v1201-1755 (수술자 후보에서 `수술 x`·지난 수술 이력·`제거완료` 줄 제외, 인쇄 그래프 높이 60mm 고정으로 A4 1쪽에 함께) -->
+<!-- GCN v1201-1755 | 🗂 12/1 지시 — 「칸이만 이전 기록이 이렇게 나오네 / 다른 아이들도 동일하게 나와야지」 반영: ① 카드 `🩺 ② 혹·이전 이상` 의 `🗂 오늘 이전 사진·영상 (지난 기록)` 접기 판정을 `isPastCell()` 로 통일 — 묶음 날짜(newD·paperD·oldD·chatD·videoD·g.d)를 먼저 보고 없을 때만 파일명(_1130)·설명(11/30 10:41)에서 날짜를 읽는다. 파일명에 날짜가 없어 `dayOf()===0` 로 펼쳐지던 릴리·리아·정하늘·나무 같은 아이들의 지난 사진도 접힌다 ② 「📞 오늘 답변할 보호자 문의」 칩(chipMediaBody)에도 같은 규칙 — 오늘 자료만 머리말 아래 바로 보이고 지난 자료는 같은 접기 단추 안으로(시루·칸·곰·루니·레이) ③ 오늘 접수된 자료는 그대로 펼침: 시루 11/27 X-ray·혈액검사(12/1 접수)·위루·코카·루니 12/1 영상 ④ 접힌 접기 안 영상은 그 단추를 펼칠 때만 받는다(data-src, 안쪽 접기 고려) ⑤ 12/1 시루(강지현) 원장님 소견·답변 기록 — 판독 표시 X-ray(파란 화살표) 추가·✅ 답변 완료(원장님 소견 원문) · 캐시 lumps/today/next v1201-1755 -->
+<!-- GCN v1201-1640 | 🩺 12/1 시루(강지현) 검사자료 즉시 반영 — 희진 님 사촌 언니(현장 표현 ‘실장님 사촌 언니’)가 보낸 시루 자료를 원장님 뷰 맨 위 답변 대기 카드로: ① lumps/index.json `시루|강지현` 신설 — videos `siru_video_1201.mp4`(videoLabels `12/1 산소케이지 안 시루(14초)`) · extra 12/1 두 묶음(X-ray 4장 = VD 흉부·우측 횡와 흉부·횡와 복부·VD 복부·골반 / 혈액검사 결과지 3p) 총 7장 · pdf `lumps/siru_blood_1127.pdf` + docFile·docSummary(혈액가스·proBNP·fSAA·CBC·화학·fPL)·docNote · note에 `11/28(토)부터 서울동물메디컬센터(경기 광주 신현로89) 입원·산소처치 중`·`희진 님 사촌 언니(강지현)·서류상 보호자 이우현 010-3158-9969`·수치 요약 ② today.json inq 맨 위에 `시루 (강지현)` ⏳ 답변 대기 신설(요약·본문·근거답변 — 입원·산소처치, 증상 과호흡·축 처짐·식욕부진, 수치와 확인 포인트 ⑦개) ③ 폰 원본 HEVC 10bit HLG·회전 -90° 영상을 회전 굽고 H.264 720x1280 bt709 +faststart로 변환, PDF 3p를 200dpi PNG로 렌더 ④ 캐시 lumps·today·next v1201-1755 -->
 <!-- GCN v1201-1620 | 🎥📷 12/1 지시 — 「📞 오늘 답변할 보호자 문의」에서 칩을 펼치면 보호자 영상·사진이 그 자리에서 바로 뜬다(지금까지 글만 나오고 영상이 안 보임): ① makeChip 펼침 본문에 chipMediaBody 신설 — lumps/index.json 의 videos 를 `🎥 보호자 영상 N편` 머리말과 함께 <video controls playsinline preload=metadata> 로(영상마다 videoLabels 설명, 최신순), 접힌 칩이 영상을 미리 받지 않도록 src 는 펼치는 순간 채움 ② 사진은 카톡(chatLabels 설명 포함)·신규 혹·종이 표시도·기존 혹·imgs·extra 묶음을 `📷 보호자 사진 N장` 으로 최신순 표시(색인 칸에 섞인 mp4 는 영상으로) ③ 대기 칩과 `✅ 답변 완료` 접기 안의 칩 모두 같은 함수를 쓰므로 4건(칸·루니·곰·레이) 한 번에 적용 — 루니 칩을 펼치면 runi_video_1201_cough.mp4 실제 로드·재생 ④ 칸 폭 제한(.chipmedia·video·img max-width:100%; height:auto, .inqbody min-width:0)으로 가로 넘침 0px ⑤ 사진·영상이 없는 문의는 "등록된 사진·영상 없음" 한 줄 ⑥ 캐시 lumps v1201-1620 / today v1201-1620 / next v1201-1620 -->
 <!-- GCN v1201-1600 | 💬📅 12/1 지시 — 「진료 아님」 칸에 다음 예약일: ① `📞 오늘 답변할 보호자 문의`(완료 건 접기 포함)·`💬 답변용` 카드의 각 환자 배지가 `💬 답변용 · 진료 아님` 대신 next.json(차트 예약)에서 자동 조회한 그 아이의 오늘 이후 가장 가까운 예약을 표시 — `📅 다음 예약 12/15(화) 08:30` / 비대기면 `📅 다음 예약 12/7(월) 08:50 비대기` / 처방이면 `… 처방` / 없으면 `💬 답변용 · 다음 예약 없음`. 이름은 '곰'↔'곰이'처럼 뒤에 '이'만 붙은 표기를 같은 아이로 보고 보호자명(공백 무시)까지 맞춰 찾으므로 앞으로 들어오는 모든 답변용 문의에 자동 연동 ② 🩺 원장님 답변 전문을 보호자 카톡 원문보다 위에 초록 테두리로 크게 — 다음 예약일 카드(`💬 지난 카톡 문의·답변`)·답변 완료 칩(요지 한 줄 추가)에서 진료하면서 무슨 말씀하셨는지 바로 보임 · 답변은 접지도 자르지도 않고 전문 그대로 ③ ①답변 완료 4건 접기 · ②지난 카톡 문의·답변 기본 펼침 · ③어제 이전 자료 접기·가로 넘침 0px 유지 · 캐시 today v1201-1600 / next v1201-1600 / 캐시 끊기 -->
 <!-- GCN v1201-1520 | 💬 12/1 지난 문의·답변은 다음 예약일 카드에서 기본 펼침 — 카드에 `💬 지난 카톡 문의·답변 (12/1 · ✅ 답변 완료)` 블록으로 보호자 문의 원문과 원장님 답변 전문을 함께 보여 준다(다음 진료 때 그대로 이어 설명). 접어 두고 싶으면 단추로 닫으면 그 상태가 유지된다. · 캐시 today v1201-1415 -->
@@ -276,6 +277,11 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .lumpfig a{display:block}
 .lumpimg{width:100%;max-height:300px;object-fit:contain;border:1.5px solid #6EE7B7;border-radius:10px;background:#fff;display:block;cursor:zoom-in}
 .lumpcap{font-size:.84em;font-weight:800;color:#047857;margin-top:2px;line-height:1.35}
+/* 🩺 혹 체크 이미지 — ② 녹색 칸 안에 접지 않고 바로(기존 혹·신규 GHN·종이 표시도) */
+.hokfigs{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin:7px 0 3px;padding-top:4px;border-top:1px dashed #A7F3D0}
+.hokfigs .lumpfig{flex:1 1 260px;max-width:480px}
+.hokfigs .flab{font-size:.8em;color:#065F46}
+.hokfigs .lumpimg{max-height:320px;border-color:#34D399}
 .lumpvids .lumpfig{flex:1 1 260px;max-width:360px}
 .lumpvids video{display:block;width:100%;max-height:360px;height:auto;object-fit:contain;background:#000;border-radius:10px}
 /* 🎥 카드 안 모든 영상은 칸 폭에 맞춘다 — <video>는 폭 지정이 없으면 원본 폭(720px 등)으로 그려져
@@ -627,7 +633,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1735" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1755" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -674,7 +680,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
     기호 안내: 비) 비대기 | X 미내원 | ▼ 선결제·보관 | ★ 필수 주의사항<br>
     ➕ <b>시술 체크</b> = 예약표 줄마다 <b>+ 진행·추가 / − 진행 안 함 / 안 누름 = 미체크</b> 세 가지로 찍습니다. 같은 버튼을 다시 누르면 해제되고, <b>누가·몇 시에</b> 눌렀는지 함께 남습니다. 접수·진료실·원장님 뷰가 같은 값을 보며, 날짜 머리의 <b>⛔ 미시행 모아보기</b>로 그 날 − 만 따로 모아 다음 안내·재구매로 넘길 수 있습니다. 항목은 <b>⚙️ 시술 항목 관리</b>에서 코드 수정 없이 더하고 지웁니다.<br>
     ❌ <b>미내원(X)</b> = '예약' 탭 구분이 <b>X</b>인 행은 미내원·오시지 않음 알림 대상으로 보고 <b>예약 목록·건수에서 빼고</b>, 날짜 머리 아래에 <b>이름만 따로</b> 알려 줍니다. 시트에는 기록이 그대로 남습니다.<br>
-    🛍️ <b>보호자님 준비 요청</b> = 보호자가 GHN 건강관리표에서 "다시 필요해요(준비해 주세요)"로 올린 물품을 아이별 체크리스트로 보여 줍니다. (주황 박스·원무과 뷰) 항목마다 <b>준비 완료</b>를 누르면 <b>누가·언제</b> 했는지 남고, 다 끝나면 자동으로 접힙니다. 병원 설정 <b>원장님 뷰에 보호자 준비 요청 표시</b>가 켜진 병원은 <b>준비 완료한 항목만</b> 원장님 뷰에 한 줄로 뜨고(미완료 건은 절대 뜨지 않습니다), 굿모닝펫은 꺼 두었습니다. · 🏢 원무과 준비 = 차트상 원무과 준비 사항 (초록 박스) · 🏢 원무과 확인 = 원무과가 확인할 사항 (초록 점선 박스) — 🛍️ 보호자 요청·🏢 원무과 준비·🏢 원무과 확인 박스와 □ 원무과 준비 체크는 <b>원장님 뷰에서는 표시되지 않고</b>, 원무과 뷰·전체 보기 등에서만 나옵니다. · 💳 <b>선결제·보관</b> = 진료내용의 ▼ 표시 항목을 모아 보여 줍니다. (파란 박스) · 📋 <b>보호자 사전체크·건강관리표 핵심</b> = 보호자가 GHN 건강관리표로 남긴 사전체크(부위·증상·질문·원장님 확인 사항)를 ②를 펼치지 않아도 바로 보여 줍니다. (연주황 박스) · 💬 <b>보호자 문의·메모</b> = 카톡·진료신청으로 남긴 문의 (연보라 박스) · 🩺 <b>② 혹·이전 이상</b> = 🟣 기존 혹(혹 기록 부위·수술·차트 소견) / □ 신규(GHN 건강관리표로 새로 올린 혹·병변) / 🔴 이전 이상(지난 검사 이상·면역L·종양H) — 원장님 뷰·전체 보기에서만 표시됩니다. 🖼 혹 위치 그림 = 🟣 기존 혹 기록 그림, □ 보호자가 이번에 GHN 건강관리표로 체크한 혹·병변 위치 그림, 🟡 보호자가 종이에 직접 그려 낸 병변 위치 표시도를 나란히 보여 주며, 누르면 크게 열립니다. 📌 <b>전달 메모</b> = 30일 안에 다음 예약이 있으면 예약 일시·예약담당자(구분)와 함께 오늘 같이 진행할지 확인하는 메모입니다. <b>1번 장봉환 원장님 탭만 초록색 ‘확정 예약’</b>이고, 나머지 탭([비대기-내원,미용중진료]·기타(예약;미용)·처방건 등)은 <b>주황색 ‘비대기’</b>로 표시됩니다. 예약 메모는 잘리지 않고 전체가 그대로 나옵니다. (남색 박스)<br>
+    🛍️ <b>보호자님 준비 요청</b> = 보호자가 GHN 건강관리표에서 "다시 필요해요(준비해 주세요)"로 올린 물품을 아이별 체크리스트로 보여 줍니다. (주황 박스·원무과 뷰) 항목마다 <b>준비 완료</b>를 누르면 <b>누가·언제</b> 했는지 남고, 다 끝나면 자동으로 접힙니다. 병원 설정 <b>원장님 뷰에 보호자 준비 요청 표시</b>가 켜진 병원은 <b>준비 완료한 항목만</b> 원장님 뷰에 한 줄로 뜨고(미완료 건은 절대 뜨지 않습니다), 굿모닝펫은 꺼 두었습니다. · 🏢 원무과 준비 = 차트상 원무과 준비 사항 (초록 박스) · 🏢 원무과 확인 = 원무과가 확인할 사항 (초록 점선 박스) — 🛍️ 보호자 요청·🏢 원무과 준비·🏢 원무과 확인 박스와 □ 원무과 준비 체크는 <b>원장님 뷰에서는 표시되지 않고</b>, 원무과 뷰·전체 보기 등에서만 나옵니다. · 💳 <b>선결제·보관</b> = 진료내용의 ▼ 표시 항목을 모아 보여 줍니다. (파란 박스) · 📋 <b>보호자 사전체크·건강관리표 핵심</b> = 보호자가 GHN 건강관리표로 남긴 사전체크(부위·증상·질문·원장님 확인 사항)를 ②를 펼치지 않아도 바로 보여 줍니다. (연주황 박스) · 💬 <b>보호자 문의·메모</b> = 카톡·진료신청으로 남긴 문의 (연보라 박스) · 🩺 <b>② 혹·이전 이상</b> = 🟣 기존 혹(혹 기록 부위·수술·차트 소견) / □ 신규(GHN 건강관리표로 새로 올린 혹·병변) / 🔴 이전 이상(지난 검사 이상·면역L·종양H) — 원장님 뷰·전체 보기에서만 표시됩니다. 🖼 혹 위치 그림 = 🟣 기존 혹 기록 그림, □ 보호자가 이번에 GHN 건강관리표로 체크한 혹·병변 위치 그림, 🟡 보호자가 종이에 직접 그려 낸 병변 위치 표시도를 ② 녹색 칸 안에 바로(지난 그림도 접지 않고 · 최신 먼저) 썸네일로 보여 주며, 누르면 크게 열립니다. 📌 <b>전달 메모</b> = 30일 안에 다음 예약이 있으면 예약 일시·예약담당자(구분)와 함께 오늘 같이 진행할지 확인하는 메모입니다. <b>1번 장봉환 원장님 탭만 초록색 ‘확정 예약’</b>이고, 나머지 탭([비대기-내원,미용중진료]·기타(예약;미용)·처방건 등)은 <b>주황색 ‘비대기’</b>로 표시됩니다. 예약 메모는 잘리지 않고 전체가 그대로 나옵니다. (남색 박스)<br>
     자료는 원무과·검사과에서 올린 내용을 그대로 모아 보여 줍니다. 비어 있는 칸은 '안 했다'가 아니라 '기록이 없다'는 뜻입니다.<br>📂 <b>긴 목록</b>(보호자님 준비 요청·사전체크·선결제·원무과 준비·코멘트)은 <b>한 줄 요약과 건수만</b> 먼저 보이고, 누르면 펼쳐집니다. 펼친 상태는 새로고침해도 유지됩니다.<br>🩺 검사지·✍️ 코멘트·💊 조제·💳 결제이력은 <b>GCN_실시간_데이터</b> 시트의 각 탭에서 아이별로 바로 불러옵니다.
   </div>
 </div>
@@ -709,7 +715,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1201-1735'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1201-1755'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1344,6 +1350,12 @@ function figsDesc(items, refISO){
     return {it:it, i:i, k: figDayNum(kk, refISO)||base||0};
   }).sort(function(a,b){ return (b.k-a.k)||(a.i-b.i); }).map(function(o){ return o.it; });
 }
+/* 📅 혹 체크 그림 라벨에 붙는 짧은 날짜(2026-12-01 → 12/1) — 언제 표시한 그림인지 바로 보이게 */
+function dotMd(s){
+  var n=figDayNum(String(s==null?'':s), iso(TODAY)); if(!n) return '';
+  var d=Math.floor(n/10000); if(d<19000000) return '';
+  return Math.floor(d/100)%100+'/'+(d%100);
+}
 /* 🗓 오늘/지난 날짜 가르기 — 카드에서 오늘 내용만 먼저 보이게(지난 기록은 접기).
    figDayNum이 파일명(_1130·_1201)·설명(11/30 10:41)·docD(2026-11-25)에서 날짜를 읽는다. */
 function todayNum(){ return TODAY.getFullYear()*10000+(TODAY.getMonth()+1)*100+TODAY.getDate(); }
@@ -1644,11 +1656,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1735',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1201-1735',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1735',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -3480,6 +3492,7 @@ function cardEl(r){
       /* 🖼 혹 위치 그림: 🟣 기존(차트) · □ 신규(GHN) · 🟡 종이 표시도 · 📷 보호자 카톡 사진 — 누르면 크게 열림 */
       if(lmi && (lmi.old || lmi.new || lmi.paper || lmi.chat || lmi.videos || xfigs.length)){
         var fw=el('div','lumpfigs');
+        var hokItems=[];   /* 🩺 혹 체크·위치 그림(기존 혹·신규 GHN·종이 표시도) — 녹색 칸에 바로 */
         [['old','🟣 기존 혹'],['new','□ 신규(GHN)'],['paper','🟡 종이 표시도'],['chat','📷 보호자 카톡']].forEach(function(P){
           var fs=lmi[P[0]]; if(!fs) return;
           if(typeof fs==='string') fs=[fs];
@@ -3502,6 +3515,8 @@ function cardEl(r){
             var lab=isTalk?'📷 보호자 카톡 대화':(P[1]+(isChat?' 사진'+(chts.length>1?' '+(chts.indexOf(f)+1):''):' 위치'+(fs.length>1?' '+(fi+1):'')));
             /* 📷 카톡 사진마다 설명(chatLabels)이 있으면 그 설명을 쓴다 — 어느 날 온 카톡인지 바로 보이게 */
             if(isChat && labs[fi]) lab='📷 '+labs[fi];
+            /* 🩺 혹 체크 자체 그림은 날짜와 상관없이 녹색 칸에 바로 썸네일로 — 아래에서 최신순으로 그린다 */
+            if(!isChat){ hokItems.push({src:src, lab:lab, d:(lmi[P[0]+'D']||lmi.d), key:f+' '+lab, past:isPastCell(f, lab, (lmi[P[0]+'D']||lmi.d))}); return; }
             var cell=el('div','lumpfig');
             cell.appendChild(el('div','flab',lab));
             var link=el('a');
@@ -3510,15 +3525,40 @@ function cardEl(r){
             im.addEventListener('click',function(ev){ ev.preventDefault(); openLump(src, lab); });
             link.appendChild(im);
             cell.appendChild(link);
-            if(isPastCell(f, lab, isChat?(lmi.chatD||lmi.d):(lmi[P[0]+'D']||lmi.d))) pastCells.push(cell); else fw.appendChild(cell);
+            if(isPastCell(f, lab, (lmi.chatD||lmi.d))) pastCells.push(cell); else fw.appendChild(cell);
           });
         });
+        /* 🩺 혹 체크 이미지 바로 표시 — 오늘(12/1) 접수분이 앞으로, 지난 그림은 같은 줄에 작은 썸네일로(접지 않음)
+           누르면 크게 열린다. 사진이 많은 아이도 한 줄로 끝나 카드가 길어지지 않는다. */
+        function appendHokStrip(){
+          if(!hokItems.length) return;
+          /* 최신 먼저 — 파일명·라벨 날짜를 못 읽는 그림(기존 혹 namu.png 등)은 묶음 날짜(9/28)로 줄 세운다 */
+          function hokDay(o){ return figDayNum(o.key,o.d)||figDayNum(String(o.d==null?'':o.d),o.d)||0; }
+          hokItems.sort(function(a,b){ return hokDay(b)-hokDay(a); });
+          var hs=el('div','lumpfigs hokfigs');
+          hokItems.forEach(function(h){
+            var hcell=el('div','lumpfig');
+            var dt=/\d{1,2}\/\d{1,2}/.test(h.lab) ? '' : dotMd(h.d);   /* 라벨에 이미 날짜가 있으면 또 붙이지 않는다 */
+            hcell.appendChild(el('div','flab', h.lab+(dt?' · '+dt:'')+(h.past?' (지난)':'')));
+            var ha=el('a');
+            ha.href=h.src; ha.target='_blank'; ha.rel='noopener noreferrer';
+            var him=el('img','lumpimg'); him.src=h.src; him.alt=h.lab+' 그림'; him.loading='lazy';
+            him.addEventListener('click',function(ev){ ev.preventDefault(); openLump(h.src, h.lab); });
+            ha.appendChild(him); hcell.appendChild(ha); hs.appendChild(hcell);
+          });
+          hb.appendChild(hs);
+        }
         /* 🩺 날짜별 진료사진(카톡·수술·검사 사진) — lumps/index.json 의 extra. 최신 8장까지 카드에, 나머지는 혹 모음에서 */
         if(xfigs.length){
           xfigs.slice(0,8).forEach(function(x){
             var xsrc=/^https?:/i.test(x.f) ? x.f : 'lumps/'+x.f+'?v='+LUMPV;
             var isVid=/\.(mp4|mov|webm)$/i.test(x.f);
             var xico=isVid?'🎥 ':'🩺 ';   /* 영상은 🎥, 사진은 🩺 */
+            /* 🟡 병변 위치 표시도·혹 체크 그림(extra에 묶여 있어도)은 혹 체크 줄로 올린다 — 사진 그리드가 아니라 */
+            if(!isVid && /위치\s*표시도|병변\s*위치|혹\s*표시/.test(x.lab)){
+              hokItems.push({src:xsrc, lab:xico+x.lab, d:x.d, key:x.f+' '+x.lab, past:isPastCell(x.f, x.lab, x.d)});
+              return;
+            }
             var xcell=el('div','lumpfig');
             xcell.appendChild(el('div','flab',xico+x.lab));
             var xlink=el('a');
@@ -3538,6 +3578,7 @@ function cardEl(r){
             if(isPastCell(x.f, x.lab, x.d)) pastCells.push(xcell); else fw.appendChild(xcell);
           });
         }
+        appendHokStrip();   /* 🩺 혹 체크 그림 줄 — 오늘 텍스트 줄 바로 아래, 사진 그리드 위에 */
         if(fw.childNodes.length) hb.appendChild(fw);
         if(xfigs.length){
           var xmore=el('div','lumpcap');
