@@ -283,7 +283,7 @@ function overlayRecs(ov){
       out.push(mk(cg[d].slice(),[],d,ov.chatL||'보호자 카톡 사진', i2===0?ov.chatN:''));
     });
   }
-  if(ov.videos&&ov.videos.length) out.push(mk([],[],ov.videoD||ov.d,ov.videoL||'보호자 영상',ov.videoN,ov.videos.slice()));
+  if(ov.videos&&ov.videos.length) out.push(mk([],ov.videos.slice(),ov.videoD||ov.d,ov.videoL||'보호자 영상',ov.videoN));
   (ov.extra||[]).forEach(function(x){
     out.push(mk((x.files||[]).slice(),(x.videos||[]).slice(),x.d||'',x.label||'추가 기록',x.note,x.marks));
   });
