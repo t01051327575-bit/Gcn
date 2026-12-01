@@ -3185,7 +3185,7 @@ function cardEl(r){
             im.addEventListener('click',function(ev){ ev.preventDefault(); openLump(src, lab); });
             link.appendChild(im);
             cell.appendChild(link);
-            (isPastDay(f+' '+lab) ? pastCells : fw).appendChild(cell);
+            if(isPastDay(f+' '+lab)) pastCells.push(cell); else fw.appendChild(cell);
           });
         });
         /* 🩺 날짜별 진료사진(카톡·수술·검사 사진) — lumps/index.json 의 extra. 최신 8장까지 카드에, 나머지는 혹 모음에서 */
@@ -3210,7 +3210,7 @@ function cardEl(r){
               xlink.appendChild(xim);
               xcell.appendChild(xlink);
             }
-            (isPastDay(x.d+' '+x.f+' '+x.lab) ? pastCells : fw).appendChild(xcell);
+            if(isPastDay(x.d+' '+x.f+' '+x.lab)) pastCells.push(xcell); else fw.appendChild(xcell);
           });
         }
         if(fw.childNodes.length) hb.appendChild(fw);
@@ -3248,7 +3248,7 @@ function cardEl(r){
             vd.setAttribute('aria-label',vlab);
             vd.src=vsrc;
             vcell.appendChild(vd);
-            (isPastDay(f+' '+vlab0) ? pastVids : vw).appendChild(vcell);
+            if(isPastDay(f+' '+vlab0)) pastVids.push(vcell); else vw.appendChild(vcell);
           });
           if(vw.childNodes.length){
             hb.appendChild(vw);
