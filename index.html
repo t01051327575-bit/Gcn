@@ -1,3 +1,4 @@
+<!-- GCN v1201-1600 | 💬📅 12/1 지시 — 「진료 아님」 칸에 다음 예약일: ① `📞 오늘 답변할 보호자 문의`(완료 건 접기 포함)·`💬 답변용` 카드의 각 환자 배지가 `💬 답변용 · 진료 아님` 대신 next.json(차트 예약)에서 자동 조회한 그 아이의 오늘 이후 가장 가까운 예약을 표시 — `📅 다음 예약 12/15(화) 08:30` / 비대기면 `📅 다음 예약 12/7(월) 08:50 비대기` / 처방이면 `… 처방` / 없으면 `💬 답변용 · 다음 예약 없음`. 이름은 '곰'↔'곰이'처럼 뒤에 '이'만 붙은 표기를 같은 아이로 보고 보호자명(공백 무시)까지 맞춰 찾으므로 앞으로 들어오는 모든 답변용 문의에 자동 연동 ② 🩺 원장님 답변 전문을 보호자 카톡 원문보다 위에 초록 테두리로 크게 — 다음 예약일 카드(`💬 지난 카톡 문의·답변`)·답변 완료 칩(요지 한 줄 추가)에서 진료하면서 무슨 말씀하셨는지 바로 보임 · 답변은 접지도 자르지도 않고 전문 그대로 ③ ①답변 완료 4건 접기 · ②지난 카톡 문의·답변 기본 펼침 · ③어제 이전 자료 접기·가로 넘침 0px 유지 · 캐시 today v1201-1600 / next v1201-1600 / 캐시 끊기 -->
 <!-- GCN v1201-1520 | 💬 12/1 지난 문의·답변은 다음 예약일 카드에서 기본 펼침 — 카드에 `💬 지난 카톡 문의·답변 (12/1 · ✅ 답변 완료)` 블록으로 보호자 문의 원문과 원장님 답변 전문을 함께 보여 준다(다음 진료 때 그대로 이어 설명). 접어 두고 싶으면 단추로 닫으면 그 상태가 유지된다. · 캐시 today v1201-1415 -->
 <!-- GCN v1201-1450 | ✅ 12/1 답변 완료 운영 규칙 — ① 오늘 「답변할 보호자 문의」·「💬 답변용」은 ⏳답변 전 건만 세운다: 완료 건은 기본 화면에서 빼고 `✅ 답변 완료 N건 — 오늘 할 일 아님(기록 확인용)` 접기 단추로만 확인(모두 완료면 "대기 중인 문의 없음" 한 줄) ② 완료 기록은 지우지 않고 그 아이의 다음 예약일 카드·검색 카드에 `📞 지난 문의 12/01 아이 · ✅ 원장님 답변 완료` 접기 박스로 보존(보호자 문의 원문·원장님 소견 원문 그대로) ③ 칸(안경은) 다음 예약 12/15(화) 08:30 변경 완료 반영 ④ 캐시 today v1201-1415 / next v1201-1410 -->
 <!-- GCN v1201-1410 | 📊 12/1 12:41 원무과 예약데이터(261201) 반영 — ① 예약 시트 12/01 시각 정정 9행(토비 08:00·라키 08:40·릴리 08:50·로즈 09:00·다크·두부 09:10·뽀순 09:10·라온 09:30·코카 09:40), 루이 08:00→16:00 확정 ② 12/02 정정(복숭아 10:30 확정·몽구 10:40)·신규(12/01 콩이 10:00 확정, 12/02 담비 09:00) ③ next.json 재생성(276마리·441건 · 12/01~2027-01-27) — 차트 예약·전달 메모·검색·월간 최신 ④ 칸(안경은) 다음 예약 12/16 → 12/15(화) 08:30 변경 완료로 카드 배지·태그 갱신 ⑤ 설정 버전 v1201-1410 · 갱신 2026-12-01 14:10 · 캐시 next v1201-1410 / today v1201-1415 -->
@@ -135,6 +136,11 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .inqpasts{font-weight:700;color:#065F46;font-size:.92em;margin-bottom:4px;word-break:keep-all;overflow-wrap:anywhere}
 .inqpast .q{background:#fff;border:1px solid #D1FAE5;border-radius:8px;padding:6px 8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:.93em}
 .inqpast .a{background:#ECFDF5;border-left:4px solid #059669;border-radius:8px;padding:6px 8px;margin-top:5px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:.93em}
+/* 🩺 원장님 답변 전문 — 보호자 원문보다 위에, 초록 테두리로 눈에 띄게(12/1 재지시). 잘리지 않고 전문 그대로 */
+.inqpast .a.ansfirst{background:#DCFCE7;border:2px solid #059669;border-left:9px solid #047857;border-radius:10px;padding:9px 11px;margin:4px 0 7px;font-size:.95em;font-weight:700;color:#064E3B;line-height:1.5;box-shadow:0 1px 2px rgba(4,120,87,.12)}
+.inqbody .a.ansfirst{background:#DCFCE7;border:2px solid #059669;border-left:9px solid #047857;border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:.95em;font-weight:700;color:#064E3B;line-height:1.5}
+/* 칩 안에서도 원장님 답변 요지를 한 줄 보여 준다 */
+.chip .aprev{display:block;margin-top:3px;color:#065F46;background:#DCFCE7;border-left:4px solid #059669;border-radius:6px;padding:3px 7px;font-size:.86em;font-weight:800;white-space:normal;word-break:keep-all}
 .inqbody{margin-top:8px;border:2px solid var(--purple);border-radius:12px;background:#fff;padding:10px 12px;display:none}
 .inqbody.show{display:block}
 .inqbody .q{margin:0 0 6px;font-weight:900;color:#0f172a;white-space:pre-wrap;word-break:keep-all}
@@ -187,6 +193,10 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .bdg.a{background:#FDF2F8;color:#9D174D;border-color:#FBCFE8}
 .bdg.new{background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
 .bdg.vid{background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE}
+.bdg.res{background:#ECFDF5;color:#065F46;border-color:#6EE7B7}
+.bdg.wait{background:#FFEDD5;color:#9A3412;border-color:#FB923C}
+.bdg.rx{background:#F5F3FF;color:#5B21B6;border-color:#C4B5FD}
+.bdg.q{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
 .memo{margin:6px 0;color:#334155;font-size:.95em;word-break:keep-all}
 
 /* ➕ 시술 체크 (플러스·마이너스) */
@@ -1598,10 +1608,10 @@ function load(){
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/index.json?v=1201-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1201-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1600',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1520',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1600',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -2015,6 +2025,50 @@ function nextList(nm,ow){
   }
   return out;
 }
+/* 📅 답변용 문의 → 그 아이의 '오늘 이후 가장 가까운 다음 예약' (next.json 자동 연동 · 2026-12-01 지시)
+   「진료 아님」 대신 다음 예약일을 적는다: 「📅 다음 예약 12/15(화) 08:30」 / 비대기면 「… 08:50 비대기」 /
+   예약이 없으면 「💬 답변용 · 다음 예약 없음」. 이름은 '곰'↔'곰이'처럼 뒤에 '이'만 붙은 표기를 같은 아이로 본다. */
+function nextSamePet(a,b){
+  var A=nzName(a), B=nzName(b);
+  if(!A||!B) return false;
+  if(A===B) return true;
+  return A.replace(/이$/,'')===B.replace(/이$/,'');
+}
+function nextApptInfo(nm,ow){
+  var t=nzName(nm||''), o=nzOwner(ow||''), today=iso(TODAY), best=null;
+  if(t){
+    Object.keys(NEXT||{}).forEach(function(k){
+      var i=k.lastIndexOf('|'); if(i<0) return;
+      if(!nextSamePet(k.slice(0,i),t)) return;
+      if(nzOwner(k.slice(i+1))!==o && !(o && nzOwner(k.slice(i+1)).indexOf(o)>=0)) return;
+      (NEXT[k]||[]).forEach(function(e){
+        var d=String(e[0]||'').slice(0,10), tm=String(e[1]||'');
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || d<today) return;
+        if(best && (d>best.d || (d===best.d && tm>=best.t))) return;
+        best={d:d, t:tm, memo:String(e[2]||''), cls:String(e[5]||'')};
+      });
+    });
+  }
+  if(!best){
+    return {none:true, label:'💬 답변용 · 다음 예약 없음', cls:'q',
+      tip:'next.json(차트 예약)·예약표에 '+today+' 이후 예약이 없습니다 — 다음 예약이 잡히면 이 칸에 자동으로 바뀝니다.'};
+  }
+  var isWait=/비대기|비예약/.test(best.cls), isRx=/처방/.test(best.cls);
+  var tail=isWait?' 비대기':(isRx?' 처방':'');
+  var label='📅 다음 예약 '+fmtMD(best.d)+' '+best.t+tail;
+  var tip='next.json(차트 예약) 기준 오늘 이후 가장 가까운 예약 — '+best.d+' '+best.t+(best.cls?' · '+best.cls:'');
+  var firstLine=best.memo.split('\n').filter(function(L){ return String(L).trim(); })[0];
+  if(firstLine) tip+='\n'+clipText(firstLine,140);
+  return {none:false, label:label, cls:(isWait?'wait':(isRx?'rx':'res')), tip:tip, date:best.d, time:best.t};
+}
+/* 칩·카드 어디에나 같은 규칙으로 붙는 배지 (tagMode=true → 문의 칩용 rk 배지) */
+function nextApptBadge(nm,ow,tagMode){
+  var a=nextApptInfo(nm,ow);
+  var s=el('span',(tagMode?'rk ':'bdg ')+a.cls, a.label);
+  if(a.tip) s.title=a.tip;
+  return s;
+}
+
 /* =====================================================================
    📌 ■A · 차트 핵심 기록 — 2026-11-30 신설
    차트 예약 메모(next.json) · 예약 시트 진료내용 어디에 있든
@@ -2496,6 +2550,9 @@ function badgeEl(text){
   if(/✅/.test(t)) d.classList.add('done');
   if(/답변용/.test(t)) d.classList.add('ans');
   if(/⏰/.test(t)) d.classList.add('urg');
+  /* 📅 배지는 색으로 구분 — 확정(초록)/비대기(주황)/처방(보라)/예약 없음(회색) */
+  if(/^📅/.test(t)) d.classList.add(/비대기|비예약/.test(t)?'wait':'res');
+  else if(/^💬.*다음 예약 없음/.test(t)) d.classList.add('q');
   d.textContent=t; return d;
 }
 
@@ -2530,7 +2587,7 @@ function inqAppt(r){
   return same[0];
 }
 function inqKindOf(r){
-  if(isAns(r)) return null;   /* 💬 답변용은 기존 태그(진료 아님) 그대로 둔다 */
+  if(isAns(r)) return null;   /* 💬 답변용은 이름 옆에 다음 예약일 배지를 따로 붙인다(아래 makeChip) */
   var a=inqAppt(r);
   if(!a) return (String(r['구분']||'')==='예약있음') ? {c:'q', t:'❓ 예약 확인', tip:'오늘 예약 탭에서 같은 아이·보호자 행을 찾지 못했습니다 — 원무과 확인 필요'} : null;
   var g=String(a['구분']||''), tm=String(a['시각']||'');
@@ -2577,12 +2634,20 @@ function inquiryBox(dateIso){
         var s=el('span','tg'+(/사진|영상/.test(tg)?' r':'')); s.textContent=tg; head.appendChild(s);
       });
     }
-    if(isAns(r)) head.appendChild(el('span','tg an','💬 답변용 · 진료 아님'));
+    if(isAns(r)) head.appendChild(nextApptBadge(r['아이'], r['보호자'], true));   /* 「진료 아님」 → 다음 예약일(12/1 지시) */
     b.appendChild(head);
     b.appendChild(el('span',null,'· '+(r['요약']||'')));
+    /* ✅ 답변 완료 건은 원장님 답변 요지를 칩에서도 한눈에(전문은 눌러 펼침·다음 예약일 카드) */
+    if(isReplied(r) && r['근거답변']){
+      var fl=String(r['근거답변']).split('\n').filter(function(L){ return String(L).trim(); });
+      b.appendChild(el('span','aprev','🩺 원장님 답변: '+clipText(fl.slice(0,2).join(' '),150)));
+    }
     var bd=el('div','inqbody'); bd.setAttribute('data-i',key);
+    /* ✅ 답변 완료 건은 원장님이 무슨 말씀하셨는지가 먼저 — 답변 전문을 보호자 원문보다 위에 둔다 */
+    var filled=isReplied(r) && r['근거답변'];
+    if(filled){var af=el('div','a ansfirst','🩺 원장님 답변 (보호자 회신 완료)\n'+r['근거답변']); bd.appendChild(af);}
     if(r['본문']){var q=el('div','q',r['본문']); bd.appendChild(q);}
-    if(r['근거답변']){var a=el('div','a','💡 근거 기반 답변\n'+r['근거답변']); bd.appendChild(a);}
+    if(r['근거답변'] && !filled){var a=el('div','a','💡 근거 기반 답변\n'+r['근거답변']); bd.appendChild(a);}
     /* 📷 보호자 카톡 사진·신규 혹 — 문의 박스에서도 바로 확인 */
     var lmiQ=lumpGet(r);
     if(lmiQ && (lmiQ.chat || lmiQ.new)){
@@ -2654,7 +2719,7 @@ function inquiryBox(dateIso){
 }
 
 /* 💬 답변용 — 오늘 진료 예약 환자가 아니라 보호자 문의에 답변만 필요한 건(문의 탭 구분 '답변만'·'답변').
-   진료 카드(확정·비대기·처방)와 섞이지 않도록 따로 세우고, 배지 `💬 답변용 (진료 아님)`로 분명히 표시한다.
+   진료 카드(확정·비대기·처방)와 섞이지 않도록 따로 세우고, 배지는 `📅 다음 예약 …`(next.json 자동) 으로 표시한다.
    카드 내용은 문의 행의 본문(보호자 메모 원문)을 그대로 쓰고, 사진·영상은 lumps/index.json에서 가져온다. */
 function isAns(r){ return /답변/.test(String((r&&r['구분'])||'')); }
 /* ✅ 답변 완료 — 원장님 답변이 이미 나간 문의. today.json 행의 `replied:true`(또는 `답변일`)를 먼저 보고,
@@ -2675,17 +2740,18 @@ function answerBox(dateIso){
   if(!list.length) return null;
   var done=list.filter(isReplied), wait=list.filter(function(q){ return !isReplied(q); });
   var box=el('div','ansbox');
-  box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 아님 ('
+  box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 예약 없음 ('
     +(wait.length? ('대기 '+wait.length+'건') : '대기 중인 문의 없음')
     +(done.length? (' · ✅ 완료 '+done.length+'건은 접어 둠') : '')+')'));
-  box.appendChild(el('div','anscap','진료 예약 환자가 아닙니다 — 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'
-    +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「📞 지난 문의 · ✅ 답변 완료」로 남습니다.'):'')));
+  box.appendChild(el('div','anscap','오늘 진료 예약이 없는 보호자 문의입니다 — 카드의 이름 옆에는 「진료 아님」 대신 그 아이의 다음 예약일(next.json 자동 연동)이 뜨고, 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'
+    +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「🩺 원장님 답변 전문」과 함께 남습니다.'):'')));
   /* 카드 한 장 — rp=true면 ✅ 답변 완료 표기(초록 테두리) */
   function ansCardOf(q, rp){
+    var nx=nextApptInfo(q['아이'], q['보호자']);
     var row={
       '날짜':q['날짜'], '시각':'답변', '아이':q['아이'], '보호자':q['보호자'], '구분':'답변',
-      '배지':(rp?'✅ 답변 완료|':'')+(q['배지']?String(q['배지'])+'|':'')+'💬 답변용 (진료 아님)|🔔 답변만 필요'+(q.__addNote?'|➕ 11/30 추가 연락':''),
-      '진료내용':'💬 진료 예약 환자 아님 — 보호자 카톡 문의, 답변만 필요\n\n'+String(q['본문']||'')
+      '배지':(rp?'✅ 답변 완료|':'')+(q['배지']?String(q['배지'])+'|':'')+nx.label+'|🔔 답변만 필요'+(q.__addNote?'|➕ 11/30 추가 연락':''),
+      '진료내용':'💬 오늘 진료 예약 없음(답변용) — '+(nx.none?'오늘 이후 다음 예약 없음':'다음 예약 '+nx.label.replace('📅 다음 예약 ',''))+'\n\n'+String(q['본문']||'')
     };
     var card=cardEl(row);
     if(rp){ card.classList.add('done'); if(q['답변메모']) card.title=String(q['답변메모']); }
@@ -3115,7 +3181,8 @@ function inqHistoryEl(r){
   var list=inqPastOf(r); if(!list.length) return null;
   var f=list[0], fd=String(f['날짜']).slice(0,10);
   var ttl='💬 지난 카톡 문의·답변 ('+fd.slice(5,7)+'/'+fd.slice(8,10)+' · ✅ 답변 완료)'
-    +(list.length>1?(' 외 '+(list.length-1)+'건'):'');
+    +(list.length>1?(' 외 '+(list.length-1)+'건'):'')
+    +(list.some(function(q){return q['근거답변'];})?' · 🩺 원장님 답변 전문':'');
   /* 다음 진료 때 원장님이 답변 내용을 바로 이어서 설명하실 수 있게 — 기본 펼침(접어 두면 단추로 닫힌다) */
   return accBox({key:'inqpast|'+(r['아이']||'')+'|'+(r['보호자']||'')+'|'+fd, cls:'doc',
     title:ttl, count:list.length+'건 · 지난 기록', def:true,
@@ -3125,8 +3192,9 @@ function inqHistoryEl(r){
         var bd=el('div','inqpast');
         bd.appendChild(el('div','inqpastt', String(q['날짜']).slice(0,10)+(q['시각']?(' '+q['시각']):'')+' · '+String(q['보호자']||'')+' · ✅ 답변 완료'));
         if(q['요약']) bd.appendChild(el('div','inqpasts',String(q['요약'])));
+        /* 🩺 원장님 답변 — 보호자 원문보다 먼저, 전문 그대로(접지 않음). 진료하면서 무슨 말씀하셨는지 바로 보이게 (12/1 재지시) */
+        if(q['근거답변']) bd.appendChild(el('div','a ansfirst','🩺 원장님 답변 (보호자 회신 완료)\n'+String(q['근거답변'])));
         if(q['본문']) bd.appendChild(el('div','q','💬 보호자 문의·카톡 원문\n'+String(q['본문'])));
-        if(q['근거답변']) bd.appendChild(el('div','a','🩺 원장님 답변 (보호자 회신 완료)\n'+String(q['근거답변'])));
         w.appendChild(bd);
       });
       return w;
