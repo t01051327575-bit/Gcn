@@ -1,3 +1,4 @@
+<!-- GCN v1201-1205 | ✅ 12/1 루니(정윤영) 원장님 답변 저장·답변 완료 표기 — ① today.json inq 루니 행에 `replied:true`·`답변일 2026-12-01`·`답변메모`(기관지 확장제 복용 중 기침 지속 시 기침 억제제 첨가·약 처방·2주 급여 후 용량 조절) ② 근거답변 맨 앞에 원장님 소견 원문 + 요지, 뒤에 차트 기록·회신 뒤 원무과가 챙길 것(조제·수령 안내, 12/7 청진 재확인, 영상 관찰점) ③ 요약에 원장님 회신 한 줄 추가 · 이미 답변이 나간 건이라 배지·⏰ 오늘중 박스는 덜어 냄(곰·레이와 같은 모양) ④ lumps/index.json 루니|정윤영 videoN·extra 12/1 기록에 원장님 소견 원문 저장, '회신 대기' 문구 → '✅ 회신 완료' ⑤ 캐시 v1201-1205 (index·lumps.html 둘 다) -->
 <!-- GCN v1201-1150 | 🎥 영상 오귀속 긴급 수정 — 12/1 11:13 도착한 12초 영상이 칸(안경은)이 아니라 루니(정윤영)의 기침 영상으로 확인: ① lumps/index.json `칸|안경은 이용설` videos·videoLabels에서 12/1 영상 삭제 → 기존 9편(11/25 2·11/26 2·11/27 3·11/29 2)만, videoL `10개→9개`, videoN·extra 12/1 기록에서 12/1 추가 영상 문구 삭제 ② 파일 rename lumps/kan_video_1201_sunday_eye.mp4 → lumps/runi_video_1201_cough.mp4(git mv, 원본 그대로) · `루니|정윤영` videos 신설 · videoD 2026-12-01 · videoLabels `12/1 기침 영상(12초)` · videoL `보호자 영상 1개(기침 — 12/1 오전, 12초)` · videoN에 문의 요지 ③ today.json 칸 본문·오늘중메모에서 12초 영상 문구 삭제, 루니 본문·오늘중메모는 `파일 수신 후 붙임` → `카드 🎥 보호자 영상에서 바로 재생` ④ 캐시 v1201-1150 (칸 카드에서 사라지고 루니 카드에서 바로 재생되는지 라이브 확인) -->
 <!-- GCN v1201-1148 | ✅ 12/1 답변 완료 표기 구분 — 곰(차영랑)·레이(설정윤)는 원장님 답변이 이미 나간 건, 칸(안경은)·루니(정윤영)는 대기: ① today.json inq의 곰·레이에 `replied:true`·`답변메모`·`답변일` 추가 ② 📞 오늘 답변할 보호자 문의 제목 `(4건 · 대기 2 · 완료 2)` + 묶음 머리말도 `(대기·완료)` 건수 ③ 칩 맨 앞에 `✅ 답변 완료`(초록)·`⏳ 답변 대기`(노랑) 배지, 답변 완료 칩은 연한 초록으로 ④ 답변 완료 칩은 미답변보다 아래로 정렬(대기 먼저) ⑤ 💬 답변용 카드도 제목 건수 구분 + `✅ 답변 완료` 배지 맨 앞·초록 실선 카드·`✅ 답변 완료 N건 — 기록·확인용` 머리말로 아래 묶음, 완료 건은 ⏰ 오늘중 강조 박스 숨김 ⑥ isReplied() 신설(시트에 답변여부·상태 칸이 생겨도 "답변 완료"를 읽음) · 캐시 v1201-1148 -->
 <!-- GCN v1201-1138 | 🩺 12/1 위루(염규식) 병변위치표시도 즉시 반영 — 12/1 10:59 드라이브 업로드분(03_검사과_공유/03_혹이미지 · fileId 1kxQS1iVzN8g0R-s_8hWvhdl_ouJFKFqQ)을 12:00 정기 감시 전에 반영: ① lumps/wiru_mark_1201.jpg(원본 1536x2048·435KB, md5 대조 완료) ② lumps/index.json 위루|염규식 신설 — extra 12/1 병변 위치 표시도(붉은 점 10곳·테두리 동그라미 2곳: 등쪽 목덜미 1·어깨뼈 사이 4·허리~옆구리 3+옆구리 동그라미 / 배쪽 귀 밑 동그라미·아랫배·뒷발가락) ③ 10:10 위루 진료 카드의 📷 보호자 사진·영상 상자와 혹 모음(lumps.html?q=위루)에 표시 ④ 12:00 정기 감시 중복 방지 — scheduled-actions state/seen_ids.json에 파일 ID 등록 · 캐시 v1201-1138 -->
@@ -1555,11 +1556,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1150',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1130-1430',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1150',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
