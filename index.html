@@ -1,3 +1,4 @@
+<!-- GCN v1201-1340 | 🗂 12/1 원장님 뷰 — ① 어제 이전 기록은 접기 단추 뒤로: 과거 검사 자료(11/25 서울대·4/27 한양 등)는 '📄 지난 검사 자료' 한 줄로 접고, 어제 이전 카톡 사진·영상은 '🗂 오늘 이전 사진·영상' 한 줄로 접어 둔다(누르면 펼침·새로고침해도 유지, 오늘 것만 먼저 보임) ② 오른쪽 글자 잘림 수정: 카드 안 <video>가 원본 폭(720px)으로 그려져 페이지가 오른쪽으로 밀리던 것이 원인 — 모든 영상 width:100%/max-width:100% + 카드·문의 줄·문서 박스에 min-width:0·overflow-wrap:anywhere ③ ✅ 칸(안경은) 원장님 소견 회신 완료 반영(대기 0 · 완료 4), 회신문을 근거답변 맨 앞에 저장 ④ today.json 캐시 v1201-1340 -->
 <!-- GCN v1201-1235 | 📅 검색 예약·일정 빠른 날짜 순 + 이번·다음 예약만 접기 (12/1 장봉환 원장님 피드백) — ① 검색 패널 📅 예약·일정 정렬을 최신순 → 빠른 날짜 순으로 바꿈(apptSeqBy·apptSeq 신설): 오늘 이후 예정은 날짜 오름차순·같은 날은 이른 시각부터(12/1 → 12/16 → 1/4 → 1/26), 지난 기록은 지금처럼 최신순 ② 검색 결과에는 이번·다음 예약만 먼저 — 오늘 예약이 있으면 오늘 + 다음 1건, 오늘 예약이 없으면 가장 빠른 예약 1건만 (카드 위에 📍 이번 예약(오늘) · 📅 다음 예약 · 📅 가장 빠른 예약 · 🕘 최근 예약 라벨) ③ 나머지는 [📅 나머지 예약 N건 보기] 단추로 접어 두고, 누르면 펼침 · 다시 누르면 '📅 나머지 예약 접기'(펼칠 때 그리는 지연 렌더) ④ 20건 자르던 제한 삭제 — 접기 안에 전건 ⑤ 아이 일정 창(🗓 예약·일정 N건)도 같은 규칙으로 한 줄기 정렬(예약표·차트 예약 합쳐 빠른 날짜 순 → 지난 기록 최신순) · 캐시 v1201-1235 -->
 <!-- GCN v1201-1150 | 🎥 영상 오귀속 긴급 수정 — 12/1 11:13 도착한 12초 영상이 칸(안경은)이 아니라 루니(정윤영)의 기침 영상으로 확인: ① lumps/index.json `칸|안경은 이용설` videos·videoLabels에서 12/1 영상 삭제 → 기존 9편(11/25 2·11/26 2·11/27 3·11/29 2)만, videoL `10개→9개`, videoN·extra 12/1 기록에서 12/1 추가 영상 문구 삭제 ② 파일 rename lumps/kan_video_1201_sunday_eye.mp4 → lumps/runi_video_1201_cough.mp4(git mv, 원본 그대로) · `루니|정윤영` videos 신설 · videoD 2026-12-01 · videoLabels `12/1 기침 영상(12초)` · videoL `보호자 영상 1개(기침 — 12/1 오전, 12초)` · videoN에 문의 요지 ③ today.json 칸 본문·오늘중메모에서 12초 영상 문구 삭제, 루니 본문·오늘중메모는 `파일 수신 후 붙임` → `카드 🎥 보호자 영상에서 바로 재생` ④ 캐시 v1201-1150 (칸 카드에서 사라지고 루니 카드에서 바로 재생되는지 라이브 확인) -->
 <!-- GCN v1201-1148 | ✅ 12/1 답변 완료 표기 구분 — 곰(차영랑)·레이(설정윤)는 원장님 답변이 이미 나간 건, 칸(안경은)·루니(정윤영)는 대기: ① today.json inq의 곰·레이에 `replied:true`·`답변메모`·`답변일` 추가 ② 📞 오늘 답변할 보호자 문의 제목 `(4건 · 대기 2 · 완료 2)` + 묶음 머리말도 `(대기·완료)` 건수 ③ 칩 맨 앞에 `✅ 답변 완료`(초록)·`⏳ 답변 대기`(노랑) 배지, 답변 완료 칩은 연한 초록으로 ④ 답변 완료 칩은 미답변보다 아래로 정렬(대기 먼저) ⑤ 💬 답변용 카드도 제목 건수 구분 + `✅ 답변 완료` 배지 맨 앞·초록 실선 카드·`✅ 답변 완료 N건 — 기록·확인용` 머리말로 아래 묶음, 완료 건은 ⏰ 오늘중 강조 박스 숨김 ⑥ isReplied() 신설(시트에 답변여부·상태 칸이 생겨도 "답변 완료"를 읽음) · 캐시 v1201-1148 -->
@@ -251,6 +252,11 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .lumpcap{font-size:.84em;font-weight:800;color:#047857;margin-top:2px;line-height:1.35}
 .lumpvids .lumpfig{flex:1 1 260px;max-width:360px}
 .lumpvids video{display:block;width:100%;max-height:360px;height:auto;object-fit:contain;background:#000;border-radius:10px}
+/* 🎥 카드 안 모든 영상은 칸 폭에 맞춘다 — <video>는 폭 지정이 없으면 원본 폭(720px 등)으로 그려져
+   페이지가 오른쪽으로 밀리고, 그만큼 상단 문의 줄·카드 문장이 화면 밖에서 잘려 보인다(12/1 지적) */
+.lumpfig video,.lumpfigs video{display:block;width:100%;max-width:100%;height:auto;max-height:360px;object-fit:contain;background:#000;border-radius:10px}
+/* 📐 오른쪽 글자 잘림 방지 — 긴 주소·파일명·붙여 쓴 문장도 칸 안에서 줄바꿈되게 */
+.card,.inqbox,.ansbox,.dept,.lumpfigs,.lumpfig,.memo,.sec .bd,.docsrow,.docsub,.hokrow,.chip,.chip b{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 /* 📄 검사 자료 — 보호자가 가져온 검사 결과지(혈액검사 등) 요약 → PDF 열기 → 페이지 그림 */
 .dept.docs{background:#EFF6FF;border:2px solid #93C5FD;border-left:6px solid #2563EB;color:#1E3A8A;font-weight:800;font-size:.93em;padding:8px 11px;white-space:normal;word-break:keep-all}
 .docsttl{font-weight:900;font-size:.99em;color:#1D4ED8;margin-bottom:2px}
@@ -1302,6 +1308,11 @@ function figsDesc(items, refISO){
     return {it:it, i:i, k: figDayNum(kk, refISO)||base||0};
   }).sort(function(a,b){ return (b.k-a.k)||(a.i-b.i); }).map(function(o){ return o.it; });
 }
+/* 🗓 오늘/지난 날짜 가르기 — 카드에서 오늘 내용만 먼저 보이게(지난 기록은 접기).
+   figDayNum이 파일명(_1130·_1201)·설명(11/30 10:41)·docD(2026-11-25)에서 날짜를 읽는다. */
+function todayNum(){ return TODAY.getFullYear()*10000+(TODAY.getMonth()+1)*100+TODAY.getDate(); }
+function dayOf(s){ var n=figDayNum(String(s==null?'':s), iso(TODAY)); return n? Math.floor(n/10000) : 0; }
+function isPastDay(s){ var d=dayOf(s); return d>0 && d<todayNum(); }
 function lumpExtraFigs(lmi){
   var out=[];
   if(!lmi || !lmi.extra || !lmi.extra.length) return out;
@@ -1581,7 +1592,7 @@ function load(){
     fetch('next.json?v=1130-1430',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1340',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -1926,17 +1937,42 @@ function docGroupEl(g){
   }
   return b;
 }
+/* 검사 자료 묶음의 날짜 — docD가 있으면 그것, 없으면 파일명·라벨·제목에서 읽는다 */
+function docGroupDay(g){
+  if(!g) return 0;
+  var d=dayOf(g.docD);
+  if(d) return d;
+  var files=(typeof g.docs==='string')?[g.docs]:(g.docs||[]);
+  var labs=(g.docLabels||[]);
+  for(var i=0;i<files.length;i++){ d=dayOf(String(files[i])+' '+String(labs[i]||'')); if(d) return d; }
+  return dayOf(String(g.docTitle||'')+' '+String(g.docSub||''));
+}
+function docSetTitle(g){
+  var t=String((g&&g.docTitle)||'검사 자료').replace(/^\s*📄\s*/,'').split('—')[0].trim();
+  return t.length>30? t.slice(0,29)+'…' : t;
+}
 /* 검사 자료 박스 — 등록값이 한 벌(docs·docTitle…)이면 그 박스 하나,
-   docMore 배열이 있으면 최신 검사 뒤에 과거 검사 박스를 차례로 붙인다(예: 4/27 한양 기저치). */
+   docMore 배열이 있으면 최신 검사 뒤에 과거 검사 박스를 차례로 붙인다(예: 4/27 한양 기저치).
+   🗓 오늘 이전 검사 자료는 접기 단추 뒤로 — 카드에는 오늘 내용만 먼저 보인다(12/1 지시). */
 function docBoxEl(r){
   var lmi=lumpGet(r); if(!lmi) return null;
-  var box=[];
-  var first=docGroupEl(lmi); if(first) box.push(first);
-  (lmi.docMore||[]).forEach(function(g){ var b2=docGroupEl(g||{}); if(b2) box.push(b2); });
-  if(!box.length) return null;
-  if(box.length===1) return box[0];
+  var cur=[], past=[];
+  var first=docGroupEl(lmi);
+  if(first){ var d0=docGroupDay(lmi); (d0 && d0<todayNum() ? past : cur).push({el:first, g:lmi}); }
+  (lmi.docMore||[]).forEach(function(g){
+    var b2=docGroupEl(g||{}); if(!b2) return;
+    var d=docGroupDay(g||{});
+    (d && d<todayNum() ? past : cur).push({el:b2, g:g||{}});
+  });
+  if(!cur.length && !past.length) return null;
   var w=el('div','docset');
-  box.forEach(function(b3){ w.appendChild(b3); });
+  cur.forEach(function(x){ w.appendChild(x.el); });
+  if(past.length){
+    var ttl='📄 지난 검사 자료 — '+past.map(function(x){ return docSetTitle(x.g); }).join(' · ');
+    w.appendChild(accBox({key:'docs|'+(r['아이']||'')+'|'+(r['보호자']||'')+'|'+String((past[0]&&past[0].g&&past[0].g.docD)||''), cls:'blue', title:ttl,
+      count:past.length+'건 · 오늘 이전', def:false,
+      body:function(){ var d=el('div'); past.forEach(function(x){ d.appendChild(x.el); }); return d; }}));
+  }
   return w;
 }
 function clipText(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>n? s.slice(0,n-1)+'…' : s; }
@@ -3082,6 +3118,9 @@ function cardEl(r){
   if(gbx) c.appendChild(gbx);
   /* 🩺 ② 혹·이전 이상: 기존 혹 부위·소견 / 신규 GHN 혹 / 이전 이상 소견을 접지 않고 한눈에 */
   var hp=hokPrev(r), hn=hokNew(r), gl=ghLink(r), lu=lumpOf(r), cr=critItems(r);
+  /* 🗂 오늘 이전 사진·영상은 접기 단추 뒤로 모아 둔다(12/1 지시 — 오늘 내용만 바로 보이게) */
+  var pastCells=[], pastVids=[];
+  var cardKey0=(r['날짜']||'')+'|'+(r['시각']||'')+'|'+(r['아이']||'')+'|'+(r['보호자']||'');
   if(S.view==='doc' || S.view==='all'){
     var rows=[];
     var old=[];
@@ -3146,7 +3185,7 @@ function cardEl(r){
             im.addEventListener('click',function(ev){ ev.preventDefault(); openLump(src, lab); });
             link.appendChild(im);
             cell.appendChild(link);
-            fw.appendChild(cell);
+            if(isPastDay(f+' '+lab)) pastCells.push(cell); else fw.appendChild(cell);
           });
         });
         /* 🩺 날짜별 진료사진(카톡·수술·검사 사진) — lumps/index.json 의 extra. 최신 8장까지 카드에, 나머지는 혹 모음에서 */
@@ -3171,10 +3210,10 @@ function cardEl(r){
               xlink.appendChild(xim);
               xcell.appendChild(xlink);
             }
-            fw.appendChild(xcell);
+            if(isPastDay(x.d+' '+x.f+' '+x.lab)) pastCells.push(xcell); else fw.appendChild(xcell);
           });
         }
-        hb.appendChild(fw);
+        if(fw.childNodes.length) hb.appendChild(fw);
         if(xfigs.length){
           var xmore=el('div','lumpcap');
           var xa=el('a','', (xfigs.length>8? '＋'+(xfigs.length-8)+'장 더 — ' : '')+'🩺 혹 모음에서 이 아이 진료사진 전체 보기 ('+xfigs.length+'장)');
@@ -3209,11 +3248,26 @@ function cardEl(r){
             vd.setAttribute('aria-label',vlab);
             vd.src=vsrc;
             vcell.appendChild(vd);
-            vw.appendChild(vcell);
+            if(isPastDay(f+' '+vlab0)) pastVids.push(vcell); else vw.appendChild(vcell);
           });
-          hb.appendChild(vw);
-          hb.appendChild(el('div','lumpcap','🎥 보호자 영상 — 재생 버튼을 누르면 카드에서 바로 재생됩니다.'));
+          if(vw.childNodes.length){
+            hb.appendChild(vw);
+            hb.appendChild(el('div','lumpcap','🎥 보호자 영상 — 재생 버튼을 누르면 카드에서 바로 재생됩니다.'));
+          }
         }
+      }
+      /* 🗂 오늘 이전(어제·그 전날) 사진·영상은 기본으로 접어 두고, 단추를 눌러야 펼쳐진다 */
+      if(pastCells.length || pastVids.length){
+        var pastN=pastCells.length+pastVids.length;
+        hb.appendChild(accBox({key:'pastmedia|'+cardKey0, cls:'gray',
+          title:'🗂 오늘 이전 사진·영상 (지난 기록)', count:pastN+'개 · 펼치기', def:false,
+          body:function(){
+            var d=el('div');
+            if(pastCells.length){ var f1=el('div','lumpfigs'); pastCells.forEach(function(x){ f1.appendChild(x); }); d.appendChild(f1); }
+            if(pastVids.length){ var f2=el('div','lumpfigs lumpvids'); pastVids.forEach(function(x){ f2.appendChild(x); }); d.appendChild(f2); }
+            d.appendChild(el('div','lumpcap','📅 지난 날짜 사진·영상입니다 — 비교·기록 확인이 필요할 때만 펼쳐 보세요.'));
+            return d;
+          }}));
       }
       c.appendChild(hb);
     }
