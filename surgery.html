@@ -357,6 +357,7 @@ details.more summary{font-size:.84em;font-weight:900;color:#475569;cursor:pointe
         <label class="f"><span>ASA 등급</span><select data-k="info.asa">
           <option value="">선택</option><option>미정</option><option>ASA I</option><option>ASA II</option><option>ASA III</option><option>ASA IV</option><option>ASA V</option>
         </select></label>
+        <label class="f wide"><span>진단·병명</span><input type="text" data-k="info.dx" placeholder="예: 피지선종(양성) — 1번 부위" autocomplete="off"></label>
         <label class="f wide"><span>수술명</span><input type="text" data-k="info.surgery" placeholder="예: 피지선종 1번·3번 제거"></label>
         <label class="f"><span>마취 전 혈액검사</span><select data-k="info.blood">
           <option value="">선택</option><option>실시 — 결과 정상</option><option>실시 — 결과 확인 중</option><option>미실시</option><option>해당 없음</option>
@@ -601,7 +602,7 @@ var CUR=null, RECS=[], EDIT_D=null, EDIT_V=null, LUMPS=null, TAB=1;
 /* ---------- 상태 ---------- */
 function blank(){
   return {id:'',created:'',updated:'',
-    info:{date:todayISO(),time:nowHM(),end:'',pet:'',guardian:'',phone:'',breed:'',age:'',sex:'',species:'개',birth:'',color:'',weight:'',surgery:'',asa:'',fast:'',blood:'',vet:'',assist:'',memo:''},
+    info:{date:todayISO(),time:nowHM(),end:'',pet:'',guardian:'',phone:'',breed:'',age:'',sex:'',species:'개',birth:'',color:'',weight:'',dx:'',surgery:'',asa:'',fast:'',blood:'',vet:'',assist:'',memo:''},
     lumps:{nums:[],extra:'',cyto:false,histo:false,ref:''},
     drugs:[],vitals:[],
     consent:{items:{},memo:'',gname:'',phone:'',vetname:'',date:todayISO(),gsig:'',vsig:''}};
@@ -1292,8 +1293,9 @@ function infoPairs(i){
     ['날짜',i.date],['시작 시각',i.time],['종료 시각',i.end],['ASA 등급',i.asa],
     ['환자 이름',i.pet],['보호자',i.guardian],['보호자 연락처',i.phone||(CUR.consent&&CUR.consent.phone)||''],['종',i.species],
     ['품종',i.breed],['나이',i.age],['성별',i.sex],['생년월일',i.birth],
-    ['모색·특징',i.color],['체중',i.weight?i.weight+' kg':''],['수술명',i.surgery],['마취 전 혈액검사',i.blood],
-    ['마지막 공복',dtText(i.fast)],['금식 시간',fastText()],['담당 수의사',i.vet],['보조 인원',i.assist]
+    ['모색·특징',i.color],['체중',i.weight?i.weight+' kg':''],['진단·병명',i.dx],['수술명',i.surgery],
+    ['마취 전 혈액검사',i.blood],['마지막 공복',dtText(i.fast)],['금식 시간',fastText()],['담당 수의사',i.vet],
+    ['보조 인원',i.assist]
   ];
 }
 function fastText(){
@@ -1376,6 +1378,7 @@ function buildSheet(){
   g.push('<div class="sh-sec"><table>'+
     '<tr><td class="k">환자 이름</td><td>'+esc(i.pet||'')+'</td><td class="k">보호자</td><td>'+esc(cs.gname||i.guardian||'')+'</td></tr>'+
     '<tr><td class="k">품종·나이</td><td>'+esc((i.breed||'')+(i.age?' · '+i.age:''))+'</td><td class="k">체중</td><td>'+esc(i.weight?i.weight+' kg':'')+'</td></tr>'+
+    '<tr><td class="k">진단·병명</td><td colspan="3">'+esc(i.dx||'')+'</td></tr>'+
     '<tr><td class="k">수술명</td><td colspan="3">'+esc(i.surgery||'')+'</td></tr>'+
     '<tr><td class="k">마취</td><td colspan="3">'+esc(anesList())+'</td></tr>'+
     '<tr><td class="k">보호자 연락처</td><td colspan="3">'+esc(cs.phone||'')+'</td></tr>'+
@@ -1465,6 +1468,7 @@ function isSurgText(t){
   if(/수술\s*[xX×]\s*(?![(（가-핳])/.test(s))return false;
   if(/수술\s*\d{6}/.test(s))return false;
   if(/제거\s*완료/.test(s))return false;
+  if(/수술\s*부위\s*체크/.test(s)) return false;
   return true;
 }
 /* 품종·나이·성별·체중 — lumps/index.json·data.json 의 설명문에서 찾아본다(있으면 채움) */
