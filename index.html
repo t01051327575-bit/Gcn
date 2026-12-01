@@ -1,3 +1,4 @@
+<!-- GCN v1201-1830 | ✂️ 12/1 지시 — 「곰·레이 원장님 답변 카톡을 각각 따로」: ① 원본 lumps/gom_rei_answer_1201.jpg(461x521)는 두 답변이 한 장에 있어 곰 카드에도 레이 답변이 보였다 → 두 덩어리 사이 빈 줄(y=291)에서 잘라 곰 위·레이 아래로 분리, 원본은 보관만 하고 참조 해제 ② 곰|차영랑 extra 12/1 files `gom_answer_1201.jpg`(461x291) + label `🩺 12/1 원장님 답변 카톡(곰)` ③ 레이|설정윤 extra 12/1 files `rei_answer_1201.jpg`(461x230) + label `🩺 12/1 원장님 답변 카톡(레이)` ④ 자를 때 말풍선 머리(`나에게 답장`·아이 이름)와 끝줄(`좋아 보입니다.` / `처방해드리겠습니다.`·시각)이 잘리지 않게 여백 포함, 두 장 모두 눈으로 검수 ⑤ 캐시 lumps/today/next v1201-1830 -->
 <!-- GCN v1201-1755 | 🩺 12/1 지시 — 「녹색칸에 혹체크 이미지를 같이 나오게」(10:50 백설 · 윤지영 카드 사진) : ① 카드 `🩺 ② 혹·이전 이상` 녹색 칸 안에 혹 체크·위치 그림(🟣 기존 혹 · □ 신규(GHN) · 🟡 종이 표시도, 그리고 extra로 들어온 병변 위치 표시도)을 `🗂 오늘 이전 사진·영상` 접기를 열지 않아도 바로 썸네일(.hokfigs)로 표시 — 최신(오늘 접수분) 먼저, 지난 그림은 같은 줄에 작은 썸네일+`(지난)`+날짜(12/1) 표시, 누르면 크게 열림 ② 한 줄 flex(1 1 260px·최대 480px·높이 320px)라 사진이 많은 아이도 카드가 길어지지 않음 ③ 보호자 카톡 사진·영상·검사사진은 종전대로 오늘 것만 펼치고 지난 것은 접기 안으로 ④ 백설(윤지영) GHN 건강관리표 마킹 등록 — 12/1 14:35 접수분(등쪽 왼쪽 귀 피부병변 '새로 생김') lumps/baekseol_ghn_1201.png + 원본 시트 baekseol_ghn_sheet_1201.png ⑤ 같은 날 접수된 택이(송준) 마킹도 함께 등록 — 배쪽 왼쪽 고관절(taeki_ghn_1201.png · 원본 시트) ⑥ 캐시 v1201-1755 -->
 <!-- GCN v1201-1755 | 🖥 12/1 지시 — 「PC에선 화면을 늘렸다 줄였다가」 : .wrap 최대폭 1080px 고정 → width 100%·max-width min(98vw,1800px) 로 창 폭에 맞춰 유동(넓은 모니터 여백 없이, 800·390px 에서는 가로 넘침 없이) · 캐시 v1201-1755 -->
 <!-- GCN v1201-1755 | 💬 시루 3차 소견 · 🔪 수술 기록지 프리필 (12/1 지시) — ① today.json 시루(강지현) 근거답변·답변메모와 lumps/index.json note 끝에 원장님 3차 추가 소견(폐수종 진행 여부·스스로 식사·기력·심장 초음파로 심근비대/혈류속도 확인·급성 천식이면 약물 처치 경과, 폐렴·천식·폐수종 폐포패턴 감별, 감별 안 했으면 복합처방) 원문 그대로 이어 붙임 ② 수술 예정 줄에 `🔪 수술 기록지` 단추 — surgery.html?date=&name=&owner=&surg= 로 그 환자 ① 수술 전 칸·② 마지막 누적 혹 이미지 미리 채움 ③ 오늘~30일 수술 줄을 localStorage(gcn_surg_cand_v1)에 남겨 surgery.html 「🩺 예정 수술자 불러오기」가 예약표 기준으로도 뜨게 ④ 캐시 v1201-1755 (수술자 후보에서 `수술 x`·지난 수술 이력·`제거완료` 줄 제외, 인쇄 그래프 높이 60mm 고정으로 A4 1쪽에 함께) -->
@@ -633,7 +634,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1755" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1830" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -715,7 +716,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1201-1755'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1201-1830'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
@@ -1656,11 +1657,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1201-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1201-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1201-1830',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1201-1830',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1830',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
