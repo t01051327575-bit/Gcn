@@ -214,8 +214,8 @@ details.more summary{font-size:.84em;font-weight:900;color:#475569;cursor:pointe
 .sh-lump img{display:block;max-width:78%;max-height:46mm;object-fit:contain;margin:0 auto;
   background:#fff;border:1px solid #999;border-radius:4px;padding:2px}
 .sh-lump-c{font-size:7.6pt;font-weight:700;color:#333;margin-top:3px}
-.sh-chart{margin:4px 0 0}
-.sh-chart svg{width:100%;height:auto;display:block}
+.sh-chart{margin:4px 0 0;text-align:center}
+.sh-chart svg{width:auto;height:60mm;max-width:100%;display:block;margin:0 auto}
 .sh-note{font-size:7.4pt;font-weight:700;color:#444;margin-top:3px;line-height:1.45}
 .clp{font-size:7pt;font-weight:700;color:#5B21B6}
 .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -1077,7 +1077,7 @@ function vitalChartSVG(){
       var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
       if(mn===mx){mn=mn-1;mx=mx+1}
       var pad=(mx-mn)*0.18;mn-=pad;mx+=pad;
-      var L=ox+26,R=ox+PW-8,T=oy+20,B=oy+PH-16;
+      var L=ox+30,R=ox+PW-8,T=oy+20,B=oy+PH-16;
       function px(x){return L+(R-L)*(x/xmax)}
       function py(y){return B-(B-T)*((y-mn)/(mx-mn))}
       [0,0.5,1].forEach(function(f){
@@ -1455,8 +1455,17 @@ function surgNameOf(m){
     if(!s)continue;
     if(/수술|중성화|발치|결석|종양|유선|자궁|스케일링|제거/.test(s))return s.length>40?s.slice(0,40)+'…':s;
   }
-  var k=String(m==null?'':'');
   return '';
+}
+/* '수술 x'·지난 수술 이력(수술 191005중성화)·'제거완료'는 오늘 수술이 아니므로 후보에서 뺀다 */
+function isSurgText(t){
+  var s=String(t==null?'':t);
+  if(!SURG_KW.test(s))return false;
+  if(/수술\s*[(（]/.test(s))return true;
+  if(/수술\s*[xX×]\s*(?![(（가-핳])/.test(s))return false;
+  if(/수술\s*\d{6}/.test(s))return false;
+  if(/제거\s*완료/.test(s))return false;
+  return true;
 }
 /* 품종·나이·성별·체중 — lumps/index.json·data.json 의 설명문에서 찾아본다(있으면 채움) */
 function petMeta(name,owner){
@@ -1610,7 +1619,7 @@ function bootCands(){
     }catch(e){}
     (((a[0]||{}).rows)||[]).forEach(function(r){
       var memo=String(r['진료내용']||'')+' '+String(r['검사·진료']||'');
-      if(!(SURG_KW.test(memo)||/^\s*수술/.test(String(r['구분']||''))))return;
+      if(!(isSurgText(memo)||/^\s*수술/.test(String(r['구분']||''))))return;
       arr.push({date:String(r['날짜']||'').slice(0,10),time:String(r['시각']||''),pet:r['아이']||'',owner:r['보호자']||'',surg:surgNameOf(memo),src:'오늘 예약',memo:memo.slice(0,200)});
     });
     var nx=a[1]||{};
@@ -1618,7 +1627,7 @@ function bootCands(){
       var p=k.split('|'),pet=p[0],owner=p.slice(1).join('|');
       (Array.isArray(nx[k])?nx[k]:[]).forEach(function(e){
         var memo=String(e[2]||''),note=String(e[4]||'');
-        if(!(SURG_KW.test(memo)||/^\s*수술/.test(note)))return;
+        if(!(isSurgText(memo)||/^\s*수술/.test(note)))return;
         arr.push({date:String(e[0]||'').slice(0,10),time:String(e[1]||''),pet:pet,owner:owner,surg:surgNameOf(memo),src:'차트 예약',memo:memo.slice(0,200)});
       });
     });
