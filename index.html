@@ -1,3 +1,4 @@
+<!-- GCN v1201-1945 | 💡 12/1 권장항목 14건 누적 반영 (원무과 @gusmo4 전달 스샷) — ① lumps/recommendations.json 신설: 원무과가 12/1 보호자 카톡방에 보낸 권장항목(급여관리·재검·보강접종) 스샷 14건을 아이|보호자 기준으로 누적(date·recheck·vaccine·care·presc·rec·watch·buy·raw_text·imgs) ② 스샷 14장을 ASCII 이름(lumps/rec_1201_01_pong.jpg ~ 14_hodu.jpg)으로 저장, 카드에서 썸네일 클릭 시 크게 열림 ③ 카드마다 `💡 권장항목 (누적)` 노란 박스 — 오늘 카드·다음 예약 카드·검색 카드·상세 모달 모두, 재검/접종/급여/처방/추천/주의를 배지로 한눈에 + 원문 접기 ④ 이름이 같고 보호자가 다른 아이(망고·나수영 ↔ 망고·최윤정, 폴·안지원 ↔ 폴·양미선)가 섞이지 않게 아이+보호자(앞부분 일치)로만 매칭 ⑤ 상단 바로가기에 `💡 권장항목 14` → recommend.html(모아보기·구입/안내 체크·다음 예약순 정렬) ⑥ 캐시 rec v1201-1945 -->
 <!-- GCN v1201-1845 | ✂️ 12/1 지시 — 「곰·레이 원장님 답변 카톡을 각각 따로」: ① 원본 lumps/gom_rei_answer_1201.jpg(461x521)는 두 답변이 한 장에 있어 곰 카드에도 레이 답변이 보였다 → 두 덩어리 사이 빈 줄(y=291)에서 잘라 곰 위·레이 아래로 분리, 원본은 보관만 하고 참조 해제 ② 곰|차영랑 extra 12/1 files `gom_answer_1201.jpg`(461x291) + label `12/1 원장님 답변 카톡(곰)`(카드에서 🩺 자동 표시) ③ 레이|설정윤 extra 12/1 files `rei_answer_1201.jpg`(461x230) + label `12/1 원장님 답변 카톡(레이)`(카드에서 🩺 자동 표시) ④ 자를 때 말풍선 머리(`나에게 답장`·아이 이름)와 끝줄(`좋아 보입니다.` / `처방해드리겠습니다.`·시각)이 잘리지 않게 여백 포함, 두 장 모두 눈으로 검수 ⑤ 캐시 lumps/today/next v1201-1845 -->
 <!-- GCN v1201-1755 | 🩺 12/1 지시 — 「녹색칸에 혹체크 이미지를 같이 나오게」(10:50 백설 · 윤지영 카드 사진) : ① 카드 `🩺 ② 혹·이전 이상` 녹색 칸 안에 혹 체크·위치 그림(🟣 기존 혹 · □ 신규(GHN) · 🟡 종이 표시도, 그리고 extra로 들어온 병변 위치 표시도)을 `🗂 오늘 이전 사진·영상` 접기를 열지 않아도 바로 썸네일(.hokfigs)로 표시 — 최신(오늘 접수분) 먼저, 지난 그림은 같은 줄에 작은 썸네일+`(지난)`+날짜(12/1) 표시, 누르면 크게 열림 ② 한 줄 flex(1 1 260px·최대 480px·높이 320px)라 사진이 많은 아이도 카드가 길어지지 않음 ③ 보호자 카톡 사진·영상·검사사진은 종전대로 오늘 것만 펼치고 지난 것은 접기 안으로 ④ 백설(윤지영) GHN 건강관리표 마킹 등록 — 12/1 14:35 접수분(등쪽 왼쪽 귀 피부병변 '새로 생김') lumps/baekseol_ghn_1201.png + 원본 시트 baekseol_ghn_sheet_1201.png ⑤ 같은 날 접수된 택이(송준) 마킹도 함께 등록 — 배쪽 왼쪽 고관절(taeki_ghn_1201.png · 원본 시트) ⑥ 캐시 v1201-1755 -->
 <!-- GCN v1201-1755 | 🖥 12/1 지시 — 「PC에선 화면을 늘렸다 줄였다가」 : .wrap 최대폭 1080px 고정 → width 100%·max-width min(98vw,1800px) 로 창 폭에 맞춰 유동(넓은 모니터 여백 없이, 800·390px 에서는 가로 넘침 없이) · 캐시 v1201-1755 -->
@@ -78,6 +79,7 @@ a{color:var(--green)}
 .lnk.gsu{border-color:#F9A8D4;background:#FDF2F8;color:#9D174D}
 .lnk.ghn{border-color:#8FD3C7;background:#EAF7F4;color:#0B5F57}
 .lnk.gtn{border-color:#9ED3EC;background:#EFF8FD;color:#1F6F96}
+.lnk.grec{border-color:#FDE047;background:#FEFCE8;color:#854D0E}
 .ctlnote{font-size:.78em;font-weight:700;color:var(--mut);margin-left:2px}
 @media(max-width:560px){
   .ctlnote{display:none}
@@ -339,6 +341,29 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .nxbadge.rx{background:#7C3AED}
 .hoklink{display:inline-block;border:1.5px solid #6EE7B7;background:#fff;border-radius:999px;padding:1px 8px;margin-left:2px;color:#047857;font-weight:900;font-size:.9em;text-decoration:none}
 .dept.msg{background:#F5F3FF;border:2px solid #C4B5FD;border-left:6px solid #7C3AED;color:#4C1D95;font-weight:800;font-size:.94em;padding:7px 10px;white-space:pre-wrap;word-break:keep-all}
+/* 💡 권장항목(누적) — 급여관리·재검·보강접종을 카드에서 바로 (2026-12-01 신설) */
+.dept.rec{background:#FEFCE8;border:2px solid #FDE047;border-left:6px solid #CA8A04;color:#713F12;font-weight:800;font-size:.93em;padding:7px 10px;white-space:normal;word-break:keep-all}
+.recbox .recttl{font-weight:900;font-size:.98em;color:#854D0E;margin-bottom:2px}
+.recbox .recttl a{float:right;font-size:.86em;font-weight:900;color:#A16207;text-decoration:none;border-bottom:1px dashed #CA8A04;margin-left:8px}
+.recbox .recrow{margin:3px 0;line-height:1.5}
+.recbox .reclab{display:inline-block;margin-right:3px;padding:0 7px;border-radius:999px;font-size:.86em;font-weight:900;color:#fff;vertical-align:1px;white-space:nowrap}
+.recbox .reclab.re{background:#B45309}
+.recbox .reclab.vc{background:#7C3AED}
+.recbox .reclab.cr{background:#0F766E}
+.recbox .reclab.px{background:#B91C1C}
+.recbox .reclab.rc{background:#1D4ED8}
+.recbox .reclab.wt{background:#64748B}
+.recbox .recdate{font-size:.82em;font-weight:900;color:#A16207;margin-left:4px}
+.recbox .recsum{font-weight:900;color:#713F12}
+.recbox .recfigs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.recbox .recfig{flex:0 0 auto}
+.recbox .recfig .flab{font-size:.8em;font-weight:900;color:#A16207;margin-bottom:2px}
+.recbox img.recimg{max-height:190px;width:auto;max-width:100%;border:1.5px solid #FDE047;border-radius:10px;background:#fff;display:block;cursor:zoom-in}
+.recbox .reccap{font-size:.82em;font-weight:800;color:#A16207;margin-top:2px}
+.recbox .recnote{font-weight:700;color:#92400E;font-size:.9em;margin-top:3px;white-space:pre-line}
+.recbox details.recraw{margin-top:4px}
+.recbox details.recraw summary{cursor:pointer;font-weight:900;font-size:.88em;color:#A16207}
+.recbox pre.recrawtxt{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:700 .86em/1.5 'Noto Sans KR',sans-serif;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:7px 9px;margin:4px 0 0;color:#78350F}
 .rlinks{margin-top:6px}
 .rlink{display:inline-block;margin:4px 6px 0 0;padding:5px 11px;border:1.5px solid #BFDBFE;background:#EFF6FF;border-radius:999px;color:#1D4ED8;font-weight:900;font-size:.88em;text-decoration:none}
 .rlink:hover{background:#DBEAFE;border-color:#93C5FD}
@@ -638,6 +663,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
+      <a class="lnk grec" id="lnkRec" href="recommend.html?v=1201-1945" target="_blank" rel="noopener noreferrer" title="💡 권장항목 모아보기 — 원무과가 보낸 12/1 권장항목(급여관리·재검·보강접종) 14건을 한눈에 · 아이별 다음 예약 · 구입·안내 체크 (원내 대외비)">💡 권장항목 <span class="tag">14</span></a>
       <span class="ctlnote">🪟 창으로 바로 열려요 (필요하면 ↗ 새 창)</span>
     </div>
     <div class="row">
@@ -718,6 +744,8 @@ var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같�
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
 var LUMPV = '1201-1845'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
+var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
+var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
 /* ✂️ 미용 체크는 '진료 예약이 있는 날'에만 보인다 — 같은 날짜 + 아이 + 보호자 일치.
@@ -1661,7 +1689,8 @@ function load(){
     fetch('next.json?v=1201-1845',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1201-1845',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('today.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/recommendations.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -1683,6 +1712,8 @@ function load(){
     aReset();   /* 📌 A 기록 색인 다시 만들기 */
     GROOMROWS = (res[6]||[]).filter(function(r){ return r['아이']; });
     GROOMOPS = (res[7]||[]).filter(function(r){ return r['아이']; });
+    /* 💡 권장항목 누적 DB — 없으면 빈 객체(카드에 권장항목 줄이 안 뜰 뿐, 화면은 그대로) */
+    REC = (res[9] && res[9].items)? res[9].items : {};
     /* 📌 today.json — 원무과 예약표 업로드 전 오늘 현장대기·추가 문의를 앱에서 먼저 보이게(시트는 그대로 둠) */
     (function(){
       var ov=res[8]||{}, addRows=[], addInq=[];
@@ -1954,6 +1985,98 @@ function hokNew(r){
     });
   });
   return out.slice(0,2);
+}
+/* =====================================================================
+   💡 권장항목(누적) — 2026-12-01 신설
+   원무과가 보호자 카톡방에 보낸 권장항목(급여관리·재검·보강접종) 스샷을
+   lumps/recommendations.json 에 아이|보호자 기준으로 누적해 두고,
+   오늘·다음 예약·검색 카드마다 그 아이의 권장항목이 자동으로 뜬다.
+   ===================================================================== */
+function recNM(s){ return String(s==null?'':s).normalize('NFKC').replace(/[\s\/|·ㆍ\[\]()>*^]+/g,'').toLowerCase(); }
+/* 보호자 표기가 '김경란'↔'김경란허예은'·'양선미'↔'양선미권혁종'처럼 앞부분만 같아도 같은 아이로 본다 */
+function recOwnerSame(a,b){ var A=recNM(a), B=recNM(b); if(!A||!B) return false; if(A===B) return true; if(A.length<2||B.length<2) return false; return A.indexOf(B)===0||B.indexOf(A)===0; }
+function recPetSame(a,b){ var A=recNM(nzName(a)), B=recNM(nzName(b)); if(!A||!B) return false; if(A===B) return true; return A.replace(/이$/,'')===B.replace(/이$/,''); }
+/* 그 아이의 권장항목 기록(들) — 보호자까지 맞을 때만. 이름이 같고 보호자가 다른
+   '망고(나수영)↔망고(최윤정)' 같은 아이가 섞이지 않게 한다. */
+function recListFor(nm,ow){
+  var out=[];
+  Object.keys(REC||{}).forEach(function(k){
+    var i=k.lastIndexOf('|'); if(i<0) return;
+    if(!recPetSame(k.slice(0,i), nm)) return;
+    var it=REC[k]; if(!it) return;
+    var ok=recOwnerSame(k.slice(i+1), ow) || recOwnerSame(it.owner, ow);
+    if(!ok && it.ownerAlias) ok=it.ownerAlias.some(function(al){ return recOwnerSame(al, ow); });
+    if(!ok) return;
+    out.push(it);
+  });
+  return out;
+}
+/* 같은 아이의 기록이 여러 날짜로 쌓이면 records[] 로 누적된다 — 최신 날짜 먼저 */
+function recRecords(it){
+  if(!it) return [];
+  var a=(it.records && it.records.length)? it.records.slice() : [it];
+  a.sort(function(x,y){ return String(y.date||'')<String(x.date||'')?-1:(String(y.date||'')>String(x.date||'')?1:0); });
+  return a;
+}
+function recTag(cls,txt){ return el('span','reclab '+cls, txt); }
+function recBoxEl(nm,ow){
+  var items=recListFor(nm,ow);
+  if(!items.length) return null;
+  var box=el('div','dept rec recbox');
+  var ttl=el('div','recttl');
+  ttl.appendChild(document.createTextNode('💡 권장항목 (누적)'));
+  var all=el('a','', '모아보기 ↗');
+  all.href='recommend.html?v='+RECV+(nm?('&q='+encodeURIComponent(nm)):'');
+  all.target='_blank'; all.rel='noopener noreferrer';
+  all.title='권장항목 모아보기 — 12/1 받은 14건 전체를 한눈에(구입·안내 체크)'; 
+  ttl.appendChild(all);
+  box.appendChild(ttl);
+  items.forEach(function(it){
+    recRecords(it).forEach(function(rec,idx){
+      if(idx>0) box.appendChild(el('div','recdate','— '+dotMd(rec.date)+' 추가 기록 —'));
+      if(rec.summary) box.appendChild(el('div','recsum', String(rec.summary)));
+      function line(cls,label,val){
+        if(!val) return;
+        var row=el('div','recrow');
+        row.appendChild(recTag(cls,label));
+        row.appendChild(document.createTextNode(' '+val));
+        box.appendChild(row);
+      }
+      var re=(rec.recheck||[]).join(' · '), vc=(rec.vaccine||[]).join(' · ');
+      line('re','재검', re? (re+(rec.recheckDue?(' · '+rec.recheckDue+' 뒤'):'')) : '');
+      if(vc) line('vc','접종', vc+(rec.vaccineDue?(' · '+rec.vaccineDue):''));
+      else if(rec.vaccineNo) line('vc','접종', String(rec.vaccineNo));
+      line('cr','급여', (rec.care||[]).join(' · '));
+      line('px','처방', (rec.presc||[]).join(' · '));
+      line('rc','추천', (rec.rec||[]).join(' · '));
+      line('wt','주의', (rec.watch||[]).join(' · '));
+      /* 스샷 썸네일 — 누르면 크게(원문 확인) */
+      var imgs=(rec.imgs||[]).filter(Boolean);
+      if(imgs.length){
+        var fw=el('div','recfigs');
+        imgs.forEach(function(f,fi){
+          var src=/^https?:/i.test(f)? f : ('lumps/'+f+'?v='+RECV);
+          var lab=(rec.imgLabels && rec.imgLabels[fi]) ? rec.imgLabels[fi] : ('💡 권장항목 안내 '+(fi+1));
+          var cell=el('div','recfig');
+          cell.appendChild(el('div','flab',lab));
+          var a=el('a'); a.href=src; a.target='_blank'; a.rel='noopener noreferrer';
+          var im=el('img','recimg'); im.src=src; im.alt=lab; im.loading='lazy';
+          im.addEventListener('click',function(ev){ ev.preventDefault(); openLump(src,lab); });
+          a.appendChild(im); cell.appendChild(a); fw.appendChild(cell);
+        });
+        box.appendChild(fw);
+      }
+      /* 원문(원장님 코멘트 + 원무과 카톡) — 필요할 때만 펼친다 */
+      if(rec.raw_text){
+        var d=el('details','recraw');
+        d.appendChild(el('summary',null,'📄 원장님 코멘트·카톡 원문 보기'));
+        var pre=el('pre','recrawtxt', String(rec.raw_text));
+        d.appendChild(pre);
+        box.appendChild(d);
+      }
+    });
+  });
+  return box;
 }
 function ghLink(r){
   var u=urlsOf(r['자료링크']||'');
@@ -3437,6 +3560,9 @@ function cardEl(r){
   /* 📌 A 기록 — 차트 예약 메모·예약표 진료내용 어디에 있든 카드에서 바로 (2026-11-30) */
   var aRecBoxEl=aRecBox(r['아이'],r['보호자']);
   if(aRecBoxEl) c.appendChild(aRecBoxEl);
+  /* 💡 권장항목(누적) — 급여관리·재검·보강접종을 오늘·다음 예약·검색 카드 어디서든 (2026-12-01) */
+  var rcb=recBoxEl(r['아이'],r['보호자']);
+  if(rcb) c.appendChild(rcb);
   var gop=groomOpinionEl(r);
   if(gop) c.appendChild(gop);
   if(r['진료내용']){
@@ -3924,6 +4050,9 @@ function renderSearch(){
       /* 📌 A 기록 — ■A·■필요·■정기…를 누르지 않고 바로 */
       var ab=aRecBox(a.name,a.owner,{flat:true});
       if(ab) card.appendChild(ab);
+      /* 💡 권장항목(누적) — 검색 결과 카드에도 */
+      var rcb=recBoxEl(a.name,a.owner);
+      if(rcb) card.appendChild(rcb);
       /* ✍️ 최신 코멘트 1건 미리보기 */
       if(a.lastCm) card.appendChild(el('div','pcm','✍️ 최신 코멘트 '+fmtMD(a.lastCm['날짜'])+' — '+clipText(a.lastCm['코멘트'],130)));
       card.appendChild(el('div','memo',SEARCH_TABS.map(function(tab){return tab+' '+(a.c[tab]||0);}).join(' · ')));
@@ -4543,6 +4672,8 @@ function openModal(kind,r){
   /* 📌 A 기록 + 🪟 GHN·혹모음 — 모달에서도 누르지 않고 바로 */
   var mab=aRecBox(r['아이'],r['보호자'],{flat:true});
   if(mab) body.appendChild(mab);
+  var mrc=recBoxEl(r['아이'],r['보호자']);
+  if(mrc) body.appendChild(mrc);
   var mlinks=el('div','tools');
   var mgb=el('button','btn b-green','📋 GHN'); mgb.type='button';
   mgb.addEventListener('click',function(){openGhnWin(r['아이'],r['보호자']);});
