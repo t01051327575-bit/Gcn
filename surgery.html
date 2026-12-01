@@ -1436,13 +1436,14 @@ document.addEventListener('keydown',function(e){
 /* ---------- 🩺 예정 수술자 불러오기 + 마지막 누적 혹 이미지 (12/1 지시) ---------- */
 var SURG_KW=/(수술|중성화|제거|발치|스케일링|결석|종양|유선|자궁|마취)/;
 var LASTLUMP=null;   /* 지금 환자의 마지막 누적 혹 위치 이미지 */
+function dec(s){try{return decodeURIComponent(s)}catch(e){return s}}
 function qp(){
   var o={},s=String(location.search||'').replace(/^\?/,'');
   if(!s)return o;
   s.split('&').forEach(function(p){
     if(!p)return;
-    var i=p.indexOf('='),k=decodeURIComponent(i<0?p:p.slice(0,i));
-    var v=i<0?'':decodeURIComponent((p.slice(i+1)||'').replace(/\+/g,' '));
+    var i=p.indexOf('='),k=dec(i<0?p:p.slice(0,i));
+    var v=i<0?'':dec((p.slice(i+1)||'').replace(/\+/g,' '));
     if(k)o[k]=v;
   });
   return o;
@@ -1671,7 +1672,8 @@ function renderPick(list){
   $('surgNote').className='sp-n';
 }
 function bootSurg(){
-  var P=qp();
+  var P={};
+  try{P=qp()}catch(e){P={}}
   var pname=String(P.name||P.pet||'').trim(),powner=String(P.owner||P.guardian||'').trim();
   var psurg=String(P.surg||'').trim(),pdate=String(P.date||'').slice(0,10);
   $('surgGo').addEventListener('click',function(){
