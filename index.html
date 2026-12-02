@@ -1,4 +1,5 @@
 <!-- GCN v1202-1420 | 📊 12/2 수정 예약데이터(오후 2시 저장본 · 431행) 반영 — 원무과가 미내원 X를 확정해 다시 올린 본으로 next.json을 맞췄다: ① 오늘 미내원 X 확정 5마리(골든이·감자·진주·달이·숑)와 버디 X 표기를 예약내용에 그대로 ② 오늘 새 내원 — 봉순이(박미미) 12/08 16:30 → 12/02 14:10(보: 설사·구토), 하루(이순령) 12/02 09:30 비대기 + 14:00 진료(토혈 응급) ③ 뽀송(윤민서) 2027-01-05 08:40 → 12/09 08:10 진료로 이동 ④ 12/01 이전 기록은 그대로 · 오늘 카드(today.json)·혹 모음(lumps)은 건드리지 않음(하루 응급 카드 포함 그대로) · 캐시 next v1202-1420 -->
+<!-- GCN v1202-1505 | 🚨📷 12/2 지시 2건 — ① 하루(김미정) 구토 사진 1장 추가: lumps/haru_kim_vomit_1202.jpg(810x1080·q85) + lumps/index.json `하루|김미정` extra 맨 앞에 `보호자 구토 사진(12/2 아침 하얀 토)` → 혈변 2장·카톡·프로필·백신과 함께 총 6장이 카드에 접기 없이 펼쳐짐 ② 응급 접수 카드 최상단 고정 — `isEmergencyRow()`(배지·구분·원무과준비·진료내용에 🚨/응급 내원·접수/긴급/토혈/혈변) → rowsFor 정렬에서 일반 예약(08:00~)보다 항상 위, 응급끼리는 최신 접수(늦은 시각) 먼저 + 오늘 화면 맨 위(문의 박스 위)에 `🚨 응급 접수 — 최상단 고정` 칸으로 카드를 그대로 올리고 아래 목록에서는 빼 중복 없음 → 오늘 하루(김미정 14:42)·하루(이순령 13:50) 두 응급 카드가 열자마자 맨 위에, 그 아래 시루·몽구 등 일반 카드 ③ 캐시 lumps·lumps.html v1202-1505 -->
 <!-- GCN v1202-1450 | 🆕 12/2 14:42 신환 하루(김미정) 응급 내원(혈변·구토) 즉시 반영 — ⚠ 오늘 하루(이순령 님·토혈)와 동명이인이라 별도 키 `하루|김미정`·별도 파일명으로 분리: ① today.json rows 맨 앞에 12/2 14:42 하루(김미정) 비대기 카드 신설 — 보호자 카톡 14:40~14:42 접수, 증상 ① 토함(아침 하얀토) ② 변에 피 ③ 기운 없음 ④ 식욕 저하/없음 · 입 냄새, 푸들 여아 3.7kg·25.02.10생·중성화 완료·등록번호 410160013028239·평소 4kg, 연락처 010-6321-2797 · 서울 강남구 언주로 107 213동 404호, 봄나래(수원) 마지막 접종 12/31 종합·광견·인플루, 병원 메모(넥스가드 1일 급여 자가 / 12월 31일 항체검사 후 접종), 배지 `🆕 신환 · 🚨 응급 내원 · 🩸 혈변` ② lumps/index.json `하루|김미정` 신설 — extra 12/2 4묶음 5장(혈변 사진 2장 · 카톡 캡처 · 앱 프로필 · 백신 내역), 보낸 혈변 사진 3장 중 1장은 중복 MD5라 제외 ③ 사진은 1080px로 줄여 커밋(원본은 attachments) ④ 캐시 lumps·today·lumps.html v1202-1450 -->
 <!-- GCN v1202-1410 | 🚨 12/2 13:44 하루(이순령) 응급 내원(토혈) 즉시 반영 — 진료 끝난 뒤 보호자가 "방금 전에 하루가 피를 토했는데, 이런 적은 처음"이라며 토혈 사진을 보내고 13:50 "네 바로 갈께요"로 내원: ① today.json rows 맨 앞에 12/2 13:50 하루(이순령) 비대기 카드 신설 — 13:44 토혈·13:45 가까운 병원 추천 요청·13:48 병원 안내(원장님 15:00까지 계심·잘못 먹은 것/평소와 다르게 먹은 것 체크)·13:50 내원·13:54 1월 소화·고지혈증 검사 예정 메모, 배지 `🚨 응급 내원 · 🩸 토혈`, 원무과준비에 내원 즉시 진료 ② lumps/index.json `하루|이순령` 신설 — extra 12/2 13:44 묶음 2장(보호자 토혈 사진 `haru_hematemesis_1202.jpg` · 카톡 캡처 `haru_chat_1202_1344.jpg`) · d 2026-12-02라 오늘 카드 📷 보호자 사진·영상에 접기 없이 바로 펼쳐짐 ③ 사진은 1080px로 줄여 커밋(원본은 attachments) ④ 캐시 lumps·today·lumps.html v1202-1410 -->
 <!-- GCN v1202-1500 | 📊 12/2 1차 마감(오후 1시 33분) 반영 — next.json을 원무과 12/2 예약데이터(오후 1시 33분 저장본 · 430행) 기준으로 재생성(277마리 453건 · 12/01~2027-01-27): 12/02 29건 — 시루 11:10·로이 09:00·하이디 12:40(처방)·담비 08:50·토미 09:40·몽구·백설·복숭아·지동·지단 등 오늘 예약 34줄 반영, 12/01 이전 기록은 지난 마감본 그대로 유지. 오늘 카드(today.json)·혹 모음(시루 혈액검사 6p·X-ray·영상, 몽구 변 사진·초음파, 릴리·덕선·하이디·택이 자료)은 건드리지 않음 · 캐시 next v1202-1500 -->
@@ -700,7 +701,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1202-1450" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1202-1505" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -783,7 +784,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1202-1450'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1202-1505'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
 var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
@@ -1738,7 +1739,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1202-1450',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1202-1505',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1202-1420',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
@@ -2756,6 +2757,12 @@ function urlsOf(text){
   }
   return out;
 }
+/* 🚨 응급 접수 판별 — 배지·구분·원무과준비·진료내용에 응급 내원/토혈/혈변 표시가 있으면 최상단 고정 (12/2 희진 님 지시) */
+function isEmergencyRow(r){
+  if(!r) return false;
+  var t=String(r['배지']||'')+' '+String(r['구분']||'')+' '+String(r['원무과준비']||'')+' '+String(r['진료내용']||'')+' '+String(r['보호자요청']||'');
+  return /🚨|응급\s*(내원|접수|진료|환자)|긴급\s*(내원|접수)|토혈|혈변/.test(t);
+}
 function rowsFor(dates){
   var out=S.data.filter(function(r){return dates.indexOf(String(r['날짜']).slice(0,10))>=0;});
   var kindF=(S.f==='확정'||S.f==='비대기'||S.f==='처방')?S.f:null;
@@ -2775,8 +2782,29 @@ function rowsFor(dates){
     var q=S.q.toLowerCase();
     out=out.filter(function(r){return ((r['아이']||'')+(r['보호자']||'')+(r['진료내용']||'')+(r['준비①']||'')+(r['안내②']||'')+(r['보호자요청']||'')).toLowerCase().indexOf(q)>=0;});
   }
-  out.sort(function(a,b){return tmin(a['시각'])-tmin(b['시각'])||String(a['아이']).localeCompare(String(b['아이']));});
+  /* 🚨 응급 접수 카드는 일반 예약(08:00~)보다 항상 위 — 응급끼리는 최신 접수(늦은 시각) 먼저, 나머지는 이른 시각 순 */
+  out.sort(function(a,b){
+    var ea=isEmergencyRow(a)?0:1, eb=isEmergencyRow(b)?0:1;
+    if(ea!==eb) return ea-eb;
+    if(ea===0) return tmin(b['시각'])-tmin(a['시각'])||String(b['아이']).localeCompare(String(a['아이']));
+    return tmin(a['시각'])-tmin(b['시각'])||String(a['아이']).localeCompare(String(b['아이']));
+  });
   return out;
+}
+
+/* 🚨 응급 카드를 오늘 화면 맨 위(문의 박스 위)에 크게 세운다 — 열자마자 스크롤 없이 보이게 */
+function emergencyTopEl(dateIso, rows){
+  var dd=parseISO(dateIso);
+  var box=el('div','emgtop');
+  box.style.cssText='border:2px solid #DC2626;background:#FEF2F2;border-radius:14px;padding:10px 10px 8px;margin:0 0 12px';
+  var h=el('h3',null,'🚨 응급 접수 — 최상단 고정 · '+md(dd)+'('+wk(dd)+') '+rows.length+'건');
+  h.style.cssText='margin:0 0 2px;color:#B91C1C;font-size:15.5px';
+  box.appendChild(h);
+  var cap=el('div','emgcap','토혈·혈변·구토 등 응급으로 접수된 아이입니다 — 일반 예약 카드보다 항상 위에, 최신 접수 순으로 둡니다.');
+  cap.style.cssText='color:#7F1D1D;font-size:12.5px;margin:0 0 8px';
+  box.appendChild(cap);
+  rows.forEach(function(r){ box.appendChild(cardEl(r)); });
+  return box;
 }
 
 function badgeEl(text){
@@ -4584,6 +4612,11 @@ function render(){
     var rb=revisitBannerEl();
     if(rb) out.appendChild(rb);
   }
+  var EMG_TOP=[];   /* 🚨 위에 먼저 그린 응급 카드 — 아래 목록에서 빼서 두 번 나오지 않게 */
+  if((S.day==='today'||S.day==='all') && dates[0]===iso(TODAY)){
+    var er=rowsFor([dates[0]]).filter(isEmergencyRow);
+    if(er.length){ out.appendChild(emergencyTopEl(dates[0], er)); EMG_TOP=er; }
+  }
   if(S.day==='today'||S.day==='tomorrow'||S.day==='all'){
     var d=dates[0];
     var box=inquiryBox(d);
@@ -4596,6 +4629,7 @@ function render(){
   var any=false;
   dates.forEach(function(ds){
     var rows=rowsFor([ds]);
+    if(EMG_TOP.length) rows=rows.filter(function(r){return EMG_TOP.indexOf(r)<0;});   /* 🚨 위 응급 칸에 이미 그린 카드는 건너뛴다 */
     if(!rows.length && S.day!=='today' && S.day!=='tomorrow') return;
     var dd=parseISO(ds);
     var hd=el('div','dayhead');
@@ -4610,7 +4644,7 @@ function render(){
       nav.appendChild(p);nav.appendChild(t);nav.appendChild(n); hd.appendChild(nav);
     }
     out.appendChild(hd);
-    out.appendChild(filterBar(dayAll, rows.length));
+    out.appendChild(filterBar(dayAll, rows.length+(EMG_TOP.length && ds===dates[0] ? EMG_TOP.length : 0)));
     if(S.day!=='week' && S.day!=='next'){
       var pslot=el('div','procDayBarSlot'); pslot.setAttribute('data-date',ds);
       out.appendChild(pslot); procFillDayBar(pslot);
@@ -4619,6 +4653,7 @@ function render(){
     if(xrows.length) out.appendChild(xnoteEl(xrows));
     if(S.day!=='week' && S.day!=='next'){ var cn=chartNote(ds); if(cn) out.appendChild(cn); }
     if(!rows.length){
+      if(EMG_TOP.length && ds===dates[0]) return;   /* 🚨 오늘 카드는 모두 위 응급 칸에 그렸다 — '예약 없음' 문구를 띄우지 않는다 */
       out.appendChild(el('div','loading','이 날짜에 해당하는 예약이 없습니다.'));
       return;
     }
