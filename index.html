@@ -1,5 +1,6 @@
 <!-- GCN v1202-1130 | 🩺 12/2 지시 — 「몽구 11/4 답변은 실장님 답변」: ① today.json inq 몽구 11/4 건의 요약·본문·근거답변·답변메모 「원장님 답변」을 「실장님 답변」으로 교정 ② 답변 주체를 기록에서 읽는 ansWho/ansWhoList 추가 — 지난 카톡 문의·답변 헤더(`· 🩺 실장님 답변 전문`)·답변 전문 박스(`🩺 실장님 답변 (보호자 회신 완료)`),
 실장님으로 적힌 건만 실장님으로 표기하고 나머지 기록은 그대로 원장님 ③ 답변 완료 안내 문구 「🩺 원장님 답변 전문」→「🩺 답변 전문」 ④ 캐시 today v1202-1130 -->
+<!-- GCN v1202-1155 | 🩺📷 12/2 지적 3건 — ① `commit-tree` 푸시에서 통째로 빠졌던 사이트 파일 복원: 직전 두 커밋(1ee654f·a165c0a) 트리에 index.html·lumps/index.json·today.json 3개만 남아 lumps.html·lumps/ 사진·영상·PDF 전부 404였다(보호자 사진 깨짐·`lumps.html?q=시루` 404의 원인). 733개 파일이 있던 a97b904 트리를 바탕으로 텍스트 3개만 최신 내용으로 얹어 다시 커밋 — 이제부터는 항상 `git read-tree <정상커밋>` 위에 바꾼 파일만 update-index ② 몽구 카드 사진 순서 — 11/2 변 사진 2장을 extra 맨 앞(1~2번)으로, 초음파 20장은 그 뒤 ③ 카드 사진 그리드 24 → 30장(22장 전부 `+N장 더` 없이 펼침) ④ 시루(11:10 강지현) — X-ray 5장(판독 표시 포함)·11/27 4장·답변 카톡 3장과 산소케이지 영상 1편의 묶음 날짜를 2026-12-02로 두어 `🗂 오늘 이전 사진·영상` 접기 안에 숨지 않고 오늘 진료 카드에 바로 펼쳐지게(라벨의 12/1·11/27 날짜는 그대로) ⑤ 🎨 굿모닝펫 테마 버튼 — .gmt 스타일이 없어 눌러도 변화가 없던 것 수정(배경·상단바·포인트 컬러 전환 + 선택 localStorage 유지) ⑥ 🔗 본문 속 주소 자동 링크(linkifyText) — 근거답변·본문·요약에 든 https://… 주소(예: petmate-guide/gfn.html)를 눌러서 새 탭으로 열리게 · 캐시 lumps·today v1202-1155 -->
 <!-- GCN v1202-1140 | 🩺📷 몽구(김성애) 11/4 카톡 상담·변 사진 2장 즉시 반영 (12/2 10:40 검사 내원 직전 요청) — ① lumps/index.json `몽구|김성애서정균` 신설: extra `보호자 변 사진 2장 — 11/2 변(11/4 14:14 카톡)` · d 2026-12-02로 두어 오늘 카드에서 접히지 않고 바로 보임 = monggu_stool_1102_1(타일 바닥 소량 갈색·점액변)·_2(배변패드 위 묽은 점액변), note에 11/4 보호자 카톡 원문 요지와 오늘 검사(항체·뚜혈 s·치과·n장내미생물★6시간 금식) 연결 ② today.json inq에 11/4 과거 상담 기록 신설 — replied:true · 답변일 2026-11-04 · 답변메모 `11/4 원장님 답변 완료 — 기록 확인용` → 오늘 대기 문의가 아니라 `✅ 답변 완료(기록 확인용)` 접기에 들어감 ③ inq 보호자를 차트와 같은 `김성애 서정균`으로 — 오늘 카드에 `💬 지난 카톡 문의·답변 (11/04 · ✅ 답변 완료)` 블록(원장님 답변 전문 먼저)으로 펼쳐짐 ③ lumpGet에 보호자 이름 앞부분 일치 보정 ④ 12/2 추가: 타원(이천동물의료센터) 11/4 복부·방광 초음파 20장(monggu_us_1104_01~20 · 900px)을 같은 extra 맨 앞에 올리고 라벨 `타원 복부·방광 초음파 20장 (이천동물의료센터 11/4 · 방광벽 두터움 걱정)` — today.json 오늘중메모·오늘중·태그에도 한 줄 추가 ⑤ 카드 사진 그리드를 8장→24장까지 펼침 — 몽구 초음파 20장+변 2장이 카드에서 전부 바로 보이게(그 이상은 기존처럼 혹 모음 링크) ⑥ 캐시 lumps·today v1202-1140 -->
 <!-- GCN v1202-1150 | ✅ 하이디(박선미) 12/2 조제 완료 표기 정리 — 「조제했으니 기록용으로 남기고」: 답변 완료 접기 안 카드의 배지가 `⏰ 오늘 5시 전 수령`(할 일처럼 보임)에서 `🧾 조제 완료(12/2) · 기록 확인용`으로 바뀌고, 오늘중메모도 조제·준비 완료 기록으로 정리(today.json) · 답변 대기 1건(덕선)·완료 3건(하이디·택이·릴리) 그대로 · 캐시 today v1202-1150 -->
 <!-- GCN v1202-1140 | 🏢🩺 12/2 지시 — 「원장님 뷰인데 원장님 답변할 게 아니잖아」: ① GHN 건강관리표 미매칭(태그 `🆕 GHN 미매칭`·요약 `시트 미매칭` — 타리(박윤아) 12/7 10:50 · 도담(김미경) 12/8 18:20 · 루아(허수정) 11/30) 행을 원장님 뷰 「📞 오늘 답변할 보호자 문의」·「💬 답변용」에서 제외(isGhnNoMatch) — 원장님 답변이 아니라 원무과가 예약표·차트 등록 여부를 확인할 건 ② 원무과 뷰·전체 보기에 「🆕 GHN 미매칭 — 원무과 확인 N건」 박스 신설(ghnNoMatchBox) — 아이·보호자·접수 시각, 요청 예약일, 다시 필요해요, GHN 결과지 바로가기, 예약 등록되면 목록에서 빠짐 ③ 원장님 뷰에는 「GHN 미매칭 N건은 원무과 뷰에 모아 둠」 안내 한 줄만 ④ today.json 하이디(박선미) 12/2 조제 완료 → `replied`·`답변일 2026-12-02`·`답변메모`(기록 확인용) → 원장님 뷰 「대기 1건(덕선) · ✅ 완료 3건(하이디·택이·릴리)」 ⑤ 캐시 today v1202-1140 -->
@@ -62,6 +63,25 @@
   --green:#0F766E; --green2:#14B8A6; --pink:#D84A7A; --purple:#6D28D9; --amber:#B45309;
   --scale:1;
 }
+/* 🎨 굿모닝펫 테마 — 상단 [🎨 굿모닝펫 테마] 버튼으로 켜고 끈다(html·body 에 .gmt).
+   12/2 지적: 버튼은 .gmt 클래스만 붙이고 .gmt 스타일이 아예 없어 눌러도 화면이 그대로였다 — 배경·상단바·포인트 색을 한 번에 바꾼다. */
+html.gmt,body.gmt{
+  --ink:#3A2A21; --mut:#8A6A58; --line:#F0D9C6; --bg:#FFF6EC; --card:#FFFDFA;
+  --green:#C2410C; --green2:#F59E0B; --purple:#9A3412; --amber:#B45309;
+}
+body.gmt .top{background:linear-gradient(180deg,rgba(255,240,224,.98),rgba(255,246,236,.94));
+  border-bottom:1.5px solid #F2CFAE;box-shadow:0 2px 10px rgba(194,65,12,.08)}
+body.gmt .brand{color:#9A3412}
+body.gmt .brand small{color:#B45309}
+body.gmt .hero h1{color:#9A3412}
+body.gmt .search input{border-color:#F0A868;background:#FFFDFA}
+body.gmt .search input:focus{border-color:#C2410C}
+body.gmt .card{box-shadow:0 2px 8px rgba(194,65,12,.07)}
+body.gmt .btn.on{background:#C2410C;border-color:#C2410C}
+body.gmt .lnk.ghn{border-color:#F5C08A;background:#FFF3E4;color:#9A3412}
+/* 🔗 본문 안 주소 자동 링크(12/2 지적 — gfn.html 등 URL이 글자로만 보여 눌러도 안 열렸다) */
+a.autolink{color:#1D4ED8;font-weight:800;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+a.autolink:hover{color:#1E40AF}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
@@ -759,7 +779,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1202-1140'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1202-1155'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
 var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
@@ -1714,7 +1734,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1202-1140',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1202-1155',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1202-0950',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
@@ -3787,9 +3807,9 @@ function cardEl(r){
           });
           hb.appendChild(hs);
         }
-        /* 🩺 날짜별 진료사진(카톡·수술·검사 사진) — lumps/index.json 의 extra. 최신 8장까지 카드에, 나머지는 혹 모음에서 */
+        /* 🩺 날짜별 진료사진(카톡·수술·검사 사진) — lumps/index.json 의 extra. 최신 30장까지 카드에, 나머지는 혹 모음에서 */
         if(xfigs.length){
-          xfigs.slice(0,24).forEach(function(x){
+          xfigs.slice(0,30).forEach(function(x){
             var xsrc=/^https?:/i.test(x.f) ? x.f : 'lumps/'+x.f+'?v='+LUMPV;
             var isVid=/\.(mp4|mov|webm)$/i.test(x.f);
             var xico=isVid?'🎥 ':'🩺 ';   /* 영상은 🎥, 사진은 🩺 */
@@ -3821,7 +3841,7 @@ function cardEl(r){
         if(fw.childNodes.length) hb.appendChild(fw);
         if(xfigs.length){
           var xmore=el('div','lumpcap');
-          var xa=el('a','', (xfigs.length>24? '＋'+(xfigs.length-24)+'장 더 — ' : '')+'🩺 혹 모음에서 이 아이 진료사진 전체 보기 ('+xfigs.length+'장)');
+          var xa=el('a','', (xfigs.length>30? '＋'+(xfigs.length-30)+'장 더 — ' : '')+'🩺 혹 모음에서 이 아이 진료사진 전체 보기 ('+xfigs.length+'장)');
           xa.href='lumps.html?q='+encodeURIComponent(r['아이']||''); xa.target='_blank'; xa.rel='noopener noreferrer';
           xmore.appendChild(xa);
           hb.appendChild(xmore);
@@ -4909,11 +4929,51 @@ $('#reload').addEventListener('click',load);
   window.__paintDocPrep=paint;
   paint();
 })();
+/* 🎨 굿모닝펫 테마 — 켜면 html·body 에 .gmt(따뜻한 크림·주황). 선택은 이 브라우저에 저장해 새로고침해도 유지 */
+function setTheme(on){
+  document.documentElement.classList.toggle('gmt',!!on);
+  document.body.classList.toggle('gmt',!!on);
+  var b=$('#theme'); if(b) b.classList.toggle('on',!!on);
+  try{ localStorage.setItem('gcn_theme', on?'gmt':'day'); }catch(e){}
+}
 $('#theme').addEventListener('click',function(){
-  document.body.classList.toggle('gmt');
-  document.documentElement.classList.toggle('gmt');
-  this.classList.toggle('on');
+  setTheme(!document.body.classList.contains('gmt'));
 });
+(function(){ try{ if(localStorage.getItem('gcn_theme')==='gmt') setTheme(true); }catch(e){} })();
+
+/* 🔗 본문 속 주소(https://...)를 눌러서 열 수 있게 — textContent로 들어간 안내문의 글자 노드만 <a>로 바꾼다.
+   12/2 지적: petmate-guide/gfn.html 같은 주소가 일반 글자라 클릭해도 넘어가지 않았다. */
+function linkifyText(root){
+  try{
+    var host=root||document.body; if(!host) return;
+    var re=/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&*+,;=%]+/g;
+    var walk=document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null);
+    var texts=[], n;
+    while((n=walk.nextNode())) texts.push(n);
+    texts.forEach(function(t){
+      var s=t.nodeValue||'';
+      if(s.indexOf('http')<0) return;
+      var pn=t.parentNode; if(!pn) return;
+      if(/^(A|SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(pn.nodeName)) return;
+      re.lastIndex=0;
+      var frag=document.createDocumentFragment(), last=0, m, hit=false;
+      while((m=re.exec(s))){
+        hit=true;
+        if(m.index>last) frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+        var raw=m[0].replace(/[.,;:!?]+$/,'');
+        var a=document.createElement('a');
+        a.href=raw; a.target='_blank'; a.rel='noopener noreferrer'; a.className='autolink'; a.textContent=raw;
+        frag.appendChild(a);
+        last=m.index+m[0].length;
+      }
+      if(!hit) return;
+      if(last<s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      pn.replaceChild(frag,t);
+    });
+  }catch(e){}
+}
+var __renderBase=render;
+render=function(){ var r=__renderBase.apply(this,arguments); try{ linkifyText(document.body); }catch(e){} return r; };
 /* ==== 🔗 주소 파라미터: ?q=아이이름 / ?q=보호자이름 (+ &date=YYYY-MM-DD) ====
    미용 선생님·원무과가 링크 하나로 그 아이를 바로 열 수 있게 한다. */
 (function(){
