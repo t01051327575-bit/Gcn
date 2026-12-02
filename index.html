@@ -707,7 +707,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
-      <a class="lnk grec" id="lnkRec" href="recommend.html?v=1201-1945" target="_blank" rel="noopener noreferrer" title="💡 권장항목 모아보기 — 원무과가 보낸 12/1 권장항목(급여관리·재검·보강접종) 14건을 한눈에 · 아이별 다음 예약 · 구입·안내 체크 (원내 대외비)">💡 권장항목 <span class="tag">14</span></a>
+      <a class="lnk grec" id="lnkRec" href="recommend.html?v=1202-1930" target="_blank" rel="noopener noreferrer" title="💡 권장항목 모아보기 — 12/1 원무과 스샷 + 12/2 공지방 코멘트 자동 추출, 40건을 한눈에 · 아이별 다음 예약 · 구입·안내 체크 (원내 대외비)">💡 권장항목 <span class="tag">40</span></a>
       <span class="ctlnote">🪟 창으로 바로 열려요 (필요하면 ↗ 새 창)</span>
     </div>
     <div class="row">
@@ -1746,7 +1746,7 @@ function load(){
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
     fetch('today.json?v=1202-1520',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/recommendations.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('lumps/recommendations.json?v=1202-1930',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
