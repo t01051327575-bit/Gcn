@@ -1,3 +1,4 @@
+<!-- GCN v1202-1420 | 📊 12/2 수정 예약데이터(오후 2시 저장본 · 431행) 반영 — 원무과가 미내원 X를 확정해 다시 올린 본으로 next.json을 맞췄다: ① 오늘 미내원 X 확정 5마리(골든이·감자·진주·달이·숑)와 버디 X 표기를 예약내용에 그대로 ② 오늘 새 내원 — 봉순이(박미미) 12/08 16:30 → 12/02 14:10(보: 설사·구토), 하루(이순령) 12/02 09:30 비대기 + 14:00 진료(토혈 응급) ③ 뽀송(윤민서) 2027-01-05 08:40 → 12/09 08:10 진료로 이동 ④ 12/01 이전 기록은 그대로 · 오늘 카드(today.json)·혹 모음(lumps)은 건드리지 않음(하루 응급 카드 포함 그대로) · 캐시 next v1202-1420 -->
 <!-- GCN v1202-1410 | 🚨 12/2 13:44 하루(이순령) 응급 내원(토혈) 즉시 반영 — 진료 끝난 뒤 보호자가 "방금 전에 하루가 피를 토했는데, 이런 적은 처음"이라며 토혈 사진을 보내고 13:50 "네 바로 갈께요"로 내원: ① today.json rows 맨 앞에 12/2 13:50 하루(이순령) 비대기 카드 신설 — 13:44 토혈·13:45 가까운 병원 추천 요청·13:48 병원 안내(원장님 15:00까지 계심·잘못 먹은 것/평소와 다르게 먹은 것 체크)·13:50 내원·13:54 1월 소화·고지혈증 검사 예정 메모, 배지 `🚨 응급 내원 · 🩸 토혈`, 원무과준비에 내원 즉시 진료 ② lumps/index.json `하루|이순령` 신설 — extra 12/2 13:44 묶음 2장(보호자 토혈 사진 `haru_hematemesis_1202.jpg` · 카톡 캡처 `haru_chat_1202_1344.jpg`) · d 2026-12-02라 오늘 카드 📷 보호자 사진·영상에 접기 없이 바로 펼쳐짐 ③ 사진은 1080px로 줄여 커밋(원본은 attachments) ④ 캐시 lumps·today·lumps.html v1202-1410 -->
 <!-- GCN v1202-1500 | 📊 12/2 1차 마감(오후 1시 33분) 반영 — next.json을 원무과 12/2 예약데이터(오후 1시 33분 저장본 · 430행) 기준으로 재생성(277마리 453건 · 12/01~2027-01-27): 12/02 29건 — 시루 11:10·로이 09:00·하이디 12:40(처방)·담비 08:50·토미 09:40·몽구·백설·복숭아·지동·지단 등 오늘 예약 34줄 반영, 12/01 이전 기록은 지난 마감본 그대로 유지. 오늘 카드(today.json)·혹 모음(시루 혈액검사 6p·X-ray·영상, 몽구 변 사진·초음파, 릴리·덕선·하이디·택이 자료)은 건드리지 않음 · 캐시 next v1202-1500 -->
 <!-- GCN v1202-1130 | 🩺 12/2 지시 — 「몽구 11/4 답변은 실장님 답변」: ① today.json inq 몽구 11/4 건의 요약·본문·근거답변·답변메모 「원장님 답변」을 「실장님 답변」으로 교정 ② 답변 주체를 기록에서 읽는 ansWho/ansWhoList 추가 — 지난 카톡 문의·답변 헤더(`· 🩺 실장님 답변 전문`)·답변 전문 박스(`🩺 실장님 답변 (보호자 회신 완료)`),
@@ -1737,7 +1738,7 @@ function load(){
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/index.json?v=1202-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1202-1500',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1202-1420',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
     fetch('today.json?v=1202-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
