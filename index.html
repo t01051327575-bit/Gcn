@@ -1,3 +1,4 @@
+<!-- GCN v1202-1410 | 🚨 12/2 13:44 하루(이순령) 응급 내원(토혈) 즉시 반영 — 진료 끝난 뒤 보호자가 "방금 전에 하루가 피를 토했는데, 이런 적은 처음"이라며 토혈 사진을 보내고 13:50 "네 바로 갈께요"로 내원: ① today.json rows 맨 앞에 12/2 13:50 하루(이순령) 비대기 카드 신설 — 13:44 토혈·13:45 가까운 병원 추천 요청·13:48 병원 안내(원장님 15:00까지 계심·잘못 먹은 것/평소와 다르게 먹은 것 체크)·13:50 내원·13:54 1월 소화·고지혈증 검사 예정 메모, 배지 `🚨 응급 내원 · 🩸 토혈`, 원무과준비에 내원 즉시 진료 ② lumps/index.json `하루|이순령` 신설 — extra 12/2 13:44 묶음 2장(보호자 토혈 사진 `haru_hematemesis_1202.jpg` · 카톡 캡처 `haru_chat_1202_1344.jpg`) · d 2026-12-02라 오늘 카드 📷 보호자 사진·영상에 접기 없이 바로 펼쳐짐 ③ 사진은 1080px로 줄여 커밋(원본은 attachments) ④ 캐시 lumps·today·lumps.html v1202-1410 -->
 <!-- GCN v1202-1500 | 📊 12/2 1차 마감(오후 1시 33분) 반영 — next.json을 원무과 12/2 예약데이터(오후 1시 33분 저장본 · 430행) 기준으로 재생성(277마리 453건 · 12/01~2027-01-27): 12/02 29건 — 시루 11:10·로이 09:00·하이디 12:40(처방)·담비 08:50·토미 09:40·몽구·백설·복숭아·지동·지단 등 오늘 예약 34줄 반영, 12/01 이전 기록은 지난 마감본 그대로 유지. 오늘 카드(today.json)·혹 모음(시루 혈액검사 6p·X-ray·영상, 몽구 변 사진·초음파, 릴리·덕선·하이디·택이 자료)은 건드리지 않음 · 캐시 next v1202-1500 -->
 <!-- GCN v1202-1130 | 🩺 12/2 지시 — 「몽구 11/4 답변은 실장님 답변」: ① today.json inq 몽구 11/4 건의 요약·본문·근거답변·답변메모 「원장님 답변」을 「실장님 답변」으로 교정 ② 답변 주체를 기록에서 읽는 ansWho/ansWhoList 추가 — 지난 카톡 문의·답변 헤더(`· 🩺 실장님 답변 전문`)·답변 전문 박스(`🩺 실장님 답변 (보호자 회신 완료)`),
 실장님으로 적힌 건만 실장님으로 표기하고 나머지 기록은 그대로 원장님 ③ 답변 완료 안내 문구 「🩺 원장님 답변 전문」→「🩺 답변 전문」 ④ 캐시 today v1202-1130 -->
@@ -697,7 +698,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
   <div class="ctl">
     <div class="row">
       <span class="lbl">🔗 바로가기</span>
-      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1201-1845" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
+      <a class="lnk gdn" id="lnkLump" href="lumps.html?v=1202-1410" title="GCN 혹 기록 모음 — 혹·병변 위치 표시도 · 보호자 사진·영상 · 날짜별 소견 · 다음 예약 (원내 대외비)">🩺 혹모음 <span class="tag">GCN</span></a>
       <a class="lnk gsu" href="surgery.html" title="수술·마취 기록지 + 수술 동의서 — 수술 전 기본정보 · 제거할 혹 번호 체크 · 마취 약물 · 생체징후 · 보호자 동의서 · A4 인쇄 (원내 대외비)">🔪 수술·마취</a>
       <a class="lnk ghn" id="lnkGhn" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener" title="GHN · 내원 전 건강관리표 직원 접수함 (보호자 제출·결과지 확인)">📋 GHN 접수함</a>
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
@@ -780,7 +781,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1202-1205'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1202-1410'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
 var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
@@ -1735,11 +1736,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1202-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1202-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1202-1500',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1202-1130',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('today.json?v=1202-1410',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/recommendations.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
