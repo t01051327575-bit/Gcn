@@ -1,3 +1,4 @@
+<!-- GCN v1202-1500 | 📊 12/2 1차 마감(오후 1시 33분) 반영 — next.json을 원무과 12/2 예약데이터(오후 1시 33분 저장본 · 430행) 기준으로 재생성(277마리 453건 · 12/01~2027-01-27): 12/02 29건 — 시루 11:10·로이 09:00·하이디 12:40(처방)·담비 08:50·토미 09:40·몽구·백설·복숭아·지동·지단 등 오늘 예약 34줄 반영, 12/01 이전 기록은 지난 마감본 그대로 유지. 오늘 카드(today.json)·혹 모음(시루 혈액검사 6p·X-ray·영상, 몽구 변 사진·초음파, 릴리·덕선·하이디·택이 자료)은 건드리지 않음 · 캐시 next v1202-1500 -->
 <!-- GCN v1202-1130 | 🩺 12/2 지시 — 「몽구 11/4 답변은 실장님 답변」: ① today.json inq 몽구 11/4 건의 요약·본문·근거답변·답변메모 「원장님 답변」을 「실장님 답변」으로 교정 ② 답변 주체를 기록에서 읽는 ansWho/ansWhoList 추가 — 지난 카톡 문의·답변 헤더(`· 🩺 실장님 답변 전문`)·답변 전문 박스(`🩺 실장님 답변 (보호자 회신 완료)`),
 실장님으로 적힌 건만 실장님으로 표기하고 나머지 기록은 그대로 원장님 ③ 답변 완료 안내 문구 「🩺 원장님 답변 전문」→「🩺 답변 전문」 ④ 캐시 today v1202-1130 -->
 <!-- GCN v1202-1155 | 🩺📷 12/2 지적 3건 — ① `commit-tree` 푸시에서 통째로 빠졌던 사이트 파일 복원: 직전 두 커밋(1ee654f·a165c0a) 트리에 index.html·lumps/index.json·today.json 3개만 남아 lumps.html·lumps/ 사진·영상·PDF 전부 404였다(보호자 사진 깨짐·`lumps.html?q=시루` 404의 원인). 733개 파일이 있던 a97b904 트리를 바탕으로 텍스트 3개만 최신 내용으로 얹어 다시 커밋 — 이제부터는 항상 `git read-tree <정상커밋>` 위에 바꾼 파일만 update-index ② 몽구 카드 사진 순서 — 11/2 변 사진 2장을 extra 맨 앞(1~2번)으로, 초음파 20장은 그 뒤 ③ 카드 사진 그리드 24 → 30장(22장 전부 `+N장 더` 없이 펼침) ④ 시루(11:10 강지현) — X-ray 5장(판독 표시 포함)·11/27 4장·답변 카톡 3장과 산소케이지 영상 1편의 묶음 날짜를 2026-12-02로 두어 `🗂 오늘 이전 사진·영상` 접기 안에 숨지 않고 오늘 진료 카드에 바로 펼쳐지게(라벨의 12/1·11/27 날짜는 그대로) ⑤ 🎨 굿모닝펫 테마 버튼 — .gmt 스타일이 없어 눌러도 변화가 없던 것 수정(배경·상단바·포인트 컬러 전환 + 선택 localStorage 유지) ⑥ 🔗 본문 속 주소 자동 링크(linkifyText) — 근거답변·본문·요약에 든 https://… 주소(예: petmate-guide/gfn.html)를 눌러서 새 탭으로 열리게 ⑦ 시루 11/27 혈액검사 3p도 docMore 날짜를 12/2로 두어 지난 검사 접기 안에 숨지 않고 오늘 카드에서 6p와 함께 펼쳐지게 · 캐시 lumps·today v1202-1205 -->
@@ -1735,7 +1736,7 @@ function load(){
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/index.json?v=1202-1205',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1202-0950',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1202-1500',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
     fetch('today.json?v=1202-1130',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
