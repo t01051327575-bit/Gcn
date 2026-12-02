@@ -2197,6 +2197,16 @@ function docBoxEl(r){
   return w;
 }
 function clipText(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>n? s.slice(0,n-1)+'…' : s; }
+/* 🩺 답변 주체 — 기록에 「실장님 답변」으로 적힌 건은 실장님이 답한 건이라 원장님으로 표기하지 않는다(12/2 지시) */
+function ansWho(o){
+  var s=String((o&&o['근거답변']||'')+' '+(o&&o['본문']||'')+' '+(o&&o['요약']||''));
+  return /실장님\s*답변/.test(s) ? '실장님' : '원장님';
+}
+function ansWhoList(l){
+  l=l||[];
+  for(var i=0;i<l.length;i++){ if(ansWho(l[i])==='실장님') return '실장님'; }
+  return '원장님';
+}
 /* 🖼 혹 위치 그림 확대(라이트박스) — 목록에서 그림을 누르면 화면 가득 열리고, 누르거나 Esc로 닫힌다 */
 function openLump(src,lab){
   var b=document.getElementById('lumpbox');
@@ -3001,12 +3011,12 @@ function inquiryBox(dateIso){
     /* ✅ 답변 완료 건은 원장님 답변 요지를 칩에서도 한눈에(전문은 눌러 펼침·다음 예약일 카드) */
     if(isReplied(r) && r['근거답변']){
       var fl=String(r['근거답변']).split('\n').filter(function(L){ return String(L).trim(); });
-      b.appendChild(el('span','aprev','🩺 원장님 답변: '+clipText(fl.slice(0,2).join(' '),150)));
+      b.appendChild(el('span','aprev','🩺 '+ansWho(r)+' 답변: '+clipText(fl.slice(0,2).join(' '),150)));
     }
     var bd=el('div','inqbody'); bd.setAttribute('data-i',key);
     /* ✅ 답변 완료 건은 원장님이 무슨 말씀하셨는지가 먼저 — 답변 전문을 보호자 원문보다 위에 둔다 */
     var filled=isReplied(r) && r['근거답변'];
-    if(filled){var af=el('div','a ansfirst','🩺 원장님 답변 (보호자 회신 완료)\n'+r['근거답변']); bd.appendChild(af);}
+    if(filled){var af=el('div','a ansfirst','🩺 '+ansWho(r)+' 답변 (보호자 회신 완료)\n'+r['근거답변']); bd.appendChild(af);}
     if(r['본문']){var q=el('div','q',r['본문']); bd.appendChild(q);}
     if(r['근거답변'] && !filled){var a=el('div','a','💡 근거 기반 답변\n'+r['근거답변']); bd.appendChild(a);}
     /* 🎥📷 보호자 영상·사진 — 칩을 펼치면 그 자리에서 바로 재생·확인(12/1 지시) */
@@ -3089,7 +3099,7 @@ function answerBox(dateIso){
     +(wait.length? ('대기 '+wait.length+'건') : '대기 중인 문의 없음')
     +(done.length? (' · ✅ 완료 '+done.length+'건은 접어 둠') : '')+')'));
   box.appendChild(el('div','anscap','오늘 진료 예약이 없는 보호자 문의입니다 — 카드의 이름 옆에는 「진료 아님」 대신 그 아이의 다음 예약일(next.json 자동 연동)이 뜨고, 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'
-    +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「🩺 원장님 답변 전문」과 함께 남습니다.'):'')));
+    +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「🩺 답변 전문」과 함께 남습니다.'):'')));
   /* 카드 한 장 — rp=true면 ✅ 답변 완료 표기(초록 테두리) */
   function ansCardOf(q, rp){
     var nx=nextApptInfo(q['아이'], q['보호자']);
@@ -3577,7 +3587,7 @@ function inqHistoryEl(r){
   var f=list[0], fd=String(f['날짜']).slice(0,10);
   var ttl='💬 지난 카톡 문의·답변 ('+fd.slice(5,7)+'/'+fd.slice(8,10)+' · ✅ 답변 완료)'
     +(list.length>1?(' 외 '+(list.length-1)+'건'):'')
-    +(list.some(function(q){return q['근거답변'];})?' · 🩺 원장님 답변 전문':'');
+    +(list.some(function(q){return q['근거답변'];})?(' · 🩺 '+ansWhoList(list)+' 답변 전문'):'');
   /* 다음 진료 때 원장님이 답변 내용을 바로 이어서 설명하실 수 있게 — 기본 펼침(접어 두면 단추로 닫힌다) */
   return accBox({key:'inqpast|'+(r['아이']||'')+'|'+(r['보호자']||'')+'|'+fd, cls:'doc',
     title:ttl, count:list.length+'건 · 지난 기록', def:true,
@@ -3588,7 +3598,7 @@ function inqHistoryEl(r){
         bd.appendChild(el('div','inqpastt', String(q['날짜']).slice(0,10)+(q['시각']?(' '+q['시각']):'')+' · '+String(q['보호자']||'')+' · ✅ 답변 완료'));
         if(q['요약']) bd.appendChild(el('div','inqpasts',String(q['요약'])));
         /* 🩺 원장님 답변 — 보호자 원문보다 먼저, 전문 그대로(접지 않음). 진료하면서 무슨 말씀하셨는지 바로 보이게 (12/1 재지시) */
-        if(q['근거답변']) bd.appendChild(el('div','a ansfirst','🩺 원장님 답변 (보호자 회신 완료)\n'+String(q['근거답변'])));
+        if(q['근거답변']) bd.appendChild(el('div','a ansfirst','🩺 '+ansWho(q)+' 답변 (보호자 회신 완료)\n'+String(q['근거답변'])));
         if(q['본문']) bd.appendChild(el('div','q','💬 보호자 문의·카톡 원문\n'+String(q['본문'])));
         w.appendChild(bd);
       });
