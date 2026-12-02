@@ -1,3 +1,4 @@
+<!-- GCN v1202-0915 | 🩺📷 12/2 릴리(이원정·박건주) 변 사진 3장 + 원장님 코멘트 즉시 반영 — 보호자가 09:02 "어제 저녁에 약 한번밖에 안 먹었는데 똥이 이상해졌어요 ㅠㅠ 약 계속 먹일까요?!"라며 보낸 변 사진 3장을 원장님 뷰 「💬 답변용」 카드와 「📞 오늘 답변할 보호자 문의」 칩에 그대로 올림: ① 사진은 1080px로 줄여 lumps/lily_stool_1202_1~3.jpg로 커밋(1 거실 요가매트·2 복도 매트·3 배변패드) ② lumps/index.json `릴리|이원정 박건주` extra 맨 앞에 12/2 묶음(d 2026-12-02 · label `보호자 변 사진(12/2 09:01)` · note에 보호자 문의 원문·원장님 소견·사진 순서) → 카드 📷 보호자 사진·영상과 칩 펼침(chipMediaBody)에 오늘 자료로 접히지 않고 바로 표시 ③ today.json inq 맨 앞에 12/2 09:02 릴리 답변용 카드 신설(요약·본문 — 보호자 원문과 사진 설명 / 근거답변 — 09:08 원장님 코멘트 원문 그대로 + 11/24 처방·11/30 중단·12/1 약만 수령 배경 + 보호자에게 전할 48시간 휴약 안내 + 원무과·진료검사과 확인: 12/4 오전 이후 재개 준비·항생제·기침억제제 함께 쉴지·12/1 예정 검사 재조율, 오늘중 박스 `오늘(12/2) 중 보호자 카톡 회신 — 48시간 휴약 안내`) ④ 캐시 lumps·today v1202-0915 -->
 <!-- GCN v1202-0735b | 🩺 시루 12/2 11:10 진료 카드가 보이게 — 원무과가 12/1 18:35 차트·예약표 등록을 확인했지만 GCN 예약 시트에는 아직 올라오지 않아 today.json rows에 `2026-12-02 11:10 시루(강지현) 확정` 오버레이 1줄 추가(시트에 같은 줄이 올라오면 Overlay는 자동으로 빠짐) · 캐시 today v1202-0735 -->
 <!-- GCN v1202-0735 | 🩺 12/2 시루(강지현) — 12/1 17:59 도착한 최신 혈액검사 6p(295.7KB · 12/1 09:31 혈액가스·09:45 fSAA 5 정상 포함) 반영: ① lumps/siru_blood_1201.pdf 원본 + 1~6p 200dpi PNG(siru_blood_1201_p1~p6.png) ② lumps/index.json `시루|강지현` 검사자료 박스를 최신 6p로 — docSummary에 fSAA 36.3→54.8→44.6→9.4→5.0 추이·12/1 혈액가스(pH 7.43↑·PCO2 54.8↑·HCO3 36.5↑·SO2 81.1↓)·BUN/Cre 추이, docNote에 확인 포인트 ③ 기존 11/27 3p는 docMore(docPast)로 보존, extra의 혈액 3p 중복 묶음만 제거(X-ray 4장·판독 표시·답변 카톡은 그대로) ④ 오늘 진료에서 바로 보이도록 `docNow` — docBoxEl이 docNow 있는 검사자료는 접지 않고 펼침 ⑤ 캐시 lumps v1202-0735 -->
 <!-- GCN v1201-1945 | 💡 12/1 권장항목 14건 누적 반영 (원무과 @gusmo4 전달 스샷) — ① lumps/recommendations.json 신설: 원무과가 12/1 보호자 카톡방에 보낸 권장항목(급여관리·재검·보강접종) 스샷 14건을 아이|보호자 기준으로 누적(date·recheck·vaccine·care·presc·rec·watch·buy·raw_text·imgs) ② 스샷 14장을 ASCII 이름(lumps/rec_1201_01_pong.jpg ~ 14_hodu.jpg)으로 저장, 카드에서 썸네일 클릭 시 크게 열림 ③ 카드마다 `💡 권장항목 (누적)` 노란 박스 — 오늘 카드·다음 예약 카드·검색 카드·상세 모달 모두, 재검/접종/급여/처방/추천/주의를 배지로 한눈에 + 원문 접기 ④ 이름이 같고 보호자가 다른 아이(망고·나수영 ↔ 망고·최윤정, 폴·안지원 ↔ 폴·양미선)가 섞이지 않게 아이+보호자(앞부분 일치)로만 매칭 ⑤ 상단 바로가기에 `💡 권장항목 14` → recommend.html(모아보기·구입/안내 체크·다음 예약순 정렬) ⑥ 캐시 rec v1201-1945 -->
@@ -744,7 +745,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1202-0735'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1202-0915'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
 var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
@@ -1687,11 +1688,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1202-0735',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1202-0915',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1201-1845',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1202-0735',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('today.json?v=1202-0915',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/recommendations.json?v=1201-1945',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
