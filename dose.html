@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🍚 맞춤 급여표 · 진유정 님 (퐁 · 쁘띠) · GCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E293B; --mut:#64748B; --line:#E2E8F0; --bg:#F4F6F8; --card:#FFFFFF;
+  --green:#0F766E; --green2:#14B8A6; --green-soft:#E6F4F1; --amber:#B45309; --amber-soft:#FEF3E2;
+  --yellow:#CA8A04; --yellow-soft:#FEFCE8; --purple:#6D28D9; --purple-soft:#F1EBFF;
+  --red:#B91C1C; --red-soft:#FDECEE; --blue:#1D4ED8; --blue-soft:#E8EEFE;
+  --scale:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+  font-size:calc(15px * var(--scale));line-height:1.55;-webkit-text-size-adjust:100%}
+body.size-l{--scale:1.12}
+body.size-xl{--scale:1.26}
+a{color:var(--green)}
+.wrap{width:100%;max-width:min(98vw,1180px);margin:0 auto;padding:12px 12px 70px}
+.top{position:sticky;top:0;z-index:40;background:rgba(244,246,248,.97);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top .brand{font-weight:900;letter-spacing:-.2px}
+.top .brand small{color:var(--mut);font-weight:700}
+.top .sp{flex:1}
+.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;
+  font:700 .9em 'Noto Sans KR';cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{border-color:var(--green2)}
+.hero{padding:12px 2px 2px}
+.hero h1{margin:0;font-size:1.52em;font-weight:900;letter-spacing:-.5px}
+.hero p{margin:3px 0 0;color:var(--mut);font-weight:700;font-size:.9em}
+.src{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1.5px dashed #B9C6D4;background:#fff;
+  font-size:.86em;font-weight:700;color:#334155;line-height:1.6}
+.src b{color:var(--green)}
+h2.sec{margin:22px 0 8px;font-size:1.1em;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+h2.sec .num{display:inline-flex;width:1.55em;height:1.55em;border-radius:999px;background:var(--green);color:#fff;
+  align-items:center;justify-content:center;font-size:.86em}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.card.pong{border-top:5px solid #0EA5A4}
+.card.ppet{border-top:5px solid #8B5CF6}
+.card h3{margin:0 0 6px;font-size:1.02em;font-weight:900}
+.card h3 small{font-weight:700;color:var(--mut);font-size:.82em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.9em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#F1F5F9;font-weight:900;font-size:.86em;color:#334155;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.n{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.78em;font-weight:900;white-space:nowrap}
+.t-now{background:var(--green-soft);color:var(--green)}
+.t-buy{background:var(--red-soft);color:var(--red)}
+.t-new{background:var(--blue-soft);color:var(--blue)}
+.t-chk{background:var(--amber-soft);color:var(--amber)}
+.t-stop{background:#EEF2F6;color:#64748B}
+.hi{background:#FFFBEB}
+.order{list-style:none;margin:0;padding:0}
+.order li{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.order li:last-child{border-bottom:none}
+.order .w{flex:0 0 5.6em;font-weight:900;color:var(--green);font-size:.86em;line-height:1.5}
+.order .c{flex:1;min-width:0}
+.order .c b{font-weight:900}
+.order .c .sub{display:block;color:var(--mut);font-size:.82em;font-weight:700}
+.mono{font-variant-numeric:tabular-nums}
+.note{margin:8px 0 0;padding:9px 11px;border-radius:10px;font-size:.86em;font-weight:700;line-height:1.6}
+.note.warn{background:var(--amber-soft);color:#7C2D12;border:1px solid #F3D5A5}
+.note.ok{background:var(--green-soft);color:#0B4F49;border:1px solid #C6E6E1}
+.note.red{background:var(--red-soft);color:#8A2433;border:1px solid #E9A3AD}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:820px){.photos{grid-template-columns:1fr}}
+.photos figure{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.photos img{display:block;width:100%;height:auto}
+.photos figcaption{padding:8px 10px;font-size:.84em;font-weight:700;color:#334155;border-top:1px solid var(--line)}
+.foot{margin-top:22px;padding-top:12px;border-top:1.5px solid var(--line);color:var(--mut);font-size:.82em;font-weight:700;line-height:1.7}
+.foot b{color:#334155}
+@media print{
+  .top,.btn{display:none!important}
+  body{background:#fff;font-size:11.5px}
+  .wrap{max-width:none;padding:0}
+  .card{break-inside:avoid;border-color:#CBD5E1}
+  h2.sec{break-after:avoid}
+  .tw{overflow:visible}
+  .photos img{max-height:250px;object-fit:contain}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand">🍚 맞춤 급여표 <small>GCN · 굿모닝펫</small></span>
+  <span class="sp"></span>
+  <button class="btn" onclick="document.body.classList.toggle('size-l');document.body.classList.remove('size-xl')">가+ 크게</button>
+  <button class="btn" onclick="window.print()">🖨 인쇄 · PDF</button>
+  <a class="btn" href="index.html">← GCN</a>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>진유정 님 (퐁 · 쁘띠) 급여 정리표</h1>
+    <p>2026-12-04(금) 기준 · 12/1 원장님 코멘트·원무과 안내의 D+3 확인일 · 아침·저녁 순서 / 밥(G-F-N) / 추가·재구매 / 병원 취급 후보</p>
+    <div class="src">
+      <b>자료</b> ① 보호자 실물 약·보조제 사진(12/4 · 카톡방에서 받은 것) ② 보호자 카톡 환경관리 답(12/3 17:06)과 원무과 요청(12/3 17:01·17:07) ③ 병원 판매이력(2025-10 ~ 2026-11 · 판매데이터) ④ 원장님 코멘트(12/1 · 10/13 · 11/3)와 예약·차트(261202) ⑤ 사료 열량 — 벨릭서(제일사료) 공식 영양표<br>
+      <b>원칙</b> 두 아이 모두 처방식(심장 / 체중관리)을 먹고 있어 <b>G-F-N 계산값은 참고</b>이고, 실제 급여량은 <b>원장님이 정한 양이 우선</b>입니다. 새로 추가하는 품목은 <b>원장님 확인 전에는 조제·판매하지 않습니다.</b>
+    </div>
+  </div>
+
+  <!-- ① 아침·저녁 순서 -->
+  <h2 class="sec"><span class="num">1</span>아침 · 저녁 무엇을 어떤 순서로</h2>
+  <div class="grid2">
+    <div class="card pong">
+      <h3>퐁 <small>포메라니안 · 심장(백일) · 간 · 신장 · 고관절</small></h3>
+      <ul class="order">
+        <li><span class="w">아침<br>식전 1시간</span><span class="c"><b>심장약 1포</b><span class="sub">11/3 처방 80포(40일분) · 약 12/13까지</span></span></li>
+        <li><span class="w">아침<br>식사</span><span class="c"><b>H/F 처방식 31g</b><span class="sub">3.0kg 기준 · 체중 확인 후 확정(2번 표)</span></span></li>
+        <li><span class="w">아침<br>식후</span><span class="c"><b>간 해독약 1포 · 펫보이스 간 1스푼 · 레날AD 1스푼 · 콤플리비트 1</b><span class="sub">간약은 12/2 처방 80포(40일분) · 약 1/11까지</span></span></li>
+        <li><span class="w">저녁<br>식전 1시간</span><span class="c"><b>심장약 1포</b></span></li>
+        <li><span class="w">저녁<br>식사</span><span class="c"><b>H/F 처방식 31g</b></span></li>
+        <li><span class="w">저녁<br>식후</span><span class="c"><b>간 해독약 1포 · 카디벡스플러스 1포 · 락토엔자임 1포 · FMT 1캡슐(냉장)</b><span class="sub">오메가3·알루액티브를 추가하면 이 칸에 1일 1회</span></span></li>
+      </ul>
+      <div class="note warn">정장제(11/4 처방 10포)는 <b>11/9에 끝났습니다</b> — 지금은 먹이지 않습니다. 보조제를 한 끼에 몰지 않도록 아침·저녁으로 나눠 적었으니, 이 배분은 <b>원장님 확인 후 확정</b>입니다.</div>
+    </div>
+    <div class="card ppet">
+      <h3>쁘띠 <small>치와와 · 고지혈증 · 슬개골 탈구 3기 · 초기 백내장</small></h3>
+      <ul class="order">
+        <li><span class="w">아침<br>식사</span><span class="c"><b>O/F 처방식 28g</b><span class="sub">3.2kg 목표 기준 · 체중 확인 후 확정(2번 표)</span></span></li>
+        <li><span class="w">아침<br>식후</span><span class="c"><b>웰케어 눈 O/V 1포 · 웰케어 관절 B/J 1포</b><span class="sub">6/16 구매분 · 재구매 필요</span></span></li>
+        <li><span class="w">아침<br>식후</span><span class="c"><b>소화효소 1회</b> <span class="tag t-new">추가 권장</span><span class="sub">웰케어 G/I 1포 또는 락토엔자임 1포 — 원장님 선택</span></span></li>
+        <li><span class="w">저녁<br>식사</span><span class="c"><b>O/F 처방식 28g</b></span></li>
+        <li><span class="w">저녁<br>식후</span><span class="c"><b>FMT 1캡슐(냉장)</b><span class="sub">11/11 구매 · 한 달분 · 12/11 전후 재구매</span></span></li>
+        <li><span class="w">저녁<br>식후</span><span class="c"><b>항산화제 1회</b> <span class="tag t-new">추가 권장</span><span class="sub">웰케어 눈 O/V를 다시 사서 계속 — 또는 LZ-13 이노캡스 1캡슐(원장님 선택, 둘을 같이 먹이면 루테인 중복)</span></span></li>
+      </ul>
+      <div class="note warn">고지혈증은 <b>기름진 음식·간식을 줄이는 것</b>이 먼저이고, 소화효소·유산균은 그다음을 받쳐 주는 역할입니다(12/1 원장님 코멘트). 간식은 하루 열량의 10%(약 17kcal) 이내.</div>
+    </div>
+  </div>
+
+  <!-- ② 밥 G-F-N -->
+  <h2 class="sec"><span class="num">2</span>밥 — G-F-N 사료 급여량 (체중 확인 후 확정)</h2>
+  <div class="card">
+    <div class="tw">
+      <table class="mono">
+        <thead><tr><th>아이</th><th>사료</th><th>열량</th><th>계산 기준</th><th>하루 급여량</th><th>한 끼(2회)</th><th>1.5kg 한 봉</th><th>간식 상한</th></tr></thead>
+        <tbody>
+          <tr><td class="n">퐁</td><td>벨릭서 독 No.14 <b>H/F</b> 1.5kg<br><span style="color:#64748B">심장·심혈관 / 28,000원</span></td><td class="n">3,630kcal/kg<br><span style="color:#64748B">363kcal/100g</span></td>
+            <td>2.5kg · 노령 1.4 → 195kcal<br>3.0kg · 노령 1.4 → 223kcal<br>3.5kg · 노령 1.4 → 251kcal</td>
+            <td class="n">54g<br><b>62g</b><br>69g</td><td class="n">27g<br><b>31g</b><br>35g</td><td class="n">28일<br><b>24일</b><br>22일</td><td class="n">약 20kcal<br><b>약 22kcal</b><br>약 25kcal</td></tr>
+          <tr class="hi"><td class="n">쁘띠</td><td>벨릭서 독 No.06 <b>O/F</b> 1.5kg<br><span style="color:#64748B">체중관리·비만 / 28,000원</span></td><td class="n">2,972.5kcal/kg<br><span style="color:#64748B">297kcal/100g</span></td>
+            <td>목표 3.0kg 감량 → 160kcal<br>목표 3.2kg 감량 → 167kcal<br>현재 3.5kg 감량 → 179kcal</td>
+            <td class="n">54g<br><b>56g</b><br>60g</td><td class="n">27g<br><b>28g</b><br>30g</td><td class="n">28일<br><b>27일</b><br>25일</td><td class="n">약 16kcal<br><b>약 17kcal</b><br>약 18kcal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note red" style="margin-top:10px">
+      <b>체중 확인 후 g 환산 필요</b> — 두 아이 모두 병원 자료에 <b>현재 체중이 없습니다.</b> 넥스가드 XS(2~3.5kg)를 쓰고 있어 <b>둘 다 3.5kg 이하</b>인 것만 확인됩니다.
+      쁘띠는 원장님이 10/13에 <b>“3kg까지 빼고, 최소 3.2kg까지 뺀 뒤 관절 엑스레이 재평가”</b>라고 하셨으니 <b>3.2kg 목표 줄(굵은 글씨)</b>을 기준으로 잡았습니다.
+      다음 내원 때 체중을 재서 위 표의 해당 줄로 확정하면 됩니다(쁘띠는 감량 중이라 2주마다 재는 것이 좋습니다).
+    </div>
+    <div class="note ok">
+      <b>계산식(G-F-N)</b> RER = 70 × 체중(kg)<sup>0.75</sup> → 하루 필요 열량 = RER × 계수(노령 1.4 · 중성화 성체 활동 적음 1.44 · 감량 1.0) → 하루 g = 하루 열량 ÷ (사료 100g당 열량) × 100 → 한 끼 = 하루 ÷ 2.
+      <b>처방식은 이 값과 다를 수 있어 원장님 처방량이 항상 우선입니다.</b> 사료를 바꿀 때는 7일 동안 10%씩 섞어 바꾸는 방식으로 안내합니다.
+    </div>
+  </div>
+
+  <!-- ③ 현재 급여 전체 -->
+  <h2 class="sec"><span class="num">3</span>지금 먹고 있는 것 — 실물 사진·판매이력·차트 대조</h2>
+
+  <div class="card pong">
+    <h3>퐁 <small>12/4 실물 사진에 있던 것 + 병원 판매이력</small></h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>구분</th><th>품목</th><th>1회량 · 횟수</th><th>마지막 구매</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td class="n">조제약</td><td>심장약(백일)</td><td>1포 · 식전 1시간 · 아침·저녁</td><td class="n">11/3 (80포)</td><td><span class="tag t-now">복용 중 · 약 12/13까지</span></td></tr>
+          <tr><td class="n">조제약</td><td>간 해독 내복약</td><td>1포 · 식후 · 아침·저녁</td><td class="n">12/2 (80포)</td><td><span class="tag t-now">복용 중 · 약 1/11까지</span></td></tr>
+          <tr><td class="n">조제약</td><td>정장제</td><td>1포 · 식후 · 아침·저녁</td><td class="n">11/4 (10포)</td><td><span class="tag t-stop">11/9 종료</span></td></tr>
+          <tr class="hi"><td class="n">밥</td><td>벨릭서 독 No.14 H/F 1.5kg (심장/심혈관)</td><td>하루 62g · 한 끼 31g (3.0kg 기준)</td><td class="n">9/8</td><td><span class="tag t-buy">재구매 필요 · 87일 경과</span></td></tr>
+          <tr><td class="n">보조제</td><td>펫보이스 간 60g (간 해독·독소·면역)</td><td>1일 1스푼</td><td class="n">3/9</td><td><span class="tag t-chk">통 잔량 확인</span></td></tr>
+          <tr><td class="n">보조제</td><td>레날AD 70g (신장유산균)</td><td>1일 1스푼</td><td class="n">10/12</td><td><span class="tag t-now">복용 중</span></td></tr>
+          <tr><td class="n">보조제</td><td>콤플리비트 150g (종합영양)</td><td>1일 1펌프(1캡슐)</td><td class="n">2/9</td><td><span class="tag t-chk">잔량 확인</span></td></tr>
+          <tr><td class="n">보조제</td><td>카디벡스플러스 240g (심장·심혈관·신장 · 츄르)</td><td>1일 1포</td><td class="n">11/3 (30포)</td><td><span class="tag t-buy">12/3 소진 → 재구매</span></td></tr>
+          <tr><td class="n">보조제</td><td>락토엔자임 32g (유산균·장·면역 · 가수분해효소)</td><td>1일 1포</td><td class="n">11/3 (6박스 60포)</td><td><span class="tag t-now">두 달분 · 약 1/2까지</span></td></tr>
+          <tr><td class="n">보조제</td><td>FMT 7500mg 1달 캡슐 (장유산균 · 냉장)</td><td>1일 1캡슐</td><td class="n">11/11</td><td><span class="tag t-now">12/11 전후 재구매</span></td></tr>
+          <tr><td class="n">보조제</td><td>알루액티브 D&amp;C 70ml (면역·항산화·장·관절)</td><td>1일 1회</td><td class="n">2/9 (70일분)</td><td><span class="tag t-buy">소진 · 이후 구매 없음</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">사진 속 <b>작은 흰 통 1개</b>는 손글씨 라벨이라 확대해도 읽히지 않습니다 — FMT 캡슐 통으로 보이지만 <b>보호자에게 라벨 확인</b>이 필요합니다.</div>
+  </div>
+
+  <div class="card ppet">
+    <h3>쁘띠 <small>12/4 실물 사진의 스틱 2개 + 병원 판매이력</small></h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>구분</th><th>품목</th><th>1회량 · 횟수</th><th>마지막 구매</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td class="n">밥</td><td>벨릭서 독 No.06 O/F 1.5kg (체중관리·비만)</td><td>하루 56g · 한 끼 28g (목표 3.2kg)</td><td class="n">9/8</td><td><span class="tag t-buy">재구매 필요 · 병원 재고 7봉</span></td></tr>
+          <tr><td class="n">보조제</td><td>웰케어 눈 O/V 30포 (항산화·백내장·CQ10·루테인)</td><td>1일 1포</td><td class="n">6/16</td><td><span class="tag t-buy">재구매 필요</span></td></tr>
+          <tr><td class="n">보조제</td><td>웰케어 관절 B/J 30포 (초록입홍합·글루코사민)</td><td>1일 1포</td><td class="n">6/16</td><td><span class="tag t-buy">재구매 필요</span></td></tr>
+          <tr><td class="n">보조제</td><td>FMT 7500mg 1달 캡슐 (장유산균 · 냉장)</td><td>1일 1캡슐</td><td class="n">11/11</td><td><span class="tag t-now">12/11 전후 재구매</span></td></tr>
+          <tr><td class="n">—</td><td>락토엔자임 · 프로멕스S</td><td>—</td><td class="n">2025-10-14 · 5/13</td><td><span class="tag t-chk">지금도 먹이는지 확인</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ④ 추가·재구매 통합 -->
+  <h2 class="sec"><span class="num">4</span>추가 · 재구매 필요 — 한 곳에 모음</h2>
+  <div class="card">
+    <div class="tw">
+      <table>
+        <thead><tr><th>아이</th><th>품목</th><th>왜 필요한가(근거)</th><th>판정</th><th>병원 가격</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td class="n">퐁</td><td><b>H/F 처방식 1.5kg</b></td><td>마지막 구매 9/8 — 1봉이 3.0kg 기준 24일분이라 <b>87일 지난 지금은 이미 3봉분이 지났습니다</b>(다른 곳에서 사는지 확인)</td><td><span class="tag t-buy">재구매</span></td><td class="n">28,000원</td></tr>
+          <tr><td class="n">퐁</td><td>오메가3</td><td>구매 기록 없음 · H/F에 오메가3 1.28%가 들어 있어 <b>심장·신장을 같이 보는 제품</b>으로 1종</td><td><span class="tag t-new">신규 추가</span></td><td class="n">32,000원<br><small>웰케어하트</small></td></tr>
+          <tr><td class="n">퐁</td><td>소화효소</td><td>락토엔자임(가수분해효소+유산균)을 <b>이미 두 달분 먹는 중</b> → 지금은 갈음 가능, 묽은 변 반복 시 1종 추가</td><td><span class="tag t-chk">갈음/추가 판단</span></td><td class="n">33,000원<br><small>웰케어 G/I</small></td></tr>
+          <tr><td class="n">퐁</td><td>카디벡스플러스 240g</td><td>11/3 30포 = 30일분 → <b>12/3 소진</b></td><td><span class="tag t-buy">재구매</span></td><td class="n">45,000원</td></tr>
+          <tr><td class="n">퐁</td><td>알루액티브 D&amp;C 70ml</td><td>2/9 70일분 → 소진 · 이후 구매 기록도 사진도 없음(계속 급여 중인지 확인)</td><td><span class="tag t-buy">재구매(확인 후)</span></td><td class="n">72,000원</td></tr>
+          <tr class="hi"><td class="n">쁘띠</td><td><b>O/F 처방식 1.5kg</b></td><td>마지막 구매 9/8 — 1봉이 목표 3.2kg 기준 27일분(87일 경과) · 12/1 입고 4봉으로 <b>재고 7봉</b></td><td><span class="tag t-buy">재구매</span></td><td class="n">28,000원</td></tr>
+          <tr><td class="n">쁘띠</td><td>항산화제(백내장 관리)</td><td>웰케어 눈 O/V 6/16(30포=한 달분) 이후 구매 없음 · <b>지금도 먹이는 중인 제품</b></td><td><span class="tag t-buy">재구매(유지)</span></td><td class="n">32,000원<br><small>또는 LZ-13 38,000원</small></td></tr>
+          <tr><td class="n">쁘띠</td><td>소화효소(고지혈증 관리)</td><td>지금은 소화효소 제품이 없음 · 12/1 원장님 “소화효소·유산균 급여가 관리에 도움”</td><td><span class="tag t-new">신규 추가</span></td><td class="n">33,000원<br><small>웰케어 G/I</small></td></tr>
+          <tr><td class="n">쁘띠</td><td>웰케어 관절 B/J 30포</td><td>6/16 이후 구매 없음 · 슬개골 3기·퇴행성 관절염 관리(초록입홍합)</td><td><span class="tag t-buy">재구매</span></td><td class="n">30,000원</td></tr>
+          <tr><td class="n">둘 다</td><td>FMT 7500mg</td><td>11/11 한 달분 → <b>12/11 전후</b></td><td><span class="tag t-now">재구매 시기</span></td><td class="n">450,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note ok">추가 4품목의 합계는 <b>최소 32,000원(퐁 오메가3) ~ 65,000원(퐁 오메가3+쁘띠 소화효소)</b>이고, 재구매까지 한 번에 하면 <b>사료 2봉(56,000원) + 보조제 재구매</b>가 더해집니다. 원장님이 품목을 정하면 그대로 조제·준비해 카톡 한 번으로 안내할 수 있습니다.</div>
+  </div>
+
+  <!-- ⑤ 병원 취급 후보 -->
+  <h2 class="sec"><span class="num">5</span>병원에서 실제로 취급하는 제품 — Best 1·2·3</h2>
+
+  <div class="card">
+    <h3>퐁 · 오메가3 <small>심장·신장을 함께 보는 쪽으로</small></h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>순위</th><th>제품</th><th>성분·특징</th><th>급여량</th><th>가격</th><th>메모</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Best 1</td><td><b>웰케어하트 100g</b><br><small>welcare heart</small></td><td>CQ10 · L-카르니틴 · 타우린 + <b>오메가3</b> · 유산균<br>심장/심혈관 + 신장</td><td>1티스푼(제품 표기)</td><td class="n">32,000원</td><td>12/3 입고 후 재고 9 · 퐁처럼 심장약을 먹는 아이에게 한 병으로</td></tr>
+          <tr><td class="n">Best 2</td><td>시그니처바이 알갈 오메가3 36g (1.2g×30포)</td><td>식물성 오메가(미세조류) · 액상 1포</td><td>1일 1포</td><td class="n">39,000원</td><td>어류 알레르기·간 부담 없이 오메가만 보충할 때</td></tr>
+          <tr><td class="n">Best 3</td><td>코텍스펌프 65ml</td><td>고농축 액상 오메가 · 1펌프 &lt;10kg</td><td>1일 1펌프</td><td class="n">55,000원</td><td>피부·모질까지 같이 볼 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">퐁의 <b>H/F 처방식 자체에 오메가3 1.28%·EPA+DHA 0.31%</b>가 들어 있습니다. 오메가3를 새로 더할 때는 <b>한 제품만</b>, 심장 보조제(카디벡스·웰케어하트)와 역할이 겹치지 않게 고르는 것이 좋습니다.</div>
+  </div>
+
+  <div class="card">
+    <h3>퐁 · 쁘띠 소화효소 <small>이미 먹는 락토엔자임과의 관계</small></h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>순위</th><th>제품</th><th>성분·특징</th><th>급여량</th><th>가격</th><th>메모</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Best 1</td><td><b>웰케어 G/I 30포</b></td><td>브로멜라인 + 복합소화효소 5종 + 유산균(바실러스·엔테로코커스·락토바실러스)<br>위장관/장/면역</td><td>1일 1포</td><td class="n">33,000원</td><td>고지혈증(쁘띠)·췌장 수치 상승(퐁) 모두에 맞는 균형형</td></tr>
+          <tr><td class="n">Best 2</td><td>락토엔자임 32g (10포)</td><td>가수분해효소 + 유산균 · <b>두 아이가 이미 먹는 제품</b></td><td>1일 1포</td><td class="n">17,000원<br><small>6박스 59,000원</small></td><td>지금 먹는 것 그대로 — 새로 살 때 가장 겹침이 적음</td></tr>
+          <tr><td class="n">Best 3</td><td>췌장케어판크레딘 30정</td><td>판크레아틴(췌장 효소) · 1정 7kg 기준</td><td>체중별</td><td class="n">55,000원</td><td>퐁 췌장염 수치 253→512 상승 · 묽은 변 반복 시</td></tr>
+          <tr><td class="n">참고</td><td>웰케어메디 30g</td><td>복합소화효소 5종 · 약효보호·투약보조</td><td>1회</td><td class="n">5,000원</td><td>12/3 재고 13 · 약 먹일 때 같이</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note ok"><b>핵심</b> — 락토엔자임이 곧 ‘소화효소 + 유산균’입니다. 퐁은 11/3에 60포(두 달분)를 사서 <b>1/2까지</b> 있으니, 그 전에 새 소화효소를 더하면 <b>같은 성분이 겹칩니다</b>. 쁘띠는 소화효소 제품이 없어 새로 시작하는 쪽입니다.</div>
+  </div>
+
+  <div class="card">
+    <h3>쁘띠 · 항산화제(백내장 관리) <small>이미 먹는 웰케어 눈 O/V와의 관계</small></h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>순위</th><th>제품</th><th>성분·특징</th><th>급여량</th><th>가격</th><th>메모</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Best 1</td><td><b>웰케어 눈 O/V 30포</b></td><td>항산화 · 백내장 · CQ10 · 루테인(카놀라·가수분해닭간·유산균)</td><td>1일 1포</td><td class="n">32,000원</td><td>6/16에 산 것과 같은 제품 — <b>가장 안전한 재구매</b></td></tr>
+          <tr><td class="n">Best 2</td><td>LZ-13 이노캡스 60c</td><td>금잔화추출물 · 루테인 · 베타글루칸 · 1캡슐 &lt;5kg</td><td>1일 1캡슐</td><td class="n">38,000원</td><td>초기 백내장 성분이 더 촘촘 — 웰케어 눈과 <b>택일</b></td></tr>
+          <tr><td class="n">Best 3</td><td>액티베이트XS 60c</td><td>EPA/DHA · L-시스테인 · CQ10 · 항산화·백내장·인지 · 1캡슐 &lt;5kg</td><td>1일 1캡슐</td><td class="n">64,000원</td><td>오메가까지 같이 — 눈·인지·심장을 한 번에</td></tr>
+          <tr><td class="n">참고</td><td>펫보이스눈 60g</td><td>발효 파우더(코코넛·장어·소간·당근·아로니아) · 1스푼 2회 &lt;5kg</td><td>1일 2스푼</td><td class="n">36,000원</td><td>퐁이 먹는 펫보이스 간과 같은 라인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">웰케어 눈 O/V와 LZ-13은 <b>둘 다 루테인</b>이라 같이 먹이면 겹칩니다. 하나만 고르고, 3개월 뒤 재검(12/1 원장님 “1달 뒤 생화학 재검”) 때 진행을 보며 바꾸는 것이 좋습니다.</div>
+  </div>
+
+  <!-- ⑥ 환경관리 -->
+  <h2 class="sec"><span class="num">6</span>환경관리 — 보호자가 12/3에 확인해 준 것</h2>
+  <div class="card">
+    <div class="tw">
+      <table>
+        <thead><tr><th>항목</th><th>보호자 답(12/3 17:06)</th><th>병원이 보는 점</th></tr></thead>
+        <tbody>
+          <tr><td class="n">습도·공기</td><td>가습기 깨끗이 사용 중 · 습도 50% · 공기청정기</td><td>기관지·심장 아이에게 맞는 습도 — 물때·곰팡이 없이 매일 세척</td></tr>
+          <tr><td class="n">침구·집 소독</td><td>퐁·뽀띠 침구류 소독 · 정기적 집 소독</td><td>장내 유해균(클로스포르디움) 억제와 피부 관리에 도움</td></tr>
+          <tr><td class="n">산책</td><td>직접 걷기 5~10분 + 유모차 20분</td><td>퐁 고관절 퇴행성·쁘띠 슬개골 3기 — <b>걷는 시간을 줄이고 유모차 비중을 높인 구성이 맞습니다</b></td></tr>
+          <tr><td class="n">적외선·온찜질</td><td>적외선 20분 · 하루 2회 이상</td><td>원장님이 퐁 고관절에 “온찜질 매일 자기 전 5분” 권고 — 횟수는 충분</td></tr>
+          <tr><td class="n">위생</td><td>빗질 · 양치 · 항문 주변 청결 유지</td><td>퐁은 자궁에 물이 차 있는 상태(hydrometra) — <b>항문·생식기 청결이 특히 중요</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ⑦ 확인 필요 -->
+  <h2 class="sec"><span class="num">7</span>원장님 · 원무과 확인이 필요한 것</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:1.1em;font-weight:700">
+      <li><b>체중</b> — 퐁·쁘띠 모두 자료에 없습니다. 다음 내원 때 재서 2번 표의 줄을 확정(사료 하루 g이 여기서 정해집니다).</li>
+      <li><b>오메가3(퐁)</b> — 웰케어하트로 할지, 시그니처바이 알갈로 할지. 소화효소를 추가할지(락토엔자임과 겹침).</li>
+      <li><b>항산화제(쁘띠)</b> — 웰케어 눈 O/V 유지 vs LZ-13 이노캡스 교체. 소화효소는 웰케어 G/I로 시작할지.</li>
+      <li><b>알루액티브 D&amp;C(퐁)</b> — 2/9 이후 구매·사진이 없습니다. 계속 급여 중인지 보호자에게 확인.</li>
+      <li><b>사료 구매 경로</b> — 두 아이 모두 9/8 이후 병원 구매가 없습니다. 다른 곳에서 사는지 확인(같은 처방식인지).</li>
+      <li><b>원무과</b> — 위 품목이 정해지면 O/F·H/F 사료 2봉과 함께 조제·준비해 카톡 한 번으로 안내. FMT는 냉장 보관 안내.</li>
+    </ul>
+  </div>
+
+  <!-- ⑧ 사진 -->
+  <h2 class="sec"><span class="num">8</span>보호자가 보낸 사진</h2>
+  <div class="photos">
+    <figure>
+      <img src="lumps/jin_med_1204.jpg?v=1204" alt="12/4 보호자 실물 약·보조제 사진">
+      <figcaption>📷 12/4 실물 약·보조제 — 통 3개(펫보이스 간 · 레날AD · 작은 흰 통) / 조제약 봉지 3줄(11/4 정장제 · 11/3 심장약 · 12/2 간약) / 스틱 4개(웰케어 관절 B/J · 웰케어 눈 O/V · 카디벡스플러스 · 락토엔자임)</figcaption>
+    </figure>
+    <figure>
+      <img src="lumps/jin_env_1204.jpg?v=1204" alt="12/3 보호자 카톡 환경관리 캡처">
+      <figcaption>💬 12/3 17:01~17:07 카톡 — 원무과 환경개선 체크 요청 → 보호자 답(습도 50%·공기청정기·침구 소독·산책 5~10분+유모차 20분·적외선 20분 2회·위생) → “처방전·보조제 전부다 체크해서 보내주세요”</figcaption>
+    </figure>
+  </div>
+
+  <div class="foot">
+    <b>출처</b> — 병원 판매데이터(2025-10 ~ 2026-11 · 1년 판매내역·품목별 매출상세·사입데이터) · 예약·차트 261202 · 원장님 코멘트 12/1·10/13·11/3 · 보호자 카톡 12/3 · 실물 사진 12/4 · 벨릭서(제일사료) 영양표(H/F 3,630kcal/kg · O/F 2,972.5kcal/kg).<br>
+    <b>주의</b> — G-F-N 계산은 참고값이고 처방식·질환 아이는 원장님 처방량이 우선입니다. 새로 추가하는 품목은 원장님 확인 전에는 조제·판매하지 않습니다. 이 화면은 원내 대외비입니다.<br>
+    <b>만든 사람</b> — 굿모닝펫동물병원 유희진 진심경영멘토 · 2026-12-04
+  </div>
+</div>
+</body>
+</html>
