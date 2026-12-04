@@ -1,3 +1,4 @@
+<!-- GCN v1204-1450 | 🕒 12/4 지시 — 주간 타임테이블 시간 칸을 30분 → **10분 단위**(08:00·08:10·08:20·08:30·08:40·08:50 …)로: ① renderWeekSummary의 칸 단위를 SLOT=10으로 — 08:40·08:50 예약이 08:30 칸에 묶여 보이던 것이 각자 제 시각 칸에 놓인다(시작·끝 시각도 10분 단위로 맞춤) ② 칸이 여섯 배로 늘어도 표가 길어지지 않게 빈 칸은 12px로 얇게 두고, 예약이 있는 칸만 카드 높이만큼만 늘어남(예약 없는 시간대는 시간 글자만 옅게 지나감) ③ 시간 글씨는 정시(:00) 진하게 · 30분 중간 톤 · 10·20·40·50분 옅게, 줄도 정시·30분만 조금 진하게 — 눈으로 시(hour)를 잡게 ④ 시간 칸 글씨는 칸 맨 위에 붙여 첫 예약 카드와 높이를 맞춤 ⑤ 예약 카드 배지·색·클릭 상세·구분 필터·새로고침은 그대로, 안내문도 "10분 칸"으로 수정 ⑥ 실측(이번 주 98건): 모바일 412px 표 3667→4377px · PC 1280px 3971px(빈 칸이 얇아져 종전 30분 표와 비슷한 길이) · 캐시 index v1204-1450 -->
 <!-- GCN v1204-0715 | 🍚 12/4 진유정 님(퐁·쁘띠) 급여표 신설 — ① today.json inq 맨 앞에 12/4 답변용 카드 2장(퐁·쁘띠): 12/3 보호자 카톡(환경관리 답 + "처방전·보조제 전부다 체크해서 보내주세요")과 12/4 실물 사진을 근거로, 조제약 3종·보조제 7종·H/F·O/F 처방식의 1회량·식전/식후·마지막 구매·소진 예정을 정리 → 추가 필요(오메가3·소화효소·항산화제)·재구매 품목·G-F-N 사료량(체중 미확인 → 확인 후 g 확정)·원무과 확인 항목을 근거답변에 담음 ② lumps/index.json `퐁|진유정`·`쁘띠|진유정` 신설 — 12/4 실물 사진(jin_med_1204) + 12/3 환경관리 카톡 캡처(jin_env_1204) ③ dose.html 신설 — 아침·저녁 식전·식후 순서표 / G-F-N 사료량 표(벨릭서 H/F 3,630·O/F 2,972.5kcal/kg) / 현재 급여 대조표 / 추가·재구매 통합표 / 병원 취급 후보 Best 1·2·3 / 환경관리·확인 필요 · 상단 바로가기 `🍚 급여표` 연결 ④ 원무과가 만든 표 이미지는 쓰지 않고 판매데이터·차트·원장님 코멘트·보호자 사진만으로 새로 정리 ⑤ 캐시 lumps·today v1204-0715 -->
 <!-- GCN v1203-0855 | 🩺📷 12/3 발리(정희랑) 보호자 변 사진 3장 반영: ① lumps/index.json `발리|정희랑` 신설 — extra 12/3 묶음 `보호자 변 사진(12/3 오전 08:53)` 3장(261203_발리_정희랑_변1~3.jpg: 이불 위 묽은 변 3곳 / 바닥 위 묽은 변 1덩이 / 바닥 위 형태 있는 변 1덩이), d 2026-12-03이라 오늘 자료로 접히지 않고 카드에 바로 펼쳐짐 ② 사진은 1080px·JPEG q85로 줄여 커밋(원본은 attachments/2026-12-03) ③ 캐시 lumps·LUMPV v1203-0855 -->
 <!-- GCN v1202-1520 | 🩺📷 12/2 지시 — 하루(김미정) 등록번호 정정 + 내장칩 리더기 사진 1장: ① today.json rows 하루(김미정) 원무과준비·진료내용의 등록번호를 리더기 확인 번호 410097800675956로 변경 ② lumps/index.json `하루|김미정` note 등록번호도 같은 번호로, 끝에 「12/2 15:15 원내 리더기로 내장칩 410097800675956 확인 — 앱에 410160013028239로 들어가 있던 번호를 정정」 기록 ③ 옛 번호가 찍힌 앱 프로필 화면 설명은 화면 그대로 두고 「앱 화면 입력 410160013028239 → 15:15 리더기 410097800675956 확인」으로 보완 ④ lumps/haru_kim_chip_1202.jpg(810x1080·q85) 추가 — 리더기 화면에 2026-12-02 15:15 · 410097800675956 표시 ⑤ extra 맨 앞에 `내장칩 리더기 확인(410097800675956)` · d 2026-12-02 → 구토·혈변 2장·카톡·프로필·백신과 함께 총 7장이 카드에 접기 없이 펼쳐짐 ⑥ 캐시 lumps·today v1202-1520 -->
@@ -558,10 +559,18 @@ table.tt thead th.today{background:#FEF3C7}
 .ttc.op{background:#FFF7ED;color:#C2410C;border-color:#FED7AA}
 .ttc.fast{background:#FEFCE8;color:#854D0E;border-color:#FDE68A}
 .ttc.off{background:#fff;color:#94A3B8;border-style:dashed}
-td.tttime{width:52px;min-width:52px;background:#F8FAFC;text-align:right;padding:2px 4px!important;font-size:.7em;font-weight:900;color:var(--mut);font-variant-numeric:tabular-nums;position:sticky;left:0;z-index:2;white-space:nowrap}
-td.ttslot{height:32px;padding:2px 3px!important}
+td.tttime{width:52px;min-width:52px;background:#F8FAFC;text-align:right;padding:1px 4px!important;font-size:.68em;font-weight:800;color:#A3AEBE;font-variant-numeric:tabular-nums;position:sticky;left:0;z-index:2;white-space:nowrap;line-height:1.15;vertical-align:top}
+/* 🕒 12/4 지시 — 시간 칸을 30분 → 10분(08:00·08:10·08:20 …)으로. 칸 수가 여섯 배로 늘어도 주간 표가
+   끝없이 길어지지 않게 빈 칸은 얇게(12px) 두고, 예약이 있는 칸만 카드 높이만큼만 늘어나게 한다.
+   정시(:00)는 글자·줄을 진하게 해서 눈으로 시(hour)를 잡고, 30분은 중간 톤, 10·20·40·50분은 옅게. */
+table.tt tbody tr.h0 td.tttime{color:#1E293B;background:#EDF1F6}
+table.tt tbody tr.h30 td.tttime{color:#475569;background:#F3F6FA}
+table.tt tbody tr.h0 td{border-bottom-color:#DCE3EC}
+table.tt tbody tr.h30 td{border-bottom-color:#E7EDF4}
+td.ttslot{height:12px;padding:0 3px!important}
 td.ttslot.today{background:#FFFDF5}
-.ttin{display:flex;flex-direction:column;gap:3px}
+.ttin{display:flex;flex-direction:column;gap:3px;padding:1px 0}
+table.tt tbody tr.has td.ttslot{padding:2px 3px!important}
 .ttb{display:block;width:100%;text-align:left;border:1.5px solid;border-radius:7px;padding:1px 3px;font:800 .72em/1.2 'Noto Sans KR';cursor:pointer;overflow:hidden;color:#0f172a}
 .ttb b{font-weight:900}
 .ttb .bo{display:block;font-weight:800;font-size:.82em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4486,20 +4495,24 @@ function renderWeekSummary(out){
       if(maxT===null||m>maxT) maxT=m;
     });
   });
-  var from=Math.min(8*60, minT===null?8*60:Math.floor(minT/30)*30);
-  var to=Math.max(19*60, maxT===null?19*60:Math.ceil((maxT+1)/30)*30);
-  for(var m=from;m<to;m+=30){
-    var tr=el('tr');
+  /* 🕒 12/4 지시 — 시간 칸 30분 → 10분 단위(08:00·08:10·08:20·08:30 · 08:40·08:50 …) */
+  var SLOT=10;
+  var from=Math.min(8*60, minT===null?8*60:Math.floor(minT/SLOT)*SLOT);
+  var to=Math.max(19*60, maxT===null?19*60:Math.ceil((maxT+1)/SLOT)*SLOT);
+  for(var m=from;m<to;m+=SLOT){
+    var tr=el('tr','ttr'+(m%60===0?' h0':(m%30===0?' h30':'')));
+    var hasRow=false;
     tr.appendChild(el('td','tttime',pad(Math.floor(m/60))+':'+pad(m%60)));
     days.forEach(function(ds){
       var td=el('td','ttslot'+(ds===iso(TODAY)?' today':''));
       var box=el('div','ttin');
       per[ds].forEach(function(e){
         var t=tmin(e.t);
-        if(t>=m && t<m+30) box.appendChild(wBlock(e,ds));
+        if(t>=m && t<m+SLOT){ box.appendChild(wBlock(e,ds)); hasRow=true; }
       });
       td.appendChild(box); tr.appendChild(td);
     });
+    if(hasRow) tr.className+=' has';
     tbody.appendChild(tr);
   }
   tb.appendChild(tbody);
@@ -4514,7 +4527,7 @@ function renderWeekSummary(out){
   var sp2=el('span'); var ic2=el('i'); ic2.style.borderStyle='dashed'; ic2.style.background='#fff';
   sp2.appendChild(ic2); sp2.appendChild(document.createTextNode('점선 = 차트 예약(예약표에 아직 없음)')); lg.appendChild(sp2);
   out.appendChild(lg);
-  out.appendChild(el('div','tttip','🔎 위 구분 버튼(전체·확정 예약·비대기·처방)을 누르면 그 구분만 추려서 보여 줍니다 — 확정 예약 = 1번 장봉환 원장님 탭, 비대기 = 나머지 탭(비대기·기타·미용 등). · 각 블록은 시간·이름·구분(+배지) / 보호자 / 예약 내용 1~2줄 순서로 보입니다(블록을 길게 누르면 전체 내용). · 블록이나 날짜 머리를 누르면 그 날짜의 상세 카드로 갑니다. · 빈 칸은 예약 없음/휴진(진료는 월·화·수)입니다. · 시간은 30분 칸으로 묶어 표시'));
+  out.appendChild(el('div','tttip','🔎 위 구분 버튼(전체·확정 예약·비대기·처방)을 누르면 그 구분만 추려서 보여 줍니다 — 확정 예약 = 1번 장봉환 원장님 탭, 비대기 = 나머지 탭(비대기·기타·미용 등). · 각 블록은 시간·이름·구분(+배지) / 보호자 / 예약 내용 1~2줄 순서로 보입니다(블록을 길게 누르면 전체 내용). · 블록이나 날짜 머리를 누르면 그 날짜의 상세 카드로 갑니다. · 빈 칸은 예약 없음/휴진(진료는 월·화·수)입니다. · 시간은 10분 칸(08:00·08:10·08:20 …)으로 표시 — 진한 글씨가 정시, 옅은 칸이 10·20·40·50분입니다'));
   markActive();
 }
 
