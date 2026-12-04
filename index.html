@@ -1,3 +1,4 @@
+<!-- GCN v1204-1530 | ⏱ 12/4 두 번째 지시 — 「9시부터 9시 40분까지면 그 시간이 다 차야 되는데」: 주간 타임테이블 카드가 시작 시각 한 칸만이 아니라 **실제 예약 구간(시작~끝)** 만큼 아래 칸을 차지한다 ① 종료시각은 원무과 차트 예약데이터(261202·261203 업로드본)의 `시작시간`·`종료시간`을 그대로 뽑아 ends.json(날짜|시작|아이 → 끝, 555건)으로 싣고, 카드는 그 구간만큼 칸을 덮는다 — 베니 12/7 09:00~09:40(4칸) · 로이 09:40~10:30(5칸) · 나루 12/8 09:40~10:30 · 발리 12/9 09:10~09:50 : 끝 시각을 모르는 예약만 예전처럼 1칸 ② 이어지는 칸은 카드와 같은 색 띠(.ttspan)로 채우고 마지막 칸에 `~09:40`을 적어 '그 시간이 찼다'를 보이게, 카드에는 `⏱40분` 배지 ③ 같은 칸에 두 예약이 겹치면(베니 09:00~09:40 + 다른 아이 09:10 등) 나란히 배치(.ttin.multi, 좁은 화면 560px 이하는 세로) ④ 배지·색·클릭 상세·구분 필터·새로고침은 그대로 ⑤ 종료시각 매칭은 날짜|시작|아이 → 없으면 그 날 그 아이 줄이 하나뿐일 때만 그 줄의 끝(끝>시작일 때) -->
 <!-- GCN v1204-1450 | 🕒 12/4 지시 — 주간 타임테이블 시간 칸을 30분 → **10분 단위**(08:00·08:10·08:20·08:30·08:40·08:50 …)로: ① renderWeekSummary의 칸 단위를 SLOT=10으로 — 08:40·08:50 예약이 08:30 칸에 묶여 보이던 것이 각자 제 시각 칸에 놓인다(시작·끝 시각도 10분 단위로 맞춤) ② 칸이 여섯 배로 늘어도 표가 길어지지 않게 빈 칸은 12px로 얇게 두고, 예약이 있는 칸만 카드 높이만큼만 늘어남(예약 없는 시간대는 시간 글자만 옅게 지나감) ③ 시간 글씨는 정시(:00) 진하게 · 30분 중간 톤 · 10·20·40·50분 옅게, 줄도 정시·30분만 조금 진하게 — 눈으로 시(hour)를 잡게 ④ 시간 칸 글씨는 칸 맨 위에 붙여 첫 예약 카드와 높이를 맞춤 ⑤ 예약 카드 배지·색·클릭 상세·구분 필터·새로고침은 그대로, 안내문도 "10분 칸"으로 수정 ⑥ 실측(이번 주 98건): 모바일 412px 표 3667→4377px · PC 1280px 3971px(빈 칸이 얇아져 종전 30분 표와 비슷한 길이) · 캐시 index v1204-1450 -->
 <!-- GCN v1204-0715 | 🍚 12/4 진유정 님(퐁·쁘띠) 급여표 신설 — ① today.json inq 맨 앞에 12/4 답변용 카드 2장(퐁·쁘띠): 12/3 보호자 카톡(환경관리 답 + "처방전·보조제 전부다 체크해서 보내주세요")과 12/4 실물 사진을 근거로, 조제약 3종·보조제 7종·H/F·O/F 처방식의 1회량·식전/식후·마지막 구매·소진 예정을 정리 → 추가 필요(오메가3·소화효소·항산화제)·재구매 품목·G-F-N 사료량(체중 미확인 → 확인 후 g 확정)·원무과 확인 항목을 근거답변에 담음 ② lumps/index.json `퐁|진유정`·`쁘띠|진유정` 신설 — 12/4 실물 사진(jin_med_1204) + 12/3 환경관리 카톡 캡처(jin_env_1204) ③ dose.html 신설 — 아침·저녁 식전·식후 순서표 / G-F-N 사료량 표(벨릭서 H/F 3,630·O/F 2,972.5kcal/kg) / 현재 급여 대조표 / 추가·재구매 통합표 / 병원 취급 후보 Best 1·2·3 / 환경관리·확인 필요 · 상단 바로가기 `🍚 급여표` 연결 ④ 원무과가 만든 표 이미지는 쓰지 않고 판매데이터·차트·원장님 코멘트·보호자 사진만으로 새로 정리 ⑤ 캐시 lumps·today v1204-0715 -->
 <!-- GCN v1203-0855 | 🩺📷 12/3 발리(정희랑) 보호자 변 사진 3장 반영: ① lumps/index.json `발리|정희랑` 신설 — extra 12/3 묶음 `보호자 변 사진(12/3 오전 08:53)` 3장(261203_발리_정희랑_변1~3.jpg: 이불 위 묽은 변 3곳 / 바닥 위 묽은 변 1덩이 / 바닥 위 형태 있는 변 1덩이), d 2026-12-03이라 오늘 자료로 접히지 않고 카드에 바로 펼쳐짐 ② 사진은 1080px·JPEG q85로 줄여 커밋(원본은 attachments/2026-12-03) ③ 캐시 lumps·LUMPV v1203-0855 -->
@@ -570,6 +571,21 @@ table.tt tbody tr.h30 td{border-bottom-color:#E7EDF4}
 td.ttslot{height:12px;padding:0 3px!important}
 td.ttslot.today{background:#FFFDF5}
 .ttin{display:flex;flex-direction:column;gap:3px;padding:1px 0}
+/* ⏱ 12/4 — 한 칸에 두 예약이 겹칠 때는 나란히(좁은 화면은 세로로) */
+.ttin.multi{flex-direction:row;align-items:stretch}
+.ttin.multi>*{flex:1 1 0;min-width:0}
+/* ⏱ 12/4 — 예약이 이어지는 칸: 카드와 같은 색으로 채워 그 시간이 찼음을 보인다 */
+.ttspan{display:block;min-height:9px;border-left:1.5px solid;border-right:1.5px solid;border-radius:0;overflow:hidden;font:900 .56em/1.05 'Noto Sans KR';text-align:center;letter-spacing:-.2px}
+.ttspan.last{border-bottom:1.5px solid;border-radius:0 0 7px 7px;padding:1px 0 0}
+.ttb.contin{border-bottom-left-radius:0;border-bottom-right-radius:0}
+table.tt tbody tr.spanrow td.ttslot{padding:0 3px!important}
+table.tt tbody tr.spanrow td.ttslot .ttin{padding:0}
+.ttspan.vet{background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A}
+.ttspan.lab{background:#ECFDF5;border-color:#6EE7B7;color:#065F46}
+.ttspan.surg{background:#FFF7ED;border-color:#FDBA74;color:#9A3412}
+.ttspan.groom{background:#FDF2F8;border-color:#F9A8D4;color:#9D174D}
+.ttspan.non{background:#FEFCE8;border-color:#FDE047;color:#713F12}
+.ttspan.rx{background:#F5F3FF;border-color:#C4B5FD;color:#5B21B6}
 table.tt tbody tr.has td.ttslot{padding:2px 3px!important}
 .ttb{display:block;width:100%;text-align:left;border:1.5px solid;border-radius:7px;padding:1px 3px;font:800 .72em/1.2 'Noto Sans KR';cursor:pointer;overflow:hidden;color:#0f172a}
 .ttb b{font-weight:900}
@@ -596,7 +612,8 @@ table.tt tbody tr.has td.ttslot{padding:2px 3px!important}
 .dnote .memo{color:#4338CA;font-weight:700;margin:3px 0}
 
 .dnote .btn{font-size:.82em;padding:4px 9px}
-@media(max-width:560px){table.tt{min-width:820px}td.tttime,table.tt thead th.tcol{width:46px;min-width:46px}}
+@media(max-width:560px){table.tt{min-width:820px}td.tttime,table.tt thead th.tcol{width:46px;min-width:46px}
+  .ttin.multi{flex-direction:column}}
 /* ===== 접기·펼치기(아코디언) — 긴 목록은 한 줄 요약, 누르면 펼침 (모바일 44px 이상) ===== */
 .acc{margin:6px 0;border:2px solid #FDBA74;border-radius:12px;background:#FFF7ED;overflow:hidden}
 .acc>.acch{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;width:100%;min-height:44px;padding:8px 11px;cursor:pointer;background:#FFEDD5;color:#9A3412;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:.95em;line-height:1.25}
@@ -800,6 +817,10 @@ var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같�
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
 var LUMPV = '1203-0855'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
+var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
+var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
+var ENDS1 = {};  /* 날짜|아이 → 끝 (그 날 그 아이 줄이 하나뿐일 때만) */
+var SLOT_MIN = 10;   /* 주간 타임테이블 시간 칸 = 10분 */
 var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
 var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
@@ -1758,7 +1779,8 @@ function load(){
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
     fetch('today.json?v=1204-0715',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/recommendations.json?v=1202-1930',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
+    fetch('lumps/recommendations.json?v=1202-1930',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('ends.json?v=1204-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
@@ -1782,6 +1804,7 @@ function load(){
     GROOMOPS = (res[7]||[]).filter(function(r){ return r['아이']; });
     /* 💡 권장항목 누적 DB — 없으면 빈 객체(카드에 권장항목 줄이 안 뜰 뿐, 화면은 그대로) */
     REC = (res[9] && res[9].items)? res[9].items : {};
+    endIndex(res[10]);   /* ⏱ 예약 종료시각 색인 */
     /* 📌 today.json — 원무과 예약표 업로드 전 오늘 현장대기·추가 문의를 앱에서 먼저 보이게(시트는 그대로 둠) */
     (function(){
       var ov=res[8]||{}, addRows=[], addInq=[];
@@ -4297,6 +4320,37 @@ function wBadges(e){
   }
   return b;
 }
+/* ⏱ 예약 구간 — 원무과 차트 예약데이터의 종료시간(ends.json)을 그대로 쓴다.
+   키: 날짜|시작시각|아이. 그 날 그 아이 줄이 하나뿐이면 시각이 살짝 달라도 그 줄의 끝을 쓴다(끝이 시작보다 뒤일 때만). */
+function endIndex(res){
+  ENDS = res || {}; ENDSL = {}; ENDS1 = {};
+  var src = ENDS.ends || {},
+      cnt = {}, one = {};
+  for(var k in src){
+    ENDSL[k] = src[k];
+    var i = k.indexOf('|'), j = k.indexOf('|', i+1);   /* 날짜|시작|아이(아이에 '|'가 있어도 뒤에서 자름) */
+    if(i<0 || j<0) continue;
+    var dk = k.slice(0,i) + '|' + k.slice(j+1);
+    cnt[dk] = (cnt[dk]||0) + 1;
+    one[dk] = src[k];
+  }
+  for(var k2 in cnt){ if(cnt[k2]===1) ENDS1[k2] = one[k2]; }
+}
+function endTimeOf(e){
+  var ds = (e && e.ds) || '', t = (e && e.t) || '';
+  if(!ds || !t) return '';
+  var v = ENDSL[ds+'|'+t+'|'+nzName(e.name)];
+  if(v) return v;
+  var v1 = ENDS1[ds+'|'+nzName(e.name)];
+  if(v1 && tmin(v1) > tmin(t)) return v1;
+  return '';
+}
+/* 카드가 차지하는 칸 수 — 시작~끝이 40분이면 4칸. 끝 시각을 모르면 1칸(예전과 같다) */
+function slotSpan(e){
+  var st = tmin(e.t), en = tmin(endTimeOf(e));
+  if(st===9999 || en===9999 || en<=st) return 1;
+  return Math.max(1, Math.round((en-st)/SLOT_MIN));
+}
 /* 한 날짜의 타임테이블 항목 = 예약표(시트) + 차트 예약(next.json, 오늘 이후·예약표에 없는 아이만) */
 function wEntries(ds,chart){
   var out=[], have={};
@@ -4354,8 +4408,8 @@ function uniqSeg(s){
   return out.join(' · ');
 }
 var WCAT_LAB={vet:'진료',lab:'검사',surg:'수술',groom:'미용',non:'비대기',rx:'처방'};
-function wBlock(e,ds){
-  var b=el('button','ttb '+e.cat+(e.chart?' ch':''));
+function wBlock(e,ds,contin){
+  var b=el('button','ttb '+e.cat+(e.chart?' ch':'')+(contin?' contin':''));
   b.type='button';
   var memo;
   if(e.row){
@@ -4366,19 +4420,30 @@ function wBlock(e,ds){
   }else{
     memo=uniqSeg(String(e.memo||''));
   }
-  b.title=e.t+' '+e.name+' ('+(e.owner||'')+')'+(e.chart?' · 차트 예약(예약표 미등록)':' · '+(e.row['구분']||''))+(memo?'\n'+clipText(memo,200):'');
+  b.title=e.t+' '+e.name+' ('+(e.owner||'')+')'+(e.span>1?' ~ '+endTimeOf(e):'')+(e.chart?' · 차트 예약(예약표 미등록)':' · '+(e.row['구분']||''))+(memo?'\n'+clipText(memo,200):'');
   var l1=el('b');
   l1.appendChild(document.createTextNode(e.t+' '+e.name+' '));
   var bib=el('span','bib');
   bib.appendChild(el('span','bi',WCAT_LAB[e.cat]||'진료'));
   wBadges(e).forEach(function(t){ bib.appendChild(el('span','bi',t)); });
   if(hasAMark(e.name,e.owner)) bib.appendChild(el('span','bi arecbi','📌A'));   /* ■A(특이사항) 기록이 있는 아이만 표시 */
+  if(e.span>1) bib.appendChild(el('span','bi ttspanbi','⏱'+(e.span*SLOT_MIN)+'분'));   /* ⏱ 실제 예약 구간 */
   l1.appendChild(bib);
   b.appendChild(l1);
   b.appendChild(el('span','bo',(e.owner||'')+(e.chart?' · 차트':'')));
   if(memo) b.appendChild(el('span','bc',clipText(memo,70)));   /* 예약 내용 1~2줄 요약 */
   b.addEventListener('click',function(){openDate(ds);});
   return b;
+}
+/* ⏱ 예약이 이어지는 칸 — 카드와 같은 색으로 칸을 채워 '그 시간이 찼다'를 보이게 한다.
+   마지막 칸에는 끝 시각(~09:40)을 적는다. */
+function wSpan(e,m){
+  var endM = tmin(e.t) + e.span*SLOT_MIN;
+  var last = (m + SLOT_MIN >= endM);
+  var d = el('div','ttspan '+e.cat+(last?' last':''));
+  d.title = e.t+' ~ '+endTimeOf(e)+' '+e.name+' — 예약이 이어지는 시간';
+  if(last) d.appendChild(document.createTextNode('~'+endTimeOf(e)));
+  return d;
 }
 /* 📌 그 날짜가 예약표(시트)에는 없고 차트 예약만 있을 때 — 상세 화면 안내 */
 function chartNote(ds){
@@ -4496,23 +4561,38 @@ function renderWeekSummary(out){
     });
   });
   /* 🕒 12/4 지시 — 시간 칸 30분 → 10분 단위(08:00·08:10·08:20·08:30 · 08:40·08:50 …) */
-  var SLOT=10;
+  var SLOT=SLOT_MIN;
+  /* ⏱ 12/4 두 번째 지시 — 카드가 시작~끝 실제 구간만큼 칸을 차지한다(9:00~9:40 이면 4칸) */
+  days.forEach(function(ds){
+    per[ds].forEach(function(e){
+      e.ds=ds; e.span=slotSpan(e); e.end=endTimeOf(e);
+      var en=tmin(e.end);
+      if(e.span>1 && en!==9999 && en>maxT) maxT=en;
+    });
+  });
   var from=Math.min(8*60, minT===null?8*60:Math.floor(minT/SLOT)*SLOT);
   var to=Math.max(19*60, maxT===null?19*60:Math.ceil((maxT+1)/SLOT)*SLOT);
   for(var m=from;m<to;m+=SLOT){
     var tr=el('tr','ttr'+(m%60===0?' h0':(m%30===0?' h30':'')));
-    var hasRow=false;
+    var hasRow=false, spanRow=false;
     tr.appendChild(el('td','tttime',pad(Math.floor(m/60))+':'+pad(m%60)));
     days.forEach(function(ds){
       var td=el('td','ttslot'+(ds===iso(TODAY)?' today':''));
-      var box=el('div','ttin');
+      var box=el('div','ttin'), covers=[], starts=[];
       per[ds].forEach(function(e){
-        var t=tmin(e.t);
-        if(t>=m && t<m+SLOT){ box.appendChild(wBlock(e,ds)); hasRow=true; }
+        var t=tmin(e.t); if(t===9999) return;
+        if(t>=m && t<m+SLOT){ starts.push(e); return; }
+        if(t<m && t+e.span*SLOT>m){ covers.push(e); }   /* 이 칸을 덮고 있는 예약 */
       });
+      if(starts.length+covers.length>1) box.className='ttin multi';
+      covers.forEach(function(e){ box.appendChild(wSpan(e,m)); });
+      starts.forEach(function(e){ box.appendChild(wBlock(e,ds, covers.length>0 || e.span>1)); });
+      if(starts.length) hasRow=true;
+      else if(covers.length) spanRow=true;
       td.appendChild(box); tr.appendChild(td);
     });
     if(hasRow) tr.className+=' has';
+    else if(spanRow) tr.className+=' has spanrow';
     tbody.appendChild(tr);
   }
   tb.appendChild(tbody);
@@ -4527,7 +4607,7 @@ function renderWeekSummary(out){
   var sp2=el('span'); var ic2=el('i'); ic2.style.borderStyle='dashed'; ic2.style.background='#fff';
   sp2.appendChild(ic2); sp2.appendChild(document.createTextNode('점선 = 차트 예약(예약표에 아직 없음)')); lg.appendChild(sp2);
   out.appendChild(lg);
-  out.appendChild(el('div','tttip','🔎 위 구분 버튼(전체·확정 예약·비대기·처방)을 누르면 그 구분만 추려서 보여 줍니다 — 확정 예약 = 1번 장봉환 원장님 탭, 비대기 = 나머지 탭(비대기·기타·미용 등). · 각 블록은 시간·이름·구분(+배지) / 보호자 / 예약 내용 1~2줄 순서로 보입니다(블록을 길게 누르면 전체 내용). · 블록이나 날짜 머리를 누르면 그 날짜의 상세 카드로 갑니다. · 빈 칸은 예약 없음/휴진(진료는 월·화·수)입니다. · 시간은 10분 칸(08:00·08:10·08:20 …)으로 표시 — 진한 글씨가 정시, 옅은 칸이 10·20·40·50분입니다'));
+  out.appendChild(el('div','tttip','🔎 위 구분 버튼(전체·확정 예약·비대기·처방)을 누르면 그 구분만 추려서 보여 줍니다 — 확정 예약 = 1번 장봉환 원장님 탭, 비대기 = 나머지 탭(비대기·기타·미용 등). · 각 블록은 시간·이름·구분(+배지) / 보호자 / 예약 내용 1~2줄 순서로 보입니다(블록을 길게 누르면 전체 내용). · 블록이나 날짜 머리를 누르면 그 날짜의 상세 카드로 갑니다. · 빈 칸은 예약 없음/휴진(진료는 월·화·수)입니다. · 시간은 10분 칸(08:00·08:10·08:20 …)으로 표시 — 진한 글씨가 정시, 옅은 칸이 10·20·40·50분입니다. · ⏱ 카드는 실제 예약 구간(시작~끝)만큼 아래 칸을 차지합니다 — 카드 아래로 같은 색으로 이어지는 칸은 그 예약이 진행 중인 시간이고, 마지막 칸에 끝 시각(~09:40)을 적었습니다. 끝 시각은 원무과 차트 예약데이터의 예약 종료시간을 그대로 썼습니다'));
   markActive();
 }
 
