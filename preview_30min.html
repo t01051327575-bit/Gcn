@@ -4570,7 +4570,8 @@ function renderWeekSummary(out){
         var stRow=Math.floor(t/SLOT)*SLOT;   /* 시작 시각이 들어 있는 칸 — 그 칸 아래부터만 덮는다 */
         if(t<m && m < stRow+e.span*SLOT){ covers.push(e); }
       });
-      if(starts.length+covers.length>1) box.className='ttin multi';
+      /* 같은 칸에서 '이어지는 예약'과 다른 예약이 만날 때만 나란히 — 같은 시각에 시작한 카드끼리는 예전처럼 세로로 쌓는다 */
+      if(covers.length && starts.length+covers.length>1) box.className='ttin multi';
       covers.forEach(function(e){ box.appendChild(wSpan(e,m)); });
       starts.forEach(function(e){ box.appendChild(wBlock(e,ds, covers.length>0 || e.span>1)); });
       if(starts.length) hasRow=true;
