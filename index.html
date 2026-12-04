@@ -613,7 +613,8 @@ table.tt tbody tr.has td.ttslot{padding:2px 3px!important}
 
 .dnote .btn{font-size:.82em;padding:4px 9px}
 @media(max-width:560px){table.tt{min-width:820px}td.tttime,table.tt thead th.tcol{width:46px;min-width:46px}
-  .ttin.multi{flex-direction:column}}
+  .ttin.multi{flex-direction:column;align-items:stretch}
+  .ttin.multi>*{flex:0 0 auto}}
 /* ===== 접기·펼치기(아코디언) — 긴 목록은 한 줄 요약, 누르면 펼침 (모바일 44px 이상) ===== */
 .acc{margin:6px 0;border:2px solid #FDBA74;border-radius:12px;background:#FFF7ED;overflow:hidden}
 .acc>.acch{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;width:100%;min-height:44px;padding:8px 11px;cursor:pointer;background:#FFEDD5;color:#9A3412;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:.95em;line-height:1.25}
