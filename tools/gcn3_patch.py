@@ -133,8 +133,8 @@ body.gcn3-locked{overflow:hidden}
   padding:7px 8px;font:600 .86em/1.45 'Noto Sans KR';resize:vertical}
 .g3row textarea:focus{outline:none;border-color:#16a34a}
 .g3row .g3chg{font-size:.72em;color:#b45309;font-weight:800;margin-top:3px}
-.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;padding:8px 0;
-  position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 35%)}
+.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;padding:10px 0 2px;
+  position:sticky;bottom:-14px;background:#fff;border-top:1px solid #e2e8f0}
 .g3mfoot .btn{font-family:'Noto Sans KR'}
 """
 
