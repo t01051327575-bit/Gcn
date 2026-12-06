@@ -277,7 +277,7 @@ let PIN='', IS_OWNER=false, CFG=null, DB={rows:[],lumps:{},pending:0}, TAB='toda
 
 /* ---------- 서버 호출 ---------- */
 function call(fn, ...a){
-  if(!LIVE) return Promise.resolve(DEMO_API[fn](...a));
+  if(!LIVE){ try{ return Promise.resolve(DEMO_API[fn](...a)); }catch(e){ return Promise.reject(e); } }
   return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e))[fn](PIN,...a));
 }
 function enter(){
@@ -382,6 +382,7 @@ function setField(id,row,field,value){
 /* ---------- 화면 ---------- */
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  document.querySelectorAll('.fab').forEach(f=>f.style.display='');
   const M=$('main'), T=DB.today||today();
   const rows=(DB.rows||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   if(TAB==='today'){
@@ -419,7 +420,7 @@ function render(){
     else h+='<div class="sec" style="color:#b32428">⚠️ 전달 안 한 기록 <span class="n">'+pend.length+'건</span></div>'+
       pend.map(l=>'<div class="newlump"><div class="hd2">'+esc(l.pet)+' · '+esc(l.part)+' '+(l.size||'-')+'cm</div>'+
         '<div class="hint">'+md(l.at)+' · '+esc(l.owner||'')+'</div>'+
-        '<div class="acts"><button class="p" onclick="deliver(\''+l.id+'\')">바로 전달</button></div></div>').join('');
+        '<div class="acts"><button class="p" onclick="deliverNow(\''+l.id+'\')">바로 전달</button></div></div>').join('');
     Object.keys(DB.lumps||{}).sort().forEach(k=>{
       const h2=DB.lumps[k]; if(!h2.length) return;
       h+='<div class="petblk"><div class="ph"><b>'+esc(h2[0].pet)+'</b><span class="ow">'+esc(h2[0].owner||'')+
@@ -525,7 +526,7 @@ function prevHint(){
   if(same.length){const l=same[0];
     $('l_prev').innerHTML='이 부위 지난 기록: <b>'+md(l.at)+' · '+(l.size||'-')+'cm</b> — 오늘 크기를 함께 보여 줍니다.'}
 }
-function saveLumpForm(deliver){
+function saveLumpForm(doDeliver){
   const o={pet:$('l_pet').value.trim(),owner:$('l_owner').value.trim(),breed:$('l_breed').value.trim(),
     part:sel.part||'',size:$('l_size').value.trim(),count:$('l_count').value.trim()||'1',
     memo:$('l_memo').value.trim(),groomer:$('l_groomer').value.trim(),photo:photoData};
@@ -537,11 +538,11 @@ function saveLumpForm(deliver){
     btn.disabled=false;
     closeM('mLump');
     refresh();
-    if(deliver) deliver(r.id);
+    if(doDeliver) deliverNow(r.id);
     else toast(r.change==='새로'?'저장했습니다 — 아직 원장님께 전달 전입니다':'저장했습니다');
   }).catch(e=>{btn.disabled=false;toast('저장 실패: '+(e.message||e))});
 }
-function deliver(id){
+function deliverNow(id){
   call('deliverLump',id).then(r=>{
     lastText=r.text;
     $('dvText').textContent=r.text;
@@ -554,7 +555,7 @@ function deliver(id){
   }).catch(e=>toast('전달 실패: '+(e.message||e)));
 }
 function copy(t){
-  try{ navigator.clipboard.writeText(t); }catch(e){}
+  try{ navigator.clipboard.writeText(t).catch(()=>{}); }catch(e){}
   const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
   document.body.appendChild(ta); ta.select();
   try{document.execCommand('copy')}catch(e){}
@@ -582,6 +583,7 @@ function tryOwner(){
 let OWN=null;
 function renderOwner(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='owner'));
+  document.querySelectorAll('.fab').forEach(f=>f.style.display='none');
   $('alertbar').style.display='none';
   const d=OWN; if(!d) return;
   const tn=d.todayNew||[];
@@ -677,10 +679,10 @@ const DEMO_API=(()=>{
       return {text:t,mailed:false,to:'',at:'10:45'};
     },
     sendTodayDigest:()=>({sent:res.filter(r=>r.date===T).length,to:'demo@example.com(데모 — 실제 발송 안 됨)'}),
-    ownerView:()=>({today:T,now:T+' 10:45',todayNew:[lumps['뽀미|김하늘'][0]],byPet:{
+    ownerView:()=>{ if(String(PIN)!=='9999') throw new Error('원장님 코드가 맞지 않습니다'); return ({today:T,now:T+' 10:45',todayNew:[lumps['뽀미|김하늘'][0]],byPet:{
       '뽀미|김하늘':{pet:'뽀미',owner:'김하늘',breed:'푸들',items:lumps['뽀미|김하늘']},
       '두부|박지우':{pet:'두부',owner:'박지우',breed:'비숑',items:lumps['두부|박지우']}},
-      rows:res.filter(r=>r.date===T),total:4,pending:1}),
+      rows:res.filter(r=>r.date===T),total:4,pending:1}); },
     ackLump:(id,memo)=>{Object.keys(lumps).forEach(k=>lumps[k].forEach(l=>{if(l.id===id){l.ok='확인';l.note=memo}})) ;return{ok:true}}
   };
 })();
