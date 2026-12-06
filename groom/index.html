@@ -354,7 +354,6 @@ function toggleHist(k){ const e=$('h_'+k); if(e) e.style.display=e.style.display
 
 function card(r){
   const b=[];
-  if(r.fixedFrom) b.push('<span class="bdg b-blue">🔁 이름 교정</span>');
   if(lumpsOf(r).length) b.push('<span class="bdg b-yel">🟡 혹 '+lumpsOf(r).length+'건</span>');
   if(/혹|진물|상처|발적|피부/.test(String(r.memo||''))) b.push('<span class="bdg b-red">🩺 주의</span>');
   return '<div class="card">'+
