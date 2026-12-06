@@ -129,12 +129,12 @@ body.gcn3-locked{overflow:hidden}
 .g3row .g3rt{font-weight:900;font-size:.9em;margin-bottom:5px}
 .g3row .g3rt span{font-weight:700;color:#64748b;font-size:.92em}
 .g3row label{display:block;font-size:.74em;font-weight:900;color:#475569;margin:6px 0 3px}
-.g3row textarea{width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid #cbd5e1;border-radius:8px;
+.g3row textarea{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid #cbd5e1;border-radius:8px;
   padding:7px 8px;font:600 .86em/1.45 'Noto Sans KR';resize:vertical}
 .g3row textarea:focus{outline:none;border-color:#16a34a}
 .g3row .g3chg{font-size:.72em;color:#b45309;font-weight:800;margin-top:3px}
-.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;
-  position:sticky;bottom:0;background:#fff;padding-top:8px}
+.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;padding:8px 0;
+  position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 35%)}
 .g3mfoot .btn{font-family:'Noto Sans KR'}
 """
 
@@ -336,6 +336,11 @@ function openEditor(){
   h+='<div class="g3mfoot"><button class="btn b-gray" data-act="close">닫기</button>'+
      '<button class="btn b-amber" data-act="save">저장</button></div>';
   m.innerHTML=h; mask.appendChild(m); document.body.appendChild(mask);
+  // 긴 내용은 줄 수에 맞춰 높인다(글이 겹쳐 보이지 않게)
+  m.querySelectorAll('textarea').forEach(function(ta){
+    var n=String(ta.value||'').split('\n').length + Math.floor(String(ta.value||'').length/48);
+    ta.rows=Math.max(2, Math.min(9, n));
+  });
   mask.addEventListener('click',function(ev){ if(ev.target===mask) mask.remove(); });
   m.querySelector('[data-act="close"]').addEventListener('click',function(){ mask.remove(); });
   m.querySelector('[data-act="save"]').addEventListener('click',function(){

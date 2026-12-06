@@ -777,12 +777,12 @@ body.gcn3-locked{overflow:hidden}
 .g3row .g3rt{font-weight:900;font-size:.9em;margin-bottom:5px}
 .g3row .g3rt span{font-weight:700;color:#64748b;font-size:.92em}
 .g3row label{display:block;font-size:.74em;font-weight:900;color:#475569;margin:6px 0 3px}
-.g3row textarea{width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid #cbd5e1;border-radius:8px;
+.g3row textarea{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid #cbd5e1;border-radius:8px;
   padding:7px 8px;font:600 .86em/1.45 'Noto Sans KR';resize:vertical}
 .g3row textarea:focus{outline:none;border-color:#16a34a}
 .g3row .g3chg{font-size:.72em;color:#b45309;font-weight:800;margin-top:3px}
-.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;
-  position:sticky;bottom:0;background:#fff;padding-top:8px}
+.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;padding:8px 0;
+  position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 35%)}
 .g3mfoot .btn{font-family:'Noto Sans KR'}
 </style>
 <div id="gcn3bar" data-gcn3="owner"><a class="on" href="index.html">① 내가 만든 GCN <small>원본 · 원장/부원장 전용</small></a><span class="g3grp">② 근무자 GCN <a href="gcnD.html">gcnD 데스크</a><span class="g3dot">·</span><a href="gcnL.html">gcnL 검사/진료과</a></span><a href="gcnU.html">③ 업데이트 통합본 <small>gcnU</small></a><span class="g3who" id="gcn3who" style="display:none"></span><span class="g3badge">🔒 개인정보 포함 · 외부 유출 금지 (열람 기록 관리)</span></div>
@@ -924,6 +924,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
 })();
 </script>
 <!-- gcn3:end -->
+
 
 <div class="top">
   <div class="brand">GCN <small>· Goodmorningpet CareNet</small></div>
