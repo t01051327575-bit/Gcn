@@ -713,7 +713,7 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
 </style>
 </head>
 <body>
-<!-- gcnU-build:d47a486ffab5 -->
+<!-- gcnU-build:7c41f299718a -->
 <!-- gcn3:begin -->
 <style id="gcn3-style">
 /* ===== GCN 3버전 전환 바 · 접근 게이트 · 근무자 수정 (gcn3) ===== */
@@ -782,8 +782,8 @@ body.gcn3-locked{overflow:hidden}
   padding:7px 8px;font:600 .86em/1.45 'Noto Sans KR';resize:vertical}
 .g3row textarea:focus{outline:none;border-color:#16a34a}
 .g3row .g3chg{font-size:.72em;color:#b45309;font-weight:800;margin-top:3px}
-.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;padding:8px 0;
-  position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 35%)}
+.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;padding:10px 0 2px;
+  position:sticky;bottom:-14px;background:#fff;border-top:1px solid #e2e8f0}
 .g3mfoot .btn{font-family:'Noto Sans KR'}
 </style>
 <div id="gcn3bar" data-gcn3="u"><a href="index.html">① 내가 만든 GCN <small>원본 · 원장/부원장 전용</small></a><span class="g3grp">② 근무자 GCN <a href="gcnD.html">gcnD 데스크</a><span class="g3dot">·</span><a href="gcnL.html">gcnL 검사/진료과</a></span><a class="on" href="gcnU.html">③ 업데이트 통합본 <small>gcnU</small></a><span class="g3who" id="gcn3who" style="display:none"></span><span class="g3badge">🔒 개인정보 포함 · 외부 유출 금지 (열람 기록 관리)</span></div>
@@ -927,6 +927,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
 <script id="gcn3u-strip-js">(function(){function go(){fetch("gcnU/manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(m){var el=document.getElementById("g3uinfo");if(!el)return;if(!m){el.textContent="아직 동기화 전입니다.";return;}var s="근무자 수정 "+((m.applied||[]).length)+"건 반영 · 마지막 동기화 "+(m.synced_at_text||m.synced_at||"-");el.textContent=s;var box=document.getElementById("g3uchips");if(!box)return;(m.applied||[]).slice(0,8).forEach(function(x){var c=document.createElement("span");c.className="g3uchip";c.textContent=(x.pet||"")+" · "+x.field;box.appendChild(c);});if((m.skipped||[]).length){var c2=document.createElement("span");c2.className="g3uchip";c2.style.borderColor="#fca5a5";c2.textContent="적용 안 됨 "+m.skipped.length+"건(원본에 행 없음)";box.appendChild(c2);}}).catch(function(){});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 <script id="gcn3u-overlay-js">(function(){var P="/gcnU/patches.json";function norm(s){return String(s||"").replace(/\s+/g,"");}function match(r,e){ if(String(r["날짜"]||"").slice(0,10)!==e.date) return false; if(String(r["아이"]||"")!==e.pet) return false; if(e.time && r["시각"] && String(r["시각"])!==e.time) return false; var ro=norm(r["보호자"]), eo=norm(e.owner); if(eo && ro && ro.indexOf(eo)<0 && eo.indexOf(ro)<0) return false; return true; }function apply(d){ var eds=(d&&d.edits)||[]; if(!eds.length) return 0; var S=window.S||{}; var n=0; var all=(S.data||[]).concat(S.inq||[]).concat(S.xdata||[]); eds.forEach(function(e){ all.forEach(function(r){ if(match(r,e)){ r[e.field]=e.value; r._gcnU=1; n++; } }); }); if(n){ try{ if(typeof window.render==="function") window.render(); }catch(err){} } return n; }function pull(){ fetch(P+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}) .then(function(d){ if(!d||!d.edits||!d.edits.length) return;   var tries=0, iv=setInterval(function(){ tries++;     if(window.S && (window.S.data&&window.S.data.length)){ clearInterval(iv); apply(d); }     else if(tries>40){ clearInterval(iv); } }, 500); }).catch(function(){}); }function start(){ var iv=setInterval(function(){ if(window.GCN3_OK===true){ clearInterval(iv); pull(); } }, 400);  setTimeout(function(){ clearInterval(iv); }, 10*60*1000); }if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();})();</script>
 <!-- gcn3:end -->
+
 
 
 
