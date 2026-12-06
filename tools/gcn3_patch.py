@@ -37,12 +37,12 @@ ACCOUNTS = {
         {"id": "eeb2d43a25cbb1a3c5f611245f8af3a474a4170a95544dabb1f889bf076d05e9", "pw": "e261288d70bee09214b592148d4cae58e22dcb4ea2620ac61dd0f007a7a080c4", "role": "owner", "label": "유희진 부원장님"},
     ],
     "desk": [
-        {"id": "3a20582ef24863db44e1d23a96523b56aea356de940833b98ce75467a4f5916e", "pw": "b53808df2bb6207ffe32c59d4ebf81a78be089786724ef2b6ddca33c65a08d03", "role": "desk", "label": "원무과"},
+        {"id": "3a20582ef24863db44e1d23a96523b56aea356de940833b98ce75467a4f5916e", "pw": "15a39df01b6eca569022c1160af689868ab49156201a5cb832898ab519e69381", "role": "desk", "label": "원무과"},
         {"id": "4a80fa222600085836fe725b2141fd67ae77519b05ed00f6efa72124b3651693", "pw": "dd52ae7cad9eb01f18fde59d47c5bb262b6d427735c15218f750f2eec4b39e7a", "role": "owner", "label": "장봉환 원장님"},
         {"id": "eeb2d43a25cbb1a3c5f611245f8af3a474a4170a95544dabb1f889bf076d05e9", "pw": "e261288d70bee09214b592148d4cae58e22dcb4ea2620ac61dd0f007a7a080c4", "role": "owner", "label": "유희진 부원장님"},
     ],
     "lab": [
-        {"id": "b388b4a8fde7219f4d53813993d5d22176f3d8444dad445d63359c6c74508401", "pw": "5909d31a9dab1d6342c7aac7763fc2b4813a1a4cc069c0e6b6c5facc2cf5fb60", "role": "lab", "label": "진료검사과"},
+        {"id": "b388b4a8fde7219f4d53813993d5d22176f3d8444dad445d63359c6c74508401", "pw": "15a39df01b6eca569022c1160af689868ab49156201a5cb832898ab519e69381", "role": "lab", "label": "진료검사과"},
         {"id": "4a80fa222600085836fe725b2141fd67ae77519b05ed00f6efa72124b3651693", "pw": "dd52ae7cad9eb01f18fde59d47c5bb262b6d427735c15218f750f2eec4b39e7a", "role": "owner", "label": "장봉환 원장님"},
         {"id": "eeb2d43a25cbb1a3c5f611245f8af3a474a4170a95544dabb1f889bf076d05e9", "pw": "e261288d70bee09214b592148d4cae58e22dcb4ea2620ac61dd0f007a7a080c4", "role": "owner", "label": "유희진 부원장님"},
     ],
