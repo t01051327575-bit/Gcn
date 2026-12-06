@@ -1,0 +1,13 @@
+{
+ "synced_at": "2026-12-07T07:18:57.443791+09:00",
+ "synced_at_text": "2026-12-07 07:18",
+ "base": {
+  "today_sha": "dfc64fa011b3",
+  "next_sha": "f3ba0e214535",
+  "index_sha": "f4b5c9d7ca7c"
+ },
+ "patch_files": [],
+ "applied": [],
+ "skipped": [],
+ "note": "원본(index.html·today.json)은 그대로 두고 근무자 수정만 얹은 통합본입니다."
+}

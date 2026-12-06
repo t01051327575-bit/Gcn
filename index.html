@@ -713,6 +713,218 @@ label.sw.on{border-color:#86EFAC;background:#F0FDF4;color:#065F46}
 </style>
 </head>
 <body>
+<!-- gcn3:begin -->
+<style id="gcn3-style">
+/* ===== GCN 3버전 전환 바 · 접근 게이트 · 근무자 수정 (gcn3) ===== */
+#gcn3bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 10px;
+  background:linear-gradient(90deg,#0b1220,#1e293b);color:#e5e7eb;
+  font:800 .82em/1.25 'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;
+  border-bottom:1px solid #0b1220}
+#gcn3bar a,#gcn3bar .g3grp{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#gcn3bar a{color:#e5e7eb;text-decoration:none;border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:4px 10px;line-height:1.3}
+#gcn3bar a small{font-weight:600;opacity:.7;font-size:.95em}
+#gcn3bar a:hover{border-color:#38bdf8}
+#gcn3bar a.on{background:#22c55e;border-color:#22c55e;color:#052313}
+#gcn3bar a.on small{opacity:.85}
+#gcn3bar .g3grp{border:1px dashed rgba(255,255,255,.3);border-radius:999px;padding:3px 8px;gap:5px;font-weight:800}
+#gcn3bar .g3dot{opacity:.45}
+#gcn3bar .g3badge{margin-left:auto;background:#7f1d1d;border:1px solid #ef4444;color:#fee2e2;
+  border-radius:999px;padding:4px 10px;font-size:.95em;white-space:nowrap}
+#gcn3bar .g3note{opacity:.72;font-weight:700}
+#gcn3bar .g3who{background:#0e7490;border:1px solid #22d3ee;color:#ecfeff;border-radius:999px;padding:3px 9px}
+@media(max-width:760px){
+  #gcn3bar{font-size:.74em;gap:4px;padding:5px 6px}
+  #gcn3bar a{padding:4px 8px}
+  #gcn3bar .g3badge{margin-left:0;width:100%;text-align:center;font-size:.95em}
+  #gcn3bar .g3note{width:100%;text-align:center}
+}
+body.gcn3-locked{overflow:hidden}
+#gcn3gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:radial-gradient(1200px 600px at 50% 0%,#1e293b,#0b1220 70%);
+  font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif}
+#gcn3gate .g3card{width:min(420px,100%);background:#fff;border-radius:18px;padding:20px 20px 16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);color:#0f172a}
+#gcn3gate .g3head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#gcn3gate .g3lock{font-size:1.6em;line-height:1}
+#gcn3gate h2{margin:0;font-size:1.06em;letter-spacing:-.3px}
+#gcn3gate .g3sub{margin:2px 0 0;font-size:.82em;color:#64748b;font-weight:700;line-height:1.4}
+#gcn3gate .g3warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;
+  padding:7px 9px;font-size:.8em;font-weight:900;margin:10px 0 12px;text-align:center}
+#gcn3gate label{display:block;font-size:.78em;font-weight:900;color:#334155;margin:9px 0 4px}
+#gcn3gate input[type=text],#gcn3gate input[type=password]{width:100%;box-sizing:border-box;padding:11px 12px;
+  border:1.8px solid #cbd5e1;border-radius:11px;font:700 1em 'Noto Sans KR';background:#fff}
+#gcn3gate input:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+#gcn3gate .g3keep{display:flex;align-items:center;gap:7px;font-size:.78em;color:#475569;margin:11px 0 0;font-weight:700}
+#gcn3gate .g3keep input{width:auto;margin:0}
+#gcn3gate button{margin-top:13px;width:100%;border:0;border-radius:12px;padding:12px;
+  background:#16a34a;color:#fff;font:900 1.02em 'Noto Sans KR';cursor:pointer}
+#gcn3gate button:active{transform:translateY(1px)}
+#gcn3gate .g3err{min-height:18px;color:#b91c1c;font-size:.8em;font-weight:900;margin-top:8px;text-align:center}
+#gcn3gate .g3log{margin-top:8px;border-top:1px dashed #e2e8f0;padding-top:8px;font-size:.72em;color:#64748b;line-height:1.45}
+#gcn3gate .g3log b{color:#334155}
+#gcn3ustrip{margin:0 0 10px;border:2px solid #0ea5e9;background:#f0f9ff;border-radius:12px;
+  padding:9px 12px;font-size:.9em;font-weight:800;color:#075985;line-height:1.45}
+#gcn3ustrip .g3urow{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+#gcn3ustrip .g3uchip{background:#fff;border:1px solid #7dd3fc;border-radius:999px;padding:2px 9px;font-size:.92em;color:#0369a1}
+.g3modalmask{position:fixed;inset:0;z-index:99998;background:rgba(2,6,23,.55);display:flex;
+  align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.g3modal{width:min(760px,100%);background:#fff;border-radius:14px;padding:14px;
+  font-family:'Noto Sans KR',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.g3modal h3{margin:0 0 4px;font-size:1.02em}
+.g3modal .g3mhint{font-size:.78em;color:#64748b;font-weight:700;line-height:1.45;margin-bottom:10px}
+.g3row{border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;margin-bottom:8px}
+.g3row .g3rt{font-weight:900;font-size:.9em;margin-bottom:5px}
+.g3row .g3rt span{font-weight:700;color:#64748b;font-size:.92em}
+.g3row label{display:block;font-size:.74em;font-weight:900;color:#475569;margin:6px 0 3px}
+.g3row textarea{width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid #cbd5e1;border-radius:8px;
+  padding:7px 8px;font:600 .86em/1.45 'Noto Sans KR';resize:vertical}
+.g3row textarea:focus{outline:none;border-color:#16a34a}
+.g3row .g3chg{font-size:.72em;color:#b45309;font-weight:800;margin-top:3px}
+.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;
+  position:sticky;bottom:0;background:#fff;padding-top:8px}
+.g3mfoot .btn{font-family:'Noto Sans KR'}
+</style>
+<div id="gcn3bar" data-gcn3="owner"><a class="on" href="index.html">① 내가 만든 GCN <small>원본 · 원장/부원장 전용</small></a><span class="g3grp">② 근무자 GCN <a href="gcnD.html">gcnD 데스크</a><span class="g3dot">·</span><a href="gcnL.html">gcnL 검사/진료과</a></span><a href="gcnU.html">③ 업데이트 통합본 <small>gcnU</small></a><span class="g3who" id="gcn3who" style="display:none"></span><span class="g3badge">🔒 개인정보 포함 · 외부 유출 금지 (열람 기록 관리)</span></div>
+<div id="gcn3gate" role="dialog" aria-modal="true"><form class="g3card" id="g3form" autocomplete="off"><div class="g3head"><span class="g3lock">🔒</span><div><h2 id="g3title">① 내가 만든 GCN (원본)</h2><p class="g3sub">원장님·부원장님 전용 원본 화면입니다.</p></div></div><div class="g3warn">개인정보 포함 · 외부 유출 금지 (열람 기록 관리)</div><label for="g3id">아이디</label><input id="g3id" type="text" inputmode="latin" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="아이디"><label for="g3pw">비밀번호</label><input id="g3pw" type="password" placeholder="비밀번호"><label class="g3keep"><input type="checkbox" id="g3keep" checked> 이 기기에서 30일 동안 기억하기</label><button type="submit" id="g3go">열기</button><div class="g3err" id="g3err"></div><div class="g3log" id="g3log"></div><div style="margin-top:8px;text-align:center"><a href="#" id="g3out" style="font-size:.72em;color:#94a3b8;font-weight:800;text-decoration:none">이 기기 기억 지우기 · 다시 로그인</a></div></form></div>
+<script id="gcn3cfg">window.GCN3CFG={"role": "owner", "page": "index", "title": "① 내가 만든 GCN (원본)", "sub": "원장님·부원장님 전용 원본 화면입니다.", "need": ["owner"], "accts": [{"id": "4a80fa222600085836fe725b2141fd67ae77519b05ed00f6efa72124b3651693", "pw": "dd52ae7cad9eb01f18fde59d47c5bb262b6d427735c15218f750f2eec4b39e7a", "role": "owner", "label": "장봉환 원장님"}, {"id": "eeb2d43a25cbb1a3c5f611245f8af3a474a4170a95544dabb1f889bf076d05e9", "pw": "e261288d70bee09214b592148d4cae58e22dcb4ea2620ac61dd0f007a7a080c4", "role": "owner", "label": "유희진 부원장님"}], "dept": "", "deptName": "", "editFields": []};</script>
+<script id="gcn3gate-js">
+(function(){
+"use strict";
+var CFG = window.GCN3CFG || {};
+/* sha256 (순수 JS — crypto.subtle 없는 카톡 인앱브라우저에서도 동작) */
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow,maxw=mp(2,32),res='',words=[],bl=ascii.length*8;
+  var hash=[],k=[],pc=0,comp={},cand;
+  for(cand=2;pc<64;cand++){
+    if(!comp[cand]){
+      for(var d=0;d<313;d+=cand){comp[d]=cand;}
+      hash[pc]=(mp(cand,.5)*maxw)|0; k[pc++]=(mp(cand,1/3)*maxw)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56) ascii+='\x00';
+  for(var i=0;i<ascii.length;i++){
+    var j=ascii.charCodeAt(i);
+    if(j>>8){return '';}
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=(bl/maxw)|0; words[words.length]=bl;
+  for(var j2=0;j2<words.length;){
+    var w=words.slice(j2,j2+=16),old=hash.slice(0,8);
+    for(var i2=0;i2<64;i2++){
+      var w15=w[i2-15],w2=w[i2-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i2]
+        +(w[i2]=(i2<16)?w[i2]:(w[i2-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i2-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0;
+    }
+    for(var i3=0;i3<8;i3++){hash[i3]=(hash[i3]+old[i3])|0;}
+  }
+  for(var i4=0;i4<8;i4++){
+    for(var j3=3;j3+1;j3--){var b=(hash[i4]>>(j3*8))&255;res+=((b<16)?'0':'')+b.toString(16);}
+  }
+  return res;
+}
+function H(s){return sha256('gcn3|v1|'+s);}
+var TOK_S='gcn3_tok_s',TOK_L='gcn3_tok_l',LOGK='gcn3_log_v1',FAILK='gcn3_fail_v1';
+function jget(k,st){try{return JSON.parse((st?window[st]:localStorage).getItem(k)||'null');}catch(e){return null;}}
+function jset(k,v,st){try{(st?window[st]:localStorage).setItem(k,JSON.stringify(v));}catch(e){}}
+function token(){
+  var t=jget(TOK_S,'sessionStorage');
+  if(t&&t.exp>Date.now()) return t;
+  t=jget(TOK_L);
+  if(t&&t.exp>Date.now()) return t;
+  return null;
+}
+function allowed(t){ return !!t && (CFG.need||[]).indexOf(t.role)>=0; }
+function addLog(t){
+  var a=jget(LOGK)||[]; if(!Array.isArray(a)) a=[];
+  a.unshift({at:new Date().toISOString(),id:t.id,role:t.role,label:t.label,page:CFG.page,ua:(navigator.userAgent||'').slice(0,90)});
+  jset(LOGK,a.slice(0,40));
+}
+function fmtDate(iso){
+  try{var d=new Date(iso);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+  catch(e){return iso||'';}
+}
+function renderLog(){
+  var el=document.getElementById('g3log'); if(!el) return;
+  var a=(jget(LOGK)||[]).slice(0,3);
+  if(!a.length){ el.innerHTML='<b>열람 기록</b> — 이 기기에서 처음 여는 화면입니다. 여는 시각·계정·화면이 이 기기에 기록됩니다.'; return; }
+  el.innerHTML='<b>최근 열람 기록(이 기기)</b><br>'+a.map(function(x){
+    return '· '+fmtDate(x.at)+' · '+(x.label||x.role)+' · '+(x.page||'');
+  }).join('<br>');
+}
+function unlock(t){
+  window.GCN3_TOKEN=t;
+  window.GCN3_OK=true;
+  document.body.classList.remove('gcn3-locked');
+  var g=document.getElementById('gcn3gate'); if(g&&g.parentNode) g.parentNode.removeChild(g);
+  var who=document.getElementById('gcn3who');
+  if(who&&t){ who.textContent='🔓 '+(t.label||t.role); who.style.display=''; }
+  if(typeof window.GCN3_RESUME==='function'){ var f=window.GCN3_RESUME; window.GCN3_RESUME=null; try{f();}catch(e){} }
+  var eb=document.getElementById('g3editOpen'); if(eb){ eb.disabled=false; }
+}
+function failCount(){
+  var f=jget(FAILK)||{n:0,at:0};
+  if(Date.now()-f.at>30*60*1000){ f={n:0,at:0}; }
+  return f;
+}
+function showGate(){
+  document.body.classList.add('gcn3-locked');
+  var box=document.getElementById('gcn3gate'); if(!box) return;
+  var f=failCount();
+  var idEl=document.getElementById('g3id'), pwEl=document.getElementById('g3pw');
+  var errEl=document.getElementById('g3err'), btn=document.getElementById('g3go');
+  renderLog();
+  if(f.n>=5 && Date.now()-f.at<30*1000){
+    var left=Math.ceil((30*1000-(Date.now()-f.at))/1000);
+    btn.disabled=true; errEl.textContent='잠시 뒤 다시 시도해 주세요 ('+left+'초)';
+    setTimeout(function(){ btn.disabled=false; errEl.textContent=''; },left*1000);
+  }
+  setTimeout(function(){ try{ if(idEl) idEl.focus(); }catch(e){} },120);
+  function submit(ev){
+    if(ev) ev.preventDefault();
+    var id=(idEl.value||'').trim().toLowerCase(), pw=(pwEl.value||'');
+    if(!id||!pw){ errEl.textContent='아이디와 비밀번호를 모두 넣어 주세요.'; return; }
+    errEl.textContent='';
+    var hit=null,roleHit=null;
+    (CFG.accts||[]).forEach(function(a){
+      if(a.id===H(id) && a.pw===H(pw)){ if((CFG.need||[]).indexOf(a.role)>=0) hit=a; else roleHit=a; }
+    });
+    if(!hit){
+      var f2=failCount(); f2.n++; f2.at=Date.now(); jset(FAILK,f2);
+      errEl.textContent= roleHit
+        ? '이 계정으로는 이 화면을 열 수 없습니다. ('+(roleHit.label||'')+' 계정은 자기 부서 화면만 열립니다.)'
+        : '아이디 또는 비밀번호가 맞지 않습니다.';
+      pwEl.value=''; pwEl.focus();
+      return;
+    }
+    jset(FAILK,{n:0,at:0});
+    var keep=document.getElementById('g3keep');
+    var dur=(keep&&keep.checked)?30:0;
+    var tok={id:id,role:hit.role,label:hit.label,page:CFG.page,
+             exp:Date.now()+(dur?dur*24*3600*1000:12*3600*1000),keep:!!dur};
+    try{ sessionStorage.setItem(TOK_S,JSON.stringify(tok)); }catch(e){}
+    if(dur){ jset(TOK_L,tok); } else { try{localStorage.removeItem(TOK_L);}catch(e){} }
+    addLog(tok);
+    unlock(tok);
+  }
+  var form=document.getElementById('g3form');
+  if(form && !form.__g3){ form.__g3=1; form.addEventListener('submit',submit); }
+  window.GCN3_RELOCK=function(){ try{localStorage.removeItem(TOK_L);}catch(e){} try{sessionStorage.removeItem(TOK_S);}catch(e){} location.reload(); };
+  var out=document.getElementById('g3out');
+  if(out && !out.__g3){ out.__g3=1; out.addEventListener('click',function(){ window.GCN3_RELOCK(); }); }
+}
+window.GCN3={H:H,sha256:sha256,token:token,unlock:unlock,relock:function(){window.GCN3_RELOCK&&window.GCN3_RELOCK();},
+  log:function(){return jget(LOGK)||[];}};
+var t=token();
+if(allowed(t)){ unlock(t); } else { showGate(); }
+})();
+</script>
+<!-- gcn3:end -->
+
 <div class="top">
   <div class="brand">GCN <small>· Goodmorningpet CareNet</small></div>
   <span class="ver" id="ver">불러오는 중…</span>
@@ -5119,7 +5331,7 @@ render=function(){ var r=__renderBase.apply(this,arguments); try{ linkifyText(do
     if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ S.date=d; S.day='all'; }
   }catch(e){}
 })();
-load();
+if(window.GCN3_OK===true){ load(); } else { window.GCN3_RESUME=load; }
 
 /* ==== 3종 카톡(GTN) 바로가기 — 검색창에 적힌 이름을 함께 넘긴다 (없으면 그대로 열림) ==== */
 (function(){
