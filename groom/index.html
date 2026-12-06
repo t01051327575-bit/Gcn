@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미용 예약 보드</title>
+<style>
+:root{
+  --pk:#e0557f; --pk2:#fdeaf1; --pk3:#f7d3e0;
+  --ink:#23262b; --mut:#737b86; --ln:#e8e9ee; --bg:#faf7f6;
+  --red:#cf2f34; --red2:#fdecec; --pur:#6b46c9; --grn:#1f7a4d; --yel:#a97600;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;word-break:keep-all;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+header{background:#fff;border-bottom:1px solid var(--ln);padding:12px 14px 0;position:sticky;top:0;z-index:8}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .ic{font-size:24px;line-height:1}
+.brand h1{margin:0;font-size:19px;letter-spacing:-.3px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .sub{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:1px}
+.stamp{font-size:11.5px;color:var(--mut);text-align:right;line-height:1.35;flex:0 0 auto}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;background:#f1eeed;color:#4a4f57;border-radius:999px;
+  padding:9px 14px;font:inherit;font-size:15px;font-weight:700}
+nav button.on{background:var(--pk);color:#fff}
+nav button.owner{background:#efe9fb;color:var(--pur)}
+nav button.owner.on{background:var(--pur);color:#fff}
+.alertbar{background:var(--red2);border-top:1px solid #f4cdcd;color:#8d1f22;font-size:14.5px;font-weight:800;
+  padding:9px 14px;display:flex;gap:8px;align-items:center}
+.alertbar button{margin-left:auto;border:0;background:var(--red);color:#fff;border-radius:9px;
+  padding:6px 10px;font:inherit;font-size:13.5px;font-weight:800}
+main{padding:12px 12px 130px;max-width:760px;margin:0 auto}
+.sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;font-size:15px;font-weight:800;color:#3c4148}
+.sec .n{color:var(--mut);font-weight:700;font-size:13.5px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:13px 14px;margin:0 0 10px;
+  box-shadow:0 1px 2px rgba(20,20,30,.04)}
+.row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.time{font-size:24px;font-weight:900;color:var(--pk);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.nm{font-size:22px;font-weight:900;letter-spacing:-.4px}
+.ow{font-size:14.5px;color:var(--mut);font-weight:600}
+.line{margin-top:6px;font-size:15.5px}
+.bdg{display:inline-block;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:800;margin:3px 4px 0 0;white-space:nowrap}
+.b-blue{background:#e7f0fd;color:#1f5ba8}
+.b-yel{background:#fff2cc;color:#8a6100}
+.b-red{background:#fde3e3;color:#b32428}
+.b-pur{background:#efe7fd;color:var(--pur)}
+.b-grn{background:#e2f5ea;color:var(--grn)}
+.b-gry{background:#efeff2;color:#565b63}
+.fixn{margin-top:7px;font-size:13.5px;color:#1f5ba8;background:#e9f2fd;border:1px solid #d3e3fa;
+  border-radius:9px;padding:5px 9px;font-weight:700}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.acts button{border:1.5px solid #dcdde2;background:#fff;border-radius:10px;padding:9px 11px;font:inherit;
+  font-size:14.5px;font-weight:700;color:#3d434b}
+.acts button.on{border-color:var(--pk);background:var(--pk2);color:var(--pk)}
+.acts button.p{color:var(--pur);border-color:#cdbdf2}
+.btn{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-size:16.5px;font-weight:800;
+  background:var(--pk);color:#fff}
+.btn.sub{background:#efeeef;color:#454a52}
+.btn.pur{background:var(--pur)}
+.btn.grn{background:var(--grn)}
+.btn.full{width:100%;display:block}
+.btn:disabled{opacity:.55}
+.fab{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;border:0;
+  border-radius:999px;padding:15px 20px;font:inherit;font-size:16px;font-weight:900;color:#fff;
+  background:var(--pur);box-shadow:0 6px 18px rgba(107,70,201,.35)}
+.fab.l{left:12px;right:auto;background:var(--pk);box-shadow:0 6px 18px rgba(224,85,127,.35)}
+.empty{text-align:center;color:var(--mut);padding:34px 10px;font-size:14.5px;line-height:1.7}
+.day{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:11px 13px;margin-bottom:9px}
+.day h3{margin:0 0 6px;font-size:16px}
+.day .it{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:15px}
+.day .it b{font-size:16px}
+.modal{position:fixed;inset:0;background:rgba(16,16,22,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:620px;max-height:93vh;border-radius:20px 20px 0 0;
+  display:flex;flex-direction:column;overflow:hidden}
+.sheet .hd{padding:14px 16px;font-size:18px;font-weight:900;border-bottom:1px solid var(--ln);
+  display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet .hd .x{border:0;background:none;font-size:22px;color:#888;padding:0 4px;line-height:1}
+.sheet .bdy{padding:6px 16px 18px;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet .ft{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);
+  display:flex;gap:8px;background:#fff}
+.sheet .ft .btn{flex:1}
+label{display:block;font-size:14px;font-weight:800;color:#4b5058;margin:13px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid #dcdde2;
+  border-radius:11px;background:#fff;color:var(--ink)}
+textarea{min-height:64px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1.5px solid #dcdde2;background:#fff;border-radius:999px;padding:9px 13px;font:inherit;
+  font-size:15px;font-weight:700;color:#3d434b}
+.chips button.on{border-color:var(--pk);background:var(--pk2);color:var(--pk)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hint{font-size:13px;color:var(--mut);margin-top:5px;line-height:1.5}
+.lumpbox{margin-top:10px;border:1px solid #f0e0b8;background:#fffdf4;border-radius:13px;padding:10px 12px}
+.lumpbox .t{font-size:14.5px;font-weight:900;color:#7a5c00}
+.lumpbox .t button{border:0;background:none;font:inherit;font-size:13px;color:#1f5ba8;font-weight:800;float:right}
+.lh{margin-top:8px;border-top:1px dashed #ebdcc0;padding-top:8px}
+.lh .it{font-size:14px;padding:5px 0;border-bottom:1px solid #f3ead3}
+.lh .it:last-child{border-bottom:0}
+.lh .it b{color:#8a6100}
+.lh .trend{font-size:13px;color:#b04a00;font-weight:800}
+.lh img{width:100%;max-width:220px;border-radius:10px;margin-top:6px;display:block;border:1px solid #eee}
+.ackline{margin-top:6px;font-size:13.5px;color:var(--grn);font-weight:800;background:#e8f6ee;
+  border-radius:8px;padding:5px 9px}
+.warn{color:var(--red);font-size:13.5px;font-weight:800;margin-top:5px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#23262b;color:#fff;
+  padding:11px 16px;border-radius:12px;font-size:14.5px;z-index:60;display:none;max-width:88vw;text-align:center}
+.out{background:#f6f7f9;border:1px solid #e3e5ea;border-radius:12px;padding:12px;font-size:15px;
+  line-height:1.65;white-space:pre-wrap;word-break:break-all;font-family:inherit}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock .box{background:#fff;border-radius:18px;padding:24px 20px;width:100%;max-width:330px;text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.lock h2{margin:8px 0 2px;font-size:19px}
+.lock p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.demoflag{background:#eef4ff;color:#1f5ba8;border:1px solid #d6e4ff;border-radius:10px;padding:7px 10px;
+  font-size:12.5px;font-weight:800;margin:8px 0 0;line-height:1.5}
+.ownerwrap{margin-bottom:8px}
+.newlump{border:1px solid #f2c9c9;background:#fffafa;border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.newlump .hd2{font-size:15px;font-weight:900;color:#a11f23}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:6px 0 2px}
+.stat .c{background:#fff;border:1px solid var(--ln);border-radius:13px;padding:10px;text-align:center}
+.stat .c b{display:block;font-size:23px;color:var(--pk)}
+.stat .c span{font-size:12.5px;color:var(--mut);font-weight:700}
+.petblk{background:#fff;border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.petblk .ph{padding:11px 13px;border-bottom:1px solid var(--ln);display:flex;align-items:baseline;gap:8px;
+  flex-wrap:wrap;background:#fff}
+.petblk .ph b{font-size:17.5px}
+.petblk .pb{padding:4px 13px 10px}
+@media (max-width:389px){
+  .time{font-size:22px}.nm{font-size:20px}
+  .brand h1{font-size:17.5px}
+  nav button{padding:8px 12px;font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 입장 -->
+<div class="lock" id="lock">
+  <div class="box">
+    <div style="font-size:38px">✂️</div>
+    <h2 id="lockTitle">미용 예약 보드</h2>
+    <p id="lockSub">미용사 입장 코드</p>
+    <input id="pin" type="password" inputmode="numeric" style="text-align:center;font-size:22px" placeholder="코드">
+    <button class="btn full" style="margin-top:12px" onclick="enter()">들어가기</button>
+    <div class="hint" id="lockHint" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <span class="ic">✂️</span>
+    <div style="flex:1;min-width:0">
+      <h1 id="hName">미용 예약</h1>
+      <div class="sub" id="hSub">미용실</div>
+    </div>
+    <div class="stamp"><span id="lastCheck">—</span><br><span id="whoami">미용사</span></div>
+  </div>
+  <nav id="tabs">
+    <button data-t="today" class="on">오늘</button>
+    <button data-t="week">주간</button>
+    <button data-t="search">검색</button>
+    <button data-t="lump">혹 기록</button>
+    <button data-t="owner" class="owner">🩺 원장님</button>
+  </nav>
+  <div class="alertbar" id="alertbar" style="display:none">
+    <span>⚠️ 전달하지 않은 혹 기록 <b id="pendN">0</b>건</span>
+    <button onclick="go('lump')">바로 전달</button>
+  </div>
+</header>
+
+<main id="main"></main>
+<button class="fab l" onclick="openRes()">＋ 예약</button>
+<button class="fab" onclick="openLump()">📷 혹 기록</button>
+
+<!-- 예약 입력 -->
+<div class="modal" id="mRes"><div class="sheet">
+  <div class="hd"><span id="resTitle">새 예약</span><button class="x" onclick="closeM('mRes')">✕</button></div>
+  <div class="bdy">
+    <div class="g2">
+      <div><label>아이 이름 *</label><input id="f_pet" autocomplete="off"></div>
+      <div><label>보호자 이름</label><input id="f_owner" autocomplete="off"></div>
+    </div>
+    <div class="g2">
+      <div><label>견종</label><input id="f_breed" placeholder="푸들, 말티즈…"></div>
+      <div><label>담당 미용사</label><input id="f_groomer"></div>
+    </div>
+    <div class="g2">
+      <div><label>날짜 *</label><input id="f_date" type="date"></div>
+      <div><label>시간 *</label><input id="f_time" type="time" step="600"></div>
+    </div>
+    <label>미용 종류</label>
+    <div class="chips" id="c_kind"></div>
+    <label>메모 (미리 알 특이사항)</label>
+    <textarea id="f_memo" placeholder="예: 오른쪽 귀 아래 진물, 예민함"></textarea>
+    <div class="hint">저장하면 이름이 고객 데이터와 대조됩니다. 틀린 이름은 화면에서 🔁 로 표시돼요.</div>
+  </div>
+  <div class="ft"><button class="btn sub" onclick="closeM('mRes')">취소</button><button class="btn" onclick="saveResForm()">저장</button></div>
+</div></div>
+
+<!-- 혹 기록 입력 -->
+<div class="modal" id="mLump"><div class="sheet">
+  <div class="hd"><span>🟡 혹 기록</span><button class="x" onclick="closeM('mLump')">✕</button></div>
+  <div class="bdy">
+    <label>아이 * <span style="font-weight:600;color:#737b86">(오늘 명단에서 고르거나 직접 입력)</span></label>
+    <div class="chips" id="l_pets"></div>
+    <input id="l_pet" placeholder="아이 이름" style="margin-top:8px" autocomplete="off">
+    <div class="g2">
+      <div><label>보호자</label><input id="l_owner" autocomplete="off"></div>
+      <div><label>견종</label><input id="l_breed" autocomplete="off"></div>
+    </div>
+    <label>부위 *</label>
+    <div class="chips" id="l_parts"></div>
+    <div class="g2" style="margin-top:4px">
+      <div><label>크기 (cm)</label><input id="l_size" inputmode="decimal" placeholder="1.2"></div>
+      <div><label>개수</label><input id="l_count" inputmode="numeric" value="1"></div>
+    </div>
+    <div id="l_prev" class="hint"></div>
+    <label>사진</label>
+    <input id="l_photo" type="file" accept="image/*" capture="environment" style="font-size:14px;padding:8px">
+    <div id="l_photo_prev"></div>
+    <label>메모</label>
+    <textarea id="l_memo" placeholder="예: 털 밑에 붉은 점, 만지면 예민"></textarea>
+    <label>미용 담당</label>
+    <input id="l_groomer" placeholder="미용사 이름">
+    <div class="hint" style="margin-top:10px">저장만 하면 아직 원장님께 가지 않습니다. <b>[저장하고 바로 전달]</b>을 누르면 문구가 복사되고 메일이 바로 발송돼요.</div>
+  </div>
+  <div class="ft">
+    <button class="btn sub" onclick="saveLumpForm(false)">저장만</button>
+    <button class="btn" onclick="saveLumpForm(true)">저장하고 바로 전달</button>
+  </div>
+</div></div>
+
+<!-- 전달 결과 -->
+<div class="modal" id="mDeliver"><div class="sheet">
+  <div class="hd"><span>원장님께 전달</span><button class="x" onclick="closeM('mDeliver')">✕</button></div>
+  <div class="bdy">
+    <div id="dvMail" class="hint"></div>
+    <div class="out" id="dvText" style="margin-top:8px"></div>
+    <div class="hint">복사됐습니다 · 원장님께 카톡에 붙여넣으세요.</div>
+  </div>
+  <div class="ft">
+    <button class="btn sub" onclick="copyAgain()">문구 다시 복사</button>
+    <button class="btn" onclick="closeM('mDeliver');go('today')">닫기</button>
+  </div>
+</div></div>
+
+<!-- 원장님 코드 -->
+<div class="modal" id="mCode"><div class="sheet">
+  <div class="hd"><span>원장님 뷰</span><button class="x" onclick="closeM('mCode')">✕</button></div>
+  <div class="bdy">
+    <p class="hint">원장님 전용 코드를 넣어 주세요. 미용사 화면에는 이 단추가 보이지 않습니다.</p>
+    <input id="opin" type="password" inputmode="numeric" style="text-align:center;font-size:22px" placeholder="원장님 코드">
+    <div class="warn" id="codeErr"></div>
+  </div>
+  <div class="ft"><button class="btn sub" onclick="closeM('mCode')">취소</button><button class="btn pur" onclick="tryOwner()">들어가기</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   미용 예약 보드 — 범용 화면
+   · Apps Script 웹앱으로 열면 시트를 읽습니다.
+   · 구글 없이(데모) 열면 가상 데이터로 똑같이 움직입니다.
+     데모에서는 메일·저장이 실제로 나가지 않습니다.
+   ============================================================ */
+const LIVE = (typeof google !== 'undefined') && google.script && google.script.run;
+const DEMO = !LIVE;
+const PARTS = ['머리','목','왼쪽 등','오른쪽 등','배','왼쪽 다리','오른쪽 다리','꼬리','기타'];
+const KINDS = ['전체미용','부분미용','위생미용','목욕'];
+const STATUS = ['예약','미용 중','완료','취소','노쇼'];
+
+let PIN='', IS_OWNER=false, CFG=null, DB={rows:[],lumps:{},pending:0}, TAB='today', editRow=null, sel={}, lastText='';
+
+/* ---------- 서버 호출 ---------- */
+function call(fn, ...a){
+  if(!LIVE) return Promise.resolve(DEMO_API[fn](...a));
+  return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e))[fn](PIN,...a));
+}
+function enter(){
+  PIN=document.getElementById('pin').value.trim();
+  call('getConfig').then(c=>{
+    CFG=c; IS_OWNER=!!c.canOwner;
+    try{localStorage.setItem('gb_pin',PIN)}catch(e){}
+    document.getElementById('lock').style.display='none';
+    document.getElementById('hName').textContent=c.hospital+' 미용 예약';
+    document.getElementById('hSub').textContent=c.sub||'미용실';
+    if(DEMO) document.getElementById('whoami').textContent = IS_OWNER?'원장님(데모)':'미용사(데모)';
+    else document.getElementById('whoami').textContent = IS_OWNER?'원장님':'미용사';
+    refresh();
+  }).catch(e=>{
+    document.getElementById('lockHint').innerHTML='<span style="color:#cf2f34">'+(e.message||e)+'</span>';
+  });
+}
+function refresh(){
+  return call('loadBoard').then(d=>{
+    DB=d;
+    document.getElementById('lastCheck').textContent='마지막 확인 '+d.updatedAt;
+    document.getElementById('pendN').textContent=d.pending;
+    document.getElementById('alertbar').style.display=(d.pending&&!IS_OWNER)?'flex':'none';
+    if(TAB==='owner') return renderOwner();
+    render();
+  }).catch(e=>{
+    document.getElementById('main').innerHTML=
+      '<div class="card"><div style="font-weight:900;color:#b32428">화면을 읽지 못했습니다</div>'+
+      '<div class="hint" style="margin-top:6px">'+(e.message||e)+'</div>'+
+      '<div class="hint">설정 탭의 SHEET_ID·탭 이름을 확인해 주세요.</div></div>';
+  });
+}
+
+/* ---------- 공통 ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const md=s=>String(s||'').slice(5,16).replace('-','/');
+const minOf=t=>{const m=String(t||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):-1};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3000)}
+function closeM(id){$(id).classList.remove('on')}
+function petKey(p,o){return String(p||'').replace(/\s/g,'')+'|'+String(o||'').replace(/\s/g,'')}
+function go(t){
+  if(t==='owner'&&!IS_OWNER){ $('mCode').classList.add('on'); $('opin').value=''; $('codeErr').textContent=''; return; }
+  TAB=t; render(); window.scrollTo(0,0);
+}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+
+/* ---------- 카드 ---------- */
+function lumpsOf(r){ const L=DB.lumps||{}; return L[petKey(r.pet,r.owner)] || L[petKey(r.pet,'')] || [] }
+function lumpSummary(r){
+  const h=lumpsOf(r); if(!h.length) return '';
+  const last=h[0];
+  return '<div class="lumpbox"><div class="t">🟡 혹 이력 '+h.length+'건 '+
+    '<button onclick="toggleHist(\''+petKey(r.pet,r.owner)+'\')">펼치기</button></div>'+
+    '<div style="font-size:13.5px;color:#6b5a2a;margin-top:3px">최근 '+md(last.at)+' · '+esc(last.part)+' '+(last.size||'-')+'cm</div>'+
+    '<div class="lh" id="h_'+petKey(r.pet,r.owner)+'" style="display:none">'+histHtml(h)+'</div></div>';
+}
+function histHtml(h){
+  let out='';
+  h.forEach((l,i)=>{
+    const prev=h[i+1];
+    const tr=prev&&String(prev.part)===String(l.part)
+      ? '<span class="trend">지난번 '+(prev.size||'-')+'cm → 오늘 '+(l.size||'-')+'cm</span>' : '';
+    out+='<div class="it"><b>'+md(l.at)+'</b> · '+esc(l.part)+' '+(l.size||'-')+'cm · '+esc(l.change||'')+
+      (tr?'<br>'+tr:'')+
+      (l.note?'<br><span style="color:#1f7a4d;font-weight:700">원장님: '+esc(l.note)+'</span>':'')+
+      (l.photo?'<img loading="lazy" src="'+esc(l.photo)+'" alt="혹 사진" onerror="this.style.display=\'none\'">':'')+
+      '</div>';
+  });
+  return out;
+}
+function toggleHist(k){ const e=$('h_'+k); if(e) e.style.display=e.style.display==='none'?'block':'none' }
+
+function card(r){
+  const b=[];
+  if(r.fixedFrom) b.push('<span class="bdg b-blue">🔁 이름 교정</span>');
+  if(lumpsOf(r).length) b.push('<span class="bdg b-yel">🟡 혹 '+lumpsOf(r).length+'건</span>');
+  if(/혹|진물|상처|발적|피부/.test(String(r.memo||''))) b.push('<span class="bdg b-red">🩺 주의</span>');
+  return '<div class="card">'+
+    '<div class="row"><span class="time">'+esc(r.time||'--:--')+'</span><span class="nm">'+esc(r.pet)+'</span>'+
+    '<span class="ow">'+esc(r.owner||'')+(r.breed?' · '+esc(r.breed):'')+'</span></div>'+
+    (r.fixedFrom?'<div class="fixn">🔁 이름 교정 ('+esc(r.fixedSrc||'고객데이터')+'): '+esc(r.fixedFrom)+' → '+esc(r.owner)+' · '+esc(r.pet)+'</div>':'')+
+    (b.length?'<div style="margin-top:2px">'+b.join('')+'</div>':'')+
+    (r.groomer?'<div class="line" style="color:#6b7280;font-size:14px">담당 '+esc(r.groomer)+'</div>':'')+
+    lumpSummary(r)+
+    (r.memo?'<div class="line" style="color:#5b6169;font-size:14.5px">📝 '+esc(r.memo)+'</div>':'')+
+    '<div class="acts">'+
+      STATUS.map(s=>'<button class="'+(r.status===s?'on':'')+'" onclick="setField(\''+r.id+'\',\''+r.row+'\',\'status\',\''+s+'\')">'+s+'</button>').join('')+
+    '</div>'+
+    '<div class="acts">'+
+      '<button class="p" onclick="openLump(\''+esc(r.pet)+'\',\''+esc(r.owner)+'\',\''+esc(r.breed||'')+'\')">📷 혹 기록</button>'+
+      '<button onclick="openRes(\''+r.id+'\',\''+r.row+'\')">✏️ 수정</button>'+
+      (CFG&&CFG.linkUrl?'<button onclick="window.open(\''+esc(CFG.linkUrl)+'\')">'+(esc(CFG.linkLabel)||'열기')+'</button>':'')+
+    '</div></div>';
+}
+function setField(id,row,field,value){
+  const r=DB.rows.find(x=>x.id===id); if(r) r[field]=value; render();
+  call('setField',row,field,value).catch(e=>toast('저장 실패: '+(e.message||e)));
+}
+
+/* ---------- 화면 ---------- */
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  const M=$('main'), T=DB.today||today();
+  const rows=(DB.rows||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if(TAB==='today'){
+    const L=rows.filter(r=>r.date===T);
+    const done=L.filter(r=>r.status==='완료').length;
+    M.innerHTML='<div class="sec">오늘 '+T.slice(5).replace('-','/')+' · '+L.length+'건 <span class="n">완료 '+done+'</span></div>'+
+      (L.map(card).join('')||'<div class="empty">오늘 미용 예약이 없습니다.<br>아래 ＋ 예약으로 넣을 수 있어요.</div>')+
+      '<button class="btn full sub" style="margin-top:10px" onclick="sendDigest()">✉️ 오늘 목록 메일로 보내기</button>'+
+      '<div class="hint" style="margin-top:8px">'+(DB.mailOn?'매일 '+(DB.mailTime||'07:30')+'에 자동 발송':'자동 발송 꺼짐 — 설정 탭 MAIL_ON')+
+      (DB.mailTo?' · '+esc(DB.mailTo):' · 받는 메일 없음')+'</div>';
+  }
+  else if(TAB==='week'){
+    let h='';
+    for(let i=0;i<7;i++){
+      const d=new Date(); d.setDate(d.getDate()+i);
+      const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      const L=rows.filter(r=>r.date===k);
+      h+='<div class="day"><h3>'+k.slice(5).replace('-','/')+' ('+'일월화수목금토'[d.getDay()]+') · '+L.length+'건</h3>'+
+        (L.map(r=>'<div class="it"><span style="color:#e0557f;font-weight:900;min-width:46px">'+esc(r.time)+'</span>'+
+          '<b>'+esc(r.pet)+'</b><span class="ow">'+esc(r.owner||'')+(r.breed?' · '+esc(r.breed):'')+'</span>'+
+          (r.fixedFrom?'<span class="bdg b-blue">🔁</span>':'')+
+          (lumpsOf(r).length?'<span class="bdg b-yel">🟡 '+lumpsOf(r).length+'</span>':'')+'</div>').join('')||
+          '<div class="ow" style="padding:4px 0">예약 없음</div>')+'</div>';
+    }
+    M.innerHTML=h;
+  }
+  else if(TAB==='search'){
+    M.innerHTML='<input id="q" placeholder="아이 이름 또는 보호자 이름" oninput="doSearch()" style="font-size:18px">'+
+      '<div id="sr" style="margin-top:12px"></div>';
+  }
+  else if(TAB==='lump'){
+    const pend=[]; Object.keys(DB.lumps||{}).forEach(k=>(DB.lumps[k]||[]).forEach(l=>{ if(!l.delivered) pend.push(l) }));
+    let h='<div class="sec">혹 기록 <span class="n">아이별로 쌓입니다</span></div>';
+    if(!pend.length) h+='<div class="hint" style="margin-bottom:10px">전달하지 않은 기록이 없습니다.</div>';
+    else h+='<div class="sec" style="color:#b32428">⚠️ 전달 안 한 기록 <span class="n">'+pend.length+'건</span></div>'+
+      pend.map(l=>'<div class="newlump"><div class="hd2">'+esc(l.pet)+' · '+esc(l.part)+' '+(l.size||'-')+'cm</div>'+
+        '<div class="hint">'+md(l.at)+' · '+esc(l.owner||'')+'</div>'+
+        '<div class="acts"><button class="p" onclick="deliver(\''+l.id+'\')">바로 전달</button></div></div>').join('');
+    Object.keys(DB.lumps||{}).sort().forEach(k=>{
+      const h2=DB.lumps[k]; if(!h2.length) return;
+      h+='<div class="petblk"><div class="ph"><b>'+esc(h2[0].pet)+'</b><span class="ow">'+esc(h2[0].owner||'')+
+        (h2[0].breed?' · '+esc(h2[0].breed):'')+'</span><span class="bdg b-yel">'+h2.length+'건</span></div>'+
+        '<div class="pb">'+histHtml(h2)+'</div></div>';
+    });
+    M.innerHTML=h;
+  }
+}
+function doSearch(){
+  const q=$('q').value.trim(); const o=$('sr');
+  if(q.length<1){o.innerHTML='';return}
+  const rows=(DB.rows||[]).filter(r=>String(r.pet).includes(q)||String(r.owner||'').includes(q));
+  const g={}; rows.forEach(r=>{const k=petKey(r.pet,r.owner);(g[k]=g[k]||[]).push(r)});
+  if(!Object.keys(g).length){o.innerHTML='<div class="empty">찾는 아이가 없습니다.</div>';return}
+  o.innerHTML=Object.keys(g).map(k=>{
+    const L=g[k].sort((a,b)=>b.date.localeCompare(a.date)); const r=L[0];
+    const h=lumpsOf(r);
+    return '<div class="petblk"><div class="ph"><b>'+esc(r.pet)+'</b><span class="ow">'+esc(r.owner||'')+
+      (r.breed?' · '+esc(r.breed):'')+'</span>'+(h.length?'<span class="bdg b-yel">🟡 혹 '+h.length+'</span>':'')+'</div>'+
+      '<div class="pb">'+(h?'<div class="lh">'+histHtml(h)+'</div>':'')+
+      '<div class="sec" style="margin:8px 0 4px">예약 이력</div>'+
+      L.map(x=>'<div class="it" style="font-size:14px">'+esc(x.date.slice(5))+' · '+esc(x.time)+' · '+esc(x.status||'')+'</div>').join('')+
+      '<div class="acts"><button onclick="openRes(null,null,\''+esc(r.pet)+'\',\''+esc(r.owner)+'\',\''+esc(r.breed||'')+'\')">＋ 이 아이 새 예약</button></div>'+
+      '</div></div>';
+  }).join('');
+}
+
+/* ---------- 예약 입력 ---------- */
+function chips(id,list,key,multi){
+  const el=$(id);
+  el.innerHTML=list.map(v=>'<button type="button" data-v="'+v+'">'+v+'</button>').join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+    if(multi){sel[key]=sel[key]||[];const i=sel[key].indexOf(v);i>-1?sel[key].splice(i,1):sel[key].push(v)}
+    else sel[key]=sel[key]===v?'':v;
+    paint(id,key); if(key==='part') prevHint()};
+}
+function paint(id,key){document.querySelectorAll('#'+id+' button').forEach(b=>{const s=sel[key];
+  b.classList.toggle('on',Array.isArray(s)?s.includes(b.dataset.v):s===b.dataset.v)})}
+
+function openRes(id,row,pet,owner,breed){
+  editRow=row?Number(row):null; sel={};
+  const r=(DB.rows||[]).find(x=>x.id===id)||{};
+  $('resTitle').textContent=id?'예약 수정':'새 예약';
+  $('f_pet').value=r.pet||pet||''; $('f_owner').value=r.owner||owner||''; $('f_breed').value=r.breed||breed||'';
+  $('f_groomer').value=r.groomer||''; $('f_date').value=r.date||(DB.today||today());
+  $('f_time').value=r.time||''; $('f_memo').value=r.memo||'';
+  sel.kind=r.kind||''; chips('c_kind',KINDS,'kind'); paint('c_kind','kind');
+  $('mRes').classList.add('on');
+}
+function saveResForm(){
+  const o={row:editRow||0,pet:$('f_pet').value.trim(),owner:$('f_owner').value.trim(),
+    breed:$('f_breed').value.trim(),groomer:$('f_groomer').value.trim(),
+    date:$('f_date').value,time:$('f_time').value,memo:$('f_memo').value.trim(),
+    kind:sel.kind||'',status:'예약'};
+  if(!o.pet) return toast('아이 이름을 넣어 주세요');
+  if(!o.date||!o.time) return toast('날짜와 시간을 넣어 주세요');
+  call('saveRes',o).then(()=>{closeM('mRes');refresh();toast('저장했습니다')})
+    .catch(e=>toast('저장 실패: '+(e.message||e)));
+}
+
+/* ---------- 혹 기록 ---------- */
+let photoData='';
+function openLump(pet,owner,breed){
+  sel={}; photoData='';
+  $('l_pet').value=pet||''; $('l_owner').value=owner||''; $('l_breed').value=breed||'';
+  $('l_size').value=''; $('l_count').value='1'; $('l_memo').value=''; $('l_photo').value='';
+  $('l_photo_prev').innerHTML=''; $('l_groomer').value=''; $('l_prev').textContent='';
+  const T=DB.today||today();
+  const L=(DB.rows||[]).filter(r=>r.date===T).sort((a,b)=>a.time.localeCompare(b.time));
+  $('l_pets').innerHTML=L.map(r=>'<button type="button" data-v="'+esc(r.pet)+'" data-ow="'+esc(r.owner||'')+'" data-br="'+esc(r.breed||'')+'">'+esc(r.time)+' '+esc(r.pet)+'</button>').join('')
+    || '<span class="hint">오늘 예약이 없습니다 — 이름을 직접 넣어 주세요</span>';
+  $('l_pets').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    $('l_pet').value=b.dataset.v;$('l_owner').value=b.dataset.ow;$('l_breed').value=b.dataset.br;
+    document.querySelectorAll('#l_pets button').forEach(x=>x.classList.toggle('on',x===b)); prevHint()};
+  chips('l_parts',PARTS,'part'); paint('l_parts','part');
+  $('l_photo').onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    if(f.size>6*1024*1024){toast('사진은 6MB까지'); e.target.value=''; return}
+    photoData=await shrink(f);
+    $('l_photo_prev').innerHTML='<img src="'+photoData+'" style="max-width:180px;border-radius:10px;margin-top:8px">';
+  };
+  $('mLump').classList.add('on');
+}
+function shrink(file){
+  return new Promise(res=>{
+    const img=new Image(), fr=new FileReader();
+    fr.onload=()=>{img.onload=()=>{
+      const max=1200, s=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=img.width*s; c.height=img.height*s;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',.82));
+    }; img.src=fr.result};
+    fr.readAsDataURL(file);
+  });
+}
+function prevHint(){
+  $('l_prev').textContent='';
+  const p=$('l_pet').value.trim(), o=$('l_owner').value.trim(), part=sel.part;
+  if(!p||!part) return;
+  const h=(DB.lumps&&DB.lumps[petKey(p,o)])||[];
+  const same=h.filter(x=>String(x.part)===String(part));
+  if(same.length){const l=same[0];
+    $('l_prev').innerHTML='이 부위 지난 기록: <b>'+md(l.at)+' · '+(l.size||'-')+'cm</b> — 오늘 크기를 함께 보여 줍니다.'}
+}
+function saveLumpForm(deliver){
+  const o={pet:$('l_pet').value.trim(),owner:$('l_owner').value.trim(),breed:$('l_breed').value.trim(),
+    part:sel.part||'',size:$('l_size').value.trim(),count:$('l_count').value.trim()||'1',
+    memo:$('l_memo').value.trim(),groomer:$('l_groomer').value.trim(),photo:photoData};
+  if(!o.pet) return toast('아이를 골라 주세요');
+  if(!o.part) return toast('부위를 골라 주세요');
+  const btn=document.querySelector('#mLump .ft .btn:last-child');
+  btn.disabled=true;
+  call('saveLump',o).then(r=>{
+    btn.disabled=false;
+    closeM('mLump');
+    refresh();
+    if(deliver) deliver(r.id);
+    else toast(r.change==='새로'?'저장했습니다 — 아직 원장님께 전달 전입니다':'저장했습니다');
+  }).catch(e=>{btn.disabled=false;toast('저장 실패: '+(e.message||e))});
+}
+function deliver(id){
+  call('deliverLump',id).then(r=>{
+    lastText=r.text;
+    $('dvText').textContent=r.text;
+    $('dvMail').innerHTML = DEMO
+      ? '<b>데모에서는 실제 발송되지 않습니다.</b> 실제 앱에서는 원장님 메일로 바로 나갑니다.'
+      : (r.mailed? '원장님 메일('+esc(r.to)+')로 '+r.at+' 발송 완료.' : '메일 주소가 없어 발송하지 못했습니다 — 설정 탭 MAIL_TO_OWNER 를 넣어 주세요.');
+    copy(lastText);
+    $('mDeliver').classList.add('on');
+    refresh();
+  }).catch(e=>toast('전달 실패: '+(e.message||e)));
+}
+function copy(t){
+  try{ navigator.clipboard.writeText(t); }catch(e){}
+  const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+}
+function copyAgain(){copy(lastText);toast('복사됐습니다')}
+
+/* ---------- 메일 ---------- */
+function sendDigest(){
+  call('sendTodayDigest').then(r=>toast('메일 발송: '+r.to+' · '+r.sent+'건'))
+    .catch(e=>toast('발송 실패: '+(e.message||e)));
+}
+
+/* ---------- 원장님 뷰 ---------- */
+function tryOwner(){
+  const code=$('opin').value.trim();
+  const prev=PIN; PIN=code;
+  call('ownerView').then(d=>{
+    IS_OWNER=true; closeM('mCode');
+    try{localStorage.setItem('gb_opin',code)}catch(e){}
+    document.getElementById('whoami').textContent='원장님';
+    OWN=d; TAB='owner'; renderOwner();
+  }).catch(e=>{PIN=prev;$('codeErr').textContent=e.message||'코드가 맞지 않습니다'});
+}
+let OWN=null;
+function renderOwner(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='owner'));
+  $('alertbar').style.display='none';
+  const d=OWN; if(!d) return;
+  const tn=d.todayNew||[];
+  let h='<div class="sec">원장님 뷰 <span class="n">'+d.now+' 기준 · 전체 '+d.total+'건</span></div>';
+  h+='<div class="stat"><div class="c"><b>'+tn.length+'</b><span>오늘 새로 발견</span></div>'+
+     '<div class="c"><b>'+d.pending+'</b><span>미전달</span></div></div>';
+  if(tn.length){
+    h+='<div class="sec" style="color:#b32428">🔴 오늘 새로 발견된 혹</div>';
+    tn.forEach(l=>{
+      h+='<div class="newlump"><div class="hd2">'+esc(l.pet)+' · '+esc(l.part)+' '+(l.size||'-')+'cm · '+esc(l.change||'')+'</div>'+
+        '<div class="hint">'+md(l.at)+' · 보호자 '+esc(l.owner||'-')+' · 미용 '+esc(l.groomer||'-')+'</div>'+
+        (l.photo?'<img src="'+esc(l.photo)+'" style="max-width:220px;border-radius:10px;margin-top:8px;display:block">':'')+
+        (l.note?'<div class="ackline">소견: '+esc(l.note)+'</div>':'')+
+        '<div class="acts"><button class="p" onclick="openAck(\''+l.id+'\',\''+esc(l.note||'')+'\')">'+(l.ok?'확인함 ✓ 다시 쓰기':'확인함 · 소견 남기기')+'</button></div></div>';
+    });
+  } else {
+    h+='<div class="hint" style="margin:6px 0 12px">오늘 새로 발견된 혹은 없습니다.</div>';
+  }
+  h+='<div class="sec">아이별 혹 이력</div>';
+  const keys=Object.keys(d.byPet||{}).sort((a,b)=>String(d.byPet[b].items[0].at).localeCompare(String(d.byPet[a].items[0].at)));
+  if(!keys.length) h+='<div class="empty">아직 혹 기록이 없습니다.</div>';
+  keys.forEach(k=>{
+    const p=d.byPet[k], h2=p.items;
+    h+='<div class="petblk"><div class="ph"><b>'+esc(p.pet)+'</b><span class="ow">'+esc(p.owner||'')+
+      (p.breed?' · '+esc(p.breed):'')+'</span><span class="bdg b-yel">'+h2.length+'건</span></div>'+
+      '<div class="pb">'+h2.map((l,i)=>{
+        const prev=h2.slice(i+1).find(x=>String(x.part)===String(l.part));
+        const tr=prev?'<div class="trend">지난번 '+(prev.size||'-')+'cm → 이번 '+(l.size||'-')+'cm</div>':'';
+        return '<div class="lh"><div class="it"><b>'+md(l.at)+'</b> · '+esc(l.part)+' '+(l.size||'-')+'cm · '+esc(l.change||'')+'</div>'+
+          tr+(l.note?'<div class="ackline">소견: '+esc(l.note)+'</div>':'')+
+          (l.photo?'<img loading="lazy" src="'+esc(l.photo)+'" style="max-width:220px;border-radius:10px;margin-top:6px;display:block" onerror="this.style.display=\'none\'">':'')+
+          '<div class="acts"><button class="p" onclick="openAck(\''+l.id+'\',\''+esc(l.note||'')+'\')">확인 · 소견</button></div></div>';
+      }).join('')+'</div></div>';
+  });
+  $('main').innerHTML=h;
+}
+function openAck(id,memo){
+  const m=prompt('한 줄 소견 (예: 다음 미용 때 사진 다시 / 조직검사 상담)');
+  if(m===null) return;
+  call('ackLump',id,m).then(()=>{toast('확인 저장'); refresh()})
+    .catch(e=>toast('저장 실패: '+(e.message||e)));
+}
+
+/* ============================================================
+   데모 데이터 — 실제 보호자 이름을 쓰지 않습니다(가상).
+   ============================================================ */
+const DEMO_API=(()=>{
+  const D=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+  const T=D(0), T1=D(1), T2=D(2);
+  const res=[
+    {id:'R2',row:2,date:T,time:'09:30',pet:'뽀미',owner:'김하늘',breed:'푸들',groomer:'김미용',memo:'왼쪽 등에 혹 — 지난번보다 커졌는지 확인',status:'예약',kind:'전체미용'},
+    {id:'R3',row:3,date:T,time:'11:00',pet:'콩이',owner:'이서준',breed:'말티즈',groomer:'김미용',memo:'',status:'예약',kind:'전체미용'},
+    {id:'R4',row:4,date:T,time:'13:30',pet:'두부',owner:'박지우',breed:'비숑',groomer:'박도담',memo:'피부 예민 — 순한 샴푸',status:'미용 중',kind:'목욕'},
+    {id:'R5',row:5,date:T,time:'15:00',pet:'몽글',owner:'최민아',breed:'포메라니안',groomer:'박도담',memo:'',status:'예약',kind:'전체미용'},
+    {id:'R6',row:6,date:T1,time:'10:30',pet:'보리',owner:'정하윤',breed:'시츄',groomer:'김미용',memo:'',status:'예약',kind:'부분미용'},
+    {id:'R7',row:7,date:T2,time:'14:00',pet:'뽀미',owner:'김하늘',breed:'푸들',groomer:'김미용',memo:'',status:'예약',kind:'전체미용'}
+  ];
+  /* 이름 교정 예시: 캘린더에 잘못 적힌 이름을 고객 데이터로 바로잡는 장면 */
+  res[1].fixedFrom='이서준 · 콩긔'; res[1].fixedSrc='예약데이터';
+  const lumps={
+    '뽀미|김하늘':[
+      {id:'L3',at:T+' 10:20',pet:'뽀미',owner:'김하늘',breed:'푸들',part:'왼쪽 등',size:'1.4',count:'1',change:'커짐',photo:'',groomer:'김미용',ok:'',note:'',delivered:false},
+      {id:'L2',at:'2026-11-23 10:05',pet:'뽀미',owner:'김하늘',breed:'푸들',part:'왼쪽 등',size:'1.2',count:'1',change:'그대로',photo:'',groomer:'김미용',ok:'확인 11-23 17:40',note:'다음 미용 때 사진 다시 남겨 주세요',delivered:true},
+      {id:'L1',at:'2026-09-12 09:50',pet:'뽀미',owner:'김하늘',breed:'푸들',part:'왼쪽 등',size:'0.8',count:'1',change:'새로',photo:'',groomer:'김미용',ok:'확인 09-12 18:10',note:'',delivered:true}
+    ],
+    '두부|박지우':[
+      {id:'L4',at:'2026-10-02 15:10',pet:'두부',owner:'박지우',breed:'비숑',part:'배',size:'0.5',count:'2',change:'새로',photo:'',groomer:'박도담',ok:'확인 10-02 19:00',note:'한 달 뒤 크기 확인',delivered:true}
+    ]
+  };
+  let n=0;
+  return {
+    getConfig:()=>({hospital:'데모 동물병원',sub:'미용실 예약 (데모)',parts:PARTS,linkLabel:'',linkUrl:'',
+      canOwner:false,mailOn:true,mailTime:'07:30',mailTo:'demo@example.com',today:T,now:T+' 10:40'}),
+    loadBoard:()=>({today:T,updatedAt:'10:40',rows:res,lumps:lumps,pending:1,mailTo:'demo@example.com',
+      mailTime:'07:30',mailOn:true,hospital:'데모 동물병원'}),
+    saveRes:o=>{o.id='R'+(100+ ++n);o.row=100+n;res.push(o);return {ok:true}},
+    setField:(row,f,v)=>{const r=res.find(x=>x.row===Number(row));if(r)r[f]=v;return true},
+    saveLump:o=>{
+      const id='L'+(100+ ++n), at=T+' 10:'+String(40+n).padStart(2,'0');
+      const k=petKey(o.pet,o.owner); (lumps[k]=lumps[k]||[]);
+      const prev=lumps[k].find(x=>x.part===o.part);
+      const ch=prev?(parseFloat(o.size)>parseFloat(prev.size)?'커짐':'그대로'):'새로';
+      lumps[k].unshift({id:id,at:at,pet:o.pet,owner:o.owner,breed:o.breed,part:o.part,size:o.size,
+        count:o.count,change:ch,photo:'',groomer:o.groomer,ok:'',note:'',delivered:false});
+      return {id:id,at:at,change:ch,delivered:false};
+    },
+    deliverLump:id=>{
+      let found=null; Object.keys(lumps).forEach(k=>lumps[k].forEach(l=>{if(l.id===id)found=l}));
+      if(found) found.delivered=true;
+      const t=found?('[미용 혹 발견] '+md(found.at)+'\n'+found.pet+' / 보호자 '+found.owner+' / '+found.breed+
+        '\n부위: '+found.part+' / 크기: '+found.size+'cm / 개수: '+found.count+
+        '\n발견: 미용 담당 '+found.groomer+'\n사진: (데모 — 사진 없음)\n확인 부탁드립니다.'):'';
+      return {text:t,mailed:false,to:'',at:'10:45'};
+    },
+    sendTodayDigest:()=>({sent:res.filter(r=>r.date===T).length,to:'demo@example.com(데모 — 실제 발송 안 됨)'}),
+    ownerView:()=>({today:T,now:T+' 10:45',todayNew:[lumps['뽀미|김하늘'][0]],byPet:{
+      '뽀미|김하늘':{pet:'뽀미',owner:'김하늘',breed:'푸들',items:lumps['뽀미|김하늘']},
+      '두부|박지우':{pet:'두부',owner:'박지우',breed:'비숑',items:lumps['두부|박지우']}},
+      rows:res.filter(r=>r.date===T),total:4,pending:1}),
+    ackLump:(id,memo)=>{Object.keys(lumps).forEach(k=>lumps[k].forEach(l=>{if(l.id===id){l.ok='확인';l.note=memo}})) ;return{ok:true}}
+  };
+})();
+
+/* ---------- 시작 ---------- */
+(function boot(){
+  if(DEMO){
+    document.getElementById('hName').textContent='데모 동물병원 미용 예약';
+    document.getElementById('hSub').textContent='미용실 예약 (데모)';
+    document.getElementById('lockHint').innerHTML='<div class="demoflag">데모 화면입니다. 가상 데이터로 움직이고, 실제 저장·메일 발송은 되지 않습니다.<br>미용사 코드 <b>1234</b> · 원장님 코드 <b>9999</b></div>';
+    document.getElementById('pin').value='1234';
+  } else {
+    try{const s=localStorage.getItem('gb_pin'); if(s){document.getElementById('pin').value=s; enter();}}catch(e){}
+  }
+  /* 30초마다 + 창이 다시 보일 때 새로 읽기 */
+  setInterval(()=>{ if(PIN && document.getElementById('lock').style.display==='none') refresh(); },30000);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && PIN && document.getElementById('lock').style.display==='none') refresh();
+  });
+})();
+</script>
+</body>
+</html>
