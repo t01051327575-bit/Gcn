@@ -91,7 +91,9 @@
         "파이오클린"
       ],
       "infoUrl": "https://nextmune.com/en-us/products/pyoclean-shampoo",
-      "infoLabel": "PYOclean 제품 정보(제조사)"
+      "infoLabel": "PYOclean 제품 정보(제조사)",
+      "guide": "샴푸는 주 1~2회, 거품을 낸 뒤 2분 정도 두었다가 충분히 헹궈 주세요.",
+      "msgName": "더모센트 파이오클린 200ml"
     },
     {
       "id": "micoclone200",
@@ -116,7 +118,9 @@
         "케타딘"
       ],
       "infoUrl": "http://cn.prunusofficial.com/66",
-      "infoLabel": "프루너스 제품 정보(제조사)"
+      "infoLabel": "프루너스 제품 정보(제조사)",
+      "guide": "샴푸는 증상이 가라앉을 때까지 주 2회, 그 뒤에는 주 1회 하시고, 거품을 낸 채 10분 두었다가 헹궈 주세요.",
+      "msgName": "프루너스 닥터미코클로딘 약용샴푸 200ml"
     },
     {
       "id": "sebum200",
@@ -140,7 +144,9 @@
         "6세보"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "샴푸는 주 1~2회, 거품을 낸 뒤 5분 정도 두었다가 충분히 헹궈 주세요.",
+      "msgName": "더모센트 에센셜6세보 200ml"
     },
     {
       "id": "chlorhex200",
@@ -162,7 +168,9 @@
         "약용스킨크리닉"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "샴푸는 주 2회, 거품을 낸 뒤 5~10분 두었다가 충분히 헹궈 주세요.",
+      "msgName": "프루너스 약용스킨크리닉 200g"
     },
     {
       "id": "atope7_200",
@@ -186,7 +194,9 @@
         "ATOP7"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "샴푸는 주 1~2회, 거품을 낸 뒤 5분 정도 두었다가 충분히 헹궈 주세요.",
+      "msgName": "더모센트 아톱세븐 200ml"
     },
     {
       "id": "berigentle",
@@ -208,7 +218,9 @@
         "베리젠틀"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "약용샴푸 사이에 주 1회 정도 사용해 주세요.",
+      "msgName": "베리젠틀 샴푸 473ml"
     },
     {
       "id": "plum473",
@@ -230,7 +242,9 @@
         "플럼실키"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "주 1회 사용해 주세요.",
+      "msgName": "플럼실키 샴푸+린스 473ml"
     },
     {
       "id": "earclean120",
@@ -253,7 +267,9 @@
         "귀세정제"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "귀는 주 1~2회 세정제로 닦아 주시고, 면봉은 넣지 마세요.",
+      "msgName": "프루너스 아로마 귀세정제 120ml"
     },
     {
       "id": "mizolan15",
@@ -277,7 +293,9 @@
         "미졸란"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "연고는 하루 2회, 3일 정도 발라 주세요.",
+      "msgName": "복합미졸란 15ml 연고"
     },
     {
       "id": "skinvet100",
@@ -299,7 +317,9 @@
         "스킨벳"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "피부 보조제로 하루 1~2회 급여해 주세요.",
+      "msgName": "스킨벳 서플먼트 100g"
     },
     {
       "id": "ceramide",
@@ -322,7 +342,9 @@
         "세라마이드"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "하루 1~2개 간식으로 급여해 주세요.",
+      "msgName": "세라마이드&오메가3 30g×10"
     },
     {
       "id": "promexS",
@@ -344,7 +366,9 @@
         "PROMAX"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "유산균은 처방대로 급여해 주세요.",
+      "msgName": "프로멕스S 9ml"
     },
     {
       "id": "fmt7500",
@@ -366,7 +390,9 @@
         "엠바이옴"
       ],
       "infoUrl": "",
-      "infoLabel": ""
+      "infoLabel": "",
+      "guide": "FMT는 처방대로 급여해 주세요.",
+      "msgName": "FMT 7500mg 엠바이옴 1달 캡슐"
     }
   ]
 }
