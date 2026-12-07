@@ -1,0 +1,372 @@
+{
+  "updated": "2026-12-07",
+  "updatedLabel": "2026-12-07 (월)",
+  "basis": "2301_재고판매데이터(2024-12-27~2026-11-16 낱개재고) + 주차별 사입데이터(1112·1119·1126, 12-03까지) + 261203 수납데이터(11-02~12-03 판매) 대조",
+  "caution": "재고는 판매·입출고 장부의 마지막 잔량에 이후 입고·판매를 반영한 추정치입니다. 실제 수량은 원내 재고 프로그램(인투펫)에서 최종 확인하세요.",
+  "rules": [
+    {
+      "id": "bacterial",
+      "label": "세균·농피증·2차 병변",
+      "re": "세균|농피증|고름|2차\\s*병변|이차\\s*병변|지간|발진|발가락|홍반|태선|미란|딱지",
+      "fallback": "",
+      "phrase": "피부 2차 병변(세균)"
+    },
+    {
+      "id": "yeast",
+      "label": "진균·말라세치아·냄새",
+      "re": "진균|곰팡이|말라세|이스트|지루|악취|냄새|피지",
+      "fallback": "",
+      "phrase": "진균(말라세치아)"
+    },
+    {
+      "id": "ear",
+      "label": "외이염·귀 관리",
+      "re": "외이|귀\\s*염증|이도|귓바퀴|귀지|양측귀|귀\\s*냄새",
+      "fallback": "",
+      "phrase": "귀 외이염"
+    },
+    {
+      "id": "allergy",
+      "label": "알러지·가려움",
+      "re": "알러지|알레르기|아토피|가려|소양|긁|핥|발진",
+      "fallback": "",
+      "phrase": "알러지·가려움"
+    },
+    {
+      "id": "keratin",
+      "label": "각질·건조·보습",
+      "re": "각질|보습|건조|비듬|모낭|푸석",
+      "fallback": "",
+      "phrase": "각질·건조"
+    },
+    {
+      "id": "shampoo",
+      "label": "약용샴푸 세정",
+      "re": "샴푸|약용샴푸|세정|목욕|씻겨|씻기|샤워|배스",
+      "fallback": "",
+      "phrase": "피부 세정"
+    },
+    {
+      "id": "probiotic",
+      "label": "유산균·장 관리",
+      "re": "유산균|프로바이오|장내|장\\s*건강|설사|무른\\s*변|구토|소화|면역",
+      "fallback": "",
+      "phrase": "장·유산균"
+    },
+    {
+      "id": "omega",
+      "label": "오메가·피부 보조",
+      "re": "오메가|세라마이드|피부\\s*보조|영양제|보조제|항산화",
+      "fallback": "",
+      "phrase": "피부 영양"
+    },
+    {
+      "id": "diet",
+      "label": "처방식·음식 관리",
+      "re": "처방식|가수분해|사료|음식\\s*관리|식이|저지방",
+      "fallback": "처방식·가수분해 사료는 자동 재고 목록에 없습니다. 원내 취급 목록(사입 데이터)에서 재고를 확인해 안내하세요.",
+      "phrase": "음식 관리"
+    }
+  ],
+  "items": [
+    {
+      "id": "pyoclean200",
+      "name": "더모센트 파이오클린 200ml (세균성)",
+      "short": "파이오클린 200ml",
+      "group": "약용샴푸",
+      "price": 35000,
+      "stock": 7,
+      "unit": "병",
+      "stockState": "ok",
+      "asOf": "2026-11-12 입고 5병 반영(현재고 7병) · 11-13~12-03 판매 0",
+      "indication": "세균성 피부 감염(농피증)·2차 병변, 말라세치아로 흐트러진 피부 균총 세정",
+      "usage": "주 1~2회, 거품 낸 뒤 2분 이상 두었다가 충분히 헹굼",
+      "tags": [
+        "bacterial",
+        "yeast",
+        "allergy",
+        "shampoo"
+      ],
+      "searchKey": [
+        "파이오클린"
+      ],
+      "infoUrl": "https://nextmune.com/en-us/products/pyoclean-shampoo",
+      "infoLabel": "PYOclean 제품 정보(제조사)"
+    },
+    {
+      "id": "micoclone200",
+      "name": "프루너스 닥터미코클로딘 약용샴푸 200ml (진균·세균)",
+      "short": "닥터미코클로딘 200ml",
+      "group": "약용샴푸",
+      "price": 24200,
+      "stock": 4,
+      "unit": "병",
+      "stockState": "ok",
+      "asOf": "2026-11-10 판매 후 재고 4병 · 이후 변동 없음",
+      "indication": "미코나졸+클로르헥시딘 복합 — 세균성·진균성(말라세치아) 피부염, 지루성 염증 보조",
+      "usage": "증상 완화까지 주 2회 → 이후 주 1회, 거품 낸 채 10분 뒤 헹굼",
+      "tags": [
+        "yeast",
+        "bacterial",
+        "ear",
+        "shampoo"
+      ],
+      "searchKey": [
+        "미코클로딘",
+        "케타딘"
+      ],
+      "infoUrl": "http://cn.prunusofficial.com/66",
+      "infoLabel": "프루너스 제품 정보(제조사)"
+    },
+    {
+      "id": "sebum200",
+      "name": "더모센트 에센셜6세보 200ml (각질·보습·모낭)",
+      "short": "에센셜6세보 200ml",
+      "group": "약용샴푸",
+      "price": 35000,
+      "stock": 3,
+      "unit": "병",
+      "stockState": "ok",
+      "asOf": "2026-10-19 판매 후 재고 3병 · 이후 변동 없음",
+      "indication": "각질·건조·비듬, 모낭 세척과 보습이 필요할 때",
+      "usage": "주 1~2회, 거품 낸 뒤 5분 정도 두었다가 헹굼",
+      "tags": [
+        "keratin",
+        "allergy",
+        "shampoo"
+      ],
+      "searchKey": [
+        "에센셜6세보",
+        "6세보"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "chlorhex200",
+      "name": "프루너스 약용스킨크리닉 200g (클로르헥시딘)",
+      "short": "약용스킨크리닉 200g",
+      "group": "약용샴푸",
+      "price": 22000,
+      "stock": 5,
+      "unit": "개",
+      "stockState": "ok",
+      "asOf": "2026-11-05 입고 6병 중 같은 날 1병 판매(추정 잔량 5병)",
+      "indication": "클로르헥시딘 배합 — 세균성 피부·지간 부위 세정",
+      "usage": "주 2회, 거품 낸 뒤 5~10분 두었다가 헹굼",
+      "tags": [
+        "bacterial",
+        "shampoo"
+      ],
+      "searchKey": [
+        "약용스킨크리닉"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "atope7_200",
+      "name": "더모센트 아톱세븐 200ml (아토피·알러지)",
+      "short": "아톱세븐 200ml",
+      "group": "약용샴푸",
+      "price": 35000,
+      "stock": 0,
+      "unit": "병",
+      "stockState": "out",
+      "asOf": "2026-11-12 반품(-3) 처리 — 현재 원내 재고 없음",
+      "indication": "아토피·알러지성 피부, 가려움 완화 세정",
+      "usage": "주 1~2회, 거품 낸 뒤 5분 정도 두었다가 헹굼",
+      "tags": [
+        "allergy",
+        "keratin",
+        "shampoo"
+      ],
+      "searchKey": [
+        "아톱세븐",
+        "ATOP7"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "berigentle",
+      "name": "베리젠틀 샴푸 473ml",
+      "short": "베리젠틀 473ml",
+      "group": "일반샴푸",
+      "price": 38000,
+      "stock": 3,
+      "unit": "병",
+      "stockState": "ok",
+      "asOf": "2026-11-10 판매 후 재고 3병 · 이후 변동 없음",
+      "indication": "저자극 일반 샴푸 — 약용샴푸 사이 유지 세정",
+      "usage": "주 1회 또는 약용샴푸 사이 사용",
+      "tags": [
+        "keratin",
+        "shampoo"
+      ],
+      "searchKey": [
+        "베리젠틀"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "plum473",
+      "name": "플럼실키 샴푸+린스 473ml",
+      "short": "플럼실키 473ml",
+      "group": "일반샴푸",
+      "price": 46000,
+      "stock": 2,
+      "unit": "병",
+      "stockState": "low",
+      "asOf": "2026-11-24 입고 2병 반영(현재고 2병)",
+      "indication": "샴푸+린스 일체형 — 털 결·보습 관리",
+      "usage": "주 1회",
+      "tags": [
+        "keratin",
+        "shampoo"
+      ],
+      "searchKey": [
+        "플럼실키"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "earclean120",
+      "name": "프루너스 아로마 귀세정제 120ml",
+      "short": "아로마 귀세정제 120ml",
+      "group": "귀 관리",
+      "price": 18000,
+      "stock": 4,
+      "unit": "병",
+      "stockState": "ok",
+      "asOf": "2026-11-10 판매 후 재고 4병 · 이후 변동 없음",
+      "indication": "외이염 예방·귀지 세정(귀 안은 면봉 대신 세정제로)",
+      "usage": "주 1~2회, 이도에 넣고 부드럽게 마사지 후 닦아냄",
+      "tags": [
+        "ear",
+        "yeast"
+      ],
+      "searchKey": [
+        "아로마 귀세정제",
+        "귀세정제"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "mizolan15",
+      "name": "복합미졸란 15ml 연고 (세균·진균)",
+      "short": "복합미졸란 15ml",
+      "group": "연고",
+      "price": 18500,
+      "stock": 12,
+      "unit": "개",
+      "stockState": "ok",
+      "asOf": "2026-11-11 이후 판매 1건 반영(12개)",
+      "indication": "세균·진균 동시 자극 부위, 귀이염 국소 도포",
+      "usage": "1일 2회 3일 도포(원장님 처방에 맞춰)",
+      "tags": [
+        "ear",
+        "bacterial",
+        "yeast"
+      ],
+      "searchKey": [
+        "복합미졸란",
+        "미졸란"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "skinvet100",
+      "name": "스킨벳 서플먼트 100g (피부 보조)",
+      "short": "스킨벳 100g",
+      "group": "영양",
+      "price": 12000,
+      "stock": 5,
+      "unit": "개",
+      "stockState": "ok",
+      "asOf": "2026-11-11 판매 후 재고 5개 · 이후 변동 없음",
+      "indication": "피부·모질·면역 보조(가수분해 닭, 다래추출물, 히알루론산)",
+      "usage": "체중별 1일 1~2회 급여",
+      "tags": [
+        "omega",
+        "allergy"
+      ],
+      "searchKey": [
+        "스킨벳"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "ceramide",
+      "name": "세라마이드&오메가3 30g×10 (피부 간식)",
+      "short": "세라마이드&오메가3",
+      "group": "영양",
+      "price": 28000,
+      "stock": 5,
+      "unit": "박스",
+      "stockState": "ok",
+      "asOf": "2026-11-16 판매 후 재고 5박스",
+      "indication": "피부 장벽·보습 보조(세라마이드, 오메가3)",
+      "usage": "1일 1~2개 간식으로 급여",
+      "tags": [
+        "omega",
+        "keratin",
+        "allergy"
+      ],
+      "searchKey": [
+        "세라마이드"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "promexS",
+      "name": "프로멕스S 9ml (농축 유산균)",
+      "short": "프로멕스S 9ml",
+      "group": "유산균",
+      "price": 30000,
+      "stock": 14,
+      "unit": "개",
+      "stockState": "ok",
+      "asOf": "2026-11-16 판매 후 재고 14개(냉장)",
+      "indication": "장내 유산균·소화·면역 보조(냉장 보관)",
+      "usage": "1회 3일분, 체중별 급여",
+      "tags": [
+        "probiotic"
+      ],
+      "searchKey": [
+        "프로멕스",
+        "PROMAX"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    },
+    {
+      "id": "fmt7500",
+      "name": "FMT 7500mg 엠바이옴 1달 캡슐",
+      "short": "FMT 7500mg",
+      "group": "유산균",
+      "price": 450000,
+      "stock": 2,
+      "unit": "통",
+      "stockState": "low",
+      "asOf": "2026-11-16 기준 2~4통(냉장·로트별 차이) — 조제실 확인",
+      "indication": "장내 미생물 이식(FMT) 처방 — 장내 환경 교정",
+      "usage": "원장님 처방(1달분)에 따름",
+      "tags": [
+        "probiotic"
+      ],
+      "searchKey": [
+        "FMT",
+        "엠바이옴"
+      ],
+      "infoUrl": "",
+      "infoLabel": ""
+    }
+  ]
+}

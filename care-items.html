@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧴 코멘트 → 제품·재고 추천 · GCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E293B; --mut:#64748B; --line:#E2E8F0; --bg:#F4F6F8; --card:#FFFFFF;
+  --green:#0F766E; --green2:#14B8A6; --green-soft:#E6F4F1; --amber:#B45309; --amber-soft:#FEF3E2;
+  --yellow:#CA8A04; --yellow-soft:#FEFCE8; --purple:#6D28D9; --purple-soft:#F1EBFF;
+  --red:#B91C1C; --red-soft:#FDECEE; --blue:#1D4ED8; --blue-soft:#E8EEFE;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+  font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+.wrap{width:100%;max-width:min(98vw,1240px);margin:0 auto;padding:12px 12px 80px}
+.top{position:sticky;top:0;z-index:40;background:rgba(244,246,248,.97);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top .brand{font-weight:900;letter-spacing:-.2px}
+.top .brand small{color:var(--mut);font-weight:700}
+.top .sp{flex:1}
+.ver{font-size:.78em;color:var(--mut);font-weight:700}
+.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;
+  font:700 .9em 'Noto Sans KR';cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{border-color:var(--green2)}
+.btn.on,.btn.refresh{background:var(--green);border-color:var(--green);color:#fff}
+.hero{padding:10px 2px 2px}
+.hero h1{margin:0;font-size:1.45em;font-weight:900;letter-spacing:-.5px}
+.hero p{margin:3px 0 0;color:var(--mut);font-weight:700;font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:12px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2{margin:0 0 8px;font-size:1.02em;font-weight:900;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.card h2 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:var(--green);color:#fff;font-size:.8em}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:.76em;font-weight:900;color:#475569;margin:8px 0 3px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;
+  font:700 .95em/1.5 'Noto Sans KR';background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(20,184,166,.12)}
+textarea{min-height:150px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:700 .84em 'Noto Sans KR';cursor:pointer}
+.chip:hover{border-color:var(--green2)}
+.chip b{color:var(--green)}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:.8em;font-weight:900;
+  background:var(--yellow-soft);border:1px solid #FDE047;color:#A16207;margin:0 4px 4px 0}
+.tag.g{background:var(--green-soft);border-color:#99E6DC;color:#0B5D55}
+.tag.b{background:var(--blue-soft);border-color:#BFD3F8;color:#1E3A8A}
+.tag.r{background:var(--red-soft);border-color:#F5B8BE;color:#8A2433}
+.empty{color:var(--mut);font-weight:700;font-size:.9em;padding:12px 2px}
+.pcard{border:1.5px solid var(--line);border-left:6px solid var(--green2);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.pcard.alt{border-left-color:#CBD5E1}
+.pcard .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pcard .rank{font-weight:900;color:#fff;background:var(--green);border-radius:6px;padding:1px 7px;font-size:.8em}
+.pcard .nm{font-weight:900;font-size:1.02em;letter-spacing:-.2px}
+.pcard .price{color:var(--amber);font-weight:900;font-size:.9em}
+.pcard .ind{font-size:.87em;font-weight:700;color:#334155;margin-top:3px;word-break:keep-all}
+.pcard .meta{font-size:.8em;font-weight:700;color:var(--mut);margin-top:4px}
+.badge-st{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:.8em;font-weight:900}
+.st-ok{background:var(--green-soft);border:1px solid #99E6DC;color:#0B5D55}
+.st-low{background:var(--amber-soft);border:1px solid #FCD9A7;color:#92400E}
+.st-out{background:var(--red-soft);border:1px solid #F5B8BE;color:#8A2433}
+.st-unk{background:#EEF2F6;border:1px solid #CBD5E1;color:#475569}
+.pcard .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pcard .acts a,.pcard .acts button{font-size:.78em;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:800;cursor:pointer;text-decoration:none}
+.pcard .acts a:hover,.pcard .acts button:hover{border-color:var(--green2)}
+.msg{border:2px solid #FDE047;background:#FFFEFA;border-radius:12px;padding:11px 13px;margin-top:12px}
+.msg .mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:.92em;color:#A16207}
+.msg pre{white-space:pre-wrap;word-break:keep-all;margin:8px 0 0;font:700 .95em/1.65 'Noto Sans KR';color:#0b1220}
+.msg .cnt{font-size:.78em;font-weight:900;color:var(--mut)}
+.msg .cnt.over{color:var(--red)}
+table.stk{width:100%;border-collapse:collapse;font-size:.86em}
+table.stk th,table.stk td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+table.stk th{font-size:.82em;color:var(--mut);font-weight:900;background:#F8FAFC;position:sticky;top:0}
+table.stk td.n{font-weight:800}
+.hist{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:6px 0}
+.hist .d{font-size:.78em;font-weight:900;color:var(--amber)}
+.hist .t{font-size:.88em;font-weight:700;word-break:keep-all}
+details summary{cursor:pointer;font-weight:900;font-size:.9em;color:var(--green)}
+.note{font-size:.8em;font-weight:700;color:var(--mut);line-height:1.55;margin-top:10px;word-break:keep-all}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b1220;color:#fff;border-radius:999px;
+  padding:9px 16px;font-weight:900;font-size:.85em;z-index:99999;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:700px){
+  .wrap{padding:10px 9px 70px}
+  .hero h1{font-size:1.22em}
+  .card{padding:11px 11px}
+  .pcard .nm{font-size:.98em}
+}
+</style>
+</head>
+<body class="gcn3-locked">
+<!-- gcn3:begin -->
+<style id="gcn3-style">
+/* ===== GCN 3버전 전환 바 · 접근 게이트 · 근무자 수정 (gcn3) ===== */
+#gcn3bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 10px;
+  background:linear-gradient(90deg,#0b1220,#1e293b);color:#e5e7eb;
+  font:800 .82em/1.25 'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;
+  border-bottom:1px solid #0b1220}
+#gcn3bar a,#gcn3bar .g3grp{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#gcn3bar a{color:#e5e7eb;text-decoration:none;border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:4px 10px;line-height:1.3}
+#gcn3bar a small{font-weight:600;opacity:.7;font-size:.95em}
+#gcn3bar a:hover{border-color:#38bdf8}
+#gcn3bar a.on{background:#22c55e;border-color:#22c55e;color:#052313}
+#gcn3bar a.on small{opacity:.85}
+#gcn3bar .g3grp{border:1px dashed rgba(255,255,255,.3);border-radius:999px;padding:3px 8px;gap:5px;font-weight:800}
+#gcn3bar .g3dot{opacity:.45}
+#gcn3bar .g3badge{margin-left:auto;background:#7f1d1d;border:1px solid #ef4444;color:#fee2e2;
+  border-radius:999px;padding:4px 10px;font-size:.95em;white-space:nowrap}
+#gcn3bar .g3note{opacity:.72;font-weight:700}
+#gcn3bar .g3who{background:#0e7490;border:1px solid #22d3ee;color:#ecfeff;border-radius:999px;padding:3px 9px}
+@media(max-width:760px){
+  #gcn3bar{font-size:.74em;gap:4px;padding:5px 6px}
+  #gcn3bar a{padding:4px 8px}
+  #gcn3bar .g3badge{margin-left:0;width:100%;text-align:center;font-size:.95em}
+  #gcn3bar .g3note{width:100%;text-align:center}
+}
+body.gcn3-locked{overflow:hidden}
+#gcn3gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:radial-gradient(1200px 600px at 50% 0%,#1e293b,#0b1220 70%);
+  font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif}
+#gcn3gate .g3card{width:min(420px,100%);background:#fff;border-radius:18px;padding:20px 20px 16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);color:#0f172a}
+#gcn3gate .g3head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#gcn3gate .g3lock{font-size:1.6em;line-height:1}
+#gcn3gate h2{margin:0;font-size:1.06em;letter-spacing:-.3px}
+#gcn3gate .g3sub{margin:2px 0 0;font-size:.82em;color:#64748b;font-weight:700;line-height:1.4}
+#gcn3gate .g3warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;
+  padding:7px 9px;font-size:.8em;font-weight:900;margin:10px 0 12px;text-align:center}
+#gcn3gate label{display:block;font-size:.78em;font-weight:900;color:#334155;margin:9px 0 4px}
+#gcn3gate input[type=text],#gcn3gate input[type=password]{width:100%;box-sizing:border-box;padding:11px 12px;
+  border:1.8px solid #cbd5e1;border-radius:11px;font:700 1em 'Noto Sans KR';background:#fff}
+#gcn3gate input:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+#gcn3gate .g3keep{display:flex;align-items:center;gap:7px;font-size:.78em;color:#475569;margin:11px 0 0;font-weight:700}
+#gcn3gate .g3keep input{width:auto;margin:0}
+#gcn3gate button{margin-top:13px;width:100%;border:0;border-radius:12px;padding:12px;
+  background:#16a34a;color:#fff;font:900 1.02em 'Noto Sans KR';cursor:pointer}
+#gcn3gate button:active{transform:translateY(1px)}
+#gcn3gate .g3err{min-height:18px;color:#b91c1c;font-size:.8em;font-weight:900;margin-top:8px;text-align:center}
+#gcn3gate .g3log{margin-top:8px;border-top:1px dashed #e2e8f0;padding-top:8px;font-size:.72em;color:#64748b;line-height:1.45}
+#gcn3gate .g3log b{color:#334155}
+#gcn3ustrip{margin:0 0 10px;border:2px solid #0ea5e9;background:#f0f9ff;border-radius:12px;
+  padding:9px 12px;font-size:.9em;font-weight:800;color:#075985;line-height:1.45}
+#gcn3ustrip .g3urow{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+#gcn3ustrip .g3uchip{background:#fff;border:1px solid #7dd3fc;border-radius:999px;padding:2px 9px;font-size:.92em;color:#0369a1}
+.g3modalmask{position:fixed;inset:0;z-index:99998;background:rgba(2,6,23,.55);display:flex;
+  align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.g3modal{width:min(760px,100%);background:#fff;border-radius:14px;padding:14px;
+  font-family:'Noto Sans KR',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.g3modal h3{margin:0 0 4px;font-size:1.02em}
+.g3modal .g3mhint{font-size:.78em;color:#64748b;font-weight:700;line-height:1.45;margin-bottom:10px}
+.g3row{border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;margin-bottom:8px}
+.g3row .g3rt{font-weight:900;font-size:.9em;margin-bottom:5px}
+.g3row .g3rt span{font-weight:700;color:#64748b;font-size:.92em}
+.g3row label{display:block;font-size:.74em;font-weight:900;color:#475569;margin:6px 0 3px}
+.g3row textarea{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid #cbd5e1;border-radius:8px;
+  padding:7px 8px;font:600 .86em/1.45 'Noto Sans KR';resize:vertical}
+.g3row textarea:focus{outline:none;border-color:#16a34a}
+.g3row .g3chg{font-size:.72em;color:#b45309;font-weight:800;margin-top:3px}
+.g3mfoot{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;padding:10px 0 2px;
+  position:sticky;bottom:-14px;background:#fff;border-top:1px solid #e2e8f0}
+.g3mfoot .btn{font-family:'Noto Sans KR'}
+</style>
+<div id="gcn3bar" data-gcn3="owner"><a class="on" href="care-items.html">🧴 제품·재고 추천</a><a href="index.html">① 내가 만든 GCN <small>원본</small></a><span class="g3grp">② 근무자 GCN <a href="gcnD.html">gcnD 데스크</a><span class="g3dot">·</span><a href="gcnL.html">gcnL 검사/진료과</a></span><a href="gcnU.html">③ 업데이트 통합본 <small>gcnU</small></a><span class="g3who" id="gcn3who" style="display:none"></span><span class="g3badge">🔒 개인정보 포함 · 외부 유출 금지 (열람 기록 관리)</span></div>
+<div id="gcn3gate" role="dialog" aria-modal="true"><form class="g3card" id="g3form" autocomplete="off"><div class="g3head"><span class="g3lock">🔒</span><div><h2 id="g3title">① 내가 만든 GCN (원본)</h2><p class="g3sub">원장님·부원장님 전용 원본 화면입니다.</p></div></div><div class="g3warn">개인정보 포함 · 외부 유출 금지 (열람 기록 관리)</div><label for="g3id">아이디</label><input id="g3id" type="text" inputmode="latin" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="아이디"><label for="g3pw">비밀번호</label><input id="g3pw" type="password" placeholder="비밀번호"><label class="g3keep"><input type="checkbox" id="g3keep" checked> 이 기기에서 30일 동안 기억하기</label><button type="submit" id="g3go">열기</button><div class="g3err" id="g3err"></div><div class="g3log" id="g3log"></div><div style="margin-top:8px;text-align:center"><a href="#" id="g3out" style="font-size:.72em;color:#94a3b8;font-weight:800;text-decoration:none">이 기기 기억 지우기 · 다시 로그인</a></div></form></div>
+<script id="gcn3cfg">window.GCN3CFG={"role": "owner", "page": "care", "title": "🧴 제품·재고 추천 (GCN)", "sub": "원장님·부원장님·진료검사과·원무과 화면입니다. 코멘트 기반 제품 추천 — 원내 대외비.", "need": ["owner", "lab", "desk"], "accts": [{"id": "4a80fa222600085836fe725b2141fd67ae77519b05ed00f6efa72124b3651693", "pw": "dd52ae7cad9eb01f18fde59d47c5bb262b6d427735c15218f750f2eec4b39e7a", "role": "owner", "label": "장봉환 원장님"}, {"id": "eeb2d43a25cbb1a3c5f611245f8af3a474a4170a95544dabb1f889bf076d05e9", "pw": "e261288d70bee09214b592148d4cae58e22dcb4ea2620ac61dd0f007a7a080c4", "role": "owner", "label": "유희진 부원장님"}, {"id": "3a20582ef24863db44e1d23a96523b56aea356de940833b98ce75467a4f5916e", "pw": "436c4eef01dc197008558c6325aad1c87b1342b4352f207a057e0499a4cf11f5", "role": "desk", "label": "원무과"}, {"id": "b388b4a8fde7219f4d53813993d5d22176f3d8444dad445d63359c6c74508401", "pw": "436c4eef01dc197008558c6325aad1c87b1342b4352f207a057e0499a4cf11f5", "role": "lab", "label": "진료검사과"}], "dept": "", "deptName": "", "editFields": []};</script>
+<script id="gcn3gate-js">
+(function(){
+"use strict";
+var CFG = window.GCN3CFG || {};
+/* sha256 (순수 JS — crypto.subtle 없는 카톡 인앱브라우저에서도 동작) */
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow,maxw=mp(2,32),res='',words=[],bl=ascii.length*8;
+  var hash=[],k=[],pc=0,comp={},cand;
+  for(cand=2;pc<64;cand++){
+    if(!comp[cand]){
+      for(var d=0;d<313;d+=cand){comp[d]=cand;}
+      hash[pc]=(mp(cand,.5)*maxw)|0; k[pc++]=(mp(cand,1/3)*maxw)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56) ascii+='\x00';
+  for(var i=0;i<ascii.length;i++){
+    var j=ascii.charCodeAt(i);
+    if(j>>8){return '';}
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=(bl/maxw)|0; words[words.length]=bl;
+  for(var j2=0;j2<words.length;){
+    var w=words.slice(j2,j2+=16),old=hash.slice(0,8);
+    for(var i2=0;i2<64;i2++){
+      var w15=w[i2-15],w2=w[i2-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i2]
+        +(w[i2]=(i2<16)?w[i2]:(w[i2-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i2-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0;
+    }
+    for(var i3=0;i3<8;i3++){hash[i3]=(hash[i3]+old[i3])|0;}
+  }
+  for(var i4=0;i4<8;i4++){
+    for(var j3=3;j3+1;j3--){var b=(hash[i4]>>(j3*8))&255;res+=((b<16)?'0':'')+b.toString(16);}
+  }
+  return res;
+}
+function H(s){return sha256('gcn3|v1|'+s);}
+var TOK_S='gcn3_tok_s',TOK_L='gcn3_tok_l',LOGK='gcn3_log_v1',FAILK='gcn3_fail_v1';
+function jget(k,st){try{return JSON.parse((st?window[st]:localStorage).getItem(k)||'null');}catch(e){return null;}}
+function jset(k,v,st){try{(st?window[st]:localStorage).setItem(k,JSON.stringify(v));}catch(e){}}
+function token(){
+  var t=jget(TOK_S,'sessionStorage');
+  if(t&&t.exp>Date.now()) return t;
+  t=jget(TOK_L);
+  if(t&&t.exp>Date.now()) return t;
+  return null;
+}
+function allowed(t){ return !!t && (CFG.need||[]).indexOf(t.role)>=0; }
+function addLog(t){
+  var a=jget(LOGK)||[]; if(!Array.isArray(a)) a=[];
+  a.unshift({at:new Date().toISOString(),id:t.id,role:t.role,label:t.label,page:CFG.page,ua:(navigator.userAgent||'').slice(0,90)});
+  jset(LOGK,a.slice(0,40));
+}
+function fmtDate(iso){
+  try{var d=new Date(iso);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+  catch(e){return iso||'';}
+}
+function renderLog(){
+  var el=document.getElementById('g3log'); if(!el) return;
+  var a=(jget(LOGK)||[]).slice(0,3);
+  if(!a.length){ el.innerHTML='<b>열람 기록</b> — 이 기기에서 처음 여는 화면입니다. 여는 시각·계정·화면이 이 기기에 기록됩니다.'; return; }
+  el.innerHTML='<b>최근 열람 기록(이 기기)</b><br>'+a.map(function(x){
+    return '· '+fmtDate(x.at)+' · '+(x.label||x.role)+' · '+(x.page||'');
+  }).join('<br>');
+}
+function unlock(t){
+  window.GCN3_TOKEN=t;
+  window.GCN3_OK=true;
+  document.body.classList.remove('gcn3-locked');
+  var g=document.getElementById('gcn3gate'); if(g&&g.parentNode) g.parentNode.removeChild(g);
+  var who=document.getElementById('gcn3who');
+  if(who&&t){ who.textContent='🔓 '+(t.label||t.role); who.style.display=''; }
+  if(typeof window.GCN3_RESUME==='function'){ var f=window.GCN3_RESUME; window.GCN3_RESUME=null; try{f();}catch(e){} }
+  var eb=document.getElementById('g3editOpen'); if(eb){ eb.disabled=false; }
+}
+function failCount(){
+  var f=jget(FAILK)||{n:0,at:0};
+  if(Date.now()-f.at>30*60*1000){ f={n:0,at:0}; }
+  return f;
+}
+function showGate(){
+  document.body.classList.add('gcn3-locked');
+  var box=document.getElementById('gcn3gate'); if(!box) return;
+  var f=failCount();
+  var idEl=document.getElementById('g3id'), pwEl=document.getElementById('g3pw');
+  var errEl=document.getElementById('g3err'), btn=document.getElementById('g3go');
+  renderLog();
+  if(f.n>=5 && Date.now()-f.at<30*1000){
+    var left=Math.ceil((30*1000-(Date.now()-f.at))/1000);
+    btn.disabled=true; errEl.textContent='잠시 뒤 다시 시도해 주세요 ('+left+'초)';
+    setTimeout(function(){ btn.disabled=false; errEl.textContent=''; },left*1000);
+  }
+  setTimeout(function(){ try{ if(idEl) idEl.focus(); }catch(e){} },120);
+  function submit(ev){
+    if(ev) ev.preventDefault();
+    var id=(idEl.value||'').trim().toLowerCase(), pw=(pwEl.value||'');
+    if(!id||!pw){ errEl.textContent='아이디와 비밀번호를 모두 넣어 주세요.'; return; }
+    errEl.textContent='';
+    var hit=null,roleHit=null;
+    (CFG.accts||[]).forEach(function(a){
+      if(a.id===H(id) && a.pw===H(pw)){ if((CFG.need||[]).indexOf(a.role)>=0) hit=a; else roleHit=a; }
+    });
+    if(!hit){
+      var f2=failCount(); f2.n++; f2.at=Date.now(); jset(FAILK,f2);
+      errEl.textContent= roleHit
+        ? '이 계정으로는 이 화면을 열 수 없습니다. ('+(roleHit.label||'')+' 계정은 자기 부서 화면만 열립니다.)'
+        : '아이디 또는 비밀번호가 맞지 않습니다.';
+      pwEl.value=''; pwEl.focus();
+      return;
+    }
+    jset(FAILK,{n:0,at:0});
+    var keep=document.getElementById('g3keep');
+    var dur=(keep&&keep.checked)?30:0;
+    var tok={id:id,role:hit.role,label:hit.label,page:CFG.page,
+             exp:Date.now()+(dur?dur*24*3600*1000:12*3600*1000),keep:!!dur};
+    try{ sessionStorage.setItem(TOK_S,JSON.stringify(tok)); }catch(e){}
+    if(dur){ jset(TOK_L,tok); } else { try{localStorage.removeItem(TOK_L);}catch(e){} }
+    addLog(tok);
+    unlock(tok);
+  }
+  var form=document.getElementById('g3form');
+  if(form && !form.__g3){ form.__g3=1; form.addEventListener('submit',submit); }
+  window.GCN3_RELOCK=function(){ try{localStorage.removeItem(TOK_L);}catch(e){} try{sessionStorage.removeItem(TOK_S);}catch(e){} location.reload(); };
+  var out=document.getElementById('g3out');
+  if(out && !out.__g3){ out.__g3=1; out.addEventListener('click',function(){ window.GCN3_RELOCK(); }); }
+}
+window.GCN3={H:H,sha256:sha256,token:token,unlock:unlock,relock:function(){window.GCN3_RELOCK&&window.GCN3_RELOCK();},
+  log:function(){return jget(LOGK)||[];}};
+var t=token();
+if(allowed(t)){ unlock(t); } else { showGate(); }
+})();
+</script>
+<!-- gcn3:end -->
+<div class="top">
+  <div class="brand">🧴 코멘트 → 제품·재고 추천 <small>· GCN</small></div>
+  <span class="ver" id="ver">v1207-1100</span>
+  <span class="sp"></span>
+  <a class="btn" href="index.html">← GCN</a>
+  <button class="btn refresh" id="reload">🔄 새로고침</button>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>코멘트 한 줄로 제품·재고까지</h1>
+    <p>코멘트를 붙여넣으면 <b>환자 이력·병원 재고</b>와 대조해 추천 제품·보호자 안내 문구·전달 링크를 한 화면에 만듭니다. (원내 대외비)</p>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2><span class="n">1</span> 아이 · 보호자</h2>
+        <div class="row2">
+          <div>
+            <label class="f" for="pet">아이 이름</label>
+            <input type="text" id="pet" list="petList" placeholder="예: 휘트니" autocomplete="off">
+            <datalist id="petList"></datalist>
+          </div>
+          <div>
+            <label class="f" for="own">보호자</label>
+            <input type="text" id="own" placeholder="예: 김윤경" autocomplete="off">
+          </div>
+        </div>
+        <div class="chips" id="todayChips"><span class="empty">오늘 예약을 불러오는 중…</span></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">2</span> 원장님 코멘트</h2>
+        <textarea id="cmt" placeholder="오늘 진료 코멘트를 그대로 붙여넣으세요.&#10;예) 피부 2차병변 일부 남아 유지약 15일 급여 후 중단 / 양측귀 외이염 → 한달 유지되는 넵트라 적용 / 지간 발진·외이염 등 알러지 관련 병변 → 음식 관리 꾸준히 필요 / 당분간(2개월 정도) 약용샴푸 사용 세정 권장"></textarea>
+        <div class="rowbtns">
+          <button class="btn" id="sample">오늘 휘트니 코멘트 채우기</button>
+          <button class="btn" id="clear">지우기</button>
+        </div>
+        <div class="chips" id="tags"></div>
+      </div>
+    </div>
+
+    <div class="card" id="outCard">
+      <h2>🧴 추천 제품·재고</h2>
+      <div id="out"><span class="empty">아이와 코멘트를 넣으면 추천이 나옵니다.</span></div>
+      <div id="msgBox"></div>
+      <div id="linkBox"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📄 환자 이력 <span class="ver" id="histName"></span></h2>
+    <div id="hist"><span class="empty">아이 이름을 넣으면 최근 코멘트·구입 이력을 불러옵니다.</span></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>📦 원내 약용샴푸·케어 제품 재고표 (전체 <span id="stkCount">0</span>종)</summary>
+      <div style="overflow:auto;max-height:60vh;margin-top:8px" id="stkTable"></div>
+      <div class="note" id="stkNote"></div>
+    </details>
+  </div>
+
+  <div class="note">
+    <b>재고 기준</b> — <span id="basisTxt"></span><br>
+    ⚠️ 추정치입니다. 실제 수량은 원내 재고 프로그램에서 마지막으로 확인하고, 부족하면 사입(주문) 후 안내하세요.<br>
+    💬 보호자 안내 문구는 카톡 기준 400자 이내로 맞춰 두었습니다. 실제 발송 전 원장님 표현으로 다듬어 주세요.
+  </div>
+</div>
+
+<div class="toast" id="toast">복사했어요</div>
+
+<script>
+var SHEET_ID = '1qBrHBcGRy0LDrCrj11HS5bZr3a-T1J32nFGZOF09dG8';
+var CAT_URL  = 'care-items.json';
+var DATA = null, TODAY = [], HIST = {pay:[], cmt:[]}, CUR = {pet:'', own:''};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function comma(n){return (n==null||n==='')?'':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function toast(msg){var t=$('toast'); t.textContent=msg||'복사했어요'; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1400);}
+
+/* ---------- gviz ---------- */
+function gviz(tab, tq){
+  var url = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=1&sheet='+encodeURIComponent(tab);
+  if(tq) url += '&tq='+encodeURIComponent(tq);
+  return fetch(url,{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(txt){
+    var m = /setResponse\(([\s\S]*)\)\s*;?\s*$/.exec(txt);
+    if(!m) throw new Error('gviz parse fail');
+    var j = JSON.parse(m[1]);
+    if(j.status !== 'ok') throw new Error('gviz status '+(j.errors&&j.errors[0]&&j.errors[0].detailed_message||j.status));
+    var cols = j.table.cols.map(function(c){return (c.label||'').trim();});
+    return j.table.rows.map(function(r){
+      var o = {};
+      (r.c||[]).forEach(function(c,i){ o[cols[i]||('c'+i)] = c ? (c.f!=null? c.f : c.v) : ''; });
+      return o;
+    });
+  });
+}
+
+/* ---------- 오늘 예약 ---------- */
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function loadToday(){
+  return gviz('예약').then(function(rows){
+    var t = todayStr();
+    TODAY = rows.filter(function(r){ return String(r['날짜']||'').slice(0,10) === t; });
+    var seen = {}, chips = [];
+    TODAY.forEach(function(r){
+      var k = (r['아이']||'')+'|'+(r['보호자']||'');
+      if(seen[k]) return; seen[k]=1;
+      chips.push(r);
+    });
+    var box = $('todayChips');
+    if(!chips.length){ box.innerHTML = '<span class="empty">오늘('+t+') 예약이 없습니다. 아이 이름을 직접 넣어 주세요.</span>'; }
+    else{
+      box.innerHTML = '<span class="ver" style="align-self:center">오늘 ' + t.slice(5) + ' 예약 '+chips.length+'명</span>' +
+        chips.map(function(r){
+          return '<button class="chip" data-pet="'+esc(r['아이'])+'" data-own="'+esc(r['보호자'])+'"><b>'+esc(String(r['시각']||'').slice(0,5))+'</b> '+esc(r['아이'])+(r['보호자']?' · '+esc(r['보호자']):'')+'</button>';
+        }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(b){
+        b.addEventListener('click', function(){ setPet(b.dataset.pet, b.dataset.own); });
+      });
+    }
+    var dl = $('petList');
+    var names = [];
+    rows.slice(-400).forEach(function(r){ var n=(r['아이']||'').replace(/\(.*$/,'').trim(); if(n && names.indexOf(n)<0) names.push(n); });
+    dl.innerHTML = names.slice(0,300).map(function(n){return '<option value="'+esc(n)+'">';}).join('');
+  }).catch(function(e){
+    $('todayChips').innerHTML = '<span class="empty">오늘 예약을 못 불러왔습니다('+esc(e.message)+'). 아이 이름을 직접 넣어 주세요.</span>';
+  });
+}
+
+/* ---------- 환자 이력 ---------- */
+function normName(s){ return String(s||'').replace(/\s*\(.*$/,'').replace(/[|\s]+$/,'').trim(); }
+function loadHistory(pet){
+  pet = normName(pet);
+  if(!pet){ HIST={pay:[],cmt:[]}; renderHist(); return Promise.resolve(); }
+  var q1 = gviz('결제이력', "select * where B = '"+pet.replace(/'/g,"''")+"'");
+  var q2 = gviz('코멘트',   "select * where B = '"+pet.replace(/'/g,"''")+"'");
+  return Promise.all([q1.catch(function(){return [];}), q2.catch(function(){return [];})]).then(function(res){
+    HIST.pay = (res[0]||[]).sort(function(a,b){ return String(b['날짜']).localeCompare(String(a['날짜'])); });
+    HIST.cmt = (res[1]||[]).sort(function(a,b){ return String(b['날짜']).localeCompare(String(a['날짜'])); });
+    renderHist();
+  });
+}
+function renderHist(){
+  var box = $('hist'), nm = $('histName');
+  var pet = CUR.pet || $('pet').value.trim();
+  if(!pet){ box.innerHTML='<span class="empty">아이 이름을 넣으면 최근 코멘트·구입 이력을 불러옵니다.</span>'; nm.textContent=''; return; }
+  var own = CUR.own || $('own').value.trim();
+  nm.textContent = pet + (own? ' · '+own : '');
+  var pay = HIST.pay.filter(function(r){ return !own || String(r['보호자']||'').indexOf(own)>=0 || own.indexOf(String(r['보호자']||''))>=0; });
+  var cmt = HIST.cmt.filter(function(r){ return !own || String(r['보호자']||'').indexOf(own)>=0 || own.indexOf(String(r['보호자']||''))>=0; });
+  var h = '';
+  h += '<div style="font-weight:900;font-size:.9em;margin-bottom:2px">최근 코멘트</div>';
+  h += cmt.length ? cmt.slice(0,3).map(function(r){
+        var body = String(r['코멘트']||'').replace(/\n+/g,' ').slice(0,180);
+        return '<div class="hist"><div class="d">'+esc(r['날짜'])+'</div><div class="t">'+esc(body)+(String(r['코멘트']||'').length>180?'…':'')+'</div></div>';
+      }).join('') : '<span class="empty">코멘트 기록이 없습니다.</span>';
+  h += '<div style="font-weight:900;font-size:.9em;margin:10px 0 2px">최근 구입</div>';
+  h += pay.length ? pay.slice(0,6).map(function(r){
+        var item = String(r['품목']||'');
+        var short = item.replace(/^[#Xk\s]*L?[\d.\-]*\[?/,'').slice(0,70);
+        return '<div class="hist"><div class="d">'+esc(r['날짜'])+' · '+esc(comma(r['금액']))+'원</div><div class="t">'+esc(short)+'</div></div>';
+      }).join('') : '<span class="empty">구입 이력이 없습니다.</span>';
+  box.innerHTML = h;
+}
+
+/* ---------- 코멘트 분석 ---------- */
+function analyze(text){
+  var hits = [];
+  (DATA.rules||[]).forEach(function(r){
+    try{ if(new RegExp(r.re).test(text)) hits.push(r); }catch(e){}
+  });
+  return hits;
+}
+function histHit(it){
+  var all = (HIST.pay||[]).map(function(r){return String(r['품목']||'');}).join('|');
+  for(var i=0;i<(it.searchKey||[]).length;i++){
+    if(all.indexOf(it.searchKey[i])>=0) return true;
+  }
+  return false;
+}
+function histDate(it){
+  var rows = (HIST.pay||[]).filter(function(r){
+    var s = String(r['품목']||'');
+    return (it.searchKey||[]).some(function(k){return s.indexOf(k)>=0;});
+  });
+  return rows.length ? String(rows[0]['날짜']) : '';
+}
+function recommend(hits){
+  var ids = {}; hits.forEach(function(h){ ids[h.id]=1; });
+  var scored = (DATA.items||[]).map(function(it){
+    var s = 0;
+    (it.tags||[]).forEach(function(t){
+      if(ids[t]) s += (t==='shampoo' ? 1 : 2);
+    });
+    if(ids['shampoo'] && it.group==='약용샴푸') s += 2;
+    if(it.stockState==='out') s -= 3;
+    if(histHit(it)) s += 2;
+    return {it:it, s:s};
+  }).filter(function(x){ return x.s>0; });
+  scored.sort(function(a,b){ return (b.s-a.s) || ((b.it.stock||0)-(a.it.stock||0)); });
+  return scored;
+}
+
+/* ---------- 렌더 ---------- */
+function stBadge(it){
+  if(it.stockState==='out' || it.stock===0) return '<span class="badge-st st-out">재고 없음</span>';
+  if(it.stockState==='unknown' || it.stock==null) return '<span class="badge-st st-unk">재고 확인 필요</span>';
+  if(it.stockState==='low' || it.stock<=2) return '<span class="badge-st st-low">재고 적음 · '+it.stock+esc(it.unit||'')+'</span>';
+  return '<span class="badge-st st-ok">재고 '+it.stock+esc(it.unit||'')+'</span>';
+}
+function render(){
+  var pet = $('pet').value.trim(), own = $('own').value.trim();
+  var text = $('cmt').value;
+  var tagBox = $('tags'), out = $('out'), msgBox = $('msgBox'), linkBox = $('linkBox');
+  var hits = analyze(text);
+  tagBox.innerHTML = hits.length
+    ? hits.map(function(h){ return '<span class="tag g">'+esc(h.label)+'</span>'; }).join('')
+    : (text.trim()? '<span class="tag">감지된 관리 키워드 없음 — 샴푸·유산균·오메가·처방식 등을 넣어 보세요</span>' : '');
+  if(!text.trim() && !pet){
+    out.innerHTML = '<span class="empty">아이와 코멘트를 넣으면 추천이 나옵니다.</span>';
+    msgBox.innerHTML=''; linkBox.innerHTML=''; return;
+  }
+  var picks = recommend(hits);
+  var onlyNotes = hits.filter(function(x){ return x.fallback; });
+  if(!picks.length){
+    out.innerHTML = (onlyNotes.length
+      ? onlyNotes.map(function(x){ return '<div class="meta">ℹ️ '+esc(x.fallback)+'</div>'; }).join('')
+      : '<span class="empty">이 코멘트에서 제품 키워드를 찾지 못했습니다. (예: 약용샴푸 · 외이염 · 농피증 · 유산균 · 오메가3 · 처방식)</span>');
+    msgBox.innerHTML=''; linkBox.innerHTML=''; return;
+  }
+  var top = picks.filter(function(p){ return p.it.stockState!=='out'; }).slice(0,2);
+  if(!top.length) top = picks.slice(0,1);
+  var alt = picks.filter(function(p){ return p.it.stockState==='out'; }).slice(0,1);
+
+  var h = '';
+  if(pet) h += '<div class="ver" style="margin-bottom:6px">'+esc(pet)+(own?' · '+esc(own):'')+' · 감지 '+hits.length+'개</div>';
+  h += top.map(function(p,i){
+        var it = p.it, hd = histDate(it);
+        return '<div class="pcard">'
+          + '<div class="ph"><span class="rank">'+(i+1)+'순위</span><span class="nm">'+esc(it.name)+'</span>'
+          + '<span class="price">'+comma(it.price)+'원</span> '+stBadge(it)+'</div>'
+          + '<div class="ind">'+esc(it.indication)+'</div>'
+          + '<div class="meta">사용법: '+esc(it.usage)+'</div>'
+          + '<div class="meta">재고 근거: '+esc(it.asOf)+'</div>'
+          + (hd? '<div class="meta" style="color:#B45309;font-weight:900">✔ 지난 구입 이력: '+esc(hd)+'</div>' : '')
+          + '<div class="acts">'
+          + '<button data-copy="'+esc(it.short)+' '+esc(comma(it.price))+'원 · '+esc(it.usage)+'">제품 정보 복사</button>'
+          + (it.infoUrl? '<a href="'+esc(it.infoUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(it.infoLabel||'제품 정보')+' ↗</a>' : '')
+          + '</div></div>';
+      }).join('');
+  if(alt.length){
+    var a = alt[0].it;
+    h += '<div class="pcard alt"><div class="ph"><span class="nm" style="font-size:.95em">'+esc(a.name)+'</span> '+stBadge(a)+'</div>'
+      + '<div class="ind">'+esc(a.indication)+'</div>'
+      + '<div class="meta">'+esc(a.asOf)+' — 이번에는 위 1·2순위로 안내하고, 원하시면 주문 후 안내하세요.</div></div>';
+  }
+  var notes = hits.filter(function(x){ return x.fallback; });
+  if(notes.length){
+    h += notes.map(function(x){ return '<div class="meta" style="margin-top:6px">ℹ️ '+esc(x.fallback)+'</div>'; }).join('');
+  }
+  out.innerHTML = h;
+  Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'), function(b){
+    b.addEventListener('click', function(){ copyText(b.dataset.copy); });
+  });
+
+  /* 보호자 안내 문구 */
+  var core = hits.filter(function(x){ return x.id!=='shampoo' && x.id!=='diet'; });
+  var names = core.map(function(x){ return x.phrase || x.label; });
+  var head, isShampoo = hits.some(function(x){ return x.id==='shampoo'; });
+  if(isShampoo){
+    head = (pet? pet+' 보호자님, ' : '') + (names.length? names.join(', ')+'이(가) 함께 있어' : '피부 상태를 고려해')
+      + ' 당분간(2개월 정도)은 약용샴푸로 꾸준히 씻겨 주시는 게 좋습니다.';
+  } else {
+    head = (pet? pet+' 보호자님, ' : '') + (names.length? names.join(', ')+' 관리에' : '관리에')
+      + ' 도움이 되는 제품을 안내드립니다.';
+  }
+  var body = top.map(function(p,i){
+    var it=p.it;
+    return (i+1)+'. '+it.short+' — '+(it.stock>0? ('병원에 '+it.stock+it.unit+' 있습니다.') : '재고 확인 후 안내드립니다.');
+  }).join('\n');
+  var tail = '샴푸는 '+(top[0]? top[0].it.usage : '주 1~2회')+' 필요하실 때 말씀 주시면 정성껏 준비해 두겠습니다.';
+  var msg = head+'\n'+body+'\n'+tail;
+  var len = msg.replace(/\s/g,' ').length;
+  msgBox.innerHTML = '<div class="msg"><div class="mh">💬 보호자 안내 문구 <span class="cnt'+(len>400?' over':'')+'">'+len+'자 / 400자</span>'
+    + '<button class="btn" id="copyMsg" style="margin-left:auto;font-size:.78em;padding:4px 10px">복사</button></div>'
+    + '<pre>'+esc(msg)+'</pre></div>';
+  $('copyMsg').addEventListener('click', function(){ copyText(msg); });
+
+  /* 전달 링크 */
+  var link = location.origin + location.pathname + '?pet=' + encodeURIComponent(pet) + (own? '&own='+encodeURIComponent(own) : '');
+  linkBox.innerHTML = '<div class="msg" style="border-color:#99E6DC;background:#F6FFFD">'
+    + '<div class="mh" style="color:#0B5D55">🔗 이 화면 링크 <button class="btn" id="copyLink" style="margin-left:auto;font-size:.78em;padding:4px 10px">링크 복사</button></div>'
+    + '<pre style="font-size:.85em">'+esc(link)+'</pre>'
+    + '<div class="meta">진료검사과·원무과에 보내면 같은 아이·이력으로 바로 열립니다. (로그인 필요)</div></div>';
+  $('copyLink').addEventListener('click', function(){ copyText(link); });
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){toast();}, function(){ fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast(); }catch(e){ toast('복사 실패 — 길게 눌러 복사해 주세요'); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- 재고표 ---------- */
+function renderStock(){
+  var items = (DATA.items||[]).slice().sort(function(a,b){
+    return (a.group||'').localeCompare(b.group||'') || (b.stock||0)-(a.stock||0);
+  });
+  $('stkCount').textContent = items.length;
+  var h = '<table class="stk"><thead><tr><th>제품</th><th>적응</th><th>가격</th><th>재고</th><th>기준</th></tr></thead><tbody>';
+  h += items.map(function(it){
+    return '<tr><td class="n">'+esc(it.short)+'</td><td>'+esc(it.indication)+'</td><td>'+comma(it.price)+'원</td><td>'+stBadge(it)+'</td><td style="font-size:.92em;color:#64748B">'+esc(it.asOf)+'</td></tr>';
+  }).join('');
+  h += '</tbody></table>';
+  $('stkTable').innerHTML = h;
+  $('stkNote').textContent = (DATA.basis||'') + ' ' + (DATA.caution||'');
+  $('basisTxt').textContent = (DATA.basis||'');
+}
+
+/* ---------- 이벤트 ---------- */
+function setPet(pet, own){
+  $('pet').value = normName(pet);
+  if(own!=null) $('own').value = String(own).replace(/[|\s]+$/,'').trim();
+  CUR.pet = $('pet').value; CUR.own = $('own').value;
+  render();
+  loadHistory(CUR.pet).then(render);
+}
+var timer=null;
+function debouncedRender(){ clearTimeout(timer); timer=setTimeout(render, 180); }
+
+var INITED = false;
+function init(){
+  if(INITED) return; INITED = true;
+  $('ver').textContent = '📦 ' + (DATA.updatedLabel||DATA.updated||'') + ' 재고 반영';
+  renderStock();
+  loadToday();
+  var pet = $('pet').value.trim();
+  if(pet) loadHistory(pet).then(render);
+  ['pet','own'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      CUR.pet = $('pet').value.trim(); CUR.own = $('own').value.trim();
+      clearTimeout(timer); timer=setTimeout(function(){ render(); if($('pet').value.trim().length>=2) loadHistory($('pet').value).then(render); }, 350);
+    });
+  });
+  $('cmt').addEventListener('input', debouncedRender);
+  $('sample').addEventListener('click', function(){
+    $('cmt').value = '피부 2차병변 일부 남아 유지약 15일 급여 후 중단\n양측귀 외이염 → 한달 유지되는 넵트라 적용\n지간 발진·외이염 등 알러지 관련 병변 → 음식 관리 꾸준히 필요\n당분간(2개월 정도) 약용샴푸 사용 세정 권장';
+    render();
+  });
+  $('clear').addEventListener('click', function(){ $('cmt').value=''; render(); });
+  $('reload').addEventListener('click', function(){ location.reload(); });
+  render();
+}
+
+/* URL 파라미터 (?pet=&own=&c=) */
+function fromParam(){
+  var u = new URLSearchParams(location.search);
+  if(u.get('pet')) $('pet').value = normName(u.get('pet'));
+  if(u.get('own')) $('own').value = u.get('own');
+  if(u.get('c')) $('cmt').value = u.get('c');
+  CUR.pet = $('pet').value.trim(); CUR.own = $('own').value.trim();
+}
+
+function boot(){
+  fromParam();
+  fetch(CAT_URL+'?v=1207-1100',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      DATA = d;
+      if(window.GCN3_OK){ init(); }                 /* 이미 로그인된 기기 */
+      else { window.GCN3_RESUME = function(){ init(); }; }  /* 게이트가 열리는 순간 init */
+    })
+    .catch(function(e){
+      $('out').innerHTML = '<span class="empty">제품 목록(care-items.json)을 불러오지 못했습니다: '+esc(e.message)+'</span>';
+    });
+}
+boot();
+</script>
+</body>
+</html>
