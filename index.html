@@ -3962,7 +3962,8 @@ function inqInlineEl(r){
   list.forEach(function(q){
     var one=el('div','inqpast');
     var head=el('div','inqpastt');
-    head.appendChild(document.createTextNode(String(q['날짜']||'').slice(5).replace('-','/')+(q['시각']?(' '+String(q['시각'])):'')+' 접수'));
+    var qWhen=String(q['날짜']||'').slice(5).replace('-','/')+(q['시각']?(' '+String(q['시각'])):'');
+    head.appendChild(document.createTextNode(qWhen+(String(q['구분']||'')==='예약있음'?' 진료 예약':' 문의')));
     if(isReplied(q)) head.appendChild(el('span','rk doneb',' ✅ 답변 완료'));
     else head.appendChild(el('span','rk waitb',' ⏳ 답변 대기'));
     one.appendChild(head);
