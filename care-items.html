@@ -465,7 +465,10 @@ function renderHist(){
   if(!pet){ box.innerHTML='<span class="empty">아이 이름을 넣으면 최근 코멘트·구입 이력을 불러옵니다.</span>'; nm.textContent=''; return; }
   var own = CUR.own || $('own').value.trim();
   nm.textContent = pet + (own? ' · '+own : '');
-  var pay = HIST.pay.filter(function(r){ return !own || String(r['보호자']||'').indexOf(own)>=0 || own.indexOf(String(r['보호자']||''))>=0; });
+  var pay = HIST.pay.filter(function(r){
+    if(Number(String(r['금액']).replace(/[^0-9.-]/g,'')) < 0) return false;   /* 반품 행 제외 */
+    return !own || String(r['보호자']||'').indexOf(own)>=0 || own.indexOf(String(r['보호자']||''))>=0;
+  });
   var cmt = HIST.cmt.filter(function(r){ return !own || String(r['보호자']||'').indexOf(own)>=0 || own.indexOf(String(r['보호자']||''))>=0; });
   var h = '';
   h += '<div style="font-weight:900;font-size:.9em;margin-bottom:2px">최근 코멘트</div>';
@@ -512,10 +515,11 @@ function recommend(hits){
       if(ids[t]) s += (t==='shampoo' ? 1 : 2);
     });
     if(ids['shampoo'] && it.group==='약용샴푸') s += 2;
+    if(s<=0) return null;                       /* 코멘트 키워드와 무관한 제품은 후보에서 제외 */
     if(it.stockState==='out') s -= 3;
     if(histHit(it)) s += 2;
     return {it:it, s:s};
-  }).filter(function(x){ return x.s>0; });
+  }).filter(function(x){ return x && x.s>0; });
   scored.sort(function(a,b){ return (b.s-a.s) || ((b.it.stock||0)-(a.it.stock||0)); });
   return scored;
 }
@@ -535,8 +539,8 @@ function render(){
   tagBox.innerHTML = hits.length
     ? hits.map(function(h){ return '<span class="tag g">'+esc(h.label)+'</span>'; }).join('')
     : (text.trim()? '<span class="tag">감지된 관리 키워드 없음 — 샴푸·유산균·오메가·처방식 등을 넣어 보세요</span>' : '');
-  if(!text.trim() && !pet){
-    out.innerHTML = '<span class="empty">아이와 코멘트를 넣으면 추천이 나옵니다.</span>';
+  if(!text.trim()){
+    out.innerHTML = '<span class="empty">' + (pet? esc(pet)+' 코멘트를 넣으면 추천이 나옵니다.' : '아이와 코멘트를 넣으면 추천이 나옵니다.') + '</span>';
     msgBox.innerHTML=''; linkBox.innerHTML=''; return;
   }
   var picks = recommend(hits);
@@ -597,7 +601,9 @@ function render(){
     var it=p.it;
     return (i+1)+'. '+it.short+' — '+(it.stock>0? ('병원에 '+it.stock+it.unit+' 있습니다.') : '재고 확인 후 안내드립니다.');
   }).join('\n');
-  var tail = '샴푸는 '+(top[0]? top[0].it.usage : '주 1~2회')+' 필요하실 때 말씀 주시면 정성껏 준비해 두겠습니다.';
+  var isSh = top[0] && top[0].it.group==='약용샴푸';
+  var tail = (isSh? '샴푸는 ' : '사용법은 ') + (top[0]? top[0].it.usage : '주 1~2회')
+    + (isSh? ' ' : '입니다. ') + '필요하실 때 말씀 주시면 정성껏 준비해 두겠습니다.';
   var msg = head+'\n'+body+'\n'+tail;
   var len = msg.replace(/\s/g,' ').length;
   msgBox.innerHTML = '<div class="msg"><div class="mh">💬 보호자 안내 문구 <span class="cnt'+(len>400?' over':'')+'">'+len+'자 / 400자</span>'
