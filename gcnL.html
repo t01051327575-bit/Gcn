@@ -1,5 +1,8 @@
+<!-- GCN v1207-1755 | 🩺📷 12/7 드라이브 진료사진 52건 중 미반영분 반영(정기 감시 17:00) — ① lumps/index.json 신설 4명 — 마랑(김장원) 치과엑스레이 19·치과처치 14·발치치아 2·좌측귀 귀지 1 = 36장(11:20 치과 처치·플러싱) / 여름이(박현주) 피부·귀 7장(10:00 미용 전 피부 재진) / 숑(윤성제) 귀피부염 2장(11:30 외이염) / 로이(이다정) 덴펫 치주염 키트 1장(09:40 · 로이 윤정인과 보호자명으로 구분) ② 기존 기록에 추가 — 베니(공아영) 치주염 키트(09:00) · 곰(차영랑) 내장칩 리더기 410160020239373(14:36) · 구름(조민지) 11/30 병변 위치 표시도 ③ today.json inq — 미루·금동·택이 카드 신설(원장님 답변·미용 전 상처 확인), 테디브라운 카드에 12/7 원장님 답변 반영 ④ 같은 폴더의 12/1~12/6 잔여 감지분은 이미 반영된 파일(md5 동일·이름만 변경)이라 중복 없이 비움 ⑤ 캐시 lumps·today·LUMPV v1207-1755 -->
 <!-- GCN v1207-1240 | 💊 아포퀠 확인 배지 + 🛒 구입할 때 된 품목 — 12/7 부원장님 지시 「일정·GCN 올릴 때 같이 올리면 되는 거 아니야?」·「아포퀠 내용이나 구입할 때 된 품목들이 원무과 뷰(gcnD)에 뜨는지 확인 필요하다」 ① 아이|보호자 고정 목록 17마리(12/7 12:00 점검본) + hasApoquel() — 진료내용에 '아포퀠'이 없어 하이디·꼬미·망고·릴리·구름·뽀미·시로에 배지가 안 붙던 것을 카드 머리 `💊 아포퀠` 배지로 ② 배지 색 = 복용 중(초록)·타병원(파랑)·확인 필요(주황)·검사 필요(빨강), 카드 안 한 줄 `🖐 무엇을 확인할지`(예: 혈액 1년 경과 → 약만 처방 불가 · 타원 봉투·용량 확인 · 혹 크기 확인 · 재처방 검사 후), 마우스를 올리면 근거 전문·🗓 일정 상세에도 그대로 ③ 원무과 뷰(desk) 필터에 `아포퀠 확인 줄`·`구입할 때 된 품목 있는 줄`을 넣어 오늘·내일 카드가 원무과 화면에도 선다 ④ 💡 권장항목 박스에 `🛒 구입` 줄 신설(recommendations.json의 buy — 종합백신·유산균·처방식 등 16마리) ⑤ 주간 타임테이블 카드에 💊아포퀠 칩 ⑥ 원장님 뷰(index)·원무과(gcnD)·진료검사과(gcnL)·통합본(gcnU) 같은 규칙 — 레이아웃·🩺 보호자 확인·안내(GHN) 박스는 손대지 않음 -->
+<!-- GCN v1207-1102 | 🧴 코멘트→제품·재고 추천 신설 — care-items.html(게이트 owner·lab·desk) + care-items.json: 코멘트에 약용샴푸·외이염·농피증·유산균·오메가3·처방식 키워드가 들어오면 규칙으로 감지해 환자 이력(결제이력·코멘트 탭)과 병원 재고(2301 재고판매데이터+사입+수납 대조, 12/7 기준)를 함께 보여 주고 보호자 안내 문구(400자)·전달 링크 생성. 바로가기에 🧴 제품·재고 추천 추가. 기존 게이트·원장님 뷰는 손대지 않음 -->
 <!-- GCN v1207-0745 | 🩺💬 12/7 원장님 뷰 답변용 — ① 테디브라운(이희성, 차트 3958) ⏳ 답변 대기: 12/6 19:46 "2주 전부터 잠도 잘 자고 짖지도 않아 약(진정·안정제)을 안 먹이는데 코 노란 콧물·노란 눈물이 늘었다" — 11/10 진정·안정제 14일분 마지막, 2026-05-12 다래끼·산립종·건성각결막염·심리안정 처방, 2024-09-03 임파구·단핵구 저하(면역력 저하·뇌 퇴행) 근거와 확인 포인트 · 다음 예약 없음 ② 봉순이(박미미·김순자, 차트 2709) ⏳ 답변 대기: 12/5 15:54~16:55 밥·캔을 안 먹어 약을 못 먹여 홍시에 레나크린만 섞여 먹임 — 12/2 신부전·요독증(구토·식욕저하) 진료·처방, 12/16 09:00 비대기 근거. 레나크린 1시간 간격·조기 내원·홍시 급여량 확인 포인트 ③ 구름(박소미) ❓ 12/6 18:26 내원전 건강관리표: 양쪽 귀 피부병변·혹이 커진 듯·아포퀠 복용과 피부 혹 연관성 질문 — 오늘 11:10 진료 카드(rows, 예약 탭에 행 없음)와 답변용 카드로 함께 세움, 2026-10-12 정수리 피지선 증식·8/17 초음파·혈액 근거 ④ 로이(윤정인) ✅ 답변 완료(12/6 12:51·13:33): 기침약 스테로이드 간섭으로 갑상선 수치가 낮게 측정, 콜레스테롤 상승·비만 없어 호르몬 보충 필수 아님·식욕·활동성에 따라 저용량 고려 — 해마루 갑상선약 복용 중(차트 재확인 예정), 매주 체중·식욕·피부상태 체크 기록, 카톡 3장 chatLabels ⑤ 퐁·쁘띠(진유정) 12/3 문의 카드를 오늘로 이월(원장님 확인 사항 결정·보호자 발송 대기) ⑥ 캐시 lumps·today·LUMPV v1207-0745 -->
+<!-- GCN v1207-0908 | 🩺💬 12/7 베니(공아영) 보호자 변 사진 2장 + 문의·약 변경 이력 즉시 반영 — ① lumps/index.json `베니|공아영` 신설: note에 09:01~09:02 보호자 문의(고기 급여 후 변 이상·약 변경 걱정)와 최근 약 변경(11/2 FMT 케이나인바이옴 캡슐S→엠바이옴 FMT 7500mg 1달 캡슐·2일 1회, 6/3 넥스가드→심패리카), extra 12/7 사진 2장(benny_stool_1207_1·2 — 휴지 위 짙은 갈색·점액 변 / 겉면 점액막·안쪽 황갈색) ② today.json inq 맨 앞에 12/7 09:00 답변용 카드(보호자 원문·사진 설명·시점 비교: 약 교체 5주 전 vs 고기 마지막 급여 3일 전·장내미생물 과거 이상·확인 포인트 5개) ③ 예약 시트 12/7 09:00 베니 행 원무과준비에 문의, 배지 `A+ 자료` ④ 캐시 lumps·today v1207-0908 -->
 <!-- GCN v1205-1230 | 🩺💬 12/5 보호자 카톡 3건 반영 — ① 금동(박회영) 답변 완료: 12/4 23:16 밤 헐떡임·안절부절 + 영상 3편(낼름거림 2·헐떡임 1) → 12/5 08:50 보호자 경과 보고(자고 있고 괜찮아 보임, 이틀간 메타캄 저녁 식전 복용 뒤 계속 낼름거림) → 08:51 원장님 "속이 불편했나봐요. 소화 잘되는 음식 먹이고 약 주셔요" 전달 완료 → today.json inq replied:true · lumps `금동|박회영` chat(`261205_금동_박회영_카톡.jpg`)·videos 3편(`geumdong_video_1205_1~3.mp4` — 폰 원본 HEVC 10bit HLG를 H.264 yuv420p bt709 720x1280 +faststart로 변환) ② 로이(윤정인) ⏳ 답변 대기: 12/4 15:05 "해마루에서 갑상선 홀몬 수치가 넘 낮아 기력저하·피부상태가 안좋을 수 있다고 갑상선 약을 먹여보라고 했대요" → 15:12 "원장님께 여쭙고 답변드리겠습니다" → today.json inq 미답변 카드(근거답변에 해마루 수치·검사일·12/9 검사 갑상선 포함 여부 확인 포인트) · lumps `로이|윤정인` chat(`261205_로이_윤정인_카톡.jpg`) ③ 구름(박애순) 답변 완료: 12/4 13:21 "울구름이 담주수요일인가요?" → 12/5 08:41 "네 수요일 11시에 오셔요^^" → 12/9(수) 11:00 예약 안내 · lumps `구름|박애순` 신설(같은 이름 구름 오영란·조민지와 보호자명으로 구분) — 다만 next.json(261203 예약데이터 기준)에는 아직 구름(박애순) 12/9 건이 없어 원무과 예약표 확인 필요 ④ 캐시 lumps·today·LUMPV v1205-1230 -->
 <!-- GCN v1204-1540 | ⏱ 12/4 두 번째 지시 — 「9시부터 9시 40분까지면 그 시간이 다 차야 되는데」: 주간 타임테이블 카드가 시작 시각 한 칸만이 아니라 **실제 예약 구간(시작~끝)** 만큼 아래 칸을 차지한다 ① 종료시각은 원무과 차트 예약데이터(261202·261203 업로드본)의 `시작시간`·`종료시간`을 그대로 뽑아 ends.json(날짜|시작|아이 → 끝, 555건)으로 싣고, 카드는 그 구간만큼 칸을 덮는다 — 베니 12/7 09:00~09:40(4칸) · 로이 09:40~10:30(5칸) · 나루 12/8 09:40~10:30 · 발리 12/9 09:10~09:50 : 끝 시각을 모르는 예약만 예전처럼 1칸 ② 이어지는 칸은 카드와 같은 색 띠(.ttspan)로 채우고 마지막 칸에 `~09:40`을 적어 '그 시간이 찼다'를 보이게, 카드에는 `⏱40분` 배지 ③ 같은 칸에 두 예약이 겹치면(베니 09:00~09:40 + 다른 아이 09:10 등) 나란히 배치(.ttin.multi, 좁은 화면 560px 이하는 세로) ④ 배지·색·클릭 상세·구분 필터·새로고침은 그대로 ⑤ 종료시각 매칭은 `날짜|시작|아이` 그대로 — 예약표와 차트 시각이 달라 못 찾은 줄은 예전처럼 1칸(다른 시각 줄의 끝을 갖다 붙이지 않음) -->
 <!-- GCN v1204-1450 | 🕒 12/4 지시 — 주간 타임테이블 시간 칸을 30분 → **10분 단위**(08:00·08:10·08:20·08:30·08:40·08:50 …)로: ① renderWeekSummary의 칸 단위를 SLOT=10으로 — 08:40·08:50 예약이 08:30 칸에 묶여 보이던 것이 각자 제 시각 칸에 놓인다(시작·끝 시각도 10분 단위로 맞춤) ② 칸이 여섯 배로 늘어도 표가 길어지지 않게 빈 칸은 12px로 얇게 두고, 예약이 있는 칸만 카드 높이만큼만 늘어남(예약 없는 시간대는 시간 글자만 옅게 지나감) ③ 시간 글씨는 정시(:00) 진하게 · 30분 중간 톤 · 10·20·40·50분 옅게, 줄도 정시·30분만 조금 진하게 — 눈으로 시(hour)를 잡게 ④ 시간 칸 글씨는 칸 맨 위에 붙여 첫 예약 카드와 높이를 맞춤 ⑤ 예약 카드 배지·색·클릭 상세·구분 필터·새로고침은 그대로, 안내문도 "10분 칸"으로 수정 ⑥ 실측(이번 주 98건): 모바일 412px 표 3667→4377px · PC 1280px 3971px(빈 칸이 얇아져 종전 30분 표와 비슷한 길이) · 캐시 index v1204-1450 -->
@@ -1066,6 +1069,7 @@ setTimeout(wire,1500);
 
 
 
+
 <div class="top">
   <div class="brand">GCN <small>· Goodmorningpet CareNet</small></div>
   <span class="ver" id="ver">불러오는 중…</span>
@@ -1094,6 +1098,7 @@ setTimeout(wire,1500);
       <a class="lnk gtn" id="gtnLink" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener" title="GTN · 진료 코멘트 하나로 결과 코멘트·검사 해설·급여 안내 3종 카톡 + 영양제·간식·밥 Best 1·2·3 + 재구매 링크">✨ 3종 카톡</a>
       <a class="lnk gfn" href="dose.html" target="_blank" rel="noopener" title="🍚 맞춤 급여표 — 아침·저녁 식전·식후 순서 · G-F-N 사료 급여량(하루 g/한 끼 g) · 추가·재구매 통합표 · 병원 취급 후보 Best 1·2·3 (12/4 진유정 님 퐁·쁘띠)">🍚 급여표 <span class="tag">12/4</span></a>
       <a class="lnk grec" id="lnkRec" href="recommend.html?v=1202-1930" target="_blank" rel="noopener noreferrer" title="💡 권장항목 모아보기 — 12/1 원무과 스샷 + 12/2 공지방 코멘트 자동 추출, 40건을 한눈에 · 아이별 다음 예약 · 구입·안내 체크 (원내 대외비)">💡 권장항목 <span class="tag">40</span></a>
+      <a class="lnk gcare" id="lnkCare" href="care-items.html" target="_blank" rel="noopener noreferrer" title="🧴 코멘트 → 제품·재고 추천 — 코멘트에 약용샴푸·외이염·유산균·오메가3·처방식 키워드가 들어오면 환자 이력·병원 재고와 대조해 추천 제품·보호자 안내 문구·전달 링크를 한 화면에 (원내 대외비)">🧴 제품·재고 추천 <span class="tag">NEW</span></a>
       <span class="ctlnote">🪟 창으로 바로 열려요 (필요하면 ↗ 새 창)</span>
     </div>
     <div class="row">
@@ -1174,7 +1179,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'lab
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1207-1705'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1207-1755'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2132,7 +2137,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1207-1705',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1207-1755',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1205-1230',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
@@ -4154,6 +4159,65 @@ function memoMainEl(txt){
   lines.slice(1).forEach(function(L){ box.appendChild(el('span','mnote',L)); });
   return box;
 }
+/* 🩺 예약 카드 안에 같은 아이·보호자의 오늘 문의(내원전 건강관리표·보호자 카톡)를 함께 보여 준다 (12/7 지시).
+   예약표 카드와 「📞 오늘 답변할 보호자 문의」 칩이 따로 떨어져 있어, 원장님이 진료 카드에서는
+   보호자가 미리 준 사진·질문을 못 보고 칩을 따로 찾아야 하던 것을 카드 안에서 잇는다.
+   - 같은 날짜·아이·보호자의 inq 행만 붙인다(구분 '답변만/답변'은 따로 카드가 서므로 뺀다).
+   - 사진·영상은 카드의 📷 보호자 사진·영상·🩺 ② 혹·이전 이상 상자가 이미 맡으므로 여기서는 글·결과지 링크만 붙인다. */
+function inqForRow(r){
+  var ds=String((r&&r['날짜'])||'').slice(0,10), nm=nzName((r&&r['아이'])||'');
+  if(!ds||!nm) return [];
+  return (S.inq||[]).filter(function(q){
+    if(String(q['날짜']||'').slice(0,10)!==ds) return false;
+    if(nzName(q['아이']||'')!==nm) return false;
+    if(!ownerSame(q['보호자']||'', r['보호자']||'')) return false;
+    if(isAns(q)) return false;
+    return true;
+  }).sort(function(a,b){ return String(a['시각']||'').localeCompare(String(b['시각']||'')); });
+}
+function inqInlineEl(r){
+  if(!r || r.__next) return null;
+  if(isAns(r)) return null;
+  if(S.view!=='doc' && S.view!=='all') return null;
+  if((S.day==='week' && !S.detail) || S.day==='month') return null;   /* 주간 요약·월 달력에서는 카드가 길어지지 않게 */
+  var list=inqForRow(r); if(!list.length) return null;
+  var box=el('div','dept inqcard');
+  var ghAny='';
+  list.forEach(function(q){
+    var u=urlsOf(String(q['본문']||''));
+    for(var i=0;i<u.length;i++){ if(/pet-previsit-checklist/.test(u[i]) && !ghAny){ ghAny=u[i]; } }
+  });
+  box.appendChild(el('div','hokttl','🩺 보호자 확인·안내 — 내원전 건강관리표·보호자 문의'
+    +(list.length>1?(' '+list.length+'건'):'')+(ghAny?' · 결과지 링크':'')));
+  list.forEach(function(q){
+    var one=el('div','inqpast');
+    var head=el('div','inqpastt');
+    var qWhen=String(q['날짜']||'').slice(5).replace('-','/')+(q['시각']?(' '+String(q['시각'])):'');
+    head.appendChild(document.createTextNode(qWhen+(String(q['구분']||'')==='예약있음'?' 진료 예약':' 문의')));
+    if(isReplied(q)) head.appendChild(el('span','rk doneb',' ✅ 답변 완료'));
+    else head.appendChild(el('span','rk waitb',' ⏳ 답변 대기'));
+    one.appendChild(head);
+    if(q['태그']) String(q['태그']).split('·').forEach(function(tg){
+      tg=String(tg).trim(); if(!tg) return;
+      head.appendChild(el('span','tg',tg));
+    });
+    if(q['요약']) one.appendChild(el('div','inqpasts',String(q['요약'])));
+    if(q['본문']){
+      var qb=el('div','q','💬 보호자 말씀·문의\n'+String(q['본문']));
+      one.appendChild(qb);
+    }
+    if(q['근거답변']) one.appendChild(el('div','a','💡 근거 기반 답변\n'+String(q['근거답변'])));
+    var uu=urlsOf(String(q['본문']||'')+' '+String(q['자료링크']||''));
+    var gh='';
+    for(var i=0;i<uu.length;i++){ if(/pet-previsit-checklist/.test(uu[i])){ gh=uu[i]; break; } }
+    if(gh){
+      var a=el('a','rlink','📋 건강관리표 결과지 열기'); a.href=gh; a.target='_blank'; a.rel='noopener noreferrer';
+      one.appendChild(a);
+    }
+    box.appendChild(one);
+  });
+  return box;
+}
 function cardEl(r){
   var kind=r['구분']||'비대기';
   var surg=isSurg(r);
@@ -4211,6 +4275,9 @@ function cardEl(r){
     memoEl=memoMainEl(memoTxt0);
   }
   if(memoEl) c.appendChild(memoEl);
+  /* 🩺 같은 아이·보호자의 오늘 문의(내원전 건강관리표·보호자 카톡)를 예약 카드 안에 함께 (12/7 지시) */
+  var iqin=inqInlineEl(r);
+  if(iqin) c.appendChild(iqin);
   if(aRecBoxEl) c.appendChild(aRecBoxEl);
   /* 💡 권장항목(누적) — 급여관리·재검·보강접종을 오늘·다음 예약·검색 카드 어디서든 (2026-12-01) */
   var rcb=recBoxEl(r['아이'],r['보호자']);
