@@ -1,3 +1,4 @@
+<!-- GCN v1208-2005 | 🅰📋 카드 이름 앞 A + GHN 접수 분리 — ① 예약 카드 제목에서 동물 이름 바로 앞에 굵은 대문자 `A` 배지(진한 남색)를 자동 표시 — hasAP(A+ 자료·당일 GHN 결과지)·배지 `A 혹`·lumps/index.json 실제 기록(보호자명 일치)·GHN 건강관리표 링크·P열 보호자요청/J열 안내②/원무과준비의 GHN·구매요청·S.inq 문의 기록 중 하나라도 있으면. 실제 r['아이'] 문자열은 그대로 두고 화면에서만 붙임(검색·lumps 매칭 보존) · 마우스를 올리면 왜 A인지 근거 표시 · 답변용 카드에는 붙이지 않음 ② GHN 건강관리표 접수(태그·요약에 GHN/건강관리표, 보호자 카톡 문의 제외)를 「📞 오늘 답변할 보호자 문의」·「💬 답변용」 목록에서 빼고 그 예약일(요약·본문의 예약 날짜) 카드에 청록 `📋 GHN 접수` 박스로 붙임 — 12/9 로이·12/15 마리·율리·12/8 도담 · 오늘 목록에는 보호자 카톡 문의(코카)만 `⏳ 바로 답변 필요`로 남고, 오늘 예약일 GHN은 `📋 GHN 접수(참고/확인용)` 묶음으로 분리 · ③ 캐시 today·lumps·next v1208-2005 -->
 <!-- GCN v1208-1940 | 🩺 마리(계윤정) GHN 병변 표시도 크롭 추가 — `new`=mari_kyj_1208_ghn.png(배쪽 오른쪽 뒷발목 1번), 초진 카드의 □ 신규(GHN) 위치 그림으로 표시 · 캐시 v1208-1940 -->
 <!-- GCN v1208-1920 | 📅 12/15 예약 보강 — ① 마리(계윤정) next.json 예약내용을 최신 차트(261207_예약데이터 · 12/07 11:14 수정)로 교체: 검사(3달 생화학·췌장·면역·당뇨★6시간금식) + 진료(넥스가드S9/15·불소9/15·정기) + 면담(장내9점) + 준비(fmt7500mg·대소변키트) ② 율리(계윤정) 12/15 10:00 예약이 next.json에 없어 신설(검사 면역 · 진료 불소·정기 · 준비 담낭약·넥스가드XS·대소변키트 · 경과 3달 담낭초음파) — GHN 결과지 10:10 표기는 종료시각이고 차트 시작은 10:00 -->
 <!-- GCN v1208-1900 | 🩺📷 12/8 18:46~18:47 계윤정 님 두 아이 GHN 건강관리표 접수 — ① 마리(계윤정) `lumps/index.json` 신설: 배쪽 오른쪽 뒷발목(그림 1번) 피부병변 마킹 + 병변 사진 3장(261208_마리_계윤정_건강관리표.png·병변1~3.jpg) + note에 보호자 말씀·12/15 10:00 예약(3달 생화학·췌장·면역·당뇨★6시간금식) 기록 ② 율리(계윤정)는 사진·마킹·상담 없음 → lumps 미등록, 시트 `문의` 31·32행 그대로 두고 12/15 10:00 예약(면역·불소·정기·담낭약·넥스가드XS·대소변키트) 확인 사실을 근거답변에 보강 ③ GHN 웹훅이 두 건 모두 `시트 미매칭`으로 남긴 원인: 예약 탭이 12/09까지만 구축돼 12/15 행이 없고, 마리 동물명이 `마리(11/28)` 표기로 자동 매칭 실패 -->
@@ -254,6 +255,18 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .time{font-weight:900;font-size:1.12em;color:#0f172a;font-variant-numeric:tabular-nums}
 .nm{font-weight:900;font-size:1.08em}
+/* 🅰 이름 바로 앞 A — 보호자 추가 내용(GHN 접수·자료·사진/영상·문의·혹·구매요청)이 있는 아이 (2026-12-08 지시)
+   실제 이름 데이터는 그대로 두고 화면 제목에서만 붙인다 — 검색·lumps 매칭이 꼬이지 않게 */
+.chead .aflag{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.45em;padding:0 .32em;border-radius:7px;background:#1E3A8A;color:#fff;font-weight:900;font-size:.95em;line-height:1;letter-spacing:.01em;box-shadow:0 1px 3px rgba(30,58,138,.35);cursor:help}
+/* 📋 GHN 건강관리표 접수 — 보호자 카톡 답변(보라·주황)과 완전히 다른 청록 계열 */
+.ghnrk{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.82em;font-weight:900;background:#0891B2;color:#fff;border:1.5px solid #0891B2;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.dept.ghn{background:#ECFEFF;border:2px solid #67E8F9;border-left:6px solid #0891B2;color:#155E75;font-weight:800;font-size:.93em;padding:8px 11px;white-space:normal;word-break:keep-all}
+.dept.ghn .hokttl{color:#155E75}
+.ghnrow{font-weight:700;line-height:1.5;white-space:pre-line;margin-top:3px}
+.dept.ghn .rlink{margin-top:5px;display:inline-block}
+.card.ghnc{border-left-color:#0891B2}
+.chip.ghn{border-color:#0891B2;background:#ECFEFF}
+.inqsec.ghn{color:#0891B2}
 .own{color:var(--mut);font-weight:700;font-size:.92em}
 .kind{font-size:.78em;font-weight:900;border-radius:999px;padding:1px 8px;border:1.5px solid}
 .kind.k1{color:#065F46;border-color:#6EE7B7;background:#ECFDF5}
@@ -2257,6 +2270,113 @@ function openChartDay(ds){
 function hasLinkAP(r){return String(r['날짜']||'')===iso(TODAY)&&/\/staff\/result\//.test(String(r['자료링크']||''));}
 function hasAP(r){return /A\+/.test(r['배지']||'')||hasLinkAP(r);}
 function hasHok(r){return /A\s*혹/.test(r['배지']||'')||/혹/.test((r['진료내용']||'')+(r['검사·진료']||''));}
+/* 🅰 카드 이름 앞 A — 보호자 추가 내용(GHN 접수·자료·사진/영상·문의·혹 기록·구매요청)이 있는 아이 (2026-12-08 지시)
+   카드 목록·검색 결과를 훑을 때 0.1초에 알아보게 이름 바로 앞에 굵은 A 한 글자만 붙인다.
+   ※ 일반 차트 정규 진료내용(예: '진료(불소, 혹 확인)')만 있는 아이에게는 붙이지 않는다 —
+     시트 배지 `A 혹`, lumps/index.json 의 실제 기록(보호자명까지 일치), GHN 링크, 문의 기록이 있을 때만. */
+function lumpHasRecord(lmi){
+  if(!lmi) return false;
+  var K=['old','new','paper','chat','videos','docs','extra','imgs','docFile','docSummary'];
+  for(var i=0;i<K.length;i++){
+    var v=lmi[K[i]];
+    if(v==null || v==='') continue;
+    if(v instanceof Array){ if(v.length) return true; continue; }
+    return true;
+  }
+  return false;
+}
+/* 같은 아이·보호자의 문의 기록(S.inq) — 날짜와 상관없이 그 아이에게 남은 보호자 문의·GHN 기록 */
+function inqAnyFor(r){
+  var nm=nzName((r&&r['아이'])||'');
+  if(!nm) return [];
+  return (S.inq||[]).filter(function(q){
+    if(nzName(q['아이']||'')!==nm) return false;
+    return ownerSame(q['보호자']||'', (r&&r['보호자'])||'');
+  });
+}
+/* A를 붙일 이유 목록 — 비어 있으면 A 없음 */
+function careAOf(r){
+  if(!r || isAns(r)) return null;   /* 💬 답변용 카드는 그 자체가 문의라 A를 붙이지 않는다 */
+  var why=[];
+  try{
+    if(hasAP(r)) why.push('A+ 자료(오늘 새 자료·GHN 결과지)');
+    if(/A\s*혹/.test(String(r['배지']||''))) why.push('혹 기록(배지)');
+    var lmi=lumpGet(r);
+    if(lumpHasRecord(lmi)) why.push('혹·사진·영상 기록');
+    if(ghLink(r)) why.push('GHN 건강관리표');
+    var extra=String(r['보호자요청']||'')+' '+String(r['안내②']||'')+' '+String(r['원무과준비']||'')+' '+String(r['배지']||'');
+    if(/GHN|건강관리표/.test(extra)) why.push('GHN 접수');
+    else if(/보호자\s*(요청|사진|영상|문의)|구매\s*요청|다시\s*필요/.test(extra)) why.push('보호자 요청');
+    var qi=inqAnyFor(r);
+    if(qi.length) why.push('보호자 문의 '+qi.length+'건');
+  }catch(e){}
+  return why.length? why : null;
+}
+/* 📋 GHN 건강관리표 접수 — 보호자가 내원 전에 제출한 사전 건강관리표(카톡 답변 대상이 아니라 진료 전 참고/확인용).
+   보호자 카톡 문의와 섞이지 않게 따로 가른다(2026-12-08 지시). */
+function isGhnInq(r){
+  if(!r) return false;
+  var tag=String(r['태그']||''), sum=String(r['요약']||'');
+  if(!/GHN|건강관리표/.test(tag+' '+sum)) return false;
+  if(/💬\s*보호자\s*카톡/.test(tag)) return false;              /* 보호자 카톡 문의 */
+  if(/^\s*(❓|⏳)/.test(sum)) return false;                     /* 질문·답변 대기 표기 */
+  if(/원장님\s*소견\s*대기|바로\s*답변\s*필요/.test(tag+' '+sum)) return false;
+  return true;
+}
+/* GHN 접수 행이 가리키는 '예약일' — 요약 '예약 2026-12-15 10:00 확정' · 본문 '요청 예약: 2026-12-15 10:10' */
+function ghnTargetDate(r){
+  var t=String((r&&r['요약'])||'')+' '+String((r&&r['본문'])||'');
+  var m=t.match(/(20\d{2})-(\d{2})-(\d{2})/);
+  if(m) return m[1]+'-'+m[2]+'-'+m[3];
+  return String((r&&r['날짜'])||'').slice(0,10);
+}
+function ghnRowsForCard(r){
+  var nm=nzName((r&&r['아이'])||''), ds=String((r&&r['날짜'])||'').slice(0,10);
+  if(!nm||!ds) return [];
+  var out=(S.inq||[]).filter(function(q){
+    if(!isGhnInq(q)) return false;
+    if(nzName(q['아이']||'')!==nm) return false;
+    if(!ownerSame(q['보호자']||'', (r&&r['보호자'])||'')) return false;
+    return ghnTargetDate(q)===ds;
+  });
+  /* 같은 예약일 GHN 행이 2개 이상(시트 미매칭 행 + today.json 보강 행)이면 가장 최근 접수 1건만 — 같은 내용이 두 번 보이지 않게 */
+  if(out.length>1){
+    out.sort(function(a,b){
+      return (String(b['날짜']||'')+' '+String(b['시각']||'')).localeCompare(String(a['날짜']||'')+' '+String(a['시각']||''));
+    });
+    out=out.slice(0,1);
+  }
+  return out;
+}
+/* 📋 GHN 접수 박스 — 그 예약일 카드 안에 (12/15 마리·율리, 12/8 도담 …) */
+function ghnCardBoxEl(r){
+  var list=ghnRowsForCard(r);
+  if(!list.length) return null;
+  var box=el('div','dept ghn');
+  list.forEach(function(q){
+    var ttl=el('div','hokttl');
+    ttl.appendChild(document.createTextNode('📋 GHN 건강관리표 접수 '));
+    ttl.appendChild(el('span','ghnrk','📋 GHN 접수'));
+    var when=String(q['날짜']||'').slice(5).replace('-','/')+(q['시각']?(' '+String(q['시각'])):'');
+    ttl.appendChild(document.createTextNode(' · '+when+' 접수 · 진료 전 참고'));
+    box.appendChild(ttl);
+    if(q['요약']) box.appendChild(el('div','ghnrow','· '+String(q['요약'])));
+    if(q['본문']){
+      var body=String(q['본문']).split('\n').filter(function(L){ return String(L).trim(); }).map(function(L){ var s=String(L).trim(); return /^[·•-]/.test(s)? s : '· '+s; }).join('\n');
+      box.appendChild(el('div','ghnrow',body));
+    }
+    if(q['근거답변']) box.appendChild(el('div','ghnrow',/^\s*💡/.test(String(q['근거답변']))? String(q['근거답변']) : '💡 '+String(q['근거답변'])));
+    var uu=urlsOf(String(q['본문']||'')+' '+String(q['자료링크']||''));
+    var gl='';
+    for(var i=0;i<uu.length;i++){ if(/pet-previsit-checklist/.test(uu[i])){ gl=uu[i]; break; } }
+    if(gl){
+      var a=el('a','rlink','📋 건강관리표 결과지 열기'); a.href=gl; a.target='_blank'; a.rel='noopener noreferrer';
+      box.appendChild(a);
+    }
+  });
+  box.appendChild(el('div','ghnrow','보호자 카톡 답변 대상이 아니라 내원 전 참고 자료입니다 — 사진·병변 표시는 아래 🩺 ② 혹·이전 이상 / 📷 보호자 사진·영상에서 확인하세요.'));
+  return box;
+}
 /* 💊 아포퀠(Apoquel·오클라시티닙) 확인 배지 — 2026-12-07 부원장님 지시
    「네가 작업할 때(일정·GCN 올릴 때) 같이 올리면 되는 거 아니야?」
    「아포퀠 내용이나 구입할 때 된 품목들이 원무과 뷰(gcnD)에 뜨는지 확인 필요하다」
@@ -3439,16 +3559,29 @@ function inquiryBox(dateIso){
   if(dateIso!==iso(TODAY)) return null;
   if(S.view!=='doc') return null;
   var all=S.inq.filter(function(r){return String(r['날짜']).slice(0,10)===dateIso;});
+  /* 📋 GHN 건강관리표 접수는 보호자 카톡 답변 대상이 아니라 진료 전 참고 자료 —
+     오늘 문의 목록에 섞지 않고 그 예약일 카드에 붙인다(12/8 지시). 예약일이 오늘인 건만 아래 참고 묶음으로 함께 보여 준다. */
+  var ghnAll=all.filter(isGhnInq);
+  var ghnToday=ghnAll.filter(function(r){ return ghnTargetDate(r)===dateIso; });
+  var ghnMove=ghnAll.filter(function(r){ return ghnTargetDate(r)!==dateIso; });
   /* 🆕 GHN 미매칭(예약표에 없는 GHN 자동 접수)은 원무과가 확인할 건 — 원장님 답변 목록에서 뺀다(12/2 지시) */
   var ghnN=all.filter(isGhnNoMatch).length;
-  var list=all.filter(function(r){ return !isGhnNoMatch(r); });
+  var list=all.filter(function(r){ return !isGhnInq(r) && !isGhnNoMatch(r); });
   var done=list.filter(isReplied), wait=list.filter(function(r){ return !isReplied(r); });
   var box=el('div','inqbox');
   var h=el('h3',null,'📞 오늘 답변할 보호자 문의 — '
-    +(wait.length? ('대기 '+wait.length+'건') : '대기 중인 문의 없음')
+    +(wait.length? ('💬 바로 답변 '+wait.length+'건') : '💬 바로 답변할 문의 없음')
+    +(ghnToday.length? (' · 📋 GHN 접수 '+ghnToday.length+'건(참고)') : '')
     +(done.length? (' · ✅ 완료 '+done.length+'건은 아래 단추에 접어 둠') : '')
     +(wait.length? ' · 이름을 누르면 내용·근거 답변이 펼쳐져요' : ''));
   box.appendChild(h);
+  box.appendChild(el('div','inqcap','💬 바로 답변 = 보호자 카톡 문의(지금 답변할 건) · 📋 GHN 접수 = 내원 전 건강관리표(진료 전 참고·확인용). 두 가지는 색과 위치를 갈라 두었습니다.'));
+  if(ghnMove.length){
+    var byDate={};
+    ghnMove.forEach(function(r){ var d=ghnTargetDate(r)||String(r['날짜']).slice(0,10); (byDate[d]=byDate[d]||[]).push(r['아이']); });
+    var parts=Object.keys(byDate).sort().map(function(d){ return String(d).slice(5).replace('-','/')+' '+byDate[d].join('·'); });
+    box.appendChild(el('div','inqcap','📋 GHN 건강관리표 접수 '+ghnMove.length+'건('+parts.join(' · ')+')은 보호자 카톡 답변이 아니라 진료 전 참고 자료라 오늘 목록에서 빼고, 그 예약일 화면의 예약 카드에 📋 GHN 접수 박스로 붙여 두었습니다 — 해당 날짜를 고르거나 이름으로 찾으면 카드 안에서 바로 보입니다.'));
+  }
   if(ghnN) box.appendChild(el('div','inqcap','🆕 GHN 미매칭 '+ghnN+'건은 예약표에 없는 GHN 자동 접수라 원무과가 확인할 건입니다 — 이 목록에서 빼고 🏢 원무과 뷰에 모아 두었습니다.'));
   if(!list.length){ box.appendChild(el('div','memo','오늘 들어온 보호자 문의 없음')); return box; }
   if(!wait.length){
@@ -3457,15 +3590,19 @@ function inquiryBox(dateIso){
   /* 칩 하나 + 그 칩을 눌렀을 때 펼쳐지는 본문(내용·근거 답변·사진) 한 벌 */
   function makeChip(r, key, amber){
     var rp=isReplied(r);
-    var b=el('button','chip'+(amber?' amber':'')+(rp?' done':''));
+    var b=el('button','chip'+(amber?' amber':'')+(rp?' done':'')+(isGhnInq(r)?' ghn':''));
     b.type='button';
     var head=el('b');
     if(rp){
       var sb=el('span','rk doneb','✅ 답변 완료');
       sb.title=String(r['답변메모']||('원장님 답변이 이미 나간 문의 — 기록 확인용'));
       head.appendChild(sb);
+    } else if(isGhnInq(r)){
+      var gb=el('span','rk ghnb','📋 GHN 접수');
+      gb.title='GHN 건강관리표 접수 — 보호자 카톡 답변이 아니라 진료 전 참고/확인용';
+      head.appendChild(gb);
     } else {
-      head.appendChild(el('span','rk waitb','⏳ 답변 대기'));
+      head.appendChild(el('span','rk waitb','⏳ 바로 답변 필요'));
     }
     if(amber&&r['시각']) head.appendChild(document.createTextNode('⏰'+r['시각']+' '));
     head.appendChild(document.createTextNode(r['아이']+' ('+r['보호자']+')'));
@@ -3515,6 +3652,7 @@ function inquiryBox(dateIso){
   }
   /* ⏳ 아직 답변 전인 문의만 목록에 세운다 */
   if(wait.length){
+    box.appendChild(el('div','inqsec','💬 바로 답변 필요 '+wait.length+'건 — 보호자 카톡 문의'));
     var g0=wait.filter(function(r){return r['구분']!=='예약있음';});
     var g1=wait.filter(function(r){return r['구분']==='예약있음';});
     [['📭 오늘 예약 없는 문의',g0,false],['📌 오늘 예약 있는 아이 추가 문의',g1,true]].forEach(function(grp){
@@ -3528,6 +3666,15 @@ function inquiryBox(dateIso){
       box.appendChild(wrap);
       bodies.forEach(function(b2){ box.appendChild(b2); });
     });
+  }
+  /* 📋 GHN 건강관리표 접수 — 예약일이 오늘인 건(참고/확인용 · 보호자 카톡 답변 대상 아님) */
+  if(ghnToday.length){
+    box.appendChild(el('div','inqsec ghn','📋 GHN 건강관리표 접수 '+ghnToday.length+'건 (참고/확인용 · 카톡 답변 대상 아님)'));
+    box.appendChild(el('div','inqcap','보호자가 내원 전에 GHN으로 제출한 건강관리표입니다 — 오늘 예약 카드 안에도 같은 내용이 붙어 있습니다. 지금 카톡으로 답할 건과 헷갈리지 않게 청록으로 갈라 두었습니다.'));
+    var gwrap=el('div','chips'); var gbodies=[];
+    ghnToday.forEach(function(r,i){ var p3=makeChip(r,'ghn-'+i,false); gwrap.appendChild(p3.chip); gbodies.push(p3.body); });
+    box.appendChild(gwrap);
+    gbodies.forEach(function(b2){ box.appendChild(b2); });
   }
   /* ✅ 답변 완료 — 오늘 할 일이 아니라 기록이다. 기본은 접어 두고 단추로만 확인(삭제하지 않는다) */
   if(done.length){
@@ -3563,13 +3710,16 @@ function isReplied(r){
 function answerBox(dateIso){
   if(dateIso!==iso(TODAY)) return null;
   if(S.view!=='doc' && S.view!=='all') return null;
-  var list=S.inq.filter(function(r){ return String(r['날짜']).slice(0,10)===dateIso && isAns(r) && !isGhnNoMatch(r); });
+  /* 📋 GHN 건강관리표 접수는 답변용 카드에서도 뺀다 — 그 예약일 카드에 붙인다(12/8 지시) */
+  var ghnAns=(S.inq||[]).filter(function(r){ return String(r['날짜']).slice(0,10)===dateIso && isAns(r) && isGhnInq(r); });
+  var list=S.inq.filter(function(r){ return String(r['날짜']).slice(0,10)===dateIso && isAns(r) && !isGhnNoMatch(r) && !isGhnInq(r); });
   if(!list.length) return null;
   var done=list.filter(isReplied), wait=list.filter(function(q){ return !isReplied(q); });
   var box=el('div','ansbox');
   box.appendChild(el('h3',null,'💬 답변용 — 오늘 진료 예약 없음 ('
     +(wait.length? ('대기 '+wait.length+'건') : '대기 중인 문의 없음')
     +(done.length? (' · ✅ 완료 '+done.length+'건은 접어 둠') : '')+')'));
+  if(ghnAns.length) box.appendChild(el('div','anscap','📋 GHN 건강관리표 접수 '+ghnAns.length+'건('+ghnAns.map(function(r){ return r['아이']; }).join('·')+')은 보호자 카톡 답변이 아니라 진료 전 참고 자료라 이 목록에서 빼고, 그 예약일 예약 카드에 📋 GHN 접수 박스로 붙여 두었습니다.'));
   box.appendChild(el('div','anscap','오늘 진료 예약이 없는 보호자 문의입니다 — 카드의 이름 옆에는 「진료 아님」 대신 그 아이의 다음 예약일(next.json 자동 연동)이 뜨고, 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'
     +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「🩺 답변 전문」과 함께 남습니다.'):'')));
   /* 카드 한 장 — rp=true면 ✅ 답변 완료 표기(초록 테두리) */
@@ -4102,6 +4252,7 @@ function inqForRow(r){
     if(nzName(q['아이']||'')!==nm) return false;
     if(!ownerSame(q['보호자']||'', r['보호자']||'')) return false;
     if(isAns(q)) return false;
+    if(isGhnInq(q)) return false;   /* 📋 GHN 접수는 그 예약일 카드의 전용 박스가 맡는다 */
     return true;
   }).sort(function(a,b){ return String(a['시각']||'').localeCompare(String(b['시각']||'')); });
 }
@@ -4155,6 +4306,9 @@ function cardEl(r){
   var c=el('article','card '+(ans?'ans':(kind==='확정'?'vet':(kind==='비대기'?'non':'rx')))+(surg?' surg':''));
   var head=el('div','chead');
   head.appendChild(el('span','time',esc(r['시각'])));
+  /* 🅰 이름 바로 앞 — 보호자 추가 내용이 있는 아이 (2026-12-08 지시) */
+  var careA=careAOf(r);
+  if(careA){ var af=el('span','aflag','A'); af.title='보호자 추가 내용이 있는 아이 — '+careA.join(' · '); head.appendChild(af); }
   head.appendChild(el('span','nm',esc(r['아이'])));
   head.appendChild(el('span','own','('+esc(r['보호자'])+')'));
   var kd=el('span','kind '+(ans?'kans':(kind==='확정'?'k1':(kind==='비대기'?'k2':'k3'))),kind);
@@ -4205,7 +4359,10 @@ function cardEl(r){
     memoEl=memoMainEl(memoTxt0);
   }
   if(memoEl) c.appendChild(memoEl);
-  /* 🩺 같은 아이·보호자의 오늘 문의(내원전 건강관리표·보호자 카톡)를 예약 카드 안에 함께 (12/7 지시) */
+  /* 📋 GHN 건강관리표 접수 — 오늘 문의 목록이 아니라 그 예약일 카드에 붙인다(12/8 지시) */
+  var ghx=ghnCardBoxEl(r);
+  if(ghx){ c.appendChild(ghx); c.classList.add('ghnc'); }
+  /* 🩺 같은 아이·보호자의 오늘 문의(보호자 카톡)를 예약 카드 안에 함께 (12/7 지시) */
   var iqin=inqInlineEl(r);
   if(iqin) c.appendChild(iqin);
   if(aRecBoxEl) c.appendChild(aRecBoxEl);
