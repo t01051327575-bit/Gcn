@@ -259,8 +259,10 @@ function overlayRecs(ov){
   var out=[];
   function one(f,d,l,n){
     if(!f) return;
-    if(Array.isArray(f)){ if(!f.length) return; out.push(mk(f,[],d,l,n)); return; }
-    out.push(mk([f],[],d,l,n));
+    var last=null;
+    if(Array.isArray(f)){ if(!f.length) return; last=mk(f,[],d,l,n); out.push(last); }
+    else { last=mk([f],[],d,l,n); out.push(last); }
+    last.pos=1;   /* 🩺 혹·병변 위치 그림(기존 혹·GHN 신규·종이 표시도) — 카드 대표는 이 그림이 맡는다 */
   }
   one(ov.old, ov.oldD||ov.d, ov.oldL||'기존 혹 위치 표시도', ov.oldN);
   one(ov.paper, ov.paperD||ov.d, ov.paperL||'보호자 종이 표시도', ov.paperN);
@@ -399,8 +401,24 @@ function thumbsHtml(p,r){
   }
   return out;
 }
+/* 🖼 카드 대표 기록 — 사용자가 날짜 칩을 누르기 전 기본값.
+   혹·병변 위치 그림(🟣 기존 혹 · □ GHN 신규 · 🟡 종이 표시도)이 있으면 그 최신 그림을 대표로 두고,
+   검사·키트·진료 사진 같은 다른 기록은 날짜 칩·상세 목록에 그대로 쌓이게 한다(12/8 지시 "누적"). */
+function repRecIdx(p){
+  var rs=p.recs||[];
+  for(var j=0;j<rs.length;j++){
+    var r=rs[j];
+    if(r && r.pos && ((r.files&&r.files.length)||(r.videos&&r.videos.length))) return j;
+  }
+  return 0;
+}
+function selIdx(p,i){
+  var rs=p.recs||[];
+  var k=(SEL[i]==null)?repRecIdx(p):SEL[i];
+  return Math.min(k,Math.max(0,rs.length-1));
+}
 function cardHtml(p){
-  var i=P.indexOf(p), k=Math.min(SEL[i]||0,Math.max(0,p.recs.length-1)), r=p.recs[k]||null;
+  var i=P.indexOf(p), k=selIdx(p,i), r=p.recs[k]||null;
   var nx=nxList(p);
   var isNew=p.recs.some(function(x){return (x.d||'')>=NEWCUT});
   var cut=(p.rm&&p.rm.length)||p.ops.length;
@@ -548,7 +566,7 @@ function load(){
   $('err').innerHTML=''; $('loadstate').textContent='기본 기록 불러오는 중…';
   P=[];BY={};
   var pBase=jget('lumps/data.json?v=1130-1957');
-  var pIdx=jget('lumps/index.json?v=1208-1940');
+  var pIdx=jget('lumps/index.json?v=1208-2210');
   var pNext=jget('next.json?v=1208-1940');
   Promise.all([pBase,pIdx,pNext]).then(function(res){
     var data=res[0], idx=res[1]||{}, njs=res[2]||{};
@@ -738,7 +756,7 @@ $('grid').addEventListener('click',function(e){
   var ph=e.target.closest('[data-open]');
   if(ph){
     var art=ph.closest('.card'); if(!art) return;
-    var i=+art.getAttribute('data-i'); var p=P[i]; var r=p.recs[Math.min(SEL[i]||0,Math.max(0,p.recs.length-1))];
+    var i=+art.getAttribute('data-i'); var p=P[i]; var r=p.recs[selIdx(p,i)];
     if(r) openZoom(p,r,+ph.getAttribute('data-open'));
   }
 });
