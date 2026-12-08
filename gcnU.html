@@ -256,6 +256,7 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .ghnrow{font-weight:700;line-height:1.5;white-space:pre-line;margin-top:3px}
 .dept.ghn .rlink{margin-top:5px;display:inline-block}
 .card.ghnc{border-left-color:#0891B2}
+.bdg.ghnb{background:#ECFEFF;color:#0E7490;border-color:#67E8F9;font-weight:900}
 .chip.ghn{border-color:#0891B2;background:#ECFEFF}
 .inqsec.ghn{color:#0891B2}
 .own{color:var(--mut);font-weight:700;font-size:.92em}
@@ -3306,6 +3307,7 @@ function badgeEl(text){
   if(/✅/.test(t)) d.classList.add('done');
   if(/답변용/.test(t)) d.classList.add('ans');
   if(/⏰/.test(t)) d.classList.add('urg');
+  if(/GHN/.test(t)) d.classList.add('ghnb');   /* 📋 GHN 접수 배지 = 청록(보호자 카톡과 구분) */
   /* 📅 배지는 색으로 구분 — 확정(초록)/비대기(주황)/처방(보라)/예약 없음(회색) */
   if(/^📅/.test(t)) d.classList.add(/비대기|비예약/.test(t)?'wait':'res');
   else if(/^💬.*다음 예약 없음/.test(t)) d.classList.add('q');
@@ -4266,6 +4268,16 @@ function cardEl(r){
   var kd=el('span','kind '+(ans?'kans':(kind==='확정'?'k1':(kind==='비대기'?'k2':'k3'))),kind);
   head.appendChild(kd);
   c.appendChild(head);
+  /* 📋 GHN 접수 배지 — 그 예약일 카드에 GHN 제출 기록이 혹 모음에만 있는 경우(예: 12/9 로이) */
+  if(!ghnRowsForCard(r).length){
+    var lmg0=lumpGet(r);
+    if(lmg0 && lmg0.new){
+      var gbw0=el('div','badges');
+      var gsp0=el('span','bdg ghnb','📋 GHN 접수'+(lmg0.newD?(' · '+String(lmg0.newD).slice(5).replace('-','/')):''));
+      if(lmg0.newL) gsp0.title=String(lmg0.newL);
+      gbw0.appendChild(gsp0); c.appendChild(gbw0);
+    }
+  }
   /* ➕ 시술 체크 — 진료실 무전을 듣고 + (진행·추가) / − (진행 안 함)을 이름 줄 바로 밑에서 (긴 진료내용에 밀리지 않게) */
   var pbox=r.__next?null:procBoxEl(r);   /* 차트 예약(검색) 줄에는 시술 체크를 두지 않는다 */
   if(pbox) c.appendChild(pbox);
