@@ -1,3 +1,4 @@
+<!-- GCN v1208-1610 | 👨‍⚕️🏷 12/8 15:59 원장님 지시 「1, 2번 다 적용」 — ① 원장님 뷰를 열면 기본이 '확정' 필터(사용자가 전체·비대기·처방·A+ 자료 칩을 누르면 그대로 전환, 뷰를 바꾸면 다시 기본) ② 원장님 뷰 '전체'는 확정(수술) 진료를 위·비대기를 아래로 묶고 그 안에서 시각 순(응급은 종전대로 최상단 고정, 확정 필터와 무관하게 오늘 응급은 항상 맨 위) ③ 구분 칸에 배지가 섞여 들어온 줄(`확정|A 혹|A+ 자료`)을 읽을 때 구분='확정' + 배지로 나누는 방어 로직(splitKindBadge) — 시트 수동 편집·업로드가 합쳐 넣어도 확정 필터·건수가 어긋나지 않게 ④ 시트 예약 탭 12/8 정하늘(08:30)·인절미(11:50)·밤비(17:40)·로미(18:40)·12/9 로이(08:50) 5행 구분/배지 분리 정정 → 12/8 확정 22→26건 ⑤ 확정 건수(conf)도 분리된 구분 기준으로 집계 -->
 <!-- GCN v1208-1515 | 🩹📷 12/8 코카(유진희) 입술 병변 즉시 반영 — 15:00~15:03 보호자 카톡 "입술 옆쪽이 이러네요 ㅠ"·사진 2장·영상 2편(0:35·0:20)과 15:03 "눈을 뜨고도 이러네요": ① lumps/index.json 코카|유진희에 note·extra(입술1·입술2 — 왼쪽 윗입술 경계부 붉고 둥근 종괴)·chat(카톡2·카톡 — 15:02~15:03 / 15:00~15:01 최신순)·chatLabels·chatN·videos(동영상2·동영상 — 12/8, 기존 12/1 잘 때 비명 유지)·videoLabels 추가 ② 사진 2장은 1080px·JPEG q85, 영상 2편은 H.264 High yuv420p 1280x720 +faststart ③ 문의 탭 30행 답변만(원장님 소견 대기) → 원장님 뷰 「오늘 답변할 보호자 문의」 칩에 사진·영상과 함께 표시 ④ 다음 예약 12/15 09:10 비대기 피부재진·12/14 08:10 담낭약 처방 ⑤ 캐시 lumps v1208-1515 -->
 <!-- GCN v1208-1225 | 🩺📷 12/8 12:02 드라이브 신규 감지 15건 점검 — 수지 피부·귀·카톡 10장은 08:39 반영분 그대로, 나머지 5건은 ① 수지 `원장님답변`·진주 `보호자카톡_1·2`·`부원장답변_사료추천` 4장이 08:49·09:06에 등록된 JPG와 같은 화면(PNG 재업로드·픽셀 동일) ② 도래 `261207_보호자카톡`도 12/7 등록분과 같은 화면 → 사진 중복 등록 없이 정리 ③ lumps/index.json `진주|윤경림` note 신설 — 동결건조 간식은 소량·간식 개념, 신장+알러지 사료 1~5순위, 병원 판매이력 대조(레날+하이포알러제닉 스몰독만 4건), 체중 미확인으로 g 환산은 12/14 10:50 진료 때 ④ `수지|성유진` 원장님 답변 원문을 note로 추가 — 곰팡이 의심·사람(면역 낮은 사람) 전염 가능·연고는 귀 끝·귓바퀴만·진균제 포함 피부약 급여 ⑤ 문의 탭 28행(수지)·29행(진주)은 이미 `답변 완료`로 반영돼 있어 확인만 ⑥ 캐시 lumps v1208-1225 -->
 <!-- GCN v1208-1210 | 🐾 로이(윤정인) 12/9 08:50 GHN 혹 표시도 반영 — 12/8 08:28 제출분 `혹 기록 · 최종본` 그림(배쪽 아랫배 빨간 점선 네모+점 2곳, 등쪽 척추 세로 점선)을 `lumps/roi_yunjungin_ghn.png`로 저장, lumps/index.json `로이|윤정인`에 new/newD/newL 추가(기존 extra 11/25 무릎 농피증·카톡 12/6 유지). 이전 v1208-0841 = 수지(성유진) 급 처방·피부 사진 반영 -->
@@ -1057,7 +1058,7 @@ var TAB_META = '설정';
 var TAB_GROOM = '미용';   /* ✂️ GBN 미용 전 체크 접수 탭(2026-11-28 신설) */
 
 /* ================= 상태 ================= */
-var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc', q:'', size:'m', f:null, month:null, weekStart:null, detail:false, bk:''};
+var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc', q:'', size:'m', f:null, fAll:false, month:null, weekStart:null, detail:false, bk:''};
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
@@ -2014,6 +2015,26 @@ function apptDraw(box,list,tagFn){
   });
 }
 
+/* 🏷 구분 칸에 배지가 섞여 들어온 줄(예: `확정|A 혹|A+ 자료`)을 `구분='확정'` + `배지='A 혹|A+ 자료'`로 나눠 읽는다.
+   시트를 손으로 고치거나 업로드 스크립트가 배지를 구분 칸에 합쳐 넣어도 확정·비대기·처방 필터와 건수가 어긋나지 않게.
+   (12/8 지시 — 정하늘·인절미·밤비·로미가 확정 필터에서 빠지던 원인) */
+var KIND_VALS={'확정':1,'비대기':1,'처방':1,'X':1,'수술':1};
+function splitKindBadge(r){
+  var g=String((r&&r['구분'])||'').trim();
+  if(g.indexOf('|')<0) return r;
+  var parts=g.split('|').map(function(s){return s.trim();}).filter(function(s){return s;});
+  var kind=parts.shift()||'';
+  if(!KIND_VALS[kind]) return r;   /* 앞 칸이 확정·비대기·처방·X가 아니면 건드리지 않는다 */
+  r['구분']=kind;
+  var extra=parts.filter(function(p){return !KIND_VALS[p];});
+  if(extra.length){
+    var ex=String(r['배지']||'').split('|').map(function(s){return s.trim();}).filter(function(s){return s;});
+    extra.forEach(function(p){ if(ex.indexOf(p)<0) ex.push(p); });
+    r['배지']=ex.join('|');
+  }
+  return r;
+}
+
 function load(){
   $('#out').innerHTML='<div class="loading">불러오는 중…</div>';
   $('#err').innerHTML='';
@@ -2030,7 +2051,7 @@ function load(){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
       r['날짜']=String(r['날짜']||'').slice(0,10);
       r['시각']=normTime(r['시각']);
-      return r;
+      return splitKindBadge(r);   /* 🏷 구분에 섞여 온 배지를 분리 */
     });
     /* ❌ 구분이 X(미내원·취소)인 행은 예약 목록·건수에서 빼고 S.xdata에 따로 담는다 */
     S.xdata = allRows.filter(isMissed);
@@ -3132,9 +3153,26 @@ function isEmergencyRow(r){
   var t=String(r['배지']||'')+' '+String(r['구분']||'')+' '+String(r['원무과준비']||'')+' '+String(r['진료내용']||'')+' '+String(r['보호자요청']||'');
   return /🚨|응급\s*(내원|접수|진료|환자)|긴급\s*(내원|접수)|토혈|혈변/.test(t);
 }
+/* 👨‍⚕️ 원장님 뷰 기본 필터 — 열자마자 확정 진료부터 보이게 (12/8 원장님 지시)
+   S.f = 사용자가 누른 칩, S.fAll = 사용자가 '전체'를 직접 고른 상태.
+   아무 칩도 안 눌렀을 때 원장님 뷰는 '확정', 다른 뷰는 '전체'. */
+function effFilter(){
+  if(S.f) return S.f;
+  if(S.fAll) return null;
+  if(S.view==='doc') return '확정';
+  return null;
+}
+/* 원장님 뷰 '전체' 정렬 — 확정(수술) 진료를 위, 비대기를 아래 (응급은 여전히 최상단) */
+function docKindRank(r){
+  var g=String((r&&r['구분'])||'').trim();
+  if(/^확정/.test(g)||/^수술/.test(g)) return 0;
+  if(/^비대기/.test(g)) return 1;
+  return 2;
+}
 function rowsFor(dates){
   var out=S.data.filter(function(r){return dates.indexOf(String(r['날짜']).slice(0,10))>=0;});
-  var kindF=(S.f==='확정'||S.f==='비대기'||S.f==='처방')?S.f:null;
+  var eff=effFilter();
+  var kindF=(eff==='확정'||eff==='비대기'||eff==='처방')?eff:null;
   if(kindF){
     /* 구분 필터를 눌렀을 때는 뷰 구분 제한보다 필터를 우선한다 */
     out=out.filter(function(r){return (r['구분']||'비대기')===kindF;});
@@ -3152,11 +3190,17 @@ function rowsFor(dates){
     var q=S.q.toLowerCase();
     out=out.filter(function(r){return ((r['아이']||'')+(r['보호자']||'')+(r['진료내용']||'')+(r['준비①']||'')+(r['안내②']||'')+(r['보호자요청']||'')).toLowerCase().indexOf(q)>=0;});
   }
-  /* 🚨 응급 접수 카드는 일반 예약(08:00~)보다 항상 위 — 응급끼리는 최신 접수(늦은 시각) 먼저, 나머지는 이른 시각 순 */
+  /* 🚨 응급 접수 카드는 일반 예약(08:00~)보다 항상 위 — 응급끼리는 최신 접수(늦은 시각) 먼저, 나머지는 이른 시각 순
+     👨‍⚕️ 원장님 뷰 '전체'는 구분 필터가 없을 때 확정(수술) → 비대기 순으로 묶고, 그 안에서 시각 순 */
+  var docOrder=(S.view==='doc' && !kindF);
   out.sort(function(a,b){
     var ea=isEmergencyRow(a)?0:1, eb=isEmergencyRow(b)?0:1;
     if(ea!==eb) return ea-eb;
     if(ea===0) return tmin(b['시각'])-tmin(a['시각'])||String(b['아이']).localeCompare(String(a['아이']));
+    if(docOrder){
+      var ra=docKindRank(a), rb=docKindRank(b);
+      if(ra!==rb) return ra-rb;
+    }
     return tmin(a['시각'])-tmin(b['시각'])||String(a['아이']).localeCompare(String(b['아이']));
   });
   return out;
@@ -4510,18 +4554,26 @@ function filterBar(dayAll, shown){
   var non=dayAll.filter(function(r){return r['구분']==='비대기';}).length;
   var rx=dayAll.filter(function(r){return r['구분']==='처방';}).length;
   var defs=[['전체',dayAll.length,''],['확정',conf,''],['비대기',non,''],['처방',rx,''],['💳 선결제',cntPre(),'p'],['A+ 자료',cntAP(),'a'],['A 혹',cntHok(),'a']];
+  var eff=effFilter();
   defs.forEach(function(d){
     var f=(d[0]==='전체')?null:d[0];
-    var on=(S.f===f);
+    var on=(f===null) ? (eff===null) : (eff===f);
     var b=el('button','fchip'+(d[2]?' '+d[2]:'')+(on?' on':''),d[0]);
     b.type='button';
     b.appendChild(el('b',null,String(d[1])));
     b.addEventListener('click',function(){
-      S.f=(S.f===f)?null:f;
+      if(f===null){ S.f=null; S.fAll=true; }          /* '전체'를 직접 고름 */
+      else if(effFilter()===f){ S.f=null; S.fAll=true; } /* 켜진 칩을 다시 누르면 전체 */
+      else { S.f=f; S.fAll=false; }
       render();
     });
     bar.appendChild(b);
   });
+  if(S.view==='doc' && !S.f && !S.fAll){
+    var dh=el('span','sum','👨‍⚕️ 확정 진료부터 — 전체·비대기는 칩을 눌러 주세요');
+    dh.style.marginLeft='2px'; dh.style.color='#0F766E';
+    bar.appendChild(dh);
+  }
   if(shown!=null){
     var t=el('span','sum','지금 보기 '+shown+'건');
     t.style.marginLeft='2px';
@@ -5101,7 +5153,9 @@ function render(){
   }
   var EMG_TOP=[];   /* 🚨 위에 먼저 그린 응급 카드 — 아래 목록에서 빼서 두 번 나오지 않게 */
   if((S.day==='today'||S.day==='all') && dates[0]===iso(TODAY)){
-    var er=rowsFor([dates[0]]).filter(isEmergencyRow);
+    /* 🚨 응급은 구분 필터와 상관없이 항상 맨 위 — 원장님 뷰가 '확정'으로 열려도 비대기 응급은 놓치지 않는다 */
+    var er=(S.data||[]).filter(function(r){return String(r['날짜']).slice(0,10)===dates[0] && isEmergencyRow(r);})
+      .sort(function(a,b){return tmin(b['시각'])-tmin(a['시각'])||String(b['아이']).localeCompare(String(a['아이']));});
     if(er.length){ out.appendChild(emergencyTopEl(dates[0], er)); EMG_TOP=er; }
   }
   if(S.day==='today'||S.day==='tomorrow'||S.day==='all'){
@@ -5420,7 +5474,7 @@ $('#mask').addEventListener('click',function(e){if(e.target===$('#mask'))$('#mas
 
 /* ================= 이벤트 ================= */
 document.querySelectorAll('[data-view]').forEach(function(b){
-  b.addEventListener('click',function(){S.view=b.getAttribute('data-view');render();});
+  b.addEventListener('click',function(){S.view=b.getAttribute('data-view');S.f=null;S.fAll=false;render();});
 });
 document.querySelectorAll('[data-day]').forEach(function(b){
   b.addEventListener('click',function(){setDay(b.getAttribute('data-day'));});
@@ -5440,7 +5494,7 @@ $('#q').addEventListener('input',function(){
   clearTimeout(window.__qT);
   window.__qT=setTimeout(function(){S.q=v;render();},200);
 });
-$('#reset').addEventListener('click',function(){S.q='';$('#q').value='';S.view='doc';S.day='today';S.date=iso(TODAY);S.f=null;render();});
+$('#reset').addEventListener('click',function(){S.q='';$('#q').value='';S.view='doc';S.day='today';S.date=iso(TODAY);S.f=null;S.fAll=false;render();});
 $('#reload').addEventListener('click',load);
 /* ⚙️ 병원 설정 — '원장님 뷰에 보호자 준비 요청 표시' (기본 켜기, 굿모닝펫 배포본은 끔) */
 (function(){
