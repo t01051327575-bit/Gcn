@@ -1,3 +1,4 @@
+<!-- GCN v1208-2106 | 🔗 12/8 지시 — 상단 🔗 바로가기에 두 버튼 추가: ① `✂️ GBN 미용` → petmate-guide/gbn.html (미용·피부 이상 진료 연결 — 미용사 체크·사진·영상, 새 탭) ② `💊 조제care 30` → petmate-guide/care30.html (투약·처치 30일 체크표 + A4 인쇄 + 카톡 문구, 새 탭) — 기존 .lnk와 같은 높이·둥근 모서리·글자 크기, 색만 구분(gbn 코랄 / gc30 인디고) · 데이터·캐시는 그대로 -->
 <!-- GCN v1208-2005 | 🅰📋 카드 이름 앞 A + GHN 접수 분리 — ① 예약 카드 제목에서 동물 이름 바로 앞에 굵은 대문자 `A` 배지(진한 남색)를 자동 표시 — hasAP(A+ 자료·당일 GHN 결과지)·배지 `A 혹`·lumps/index.json 실제 기록(보호자명 일치)·GHN 건강관리표 링크·P열 보호자요청/J열 안내②/원무과준비의 GHN·구매요청·S.inq 문의 기록 중 하나라도 있으면. 실제 r['아이'] 문자열은 그대로 두고 화면에서만 붙임(검색·lumps 매칭 보존) · 마우스를 올리면 왜 A인지 근거 표시 · 답변용 카드에는 붙이지 않음 ② GHN 건강관리표 접수(태그·요약에 GHN/건강관리표, 보호자 카톡 문의 제외)를 「📞 오늘 답변할 보호자 문의」·「💬 답변용」 목록에서 빼고 그 예약일(요약·본문의 예약 날짜) 카드에 청록 `📋 GHN 접수` 박스로 붙임 — 12/9 로이·12/15 마리·율리·12/8 도담 · 오늘 목록에는 보호자 카톡 문의(코카)만 `⏳ 바로 답변 필요`로 남고, 오늘 예약일 GHN은 `📋 GHN 접수(참고/확인용)` 묶음으로 분리 · ③ 캐시 today·lumps·next v1208-2005 -->
 <!-- GCN v1208-1940 | 🩺 마리(계윤정) GHN 병변 표시도 크롭 추가 — `new`=mari_kyj_1208_ghn.png(배쪽 오른쪽 뒷발목 1번), 초진 카드의 □ 신규(GHN) 위치 그림으로 표시 · 캐시 v1208-1940 -->
 <!-- GCN v1208-1920 | 📅 12/15 예약 보강 — ① 마리(계윤정) next.json 예약내용을 최신 차트(261207_예약데이터 · 12/07 11:14 수정)로 교체: 검사(3달 생화학·췌장·면역·당뇨★6시간금식) + 진료(넥스가드S9/15·불소9/15·정기) + 면담(장내9점) + 준비(fmt7500mg·대소변키트) ② 율리(계윤정) 12/15 10:00 예약이 next.json에 없어 신설(검사 면역 · 진료 불소·정기 · 준비 담낭약·넥스가드XS·대소변키트 · 경과 3달 담낭초음파) — GHN 결과지 10:10 표기는 종료시각이고 차트 시작은 10:00 -->
@@ -140,6 +141,8 @@ a{color:var(--green)}
 .lnk.ghn{border-color:#8FD3C7;background:#EAF7F4;color:#0B5F57}
 .lnk.gtn{border-color:#9ED3EC;background:#EFF8FD;color:#1F6F96}
 .lnk.grec{border-color:#FDE047;background:#FEFCE8;color:#854D0E}
+.lnk.gbn{border-color:#FDBA8C;background:#FFF6EF;color:#9A3412}
+.lnk.gc30{border-color:#A5B4FC;background:#EEF2FF;color:#3730A3}
 .lnk.gfnr{border-color:#86C9A3;background:#ECF8F1;color:#1F6B45}
 .ctlnote{font-size:.78em;font-weight:700;color:var(--mut);margin-left:2px}
 @media(max-width:560px){
@@ -1002,6 +1005,8 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
       <a class="lnk gfnr" id="lnkGfn" href="https://claude.ai/artifact/REHx6W9HziHukzV2Fy85UA" target="_blank" rel="noopener noreferrer" title="🥣 GFN · 맞춤 사료 추천 — 원장님 코멘트·검사 결과 기준 보호자 선호 제품 1·2·3 / 우리 병원 제품 1·2·3 + 근거 (새 탭)">🥣 GFN 사료추천 <span class="tag">↗</span></a>
       <a class="lnk grec" id="lnkRec" href="recommend.html?v=1202-1930" target="_blank" rel="noopener noreferrer" title="💡 권장항목 모아보기 — 12/1 원무과 스샷 + 12/2 공지방 코멘트 자동 추출, 40건을 한눈에 · 아이별 다음 예약 · 구입·안내 체크 (원내 대외비)">💡 권장항목 <span class="tag">40</span></a>
       <a class="lnk gcare" id="lnkCare" href="care-items.html" target="_blank" rel="noopener noreferrer" title="🧴 코멘트 → 제품·재고 추천 — 코멘트에 약용샴푸·외이염·유산균·오메가3·처방식 키워드가 들어오면 환자 이력·병원 재고와 대조해 추천 제품·보호자 안내 문구·전달 링크를 한 화면에 (원내 대외비)">🧴 제품·재고 추천 <span class="tag">NEW</span></a>
+      <a class="lnk gbn" id="lnkGbn" href="https://t01051327575-bit.github.io/petmate-guide/gbn.html" target="_blank" rel="noopener noreferrer" title="GBN · 미용·피부 이상 진료 연결 — 미용사 체크·사진·영상">✂️ GBN 미용 <span class="tag">NEW</span></a>
+      <a class="lnk gc30" id="lnkCare30" href="https://t01051327575-bit.github.io/petmate-guide/care30.html" target="_blank" rel="noopener noreferrer" title="조제care 30 · 투약·처치 30일 체크표 + A4 인쇄 + 카톡 문구">💊 조제care 30 <span class="tag">NEW</span></a>
       <span class="ctlnote">🪟 창으로 바로 열려요 (필요하면 ↗ 새 창)</span>
     </div>
     <div class="row">
