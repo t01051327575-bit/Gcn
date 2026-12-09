@@ -3615,7 +3615,17 @@ function isCarryoverInq(r, dateIso){
   if(ds>=dateIso) return false;
   if(ds<iso(addDays(parseISO(dateIso),-CARRY_DAYS))) return false;
   if(String(r['구분']||'')==='예약있음') return false;
-  return !(isReplied(r) || isGhnInq(r) || isGhnNoMatch(r));
+  if(isReplied(r) || isGhnInq(r) || isGhnNoMatch(r)) return false;
+  /* 문의일 이후~조회일 전날 사이에 이미 내원해 진료를 본 아이는 자동 제외(12/9 금동 사례 반영) */
+  var pn=String(r['아이']||'').trim(), gn=String(r['보호자']||'').trim();
+  if(pn && (S.res||[]).some(function(x){
+    var rd=String(x['예약일']||'').slice(0,10);
+    if(!(rd>ds && rd<dateIso)) return false;
+    if(String(x['상태']||'').indexOf('미내원')>=0 || String(x['진료내용']||'').indexOf('미내원')>=0) return false;
+    var xp=String(x['아이명']||'').trim(), xg=String(x['보호자']||'').trim();
+    return xp===pn && (!gn || !xg || xg.indexOf(gn)>=0 || gn.indexOf(xg)>=0);
+  })) return false;
+  return true;
 }
 /* 날짜 배지 — `12/8 어제` · `12/7 2일 전` */
 function carryLabel(r, dateIso){
