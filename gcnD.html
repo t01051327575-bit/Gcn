@@ -1,3 +1,4 @@
+<!-- GCN v1209-2000 | 🩺📷 12/9 19:38~19:41 구름(박소미) 보호자 카톡 — 포피 끝 진물 사진 3장 + 문의 시트 누적: ① lumps/index.json `구름|박소미`에 chat 3장(`261209_구름_박소미_포피진물1~3.jpg` · 1080px·JPEG q85)·chatD 2026-12-09·chatLabels(19:38 근접 / 19:39 측면 / 19:41 배·포피 전체)·chatN — 보호자 원문 "구름이 피는 안 나오고 대신 이렇게 진물같이 조금 맺혀요ㅠ", 기존 12/6 GHN 기록·extra는 그대로 두고 note에 12/9 누적 ② 문의 시트 A33:J33 신설 — 2026-12-09 19:38 예약없음 구름/박소미, 요약·본문(사진 3장 설명·12/7 진료 2일째·다음 예약 없음)·근거답변(원장님 소견 대기 — 포피 점막 미란·황색 삼출물, '피' 시점·배뇨 확인 항목, 8/17 초음파·혈액·6/16·10/12 혹 기록) ③ 같은 이름 구름(박애순·오영란·조민지)과 보호자명으로 구분 ④ 캐시 lumps v1209-2000 -->
 <!-- GCN v1209-1045 | 📅 검색 결과는 카드 1개만 (12/9 부원장님 지시 — "여러개가 나오지 말고 하나로", `윤남형` 검색 화면 카드 3장) — ① 📅 예약·일정: 오늘 예약이 있으면 그 오늘 카드(📍 이번 예약(오늘))만 펼치고, 📅 다음 예약(12/21)·지난 예약은 [📅 나머지 예약 N건 보기]로 접는다. 같은 아이가 오늘 두 줄이면 첫 줄만 ② 오늘 예약이 없으면 가장 빠른 예약 1건만 펼침(종전과 같음) ③ 아래 🗂 아이별 상세 기록 카드도 위에서 이미 그 아이 예약 카드를 보여 준 경우 [🗂 아이명 (보호자) 상세 — 코멘트·검사지·조제·결제이력 ▾] 단추로 접어 두고, 누르면 종전 카드 그대로 펼침 — 같은 아이 카드가 두 번 서지 않는다 ④ 4개 뷰 공통(index·gcnD·gcnL·gcnU) -->
 <!-- GCN v1209-1130 | 🩺 뽀송(윤민서) 표시도 문구 정리 — 혈청종을 「같은 부위」로 단정하지 않고 「우측 이마 — 혹 · 우측 혈청종」으로 적음 · 캐시 lumps/LUMPV v1209-1400 -->
 <!-- GCN v1209-1005 | 🩺 도래(최희라 최원미) 위치 표시도 보정 — 좌측 허벅지 표피낭을 기존 2025-12-02 표시와 같은 배쪽(그림 오른쪽)으로 옮기고 범례에 근거를 적음 · 캐시 lumps/index.json·LUMPV v1209-1005 -->
@@ -2176,7 +2177,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1209-1940',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1209-2000',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1205-1230',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
