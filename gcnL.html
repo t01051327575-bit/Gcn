@@ -1223,7 +1223,7 @@ var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
 var SLOT_MIN = 10;   /* 주간 타임테이블 시간 칸 = 10분 */
 var REC = {};    /* 💡 권장항목 누적 — lumps/recommendations.json (아이|보호자) */
-var RECV = '1201-1945'; /* 💡 권장항목 그림·자료 캐시 버전 */
+var RECV = '1209-1810'; /* 💡 권장항목 그림·자료 캐시 버전 */
 var GROOMROWS = [];  /* ✂️ 미용 체크 접수 — 시트 '미용' 탭 */
 function groomNorm(s){ return String(s||'').replace(/\([^)]*\)/g,'').replace(/[\/\s.]/g,'').toLowerCase(); }
 /* ✂️ 미용 체크는 '진료 예약이 있는 날'에만 보인다 — 같은 날짜 + 아이 + 보호자 일치.
@@ -2180,7 +2180,7 @@ function load(){
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
     fetch('today.json?v=1207-1100',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/recommendations.json?v=1202-1930',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/recommendations.json?v=1209-1810',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('ends.json?v=1204-1540',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})])
   .then(function(res){
     var allRows = res[0].filter(function(r){return r['아이']||r['날짜'];}).map(function(r){
