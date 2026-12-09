@@ -1,3 +1,4 @@
+<!-- GCN v1209-1045 | 📅 검색 결과는 카드 1개만 (12/9 부원장님 지시 — "여러개가 나오지 말고 하나로", `윤남형` 검색 화면 카드 3장) — ① 📅 예약·일정: 오늘 예약이 있으면 그 오늘 카드(📍 이번 예약(오늘))만 펼치고, 📅 다음 예약(12/21)·지난 예약은 [📅 나머지 예약 N건 보기]로 접는다. 같은 아이가 오늘 두 줄이면 첫 줄만 ② 오늘 예약이 없으면 가장 빠른 예약 1건만 펼침(종전과 같음) ③ 아래 🗂 아이별 상세 기록 카드도 위에서 이미 그 아이 예약 카드를 보여 준 경우 [🗂 아이명 (보호자) 상세 — 코멘트·검사지·조제·결제이력 ▾] 단추로 접어 두고, 누르면 종전 카드 그대로 펼침 — 같은 아이 카드가 두 번 서지 않는다 ④ 4개 뷰 공통(index·gcnD·gcnL·gcnU) -->
 <!-- GCN v1209-1015 | 🩺 뽀송(윤민서) 표시도 문구 정리 — 혈청종을 「같은 부위」로 단정하지 않고 「우측 이마 — 혹 · 우측 혈청종」으로 적음 · 캐시 lumps/LUMPV v1209-1015 -->
 <!-- GCN v1209-1005 | 🩺 도래(최희라 최원미) 위치 표시도 보정 — 좌측 허벅지 표피낭을 기존 2025-12-02 표시와 같은 배쪽(그림 오른쪽)으로 옮기고 범례에 근거를 적음 · 캐시 lumps/index.json·LUMPV v1209-1005 -->
 <!-- GCN v1209-0955 | 🩺 혹 그림이 없던 아이들 위치 표시도(바디맵) 새로 만듦 — ① 12/9 예약 진료내용에 혹·mass·표피낭이 부위까지 적혀 있는데 lumps/index.json 에 그림이 없던 4명에게 등쪽/배쪽 위치 표시도를 그려 넣음 (GHN 건강관리표 라인아트에서 빨간 표시만 지운 빈 양식을 4배로 키워 작성): 뽀송(윤민서) 08:10 — ① 우측 이마 혹·우측 혈청종 ② 좌측 앞발 표피낭 터짐 (mass는 부위 미기재라 점 없이 기록만) / 발리(정희랑) 09:10 — 목 mass (표피낭은 위치 미기재) / 도래(최희라 최원미) 10:00 — ① 우측 목 ② 엉덩이 피지선종양 ③ 좌측 허벅지 표피낭 ④ 우측 팔 재발 혹 / 최릴리(최영랑) 08:30 X(미내원) — 우측 아랫입술 mass. ② 기준은 GHN 건강관리표와 같이 「아이 오른쪽 = 그림 왼쪽」 — 옹심 12/7 「오른쪽 앞다리」·백설 12/1 「왼쪽 귀」 표시 자리로 확인, 그림마다 ①②③ 번호·범례·출처를 넣어 카드에서 크게 열면 바로 읽힘. ③ 카드 🩺 ② 혹·이전 이상 녹색 칸에 「🟣 기존 혹 위치」로 접기 없이 바로 뜸(old·oldD 2026-12-09). ④ 캐시 lumps/index.json v1209-0955 -->
@@ -4933,11 +4934,23 @@ function renderSearch(){
   panel.appendChild(el('div','inqsec','📅 예약·일정 '+all.length+'건'+(nexts.length?' (예약표 '+hits.length+' · 차트 예약 '+nexts.length+')':'')));
   if(!all.length) panel.appendChild(el('div','memo','예약·일정에서 찾은 기록이 없습니다.'));
   else{
-    /* 이번·다음 예약만 먼저 — 오늘 예약이 있으면 오늘 + 다음 1건, 없으면 가장 빠른 예약 1건 */
-    var t0=iso(TODAY), n0=(String(all[0]['날짜']||'').slice(0,10)===t0)?2:1;
-    var shown=Math.min(n0,all.length), rest=all.slice(shown);
+    /* 📍 기본은 카드 1개만 (12/9 부원장님 지시 — "여러개가 나오지 말고 하나로")
+       오늘 예약이 있으면 그 오늘 카드만 펼치고, 다음·지난 예약은 [📅 나머지 예약 N건 보기]로 접는다.
+       오늘 예약이 없으면 가장 빠른 예약 1건만 펼친다. */
+    var t0=iso(TODAY), pick=[], keep={};
+    all.forEach(function(r){
+      if(String(r['날짜']||'').slice(0,10)!==t0) return;
+      var kk=aNorm(nzName(r['아이']))+'|'+aNorm(r['보호자']);
+      if(keep[kk]) return;                 /* 같은 아이가 오늘 두 줄이면 첫 줄만 */
+      keep[kk]=1; pick.push(r);
+    });
+    if(!pick.length && all.length) pick=[all[0]];
+    var shown=pick.length;
+    var rest=all.filter(function(r){ return pick.indexOf(r)<0; });
+    var topKeys={};                        /* 위에 이미 카드가 선 아이 — 아래 상세 카드는 접는다 */
+    pick.forEach(function(r){ topKeys[aNorm(nzName(r['아이']))+'|'+aNorm(r['보호자'])]=1; });
     var mainBox=el('div'); panel.appendChild(mainBox);
-    apptDraw(mainBox,all.slice(0,shown),function(r,i){
+    apptDraw(mainBox,pick,function(r,i){
       var d=String(r['날짜']||'').slice(0,10);
       if(d>t0) return i===0?'📅 가장 빠른 예약':'📅 다음 예약';
       if(d===t0) return '📍 이번 예약(오늘)';
@@ -4983,7 +4996,9 @@ function renderSearch(){
       var k=r['아이']+'|'+(r['보호자']||'');
       if(!agg[k]){agg[k]={name:r['아이'],owner:r['보호자']||'',c:{},lastCm:null};order.push(k);}
     });
-    panel.appendChild(el('div','inqsec','🗂 아이별 상세 기록 '+order.length+'명'+(failed?' (일부 탭 조회 실패)':'')));
+    var foldedN=0;
+    order.slice(0,40).forEach(function(k){ if(topKeys[aNorm(nzName(agg[k].name))+'|'+aNorm(agg[k].owner)]) foldedN++; });
+    panel.appendChild(el('div','inqsec','🗂 아이별 상세 기록 '+order.length+'명'+(foldedN?' — 위 카드와 같은 아이 '+foldedN+'명은 접어 두었습니다(코멘트·검사지·조제·결제이력)':'')+(failed?' (일부 탭 조회 실패)':'')));
     if(!order.length) panel.appendChild(el('div','memo','코멘트·검사지·조제·결제이력에서 찾은 아이가 없습니다.'));
     order.slice(0,40).forEach(function(k){
       var a=agg[k];
@@ -5015,7 +5030,23 @@ function renderSearch(){
       lbb.addEventListener('click',function(){openLumpWin(a.name);});
       tools.appendChild(lbb);
       card.appendChild(tools);
-      panel.appendChild(card);
+      /* 📍 위에 이미 그 아이의 예약 카드가 서 있으면 상세 카드는 접어 둔다 (12/9 지시 — 검색 결과는 카드 1개)
+         단추를 누르면 코멘트·검사지·조제·결제이력·GHN·혹모음까지 그대로 펼쳐진다. */
+      if(topKeys[aNorm(nzName(a.name))+'|'+aNorm(a.owner)]){
+        var dWrap=el('div'); dWrap.style.margin='6px 0 2px';
+        var dBtn=el('button','btn b-gray','🗂 '+a.name+' ('+a.owner+') 상세 — 코멘트·검사지·조제·결제이력 ▾');
+        dBtn.type='button';
+        var dBox=el('div'); dBox.style.display='none';
+        dBtn.addEventListener('click',function(){
+          if(!dBox.firstChild) dBox.appendChild(card);
+          var open=dBox.style.display!=='none';
+          dBox.style.display=open?'none':'';
+          dBtn.textContent='🗂 '+a.name+' ('+a.owner+') 상세 — 코멘트·검사지·조제·결제이력 '+(open?'▾':'▴');
+        });
+        dWrap.appendChild(dBtn); dWrap.appendChild(dBox); panel.appendChild(dWrap);
+      }else{
+        panel.appendChild(card);
+      }
     });
     if(order.length>40) panel.appendChild(el('div','memo','상세 기록은 40명까지만 표시했습니다. (전체 '+order.length+'명)'));
   });
