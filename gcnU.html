@@ -1628,7 +1628,8 @@ function sosNoMatchBox(dateIso){
   if (!list.length) return null;
   var today = (S.data || []).filter(function(r){ return String(r['날짜'] || '').slice(0, 10) === dateIso; });
   var loose = list.filter(function(s){
-    return !today.some(function(r){ return sosMatch(r).indexOf(s) >= 0; });
+    /* 카드에 붙는 기준(sosFor — 최근 7일)과 똑같이 견준다 — 카드에 붙을 건 여기서 빠진다 */
+    return !today.some(function(r){ return sosFor(r).indexOf(s) >= 0; });
   }).sort(function(x, y){ return sosStamp(y).localeCompare(sosStamp(x)); });
   if (!loose.length) return null;
   var box = el('div');
