@@ -1552,7 +1552,7 @@ function sosRowsEl(s){
     var rw = el('div');
     rw.style.cssText = 'display:flex;gap:6px;margin-top:3px;font-size:14.5px;line-height:1.5';
     var k = el('span', null, L[0] + ' ' + L[1]);
-    k.style.cssText = 'flex:0 0 84px;font-weight:800;color:#a8382c;font-size:13px';
+    k.style.cssText = 'flex:0 0 auto;min-width:74px;margin-right:2px;font-weight:800;color:#a8382c;font-size:12.5px;white-space:nowrap';
     var v = el('span', null, L[2]);
     v.style.cssText = 'flex:1 1 auto;min-width:0;white-space:pre-wrap;word-break:keep-all;color:#3a2a28';
     rw.appendChild(k); rw.appendChild(v);
@@ -1591,7 +1591,7 @@ function sosBoxContent(s, compact){
 function sosBoxHead(s){
   var head = el('div');
   head.style.cssText = 'font-weight:900;color:#a8382c;font-size:15px;letter-spacing:-.2px';
-  head.appendChild(document.createTextNode('🆘 G-SOS 보호자 접수'));
+  head.appendChild(document.createTextNode('🚨 G-SOS 보호자 접수'));
   head.appendChild(document.createTextNode(' · ' + sosTime(s)));
   return head;
 }
@@ -1633,14 +1633,16 @@ function sosNoMatchBox(dateIso){
   if (!loose.length) return null;
   var box = el('div');
   box.style.cssText = 'margin:6px 0 10px;padding:10px 12px;border:2px solid #f3c8c2;background:#fdeceb;border-radius:12px';
-  box.appendChild(el('h3', null, '🆘 G-SOS 접수 — 오늘 예약 카드에 없는 접수 (' + loose.length + '건)'));
-  box.appendChild(el('div', null, '보호자가 링크에서 바로 올린 접수입니다. 같은 아이의 오늘 예약 카드가 아직 없어 이 자리에 모아 두었습니다 — 예약이 잡히면 그 카드에 붙습니다.'));
+  box.appendChild(el('h3', null, '🚨 G-SOS 접수 — 오늘 예약 카드에 없는 접수 (' + loose.length + '건)'));
+  var cap = el('div', null, '보호자가 링크에서 바로 올린 접수입니다. 같은 아이의 오늘 예약 카드가 아직 없어 이 자리에 모아 두었습니다 — 예약이 잡히면 그 카드에 붙습니다.');
+  cap.style.cssText = 'font-size:13px;line-height:1.5;color:#8a6a64';
+  box.appendChild(cap);
   loose.forEach(function(s){
     var one = el('div');
     one.style.cssText = 'margin-top:8px;padding:9px 10px;background:#fff;border:1px solid #f3c8c2;border-radius:10px';
     var h = el('div');
     h.style.cssText = 'font-weight:900';
-    h.appendChild(document.createTextNode('🆘 ' + String(s['아이'] || '') + (String(s['보호자'] || '') ? ' (' + String(s['보호자']) + ')' : '') + ' · ' + sosTime(s)));
+    h.appendChild(document.createTextNode('🚨 ' + String(s['아이'] || '') + (String(s['보호자'] || '') ? ' (' + String(s['보호자']) + ')' : '') + ' · ' + sosTime(s)));
     one.appendChild(h);
     one.appendChild(sosLineEl(s));
     one.appendChild(sosBoxContent(s, true));
@@ -4637,7 +4639,7 @@ function cardEl(r){
   if(careA){ var af=el('span','aflag','A'); af.title='보호자 추가 내용이 있는 아이 — '+careA.join(' · '); head.appendChild(af); }
   /* 🆘 G-SOS 배지 — 보호자가 링크에서 바로 올린 접수가 있는 아이(원장님 뷰) */
   if(S.view==='doc' && SOSROWS.length && sosFor(r).length){
-    var sbf=el('span','aflag','🆘'); sbf.title='G-SOS 접수 — 보호자가 사진·영상과 4가지를 올렸습니다';
+    var sbf=el('span','aflag','🚨'); sbf.title='G-SOS 접수 — 보호자가 사진·영상과 4가지를 올렸습니다';
     sbf.style.cssText='background:#fdeceb;color:#b8342a;border:1px solid #f3c8c2';
     head.appendChild(sbf);
   }
