@@ -1462,7 +1462,7 @@ function groomCommentEditor(r, round, ops){
 var TAB_SOS = 'G-SOS';
 var SOSROWS = [];
 var SOS_DAYS = 7;
-function sosStamp(r){ return String((r && r['접수시각']) || ''); }
+function sosStamp(r){ return String((r && (r['접수일시'] || r['접수시각'])) || ''); }
 function sosDate(r){ return sosStamp(r).slice(0, 10); }
 function sosRecent(r, dateIso){
   var d = sosDate(r);
@@ -1496,6 +1496,7 @@ function sosFor(r){
 function sosTime(r){
   var s = sosStamp(r);
   if (!s) return '';
+  if (/^\d{4}-\d{2}-\d{2}\(/.test(s)) return s;          /* 이미 "2026-12-11(금) 22:56" — 시트 시간대와 무관 */
   var d = parseISO(s.slice(0, 10));
   var hm = s.slice(11, 16);
   return (/^\d{4}/.test(s.slice(0, 4))) ? (md(d) + '(' + wk(d) + ') ' + hm) : s;
