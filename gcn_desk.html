@@ -3824,10 +3824,8 @@ function cardEl(r){
   var memoAll=String(r['진료내용']||'')+' '+String(r['준비①']||'')+' '+String(r['원무과준비']||'');
   var pMatches=memoAll.match(/준비\([^)]+\)/g)||[];
   pMatches.forEach(function(pm){
-    if(/사상충|넥스가드|심패리카|레볼루션|브라벡토|하트가드|애드보킷/.test(pm)){
-      var inner=pm.replace(/^준비\(|\)$/g,'').trim();
-      if(inner && topPrepParts.indexOf(inner)<0) topPrepParts.push(inner);
-    }
+    var inner=pm.replace(/^준비\(|\)$/g,'').trim();
+    if(inner && topPrepParts.indexOf(inner)<0) topPrepParts.push(inner);
   });
   if(r['보호자요청'] && String(r['보호자요청']).trim()){
     topPrepParts.push(String(r['보호자요청']).trim());
