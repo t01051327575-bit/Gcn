@@ -4530,7 +4530,8 @@ function care30Type(r){
   if(/혹|종양|종괴|mass|피지선/i.test(src)) out.push('mass');
   if(/FMT|장내/i.test(src)) out.push('gut');
   if(/내시경/.test(src)) out.push('endo');
-  if(/결석|관절/.test(src)) out.push('joint');
+  if(/관절/.test(src)) out.push('joint');
+  if(/결석/.test(src)) out.push('stone');   /* 관절·결석은 따로 (12/14 지시) */
   return out.join('_');
 }
 /* 다음 예약 — 그 아이의 처치일 다음 예약(next.json 차트 예약)을 그대로 넣는다 (12/14 지시: 예약표 보고 정하기) */
