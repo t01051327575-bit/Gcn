@@ -1831,7 +1831,7 @@ function biNote(o,i,got){
   var tail=' — 다르면 직접 고쳐 주세요. 고친 값은 이 기기에 남겨 다음에 그대로 씁니다.';
   if(got&&got.length){
     el.className='box';
-    el.innerHTML='🩺 <b>'+esc(got.join('·'))+'</b>를 차트에서 채웠습니다'+(src.length?' ('+esc(src.join(' · '))+')':'')+tail;
+    el.innerHTML='🩺 차트에서 <b>'+esc(got.join(' · '))+'</b>를 채웠습니다'+(src.length?' ('+esc(src.join(' · '))+')':'')+tail;
   }else if((i.birth||'').trim()){
     el.hidden=true; el.innerHTML='';   /* 이미 다 적혀 있으면 말을 얹지 않는다 */
   }else if(o){
