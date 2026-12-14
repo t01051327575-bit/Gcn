@@ -223,7 +223,7 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .inqbody .a.ansfirst{background:#DCFCE7;border:2px solid #059669;border-left:9px solid #047857;border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:.95em;font-weight:700;color:#064E3B;line-height:1.5}
 /* 칩 안에서도 원장님 답변 요지를 한 줄 보여 준다 */
 .chip .aprev{display:block;margin-top:3px;color:#065F46;background:#DCFCE7;border-left:4px solid #059669;border-radius:6px;padding:3px 7px;font-size:.86em;font-weight:800;white-space:normal;word-break:keep-all}
-.inqbody{margin-top:8px;border:2px solid var(--purple);border-radius:12px;background:#fff;padding:10px 12px;display:none}
+.inqbody{flex:1 0 100%;width:100%;box-sizing:border-box;margin-top:4px;margin-bottom:4px;border:2px solid var(--purple);border-radius:12px;background:#fff;padding:10px 12px;display:none}
 .inqbody.show{display:block}
 .inqbody .q{margin:0 0 6px;font-weight:900;color:#0f172a;white-space:pre-wrap;word-break:keep-all}
 .inqbody .a{background:#F0FDFA;border-left:4px solid var(--green2);border-radius:8px;padding:8px 10px;font-size:.94em;white-space:pre-wrap}
@@ -3820,6 +3820,7 @@ function inquiryBox(dateIso){
       Array.prototype.forEach.call(document.querySelectorAll('.inqbody'),function(x){x.classList.remove('show');});
       if(!open){
         bd.classList.add('show');
+        setTimeout(function(){ try{ bd.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }, 30);
         /* 펼친 순간 영상을 받아 첫 화면을 띄운다 — 접힌 칩은 영상을 미리 받지 않고,
            「🗂 오늘 이전 사진·영상」 접기 안 영상은 그 단추를 펼칠 때 받는다 */
         Array.prototype.forEach.call(bd.querySelectorAll('video[data-src]'),function(v){
@@ -3843,9 +3844,8 @@ function inquiryBox(dateIso){
       box.appendChild(t);
       if(grp[2]) box.appendChild(el('div','inqcap','📅 예약 = 확정 예약으로 오는 아이 · ⏳ 비예약대기 = 예약 없이 오는 아이(비대기) · 💊 처방 = 처방만 받으러 오는 아이'));
       var wrap=el('div','chips'); var bodies=[];
-      grp[1].forEach(function(r,i){ var p2=makeChip(r,i+'-'+grp[0],grp[2]); wrap.appendChild(p2.chip); bodies.push(p2.body); });
+      grp[1].forEach(function(r,i){ var p2=makeChip(r,i+'-'+grp[0],grp[2]); wrap.appendChild(p2.chip); wrap.appendChild(p2.body); });
       box.appendChild(wrap);
-      bodies.forEach(function(b2){ box.appendChild(b2); });
     });
   }
   /* 🗓 지난 미답변(이월) — 오늘 새 문의가 없어도, 어제·이전에 답하지 못한 문의를 여기 세운다 */
@@ -3853,18 +3853,16 @@ function inquiryBox(dateIso){
     box.appendChild(el('div','inqsec carry','🗓 지난 미답변 '+carry.length+'건 — '+carrySummary(carry,dateIso)));
     box.appendChild(el('div','inqcap','오늘 화면은 원래 그날 들어온 문의만 세워서, 날짜가 바뀌면 답하지 못한 문의가 사라졌습니다(12/8 코카 입술 병변 등) — 그래서 최근 '+CARRY_DAYS+'일 안에서 아직 답변하지 못한 문의를 날짜 배지(🗓 12/8 어제)와 함께 이어서 세웁니다. 오래 기다린 날짜부터 놓았고, 답변을 보내신 뒤 문의 시트 `상태`에 「답변 완료」를 적으면 그 문의는 이 목록에서 빠집니다.'));
     var cwrap=el('div','chips'); var cbodies=[];
-    carry.forEach(function(r,i){ var pc=makeChip(r,'carry-'+i,false); cwrap.appendChild(pc.chip); cbodies.push(pc.body); });
+    carry.forEach(function(r,i){ var pc=makeChip(r,'carry-'+i,false); cwrap.appendChild(pc.chip); cwrap.appendChild(pc.body); });
     box.appendChild(cwrap);
-    cbodies.forEach(function(b2){ box.appendChild(b2); });
   }
   /* 📋 GHN 건강관리표 접수 — 예약일이 오늘인 건(참고/확인용 · 보호자 카톡 답변 대상 아님) */
   if(ghnToday.length){
     box.appendChild(el('div','inqsec ghn','📋 GHN 건강관리표 접수 '+ghnToday.length+'건 (참고/확인용 · 카톡 답변 대상 아님)'));
     box.appendChild(el('div','inqcap','보호자가 내원 전에 GHN으로 제출한 건강관리표입니다 — 오늘 예약 카드 안에도 같은 내용이 붙어 있습니다. 지금 카톡으로 답할 건과 헷갈리지 않게 청록으로 갈라 두었습니다.'));
     var gwrap=el('div','chips'); var gbodies=[];
-    ghnToday.forEach(function(r,i){ var p3=makeChip(r,'ghn-'+i,false); gwrap.appendChild(p3.chip); gbodies.push(p3.body); });
+    ghnToday.forEach(function(r,i){ var p3=makeChip(r,'ghn-'+i,false); gwrap.appendChild(p3.chip); gwrap.appendChild(p3.body); });
     box.appendChild(gwrap);
-    gbodies.forEach(function(b2){ box.appendChild(b2); });
   }
   /* ✅ 답변 완료 — 오늘 할 일이 아니라 기록이다. 기본은 접어 두고 단추로만 확인(삭제하지 않는다) */
   if(done.length){
@@ -3873,8 +3871,8 @@ function inquiryBox(dateIso){
       count:'펼치기', def:false,
       body:function(){
         var w=el('div'); var wrap=el('div','chips'); var bodies=[];
-        done.forEach(function(r,i){ var p2=makeChip(r,'done-'+i,false); wrap.appendChild(p2.chip); bodies.push(p2.body); });
-        w.appendChild(wrap); bodies.forEach(function(b2){ w.appendChild(b2); });
+        done.forEach(function(r,i){ var p2=makeChip(r,'done-'+i,false); wrap.appendChild(p2.chip); wrap.appendChild(p2.body); });
+        w.appendChild(wrap);
         w.appendChild(el('div','lumpcap','📅 답변 완료 기록은 그 아이의 다음 예약일 카드에도 「📞 지난 문의 · ✅ 답변 완료」로 남습니다.'));
         return w;
       }}));
