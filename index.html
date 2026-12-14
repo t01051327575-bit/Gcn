@@ -4522,6 +4522,7 @@ function isSurgText(t){
 function care30Type(r){
   var t=String((r&&r['진료내용'])||'')+' '+String((r&&r['검사·진료'])||'')+' '+surgNameOf(r);
   var den=/치과|스케일링|발치/.test(t), mass=/혹|종양|종괴|mass|피지선/i.test(surgNameOf(r)||t);
+  if(/FMT|장내/i.test(surgNameOf(r)||'')) return 'gut';   /* 🦠 장내처치(장내FMT) — 밸런스만 (12/14) */
   if(den&&mass) return 'dentalmass';
   if(den) return 'dental';
   if(/중성화/.test(t)) return 'neuter';
