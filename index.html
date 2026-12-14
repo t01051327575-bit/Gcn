@@ -4721,7 +4721,7 @@ function cardEl(r){
     var bw=el('div','badges');
     if(surg){
       /* 🩺 수술 종류를 따로 — 치과·관절·결석 등 (12/14 지시) */
-      var _sk={dental:'🦷 치과',neuter:'✂️ 중성화',mass:'🩺 혹제거',gut:'🦠 장내처치',endo:'🔬 내시경',joint:'🦴 관절',stone:'🪨 결석'};
+      var _sk={dental:'🦷 치과',neuter:'✂️ 중성화',mass:'🩺 혹제거',gut:'🦠 장내처치',endo:'🔬 내시경',joint:'🦴 관절',stone:'💎 결석'};
       var _st=String(care30Type(r)||'').split('_').filter(Boolean);
       if(!_st.length) bw.appendChild(el('span','bdg surg','🩺 수술'));
       _st.forEach(function(k){ bw.appendChild(el('span','bdg surg',_sk[k]||'🩺 수술')); });
