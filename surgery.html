@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 12/14 지시 | 🩺 ① 수술 전 기본정보 자동 채움 — 생년월일·보호자 연락처·품종·성별·나이를 환자 불러오기(URL 진입·🩺 예정 수술자 불러오기·이름 직접 입력) 때 차트 기본정보(birth.json)에서 빈칸만 채운다. 나이는 생년월일에서 수술 날짜 기준으로 계산. 손으로 고친 값은 birth.json 보다 우선하며 localStorage(gcn_birth_v1)에 남겨 다음에도 그대로 쓴다. birth.json 은 tools/build_birth.py 로 생성(차트 생일환자 962명 + patient-data.json 1,258행). -->
+<!-- 12/14 지시 | 🩺 ① 수술 전 기본정보 자동 채움 — 생년월일·품종·성별·나이를 환자 불러오기(URL 진입·🩺 예정 수술자 불러오기·이름 직접 입력) 때 차트 기본정보(birth.json)에서 빈칸만 채운다. 나이는 생년월일에서 수술 날짜 기준으로 계산. 손으로 고친 값은 birth.json 보다 우선하며 localStorage(gcn_birth_v1)에 남겨 다음에도 그대로 쓴다. 🔒 birth.json 은 공개 GitHub Pages라 보호자 연락처는 싣지 않는다(12/14) — 연락처는 손으로 넣는다. birth.json 은 tools/build_birth.py 로 생성(차트 생일환자 962명 + patient-data.json 1,258행). -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -1741,30 +1741,37 @@ function petMeta(name,owner){
   }catch(e){}
   return out;
 }
-/* ---------- 🩺 기본정보 자동 채움 — 생년월일·보호자 연락처·품종·성별·나이 (12/14 지시) ----------
-   birth.json = 차트 기본정보(생일환자 962명 + patient-data.json). 빈칸만 채우고, 손으로 적은 값은 건드리지 않는다. */
+/* ---------- 🩺 기본정보 자동 채움 — 생년월일·품종·성별·나이 (12/14 지시, 연락처는 싣지 않음) ----------
+   birth.json = 차트 기본정보(생일환자 962명 + patient-data.json) — 생년월일·품종·성별·종·나이만. 보호자 연락처는 공개 파일에 싣지 않으므로 자동으로 채우지 않는다. 빈칸만 채우고, 손으로 적은 값은 건드리지 않는다. */
 var BASEINFO=null, BI_MAP=null, BI_BYNAME=null, BI_PEND=null, AUTO_AGE='';
 /* 우리가 자동으로 채운 값 — 손대지 않은 값은 환자가 바뀌면 지우고 새 아이 것으로 다시 채운다 */
 var BI_APPLIED={key:'',f:{}}, LS_APPLIED='gcn_birth_applied_v1';
-var BI_FIELDS={birth:1,phone:1,breed:1,sex:1,species:1,age:1};
+var BI_FIELDS={birth:1,breed:1,sex:1,species:1,age:1};   /* 연락처(phone)는 차트에서 받지 않는다 */
 /* 이 칸에 지금 적힌 값은 지금 아이 것 — 아이 이름이 바뀌면 지운다 */
 function biMark(k,v){var f=String(k||'').replace('info.','');if(!BI_FIELDS[f])return;BI_APPLIED.f[f]=(v==null?'':String(v));biSaveApplied()}
 function biSaveApplied(){try{localStorage.setItem(LS_APPLIED,JSON.stringify(BI_APPLIED))}catch(e){}}
 function biLoadApplied(){try{var o=JSON.parse(localStorage.getItem(LS_APPLIED)||'null');if(o&&o.key&&o.f&&typeof o.f==='object')BI_APPLIED={key:String(o.key),f:o.f}}catch(e){}}
-var LS_BIRTH='gcn_birth_v1';   /* 이 기기에서 손으로 넣은 값 — { '아이|보호자': {b,sx,br,ph,sp} } */
-var BI_LEARN_KEYS={'info.birth':1,'info.breed':1,'info.sex':1,'info.phone':1,'info.species':1};
-function biReadLearn(){try{return JSON.parse(localStorage.getItem(LS_BIRTH)||'{}')||{}}catch(e){return {}}}
+var LS_BIRTH='gcn_birth_v1';   /* 이 기기에서 손으로 넣은 값 — { '아이|보호자': {b,sx,br,sp} } */
+var BI_LEARN_KEYS={'info.birth':1,'info.breed':1,'info.sex':1,'info.species':1};
+function biReadLearn(){
+  var m={}; try{m=JSON.parse(localStorage.getItem(LS_BIRTH)||'{}')||{}}catch(e){m={}}
+  /* 예전에 남았을 수 있는 연락처(ph)는 읽지 않고 지운다 — 공개 자료에서 뺀 값을 이 기기에서 되살리지 않는다 */
+  var ch=false;
+  Object.keys(m).forEach(function(k){if(m[k]&&typeof m[k]==='object'&&'ph' in m[k]){delete m[k].ph;ch=true}});
+  if(ch)biWriteLearn(m);
+  return m;
+}
 function biWriteLearn(o){try{localStorage.setItem(LS_BIRTH,JSON.stringify(o))}catch(e){}}
 function biLearn(pet,owner,obj){
   pet=String(pet||'').trim(); if(!pet||!obj)return;
   var m=biReadLearn(),k=normName(pet)+'|'+normName(owner||''),cur=m[k]||{},ch=false;
-  ['b','sx','br','ph','sp'].forEach(function(f){if(obj[f]&&String(obj[f])!==String(cur[f]||'')){cur[f]=obj[f];ch=true}});
+  ['b','sx','br','sp'].forEach(function(f){if(obj[f]&&String(obj[f])!==String(cur[f]||'')){cur[f]=obj[f];ch=true}});
   if(!ch)return; m[k]=cur; biWriteLearn(m);
 }
 function biLearnCur(){
   var i=(CUR&&CUR.info)||{}; if(!(i.pet||'').trim())return;
   /* 손으로 고친 값만 남긴다 — 자동으로 채워 둔 값까지 학습하면 다른 아이에 잘못 붙는다 */
-  var map={b:'birth',sx:'sex',br:'breed',ph:'phone',sp:'species'},ap=BI_APPLIED.f||{},o={};
+  var map={b:'birth',sx:'sex',br:'breed',sp:'species'},ap=BI_APPLIED.f||{},o={};
   Object.keys(map).forEach(function(k){
     var v=String(i[map[k]]||'').trim();
     if(v&&v!==String(ap[map[k]]||''))o[k]=v;
@@ -1776,7 +1783,7 @@ function loadBaseInfo(){
   if(BI_PEND)return BI_PEND;
   BI_MAP={};BI_BYNAME={};
   BI_PEND=fetch('birth.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-    var cols=(j&&j.cols)||['p','g','b','no','sp','br','sx','ph','lv'];
+    var cols=(j&&j.cols)||['p','g','b','no','sp','br','sx','lv'];
     ((j&&j.rows)||[]).forEach(function(a){
       var o={}; cols.forEach(function(c,ix){o[c]=a[ix]==null?'':String(a[ix])});
       if(!o.p)return;
@@ -1820,7 +1827,7 @@ function ageFromBirth(b,at){
   return y+'년'+(mo?' '+mo+'개월':'');
 }
 function biSyncInputs(){
-  ['info.birth','info.phone','info.breed','info.sex','info.species','info.age'].forEach(function(k){
+  ['info.birth','info.breed','info.sex','info.species','info.age'].forEach(function(k){
     var el=document.querySelector('[data-k="'+k+'"]'); if(el)el.value=getP(CUR,k);
   });
 }
@@ -1836,10 +1843,10 @@ function biNote(o,i,got){
     el.hidden=true; el.innerHTML='';   /* 이미 다 적혀 있으면 말을 얹지 않는다 */
   }else if(o){
     el.className='box';
-    el.innerHTML='🩺 연락처·품종 등은 차트에서 채웠지만 <b>생년월일</b>이 차트 생일 목록에 없습니다 — 직접 넣어 주세요. 한 번 넣으면 이 기기에 남겨 다음부터 자동으로 채웁니다.';
+    el.innerHTML='🩺 품종·성별 등은 차트에서 채웠지만 <b>생년월일</b>이 차트 생일 목록에 없습니다 — 직접 넣어 주세요. 한 번 넣으면 이 기기에 남겨 다음부터 자동으로 채웁니다.';
   }else{
     el.className='box';
-    el.innerHTML='🩺 차트 기본정보에서 이 아이를 찾지 못했습니다 — 생년월일·연락처·품종을 직접 넣어 주세요. 한 번 넣으면 이 기기에 남겨 다음부터 자동으로 채웁니다.';
+    el.innerHTML='🩺 차트 기본정보에서 이 아이를 찾지 못했습니다 — 생년월일·품종·성별을 직접 넣어 주세요. 한 번 넣으면 이 기기에 남겨 다음부터 자동으로 채웁니다.';
   }
 }
 /* 빈칸만 채운다 — 손으로 적은 값은 덮어쓰지 않는다 */
@@ -1860,7 +1867,6 @@ function fillBaseInfo(pet,owner,quiet){
   function put(f,field,v,name){if(v){i[field]=v;got.push(name);BI_APPLIED.f[field]=v}}
   if(o){
     if(!(i.birth||'').trim())put('b','birth',o.b,'생년월일');
-    if(!(i.phone||'').trim())put('ph','phone',o.ph,'연락처');
     if(!(i.breed||'').trim())put('br','breed',o.br,'품종');
     if(!(i.sex||'').trim())put('sx','sex',o.sx,'성별');
     var spCur=String(i.species||'').trim();
@@ -1998,7 +2004,7 @@ function applyCand(c,quiet){
   if(c.surg&&!same)i.surgery=c.surg;
   if(!i.surgery&&c.surg)i.surgery=c.surg;
   if(!(i.vet||'').trim())i.vet='장봉환';
-  /* 🩺 생년월일·연락처·품종·성별·나이 — 차트 기본정보를 먼저 채우고(12/14 지시), 없으면 혹 기록 글에서 한 번 더 */
+  /* 🩺 생년월일·품종·성별·나이 — 차트 기본정보를 먼저 채우고(12/14 지시, 연락처는 제외), 없으면 혹 기록 글에서 한 번 더 */
   if(!same){AUTO_AGE='';BI_APPLIED={key:'',f:{}};biSaveApplied()}   /* 새 아이로 열었으면 앞 아이의 자동값을 남기지 않는다 */
   try{fillBaseInfo(c.pet,c.owner,quiet)}catch(e){}
   var m=petMeta(c.pet,c.owner);

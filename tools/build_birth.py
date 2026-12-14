@@ -3,13 +3,16 @@
 """birth.json 생성 — surgery.html ① 수술 전 기본정보 자동 채움용(12/14 지시).
 
 원천
- 1) 차트 생일환자 목록(3년 이내 방문 962명) — 생년월일·고객번호·축종·품종·성별·연락처
+ 1) 차트 생일환자 목록(3년 이내 방문 962명) — 생년월일·고객번호·축종·품종·성별
     downloads/굿모닝펫_생일환자_3년이내방문_사망제외.xlsx  '1년_전체생일자(962명)'
- 2) work_gcn/patient-data.json — 1,096마리 품종·연락처(생년월일은 없음) 보강
+ 2) work_gcn/patient-data.json — 1,096마리 품종 보강(생년월일은 없음)
 
 출력  site/birth.json
-  {"updated":"YYYY-MM-DD","count":N,"cols":["p","g","b","no","sp","br","sx","ph","lv"],
-   "rows":[["두부","양수정","2018-01-06","10358","개","말티즈","중성화 수컷","010-2947-1369","2026-11-10"], ...]}
+  {"updated":"YYYY-MM-DD","count":N,"cols":["p","g","b","no","sp","br","sx","lv"],
+   "rows":[["두부","양수정","2018-01-06","10358","개","말티즈","중성화 수컷","2026-11-10"], ...]}
+
+🔒 보호자 연락처(phone)는 싣지 않는다 — 이 사이트는 공개 GitHub Pages라 누구나 받아 갈 수
+   있다(12/14 지시). 원천에 연락처 칸이 있어도 읽지 않고 버린다.
 
 키 매칭은 surgery.html 이 normName(공백·괄호·구두점 제거 + 소문자)으로 한다.
 """
@@ -58,22 +61,6 @@ def species_of(s):
         return '고양이'
     return ''
 
-def phone_of(p):
-    d = re.sub(r'[^0-9]', '', str(p or ''))
-    if len(d) == 11 and d.startswith('010'):
-        return d[:3] + '-' + d[3:7] + '-' + d[7:]
-    if len(d) == 10 and d.startswith('10'):          # 01030013202 처럼 0이 빠진 휴대폰
-        return '010-' + d[2:6] + '-' + d[6:]
-    if len(d) == 10 and d.startswith('02'):
-        return d[:2] + '-' + d[2:6] + '-' + d[6:]
-    if len(d) == 10 and d.startswith('0'):
-        return d[:3] + '-' + d[3:6] + '-' + d[6:]
-    if len(d) == 9 and d.startswith('02'):
-        return d[:2] + '-' + d[2:5] + '-' + d[5:]
-    if len(d) == 9 and d.startswith('0'):
-        return d[:3] + '-' + d[3:6] + '-' + d[6:]
-    return ''      # 281062·19-6881 처럼 번호가 아닌 값은 비운다(다른 자료로 보강)
-
 def isodate(v):
     if v is None:
         return ''
@@ -99,8 +86,8 @@ def main():
     for r in list(ws.iter_rows(values_only=True))[1:]:
         if not r or len(r) < 10:
             continue
-        birth, no, g, pet, sp_raw, br, sx, ph, lv = (isodate(r[1]), r[3], r[4], r[5],
-                                                    r[6], r[7], r[8], r[9], isodate(r[10]) if len(r) > 10 else '')
+        birth, no, g, pet, sp_raw, br, sx, lv = (isodate(r[1]), r[3], r[4], r[5],
+                                                 r[6], r[7], r[8], isodate(r[10]) if len(r) > 10 else '')
         if not pet:
             continue
         key = norm(pet) + '|' + norm(g)
@@ -108,10 +95,10 @@ def main():
             continue
         rows[key] = {'p': str(pet).strip(), 'g': str(g or '').strip(), 'b': birth,
                      'no': str(no or '').strip(), 'sp': species_of(sp_raw),
-                     'br': korean_breed(br), 'sx': sex_of(sx), 'ph': phone_of(ph), 'lv': lv}
+                     'br': korean_breed(br), 'sx': sex_of(sx), 'lv': lv}
         order.append(key)
 
-    # 2) patient-data.json — 품종·연락처 보강(없는 아이는 행 추가, 생년월일은 빈칸)
+    # 2) patient-data.json — 품종 보강(없는 아이는 행 추가, 생년월일은 빈칸)
     if os.path.exists(PJSON):
         data = json.load(open(PJSON, encoding='utf-8'))
         for p in data.get('patients', []):
@@ -128,36 +115,34 @@ def main():
             if cur is None:
                 rows[key] = {'p': str(pet).strip(), 'g': str(g or '').strip(), 'b': '',
                              'no': '', 'sp': sp, 'br': breed, 'sx': '',
-                             'ph': phone_of(p.get('phone', '')), 'lv': isodate(p.get('lastVisit'))}
+                             'lv': isodate(p.get('lastVisit'))}
                 order.append(key)
             else:
                 if not cur['br'] and breed:
                     cur['br'] = breed
                 if not cur['sp'] and sp:
                     cur['sp'] = sp
-                if not cur['ph'] and p.get('phone'):
-                    cur['ph'] = phone_of(p['phone'])
                 if not cur['lv'] and p.get('lastVisit'):
                     cur['lv'] = isodate(p['lastVisit'])
 
     out_rows = []
     for key in order:
         r = rows[key]
-        if not (r['p'] or r['b'] or r['ph']):
+        if not (r['p'] or r['b']):
             continue
-        out_rows.append([r['p'], r['g'], r['b'], r['no'], r['sp'], r['br'], r['sx'], r['ph'], r['lv']])
+        out_rows.append([r['p'], r['g'], r['b'], r['no'], r['sp'], r['br'], r['sx'], r['lv']])
 
     out = {'updated': '2026-12-14', 'count': len(out_rows),
-           'cols': ['p', 'g', 'b', 'no', 'sp', 'br', 'sx', 'ph', 'lv'],
-           'note': 'GCN 차트 생일환자 목록(3년 이내 방문 962명) + patient-data.json — 생년월일·고객번호·축종·품종·성별·연락처·최근방문일. surgery.html ① 수술 전 기본정보 자동 채움용.',
+           'cols': ['p', 'g', 'b', 'no', 'sp', 'br', 'sx', 'lv'],
+           'note': 'GCN 차트 생일환자 목록(3년 이내 방문 962명) + patient-data.json — 생년월일·고객번호·축종·품종·성별·최근방문일(보호자 연락처는 넣지 않음). surgery.html ① 수술 전 기본정보 자동 채움용.',
            'rows': out_rows}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     nb = sum(1 for r in out_rows if r[2])
-    print('rows=%d (생년월일 있음 %d / 품종 %d / 연락처 %d / 성별 %d) → %s (%.0fKB)'
+    print('rows=%d (생년월일 있음 %d / 품종 %d / 성별 %d) → %s (%.0fKB)'
           % (len(out_rows), nb,
-             sum(1 for r in out_rows if r[5]), sum(1 for r in out_rows if r[7]),
-             sum(1 for r in out_rows if r[6]), OUT, os.path.getsize(OUT) / 1024.0))
+             sum(1 for r in out_rows if r[5]), sum(1 for r in out_rows if r[6]),
+             OUT, os.path.getsize(OUT) / 1024.0))
 
 if __name__ == '__main__':
     main()
