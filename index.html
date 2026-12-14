@@ -4485,7 +4485,7 @@ function isSurg(r){
   return SURG_RE.test(t);
 }
 /* 🔪 수술 기록지 링크 — 이 줄의 환자로 surgery.html ① 수술 전 칸을 미리 채워 연다 (12/1 지시) */
-var SURG_KW_RE=/수술|중성화|제거|발치|스케일링|결석|종양|유선|자궁|마취/;
+var SURG_KW_RE=/수술|중성화|제거|발치|스케일링|결석|관절|치과|종양|유선|자궁|마취/;
 function surgNameOf(r){
   var t=String((r&&r['진료내용'])||'')+'\n'+String((r&&r['검사·진료'])||'')+'\n'+String((r&&r['원무과확인'])||'');
   var m=/수술\s*[(（]\s*([^)）]{1,60})\s*[)）]/.exec(t);
@@ -4494,7 +4494,7 @@ function surgNameOf(r){
   for(var i=0;i<lines.length;i++){
     var s=String(lines[i]||'').replace(/^[■●◆▶\s]+/,'').replace(/\s+/g,' ').trim();
     if(!s) continue;
-    if(s.length<=26&&/(중성화|절제|적출|발치|스케일링|제거)/.test(s)) return s;
+    if(s.length<=26&&/(중성화|절제|적출|발치|스케일링|제거|치과|관절|결석)/.test(s)) return s;
   }
   var k=String((r&&r['구분'])||'').replace(/\s+/g,' ').trim();
   if(/^수술/.test(k)) return k;
@@ -4719,7 +4719,13 @@ function cardEl(r){
 
   if(surg || r['배지'] || hasApoquel(r)){
     var bw=el('div','badges');
-    if(surg) bw.appendChild(el('span','bdg surg','🩺 수술'));
+    if(surg){
+      /* 🩺 수술 종류를 따로 — 치과·관절·결석 등 (12/14 지시) */
+      var _sk={dental:'🦷 치과',neuter:'✂️ 중성화',mass:'🩺 혹제거',gut:'🦠 장내처치',endo:'🔬 내시경',joint:'🦴 관절',stone:'🪨 결석'};
+      var _st=String(care30Type(r)||'').split('_').filter(Boolean);
+      if(!_st.length) bw.appendChild(el('span','bdg surg','🩺 수술'));
+      _st.forEach(function(k){ bw.appendChild(el('span','bdg surg',_sk[k]||'🩺 수술')); });
+    }
     if(r['배지']) String(r['배지']).split('|').forEach(function(t){var b=badgeEl(t); if(b) bw.appendChild(b);});
     var apb=apoqBadgeEl(apoqOf(r)); if(apb) bw.appendChild(apb);   /* 💊 아포퀠 확인 배지 */
     if(surg){

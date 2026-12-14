@@ -1669,7 +1669,7 @@ document.addEventListener('keydown',function(e){
 });
 
 /* ---------- 🩺 예정 수술자 불러오기 + 마지막 누적 혹 이미지 (12/1 지시) ---------- */
-var SURG_KW=/(수술|중성화|제거|발치|스케일링|결석|종양|유선|자궁|마취)/;
+var SURG_KW=/(수술|중성화|제거|발치|스케일링|결석|관절|치과|종양|유선|자궁|마취)/;
 var LASTLUMP=null;   /* 지금 환자의 마지막 누적 혹 위치 이미지 */
 function dec(s){try{return decodeURIComponent(s)}catch(e){return s}}
 function qp(){
@@ -1693,7 +1693,7 @@ function surgNameOf(m){
     var s=String(lines[i]||'').replace(/^[■●◆▶\s]+/,'').replace(/\s+/g,' ').trim();
     if(!s)continue;
     /* 짧고 수술 동작이 분명한 줄만 수술명으로 — 검사·정기 목록을 그대로 옮겨 오지 않는다 */
-    if(s.length<=26&&/(중성화|절제|적출|발치|스케일링|제거)/.test(s))return s;
+    if(s.length<=26&&/(중성화|절제|적출|발치|스케일링|제거|치과|관절|결석)/.test(s))return s;
   }
   return '';
 }
