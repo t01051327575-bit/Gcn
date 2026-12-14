@@ -1,3 +1,4 @@
+<!-- GCN v1214-1450 | 🗒 12/14 원무과 회신 반영 — 믿음(김미희)·쏘쏘(최지현) 오시지 않음 발송 제외: ① next.json 각 12/14 메모 끝에 `※ 원무과 확인(12/14): 내일(12/15) 내원 예정 — 오시지 않음 발송 제외` · `1월(2027/1/26 09:50) 내원 예정 — 오시지 않음 발송 제외` 추가 ② GCN_실시간_데이터 예약 탭 M322·M339 `원무과확인`에도 같은 확인 기록(원무과 뷰 🏢 원무과 확인 박스에 표시) ③ 캐시 next v1214-1450 -->
 <!-- GCN v1214-1400 | 🩺📷 12/14 레미(황은주 님) 엉덩이 표피낭 파열 사진 3장 + 14:00 내원 — 「문의 후 진료는 클릭 없이 바로」: ① lumps/index.json `레미|황은주` 신설 — extra 12/14 보호자 사진 3장(`261214_레미_황은주_표피낭파열1~3.jpg` · 1080px·JPEG q85, 원본 attachments/2026-12-14 · ① 엉덩이 전체 ② 근접 ③ 털 벌린 근접), chat 1장(`rec_1201_04_remi.jpg` · 12/1 면역큐로블림 검사·급여관리 안내 캡처, chatD 2026-12-01), note에 12/14 카톡 문의·11/24 진료·혹 위치 표시도(25/11/26)·정기 기록 누적, nx 12/14 14:00 ② today.json rows — 12/14 14:00 레미(황은주) 확정 1줄 오버레이(배지 `A 혹|💬 보호자 카톡 문의 · 📷 사진 3장`, 진료내용 첫 줄 `문의 후 내원 — 엉덩이 표피낭 파열 의심…`, ■A·■기존·■필요·■정기) ③ today.json inq — 12/14 12:12 레미 문의(구분 예약있음) → 원장님 뷰 「📞 오늘 답변할 보호자 문의」와 14:00 카드 안 「🩺 보호자 확인·안내」에 보호자 원문·사진 설명·근거 정리(확인할 것) 동시 표시 ④ next.json 레미 맨 앞 12/14 14:00 1줄(■A 포함) — 다음 예약·검색·주간에도 오늘 14:00 ⑤ 카드 규칙 — 오늘 카드라 12/14 사진 3장은 접지 않고 바로, 12/1 지난 카톡은 `pastOpenNow()`로 펼침, 이름 앞 A(혹·사진·문의 기록) ⑥ 캐시 lumps·today·next·LUMPV v1214-1400 -->
 <!-- GCN v1214-1400 | 💊 수술 카드에 [💊 30일 복약표] — care30.html?type=(치과+혹제거=dentalmass·치과·중성화·혹제거·관절)&pet=아이 (보호자)&date=처치일 자동 -->
 <!-- GCN v1214-1400 | 🦷📷 12/10 08:53~09:24 밤콩(윤세영 님) 보호자 카톡 캡처 2장 + 문의 시트 누적: ① lumps/index.json `밤콩|윤세영` 신설 — chat 2장(`261210_밤콩_윤세영_카톡1·2.jpg` · 945×2048 · JPEG q85, 원본 attachments/2026-12-10), chatD 2026-12-10, chatLabels(① 08:53~09:18 ② 09:16~09:24 — 겹치는 구간), chatN에 보호자·병원 원문, nx에 12/14(월) 14:00 표시 ② 내용 — 치아·턱 쪽에 손만 대도 '깡' 하고 덜덜 떨며 아팠고 1주일째 경과 없음, 음식은 잘 먹음, 동영상 12/11 촬영 예정 → 진료과 월·화·수 변경 안내 후 12/14(월) 14:00 내원 확정(오전 진료·오후 수술) ③ 문의 시트 신설(2026-12-10 08:53 · 답변만 · 답변 완료 / 태그 🦷 치아·턱 통증 1주 · 📅 12/14 14:00) ④ 캐시 lumps/index.json·LUMPV v1214-0915 -->
@@ -2302,7 +2303,7 @@ function load(){
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/index.json?v=1214-1400',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1214-1400',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1214-1450',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
     fetch('today.json?v=1214-1400',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
