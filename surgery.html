@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 12/14 지시 | 🩺 ① 수술 전 기본정보 자동 채움 — 생년월일·보호자 연락처·품종·성별·나이를 환자 불러오기(URL 진입·🩺 예정 수술자 불러오기·이름 직접 입력) 때 차트 기본정보(birth.json)에서 빈칸만 채운다. 나이는 생년월일에서 수술 날짜 기준으로 계산. 손으로 고친 값은 birth.json 보다 우선하며 localStorage(gcn_birth_v1)에 남겨 다음에도 그대로 쓴다. birth.json 은 tools/build_birth.py 로 생성(차트 생일환자 962명 + patient-data.json 1,258행). -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -404,6 +405,7 @@ details.more summary{font-size:.84em;font-weight:900;color:#475569;cursor:pointe
         <label class="f"><span>보조 인원</span><input type="text" data-k="info.assist" placeholder="이름 · 역할"></label>
         <label class="f wide"><span>수술 전 메모</span><textarea data-k="info.memo" rows="2" placeholder="보호자 요청, 주의사항 등"></textarea></label>
       </div>
+      <div class="box" id="biNote" hidden style="margin-top:8px"></div>
     </div>
   </section>
 
@@ -739,13 +741,24 @@ document.addEventListener('input',function(e){
   if(k==='info.weight'){updWeight();updSum()}
   if(k==='info.fast'||k==='info.date'||k==='info.time')updFast();
   if(k==='info.pet'||k==='info.surgery'){updSum();$('ctPet').textContent=CUR.info.pet||'환자'}
+  if(k.indexOf('info.')===0)biMark(k,el.value);
   if(k==='info.pet'||k==='info.guardian')scheduleLumpRefresh();
   if(k==='consent.gname'){$('ctPet').textContent=CUR.info.pet||'환자'}
   queueSave();
 });
 document.addEventListener('change',function(e){
   var el=e.target,k=el.getAttribute&&el.getAttribute('data-k');
-  if(k){setP(CUR,k,el.value);updFast();updWeight();updSum();if(k==='info.pet'||k==='info.guardian')scheduleLumpRefresh();if(k==='info.species'){fillVitForm(true)}queueSave();return}
+  if(k){
+    setP(CUR,k,el.value);
+    updFast();updWeight();updSum();
+    if(k.indexOf('info.')===0)biMark(k,el.value);
+    if(k==='info.pet'||k==='info.guardian'){scheduleLumpRefresh();scheduleBaseFill()}
+    if(k==='info.birth'||k==='info.date'){if(refreshAgeAuto())biSyncInputs()}
+    if(k==='info.age'&&el.value!==AUTO_AGE)AUTO_AGE='';   /* 손으로 고친 나이는 자동 계산으로 덮지 않는다 */
+    if(BI_LEARN_KEYS[k])biLearnCur();
+    if(k==='info.species'){fillVitForm(true)}
+    queueSave();return
+  }
   var ck=el.getAttribute&&el.getAttribute('data-ck');
   if(ck){CUR.lumps[ck]=!!el.checked;updSum();queueSave()}
 });
@@ -1728,6 +1741,165 @@ function petMeta(name,owner){
   }catch(e){}
   return out;
 }
+/* ---------- 🩺 기본정보 자동 채움 — 생년월일·보호자 연락처·품종·성별·나이 (12/14 지시) ----------
+   birth.json = 차트 기본정보(생일환자 962명 + patient-data.json). 빈칸만 채우고, 손으로 적은 값은 건드리지 않는다. */
+var BASEINFO=null, BI_MAP=null, BI_BYNAME=null, BI_PEND=null, AUTO_AGE='';
+/* 우리가 자동으로 채운 값 — 손대지 않은 값은 환자가 바뀌면 지우고 새 아이 것으로 다시 채운다 */
+var BI_APPLIED={key:'',f:{}}, LS_APPLIED='gcn_birth_applied_v1';
+var BI_FIELDS={birth:1,phone:1,breed:1,sex:1,species:1,age:1};
+/* 이 칸에 지금 적힌 값은 지금 아이 것 — 아이 이름이 바뀌면 지운다 */
+function biMark(k,v){var f=String(k||'').replace('info.','');if(!BI_FIELDS[f])return;BI_APPLIED.f[f]=(v==null?'':String(v));biSaveApplied()}
+function biSaveApplied(){try{localStorage.setItem(LS_APPLIED,JSON.stringify(BI_APPLIED))}catch(e){}}
+function biLoadApplied(){try{var o=JSON.parse(localStorage.getItem(LS_APPLIED)||'null');if(o&&o.key&&o.f&&typeof o.f==='object')BI_APPLIED={key:String(o.key),f:o.f}}catch(e){}}
+var LS_BIRTH='gcn_birth_v1';   /* 이 기기에서 손으로 넣은 값 — { '아이|보호자': {b,sx,br,ph,sp} } */
+var BI_LEARN_KEYS={'info.birth':1,'info.breed':1,'info.sex':1,'info.phone':1,'info.species':1};
+function biReadLearn(){try{return JSON.parse(localStorage.getItem(LS_BIRTH)||'{}')||{}}catch(e){return {}}}
+function biWriteLearn(o){try{localStorage.setItem(LS_BIRTH,JSON.stringify(o))}catch(e){}}
+function biLearn(pet,owner,obj){
+  pet=String(pet||'').trim(); if(!pet||!obj)return;
+  var m=biReadLearn(),k=normName(pet)+'|'+normName(owner||''),cur=m[k]||{},ch=false;
+  ['b','sx','br','ph','sp'].forEach(function(f){if(obj[f]&&String(obj[f])!==String(cur[f]||'')){cur[f]=obj[f];ch=true}});
+  if(!ch)return; m[k]=cur; biWriteLearn(m);
+}
+function biLearnCur(){
+  var i=(CUR&&CUR.info)||{}; if(!(i.pet||'').trim())return;
+  /* 손으로 고친 값만 남긴다 — 자동으로 채워 둔 값까지 학습하면 다른 아이에 잘못 붙는다 */
+  var map={b:'birth',sx:'sex',br:'breed',ph:'phone',sp:'species'},ap=BI_APPLIED.f||{},o={};
+  Object.keys(map).forEach(function(k){
+    var v=String(i[map[k]]||'').trim();
+    if(v&&v!==String(ap[map[k]]||''))o[k]=v;
+  });
+  if(Object.keys(o).length)biLearn(i.pet,i.guardian,o);
+}
+function loadBaseInfo(){
+  if(BI_MAP)return Promise.resolve(BI_MAP);
+  if(BI_PEND)return BI_PEND;
+  BI_MAP={};BI_BYNAME={};
+  BI_PEND=fetch('birth.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    var cols=(j&&j.cols)||['p','g','b','no','sp','br','sx','ph','lv'];
+    ((j&&j.rows)||[]).forEach(function(a){
+      var o={}; cols.forEach(function(c,ix){o[c]=a[ix]==null?'':String(a[ix])});
+      if(!o.p)return;
+      BI_MAP[normName(o.p)+'|'+normName(o.g)]=o;
+      var nk=normName(o.p); (BI_BYNAME[nk]=BI_BYNAME[nk]||[]).push(o);
+    });
+    BASEINFO=j||{};
+    return BI_MAP;
+  }).catch(function(){BI_MAP=BI_MAP||{};BI_BYNAME=BI_BYNAME||{};return BI_MAP});
+  return BI_PEND;
+}
+/* 아이|보호자 → 차트 기본정보. 보호자 표기가 달라도 아이 이름이 유일하면 그 아이로 본다. */
+function biFind(pet,owner){
+  pet=String(pet||'').trim(); if(!pet||!BI_MAP)return null;
+  var k=normName(pet)+'|'+normName(owner||'');
+  var learn=biReadLearn()[k]||null, hit=BI_MAP[k]||null;
+  if(!hit){
+    var cand=BI_BYNAME[normName(pet)]||[];
+    if(cand.length===1)hit=cand[0];
+    else if(cand.length>1&&owner){
+      var no=normName(owner);
+      var sub=cand.filter(function(o){var g=normName(o.g);return g&&(no.indexOf(g)>=0||g.indexOf(no)>=0)});
+      if(sub.length===1)hit=sub[0];
+    }
+  }
+  if(!hit&&!learn)return null;
+  var o={}; if(hit)for(var f in hit)o[f]=hit[f];
+  if(learn)for(var f2 in learn)if(learn[f2])o[f2]=learn[f2];
+  return o;
+}
+/* 생년월일 → 나이 (기준 = 수술 날짜, 없으면 오늘). 기록지 표기와 같게 '8년 3개월' */
+function ageFromBirth(b,at){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b||'')); if(!m)return '';
+  var t=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(at||'').slice(0,10));
+  var now=t?new Date(+t[1],+t[2]-1,+t[3]):new Date();
+  var y=now.getFullYear()-(+m[1]),mo=(now.getMonth()+1)-(+m[2]);
+  if(now.getDate()<(+m[3]))mo--;
+  if(mo<0){y--;mo+=12}
+  if(y<0||y>=40)return '';
+  if(y===0)return mo+'개월';
+  return y+'년'+(mo?' '+mo+'개월':'');
+}
+function biSyncInputs(){
+  ['info.birth','info.phone','info.breed','info.sex','info.species','info.age'].forEach(function(k){
+    var el=document.querySelector('[data-k="'+k+'"]'); if(el)el.value=getP(CUR,k);
+  });
+}
+function biNote(o,i,got){
+  var el=$('biNote'); if(!el)return;
+  var src=[]; if(o&&o.no)src.push('고객번호 '+o.no); if(o&&o.lv)src.push('최근 방문 '+o.lv);
+  el.hidden=false;
+  var tail=' — 다르면 직접 고쳐 주세요. 고친 값은 이 기기에 남겨 다음에 그대로 씁니다.';
+  if(got&&got.length){
+    el.className='box';
+    el.innerHTML='🩺 <b>'+esc(got.join('·'))+'</b>를 차트에서 채웠습니다'+(src.length?' ('+esc(src.join(' · '))+')':'')+tail;
+  }else if((i.birth||'').trim()){
+    el.hidden=true; el.innerHTML='';   /* 이미 다 적혀 있으면 말을 얹지 않는다 */
+  }else if(o){
+    el.className='box';
+    el.innerHTML='🩺 연락처·품종 등은 차트에서 채웠지만 <b>생년월일</b>이 차트 생일 목록에 없습니다 — 직접 넣어 주세요. 한 번 넣으면 이 기기에 남겨 다음부터 자동으로 채웁니다.';
+  }else{
+    el.className='box';
+    el.innerHTML='🩺 차트 기본정보에서 이 아이를 찾지 못했습니다 — 생년월일·연락처·품종을 직접 넣어 주세요. 한 번 넣으면 이 기기에 남겨 다음부터 자동으로 채웁니다.';
+  }
+}
+/* 빈칸만 채운다 — 손으로 적은 값은 덮어쓰지 않는다 */
+function fillBaseInfo(pet,owner,quiet){
+  var i=(CUR&&CUR.info)||null; if(!i||!String(pet||'').trim())return {got:[]};
+  var key=normName(pet);
+  /* 다른 아이로 바뀌었으면, 우리가 채워 둔 채로 남아 있는 값은 지우고 새 아이 것으로 채운다 */
+  if(BI_APPLIED.key&&BI_APPLIED.key!==key){
+    Object.keys(BI_APPLIED.f).forEach(function(f){
+      if(String(i[f]==null?'':i[f])===String(BI_APPLIED.f[f]))i[f]='';
+    });
+    BI_APPLIED={key:'',f:{}};
+    if(i.age===AUTO_AGE)AUTO_AGE='';
+  }
+  BI_APPLIED.key=key;
+  var o=null; try{o=biFind(pet,owner)}catch(e){o=null}
+  var got=[];
+  function put(f,field,v,name){if(v){i[field]=v;got.push(name);BI_APPLIED.f[field]=v}}
+  if(o){
+    if(!(i.birth||'').trim())put('b','birth',o.b,'생년월일');
+    if(!(i.phone||'').trim())put('ph','phone',o.ph,'연락처');
+    if(!(i.breed||'').trim())put('br','breed',o.br,'품종');
+    if(!(i.sex||'').trim())put('sx','sex',o.sx,'성별');
+    var spCur=String(i.species||'').trim();
+    if(o.sp&&(!spCur||(spCur==='개'&&o.sp==='고양이')))put('sp','species',o.sp,'종');  /* '개'는 기본값이라 고양이면 바꾼다 */
+  }
+  var cs=CUR.consent;
+  if(cs&&!(cs.phone||'').trim()&&i.phone)cs.phone=i.phone;
+  if(!(i.age||'').trim()){
+    var a=ageFromBirth(i.birth,i.date||todayISO());
+    if(a){i.age=a;AUTO_AGE=a;got.push('나이');BI_APPLIED.f.age=a}
+  }
+  biSaveApplied();
+  biNote(o,i,got);
+  return {got:got,hit:o};
+}
+/* 이름·보호자를 직접 적을 때도 채운다 (0.7초 기다렸다가) */
+var BIT=null;
+function scheduleBaseFill(){
+  clearTimeout(BIT);
+  BIT=setTimeout(function(){
+    var i=(CUR&&CUR.info)||{}, pet=String(i.pet||'').trim();
+    if(!pet)return;
+    loadBaseInfo().then(function(){
+      var before=JSON.stringify(i);
+      fillBaseInfo(pet,i.guardian,false);
+      if(JSON.stringify(i)!==before){biSyncInputs();updSum();queueSave();toast('기본정보를 채웠습니다 — 확인해 주세요')}
+    }).catch(function(){});
+  },700);
+}
+function refreshAgeAuto(){
+  var i=(CUR&&CUR.info)||{};
+  var a=ageFromBirth(i.birth,i.date||todayISO());
+  if(!a&&i.birth===''){                        /* 생년월일을 지우면 계산해 둔 나이도 지운다 */
+    if((i.age||'')===AUTO_AGE){i.age='';AUTO_AGE='';delete BI_APPLIED.f.age;biSaveApplied();return true}
+    return false;
+  }
+  if(a&&(!(i.age||'').trim()||i.age===AUTO_AGE)){i.age=a;AUTO_AGE=a;BI_APPLIED.f.age=a;biSaveApplied();return true}
+  return false;
+}
 /* 마지막 누적 혹 위치 이미지 — new·paper·old·기록 그림 중 날짜가 가장 최근인 것 */
 function lastLumpImg(name,owner){
   var nn=normName(name); if(!nn)return null;
@@ -1826,6 +1998,9 @@ function applyCand(c,quiet){
   if(c.surg&&!same)i.surgery=c.surg;
   if(!i.surgery&&c.surg)i.surgery=c.surg;
   if(!(i.vet||'').trim())i.vet='장봉환';
+  /* 🩺 생년월일·연락처·품종·성별·나이 — 차트 기본정보를 먼저 채우고(12/14 지시), 없으면 혹 기록 글에서 한 번 더 */
+  if(!same){AUTO_AGE='';BI_APPLIED={key:'',f:{}};biSaveApplied()}   /* 새 아이로 열었으면 앞 아이의 자동값을 남기지 않는다 */
+  try{fillBaseInfo(c.pet,c.owner,quiet)}catch(e){}
   var m=petMeta(c.pet,c.owner);
   if(!(i.breed||'').trim()&&m.breed)i.breed=m.breed;
   if(!(i.age||'').trim()&&m.age)i.age=m.age;
@@ -1833,6 +2008,7 @@ function applyCand(c,quiet){
   if(!(i.weight||'').trim()&&m.weight)i.weight=m.weight;
   var cs=CUR.consent;
   if(!(cs.gname||'').trim())cs.gname=c.owner||'';
+  if(!(cs.phone||'').trim())cs.phone=i.phone||'';
   if(!(cs.vetname||'').trim())cs.vetname=i.vet||'장봉환';
   cs.date=i.date||todayISO();
   fill();updSum();queueSave();
@@ -1923,7 +2099,9 @@ function bootSurg(){
   });
   /* 이어서 작성 중인 기록으로 바로 열린 경우에도 ② 마지막 혹 이미지를 먼저 찾아 둔다 */
   if((CUR.info.pet||'').trim())refreshLumpForCur();
-  loadLumpData().catch(function(){return null}).then(function(){return bootCands()}).then(function(list){
+  if((CUR.info.pet||'').trim())scheduleBaseFill();
+  /* 기본정보(birth.json)를 먼저 읽어 둔 뒤 환자를 채운다 */
+  loadBaseInfo().catch(function(){return null}).then(function(){return loadLumpData().catch(function(){return null})}).then(function(){return bootCands()}).then(function(list){
     window.__CAND=list;
     renderPick(list);
     if(pname){
@@ -1956,6 +2134,7 @@ function bootSurg(){
 
 /* ---------- 시작 ---------- */
 loadLocal();
+biLoadApplied();
 initSelects();
 renderConsent();
 fill();
