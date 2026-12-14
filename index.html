@@ -1,3 +1,4 @@
+<!-- GCN v1214-1750 | 📋 12/14 원무과 2차 마감(공지방 카톡 16:15 · 품목별 매출 상세 16:29) 반영 — ① 코멘트 탭 +8 (두부 13:19·14:03, 레미 14:15, 밤콩 14:40, 봉순이 15:44, 뽀송 15:58, 루이 16:06, 꼬미 16:15 — 공지방 원문 그대로) ② 결제이력 +15 (오후 처방·용품·백신만: 레미 드레싱약·프론토산·심패리카·헤파멕스·플로니, 밤콩 내복약·칼멕스, 봉순이 레날플러스, 두부 런어게인·아이드롭스벳, 브루클린 밸런스·아톱세븐, 몽이 껌 — 검사·처치·수술 '요금' 행은 넣지 않음) ③ next.json — 밤콩|윤세영 신설(12/14 14:00 치아·경추 코멘트, 다음 예약 없음), 봉순이(12/14 내원+12/16 09:00 비대기), 뽀송(12/14 검사 결과), 루이(12/14 결과+12/15 08:40 비대기), 꼬미(12/14 17항목 결과+2027-02-17 09:30), 두부·레미 오늘 행에 원장님 코멘트 덧붙임 ④ 🩺 호두(김경란 허예은) 미용실 발톱 문의 — lumps/index.json `호두|김경란 허예은`(extra 261214_호두_김경란_미용실발톱이상.jpg, chat 261214_호두_김경란_미용실카톡.jpg·chatD 2026-12-14) + today.json inq 카드(10:04 답변만·⏳ 원장님 확인·조갑이영양증/조갑염/SLO 감별 포인트) ⑤ 캐시 lumps·today·next·LUMPV v1214-1750 -->
 <!-- GCN v1214-1545 | 💊 30일 복약표 링크 — 여러 처치 함께(치과·중성화·혹·장내·내시경·관절 → dental_gut 등) + 다음 예약(next.json 처치일 이후 첫 예약, X 제외) 자동 -->
 <!-- GCN v1214-1620 | 🩺🎥 12/14 보호자 문의 2건 즉시 반영 — ① 우주(김현경) 카톡 "잠잘때 코고는 소리랑 소변에 살짝 혈뇨?": lumps/index.json `우주|김현경` 신설 — videos `261214_우주_김현경_코골이혈뇨.mp4`(31초, 세로 596x1280 H.264 High yuv420p +faststart 3.8MB — 폰 원본 1280x596 가로 촬영·회전 표시라 세로로 세움), chat `261214_우주_김현경_카톡.jpg`(945x2048 JPEG q88 — 16:00 자는 사진·16:01 원문), videoD·chatD 2026-12-14, note에 차트 병력(2026-09-29 중성지방 단독 고지혈증, 2024-10-08 비만 관리·2024-10-15 6kg 감량 목표, 2024-11-14 우측 슬개골 탈구·양쪽 고관절 퇴행성, 2025-06-10 경추 디스크 레이저, 2026-07-15 사이토포인트 20mg) ② 도도(최성환) "토요일부터 앞발을 저는거 같은데요": `도도|최성환` 신설 — videos `261214_도도_최성환_앞발절뚝.mp4`(26초, 세로 720x1280 5.0MB), chat `261214_도도_최성환_카톡.jpg`, note에 2022-09-28 우측 앞발목 관절낭 손상·연골 변성, 2026-03-02 우측 지간 부종, 2024-10-08 발가락 사이 발진, IVDD(2025-05-15 요추 2-3-4·6-7, 2025-07-07 악화), 2025-01-16 양측 고관절 아탈구, 12/14 09:20 FMT 7500mg 시작 ③ today.json inq 끝에 12/14 16:01 우주·16:11 도도 답변만 카드 2장(배지 `⏳ 답변 대기`, 구분 답변만) — 원장님 뷰 「📞 오늘 답변할 보호자 문의」와 「💬 답변용」에 보호자 원문·사진·영상·근거(확인할 것) 표시 ④ 원장님 판정 전이라 진단명은 쓰지 않고 감별·확인 항목만 적음 ⑤ 캐시 lumps·today·LUMPV v1214-1620 -->
 <!-- GCN v1214-1450 | 🗒 12/14 원무과 회신 반영 — 믿음(김미희)·쏘쏘(최지현) 오시지 않음 발송 제외: ① next.json 각 12/14 메모 끝에 `※ 원무과 확인(12/14): 내일(12/15) 내원 예정 — 오시지 않음 발송 제외` · `1월(2027/1/26 09:50) 내원 예정 — 오시지 않음 발송 제외` 추가 ② GCN_실시간_데이터 예약 탭 M322·M339 `원무과확인`에도 같은 확인 기록(원무과 뷰 🏢 원무과 확인 박스에 표시) ③ 캐시 next v1214-1450 -->
@@ -1121,7 +1122,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1214-1620'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1214-1750'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2304,11 +2305,11 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1214-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('next.json?v=1214-1450',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1214-1750',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('next.json?v=1214-1750',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
-    fetch('today.json?v=1214-1620',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('today.json?v=1214-1750',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('lumps/recommendations.json?v=1209-1810',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('ends.json?v=1204-1540',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_SOS).catch(function(){return [];})])
