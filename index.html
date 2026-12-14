@@ -1,3 +1,4 @@
+<!-- GCN v1214-1545 | 💊 30일 복약표 링크 — 여러 처치 함께(치과·중성화·혹·장내·내시경·관절 → dental_gut 등) + 다음 예약(next.json 처치일 이후 첫 예약, X 제외) 자동 -->
 <!-- GCN v1214-1450 | 🗒 12/14 원무과 회신 반영 — 믿음(김미희)·쏘쏘(최지현) 오시지 않음 발송 제외: ① next.json 각 12/14 메모 끝에 `※ 원무과 확인(12/14): 내일(12/15) 내원 예정 — 오시지 않음 발송 제외` · `1월(2027/1/26 09:50) 내원 예정 — 오시지 않음 발송 제외` 추가 ② GCN_실시간_데이터 예약 탭 M322·M339 `원무과확인`에도 같은 확인 기록(원무과 뷰 🏢 원무과 확인 박스에 표시) ③ 캐시 next v1214-1450 -->
 <!-- GCN v1214-1400 | 🩺📷 12/14 레미(황은주 님) 엉덩이 표피낭 파열 사진 3장 + 14:00 내원 — 「문의 후 진료는 클릭 없이 바로」: ① lumps/index.json `레미|황은주` 신설 — extra 12/14 보호자 사진 3장(`261214_레미_황은주_표피낭파열1~3.jpg` · 1080px·JPEG q85, 원본 attachments/2026-12-14 · ① 엉덩이 전체 ② 근접 ③ 털 벌린 근접), chat 1장(`rec_1201_04_remi.jpg` · 12/1 면역큐로블림 검사·급여관리 안내 캡처, chatD 2026-12-01), note에 12/14 카톡 문의·11/24 진료·혹 위치 표시도(25/11/26)·정기 기록 누적, nx 12/14 14:00 ② today.json rows — 12/14 14:00 레미(황은주) 확정 1줄 오버레이(배지 `A 혹|💬 보호자 카톡 문의 · 📷 사진 3장`, 진료내용 첫 줄 `문의 후 내원 — 엉덩이 표피낭 파열 의심…`, ■A·■기존·■필요·■정기) ③ today.json inq — 12/14 12:12 레미 문의(구분 예약있음) → 원장님 뷰 「📞 오늘 답변할 보호자 문의」와 14:00 카드 안 「🩺 보호자 확인·안내」에 보호자 원문·사진 설명·근거 정리(확인할 것) 동시 표시 ④ next.json 레미 맨 앞 12/14 14:00 1줄(■A 포함) — 다음 예약·검색·주간에도 오늘 14:00 ⑤ 카드 규칙 — 오늘 카드라 12/14 사진 3장은 접지 않고 바로, 12/1 지난 카톡은 `pastOpenNow()`로 펼침, 이름 앞 A(혹·사진·문의 기록) ⑥ 캐시 lumps·today·next·LUMPV v1214-1400 -->
 <!-- GCN v1214-1400 | 💊 수술 카드에 [💊 30일 복약표] — care30.html?type=(치과+혹제거=dentalmass·치과·중성화·혹제거·관절)&pet=아이 (보호자)&date=처치일 자동 -->
@@ -4520,21 +4521,38 @@ function isSurgText(t){
 }
 /* 💊 care30 종류 — 치과(스케일링·발치)와 혹(종양·피지선·mass) 제거가 함께면 치과+혹제거 */
 function care30Type(r){
-  var t=String((r&&r['진료내용'])||'')+' '+String((r&&r['검사·진료'])||'')+' '+surgNameOf(r);
-  var den=/치과|스케일링|발치/.test(t), mass=/혹|종양|종괴|mass|피지선/i.test(surgNameOf(r)||t);
-  if(/FMT|장내/i.test(surgNameOf(r)||'')) return 'gut';   /* 🦠 장내처치(장내FMT) — 밸런스만 (12/14) */
-  if(den&&mass) return 'dentalmass';
-  if(den) return 'dental';
-  if(/중성화/.test(t)) return 'neuter';
-  if(mass) return 'mass';
-  if(/결석|관절/.test(t)) return 'joint';
-  return '';
+  /* 여러 처치를 같은 날 하면 함께 고른다 — 예: 치과+장내 → dental_gut (12/14 지시) */
+  var sg=surgNameOf(r)||'';
+  var t=String((r&&r['진료내용'])||'')+' '+String((r&&r['검사·진료'])||'')+' '+sg;
+  var src=sg||t, out=[];
+  if(/치과|스케일링|발치/.test(src)) out.push('dental');
+  if(/중성화/.test(src)) out.push('neuter');
+  if(/혹|종양|종괴|mass|피지선/i.test(src)) out.push('mass');
+  if(/FMT|장내/i.test(src)) out.push('gut');
+  if(/내시경/.test(src)) out.push('endo');
+  if(/결석|관절/.test(src)) out.push('joint');
+  return out.join('_');
+}
+/* 다음 예약 — 그 아이의 처치일 다음 예약(next.json 차트 예약)을 그대로 넣는다 (12/14 지시: 예약표 보고 정하기) */
+function care30Next(r){
+  try{
+    var d=String((r&&r['날짜'])||'').slice(0,10), best=null;
+    nextList(r['아이']||'',nzOwner(r['보호자']||'')).forEach(function(a){
+      var ad=String(a[0]||'').slice(0,10);
+      if(!ad||ad<=d) return;
+      if(/^\s*[xX]/.test(String(a[2]||''))) return;   /* X 표기 = 오시지 않음 */
+      if(!best||(ad+' '+(a[1]||''))<(best[0]+' '+(best[1]||''))) best=[ad,a[1]||''];
+    });
+    return best?(best[0]+(best[1]?(' '+best[1]):'')):'';
+  }catch(e){ return ''; }
 }
 function care30Url(r){
   var ty=care30Type(r); if(!ty) return '';
   var pet=String((r&&r['아이'])||'')+((r&&r['보호자'])?(' ('+r['보호자']+')'):'');
+  var nx=care30Next(r);
   return 'https://t01051327575-bit.github.io/petmate-guide/care30.html?type='+ty
-    +'&pet='+encodeURIComponent(pet)+'&date='+encodeURIComponent(String((r&&r['날짜'])||'').slice(0,10));
+    +'&pet='+encodeURIComponent(pet)+'&date='+encodeURIComponent(String((r&&r['날짜'])||'').slice(0,10))
+    +(nx?('&next='+encodeURIComponent(nx)):'');
 }
 /* surgery.html 「🩺 예정 수술자 불러오기」가 바로 읽을 수 있게, 오늘~30일 수술 줄을 이 기기에 남긴다 */
 function dumpSurgCands(){
