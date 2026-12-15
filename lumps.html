@@ -1,3 +1,4 @@
+<!-- GCN v1215-0920 | 🩺📷 살구(박진영) 혹 근접 사진 1장 즉시 반영 — 12/15 09:20 진료 전 부원장님 전달분: ① lumps/index.json `살구|박진영` extra 맨 앞에 누적 — `261215_살구_박진영_혹사진.jpg`(1536×2048 · 365KB · 원본 attachments/2026-12-15 · 09:16 접수), d 2026-12-15라 오늘 카드 「📷 보호자 사진」에 접기 없이 바로 펼쳐짐 ② 기존 12/13 GHN 마킹(`salgu_ghn.png` · newN 1번 배쪽·가슴 / 2번 등쪽·왼쪽 얼굴)은 덮어쓰지 않고 그대로 — 카드 대표는 GHN 위치 그림 유지 ③ 사진 소견 — 흰 곱슬 털 사이 지름 몇 mm 결절, 표면 노란빛 갈색 딱지, 주변 옅은 분홍, 뚜렷한 발적·진물·출혈 없음(원장님 판독 전) · 부위는 사진만으로 특정 불가라 진료 때 GHN ①·② 중 확인 ④ today.json에 오늘 살구(박진영) 행 없음(09:20 예약은 예약표·next.json) — 예약·진료 데이터는 손대지 않음 ⑤ 캐시 lumps·LUMPV v1215-0920 -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -566,7 +567,7 @@ function load(){
   $('err').innerHTML=''; $('loadstate').textContent='기본 기록 불러오는 중…';
   P=[];BY={};
   var pBase=jget('lumps/data.json?v=1130-1957');
-  var pIdx=jget('lumps/index.json?v=1214-2032');
+  var pIdx=jget('lumps/index.json?v=1215-0920');
   var pNext=jget('next.json?v=1214-1735');
   Promise.all([pBase,pIdx,pNext]).then(function(res){
     var data=res[0], idx=res[1]||{}, njs=res[2]||{};
