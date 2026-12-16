@@ -1,6 +1,6 @@
 /* =========================================================
    굿모닝펫 G-시리즈 공통 — 마우스를 올리면 설명이 뜨는 기본규칙
-   g-tip.js  (2026-12-16 · v20261216a)
+   g-tip.js  (2026-12-16 · v20261216e)
 
    ▶ 기본규칙
      모든 G-시리즈 화면(GCN·petmate-guide 전 페이지)의 배지·단추·탭·아이콘·
@@ -26,7 +26,7 @@
   'use strict';
   if (w.GTIP) return;
 
-  var V = '20261216d';
+  var V = '20261216e';
 
   /* ---------- 1. 글자 다듬기 ---------- */
   /* 이모지·화살표·괄호·가운뎃점을 걷어 낸 '뼈대 글자'로 사전을 찾는다.
@@ -325,6 +325,11 @@
     /* 시술 체크 */
     { re: /^시술\s*체크|^\+?\s*시술/, fn: function () { return '무전을 듣고 + (했다)·− (안 했다)로 바로 남기는 칸'; } },
 
+    /* 묶음 머리 단추 — ①②③ 번호가 없어도(🩺·📄·💳 같은 아이콘으로 시작해도)
+       '누르면 이 묶음을 펼치거나 접습니다'로 알려 준다(12/16 — 카드 ④칸이 '자료 없음 — 표시입니다'로 뜸) */
+    { re: /./, test: function (el) { return el.tagName === 'BUTTON' && isHead(el.parentNode); },
+      fn: function (el) { return clip(txt(el).replace(/[›▸▾▴▲▼→]\s*$/, '').replace(/\s+/g, ' '), 26) + ' — 누르면 이 묶음을 펼치거나 접습니다'; } },
+
     /* 아코디언 머리 ①②③ */
     { re: /^[①②③④⑤⑥⑦⑧⑨⑩]\s*\S/, test: function (el) { return isHead(el); },
       fn: function (el) { return clip(txt(el).replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, ''), 24) + ' — 누르면 이 묶음을 펼치거나 접습니다'; } },
@@ -337,12 +342,13 @@
     { re: /./, test: function (el) { return /(^|\s)fchip(\s|$)/.test(cls(el)); },
       fn: function (el) { return clip(txt(el), 22) + ' — 누르면 이 조건만 골라 봅니다'; } },
 
-    /* 사진·파일 고르기 */
-    { re: /사진|갤러리|앨범/, test: function (el) { return el.tagName === 'BUTTON'; },
+    /* 사진·파일 고르기 — 단추 글자가 짧은 것만(카드의 '🩺 검사결과지·임상 사진·혹 기록' 같은
+       긴 묶음 머리를 '사진 고르기'로 잘못 집던 것 방지) */
+    { re: /사진|갤러리|앨범/, test: function (el) { return el.tagName === 'BUTTON' && norm(txt(el)).length <= 14; },
       fn: function () { return '내 휴대폰·컴퓨터에서 사진을 고르는 창이 열립니다'; } },
-    { re: /(읽기|읽어)/, test: function (el) { return el.tagName === 'BUTTON'; },
+    { re: /(읽기|읽어)/, test: function (el) { return el.tagName === 'BUTTON' && norm(txt(el)).length <= 16; },
       fn: function () { return '올린 표·사진을 이 링크 안에서 다시 읽어 표로 만듭니다'; } },
-    { re: /(체험|샘플|예시)/, test: function (el) { return el.tagName === 'BUTTON'; },
+    { re: /(체험|샘플|예시)/, test: function (el) { return el.tagName === 'BUTTON' && norm(txt(el)).length <= 16; },
       fn: function () { return '예시 자료로 먼저 해 보는 화면이 열립니다'; } },
 
     /* 단추 글자 꼬리말로 하는 일반 규칙 (가장 마지막에 둔다) */
@@ -415,6 +421,13 @@
     /* ② 이미 title 이 있으면 그대로 둔다 */
     if (el.getAttribute && el.getAttribute('title')) return null;
 
+    /* ②-1 안에 단추·링크가 들어 있는 묶음 칸은 설명을 만들지 않는다.
+       안의 단추가 제 설명을 갖고, 묶음 칸에 설명이 붙으면 마우스를 올렸을 때
+       안쪽 글자를 읽어 만든 엉뚱한 설명이 그 위에 뜬다 — 카드의
+       '🩺 검사결과지·임상 사진·혹 기록' 칸이 안의 'GHN 건강관리표 결과지 열기' 링크
+       글자를 읽어 '내원 전 건강관리표(GHN)' 설명이 단추에 뜨던 것(12/16 폴 카드 지적) */
+    if (el.querySelector && el.querySelector('button,a[href],summary,[role="tab"]')) return null;
+
     var raw = txt(el);
     var n = norm(raw);
     if (!n) {
@@ -429,17 +442,21 @@
       return alt ? clip(alt, 60) + ' (그림)' : null;
     }
 
-    /* ③ 코드가 들어 있는 단추 — "건강관리표 (GHN)" "G-C-N" 같은 것 */
-    var codeHit = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, ' ').match(/\b(G\s?[A-Z]\s?[A-Z])\b/);
-    var gm = String(raw).match(/G-?([A-Z])-?([A-Z])/i);
-    if (gm) {
-      var code = 'G' + gm[1].toUpperCase() + gm[2].toUpperCase();
-      var name = NAME_OF[code];
-      if (name) return name + ' (' + code + ') — 누르면 이 칸으로 갑니다';
-    }
-    if (codeHit) {
-      var c2 = codeHit[1].replace(/\s/g, '');
-      if (NAME_OF[c2]) return NAME_OF[c2] + ' (' + c2 + ') — 누르면 이 칸으로 갑니다';
+    /* ③ 코드가 들어 있는 단추 — "건강관리표 (GHN)" "G-C-N" 같은 것
+       단추 글자 자체가 코드일 때만 쓴다(짧은 글자). 긴 본문 속에 코드가 섞여 있어도
+       그 본문을 설명으로 쓰지 않는다 — 카드 본문에서 'GHN'을 주워 오던 오매칭 방지 */
+    if (n.length <= 28) {
+      var codeHit = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, ' ').match(/\b(G\s?[A-Z]\s?[A-Z])\b/);
+      var gm = String(raw).match(/G-?([A-Z])-?([A-Z])/i);
+      if (gm) {
+        var code = 'G' + gm[1].toUpperCase() + gm[2].toUpperCase();
+        var name = NAME_OF[code];
+        if (name) return name + ' (' + code + ') — 누르면 이 칸으로 갑니다';
+      }
+      if (codeHit) {
+        var c2 = codeHit[1].replace(/\s/g, '');
+        if (NAME_OF[c2]) return NAME_OF[c2] + ' (' + c2 + ') — 누르면 이 칸으로 갑니다';
+      }
     }
 
     /* ④ 사전에 있는 말 — 정확히 같은 것부터, 이어 붙은 말 다음 */

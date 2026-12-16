@@ -246,6 +246,7 @@ function gviz(tab){
 }
 function jget(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 
+
 /* ================= 상태 ================= */
 var P=[];           /* 통합 환자 */
 var BY={};          /* keyOf → P 항목 */
@@ -568,10 +569,12 @@ function load(){
   $('err').innerHTML=''; $('loadstate').textContent='기본 기록 불러오는 중…';
   P=[];BY={};
   var pBase=jget('lumps/data.json?v=1130-1957');
-  var pIdx=jget('lumps/index.json?v=1215-2036');
+  var pIdx=jget('lumps/index.json?v=1216-1030');
   var pNext=jget('next.json?v=1214-1735');
-  Promise.all([pBase,pIdx,pNext]).then(function(res){
-    var data=res[0], idx=res[1]||{}, njs=res[2]||{};
+  /* 차트 혹 기록(lump.json) — data.json·index.json 에 없는 아이도 이름·보호자로 찾을 수 있게(12/16) */
+  var pLump=jget('lump.json?v=1216-1030');
+  Promise.all([pBase,pIdx,pNext,pLump]).then(function(res){
+    var data=res[0], idx=res[1]||{}, njs=res[2]||{}, lumpTxt=res[3]||{};
     NEXTJS=njs;
     if(!data||!data.patients){throw new Error('lumps/data.json 을 불러오지 못했습니다')}
     data.patients.forEach(function(p){
@@ -606,6 +609,34 @@ function load(){
         } else { p.recs.push(r); }
       });
       if(ov.nx&&ov.nx.length) p.nx=p.nx.concat(ov.nx);
+    });
+    /* ---- lump.json(차트 혹 기록 텍스트) 병합 — 사진이 없어도 이름으로 찾히게(12/16) ---- */
+    Object.keys(lumpTxt).forEach(function(rawKey){
+      var lt=lumpTxt[rawKey];
+      if(!lt||typeof lt!=='object') return;
+      var parts=String(rawKey).split('|'), pet=String(parts[0]||''), g=String(parts.slice(1).join('|')||'');
+      pet=pet.replace(/[ㅣ｜]+$/,'').trim();  g=g.replace(/\]+\s*$/,'').trim();
+      if(!pet) return;
+      var p=BY[keyOf(pet,g)];
+      if(!p){
+        var toks=g.split(/[\s\/]+/).filter(Boolean), hit=null;
+        Object.keys(BY).forEach(function(kk){
+          var q=BY[kk];
+          if(norm(q.pet)!==norm(pet)) return;
+          if(!toks.length || toks.every(function(x){return norm(q.g).indexOf(norm(x))>=0})) hit=q;
+        });
+        p=hit||ensurePatient(pet,g);
+      }
+      var marks=lt.marks||'', last=String(lt.last||'').slice(0,10), op=lt.op||'';
+      if(marks&&!p.marks0) p.marks0=marks;
+      if(op&&!p.ops) p.ops=op;
+      if(last&&!p.lastOp) p.lastOp=last;
+      var has=p.recs.some(function(r){return String(r.d||'').slice(0,10)===last&&/혹 기록/.test(r.label||'')});
+      if(!has&&(marks||op)){
+        p.recs.push({d:last,zd:last,files:[],videos:[],label:'혹 기록(차트)',
+          notes:[{d:last,t:(op?('수술·세포검사: '+op+'\n'):'')+(marks?('📍 '+marks):'')}],
+          marks:marks,s:'',src:'lump.json(차트 혹 기록)'});
+      }
     });
     P.forEach(function(p){
       p.recs.sort(function(a,b){return String(b.d||'0000').localeCompare(String(a.d||'0000'))});
@@ -784,6 +815,6 @@ document.addEventListener('keydown',function(e){
 load();
 </script>
 <script src="assets/g-counter.js?v=20261208c" data-page="gcn_lumps"></script>
-<script src="assets/g-tip.js?v=20261216d" defer></script>
+<script src="assets/g-tip.js?v=20261216e" defer></script>
 </body>
 </html>

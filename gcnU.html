@@ -1,3 +1,5 @@
+<!-- GCN v1216-1030 | 🩺🅰 폴(양미선) 혹 이미지 복구 + 혹 칸 클릭 연결 + 툴팁 오매칭 수정 — ① lumps/index.json `폴|양미선` 신설: 03_검사과_공유의 원본 `251124 양미선님 폴 혹이미지.png`(드라이브) → `lumps/261124_폴_양미선_혹위치표시도.png` — 배쪽 배꼽 부위 빨간 점선 네모+빨간 점, oldD 2025-11-24, oldL 「혹 위치 표시도 — 배쪽 배꼽 부위 지방(2025-11-24)」, oldN에 차트 소견(배부위 mass는 배꼽 부위 지방, 커지면 탈장 가능 → 주기적 확인) ② 카드 🩺 ② 혹·이전 이상 제목·🟣 기존 혹·□ 신규 칸과 이름 앞 A 배지를 누르면 `lumps.html?q=아이`로 이동 ③ 혹 그림이 없어도 「🔎 혹 모음에서 ○○ 혹 기록·사진 찾아보기」 한 줄을 항상 둠 ④ lumps.html이 lump.json(텍스트 혹 기록)도 읽어 data.json·index.json에 없는 아이도 검색되게 ⑤ assets/g-tip.js v20261216e — 묶음 칸(안에 단추·링크가 있는 칸)에 설명을 달지 않고, 본문 속 GHN 글자로 「내원 전 건강관리표(GHN)」를, 「사진」 글자로 사진 고르기 설명을 붙이던 오매칭 수정(12/16 09:54 폴 카드 지적) ⑥ 캐시 LUMPV v1216-1030 -->
+
 <!-- GCN v1215-1825 | 📋 12/15 원무과(@gusmo4) 인투벳 차트 대조 — 까미(전희자 님) 다음 예약 정정: ① GCN_실시간_데이터 예약 탭 610행 — 2027-01-25 9:30 → 11:20, 진료내용을 차트 원문 `진료(fmtS추가급여완료,정기) 준비(심패리카XS) *10시이후로`로 교체(검사 없음 · 구분 확정 그대로) ② next.json `까미|전희자` 2027-01-25 11:15 → 11:20 (내용·2027-02-23 10:10 `검사(6달 VDI5)진료(정기) ■필요시(6달 튼튼)`는 차트와 이미 일치) ③ 차트 예약일람엔 2027-08-24 10:00 `검사(항체,뚜혈S★6시간금식)`도 있으나 예약표·next.json 미등록 — 다음 마감 때 확인 ④ 캐시 next v1215-1825 -->
 <!-- GCN v1215-1310 | 🩺📷 12/15 밤순이(윤남형 님) 천 장난감 이물 섭취 의심 — 보호자 카톡 사진 3장 즉시 반영 ① lumps/index.json `밤순이|윤남형`(기존 키 그대로 — 12/7 리더스 혈액검사 PDF 3p·설사 패널 PCR 2p·초음파 15장+14장·영상 4편·X-ray 6장 기록은 덮어쓰지 않고 누적) chat에 `261215_밤순이_윤남형_구토사진.jpg`(1536×2048·937KB)·`261215_밤순이_윤남형_천장난감_노랑.jpg`(1536×2048·437KB)·`261215_밤순이_윤남형_천장난감_주황.jpg`(1536×2048·434KB)·`261215_밤순이_윤남형_보호자카톡_천장난감.jpg`(945×2048·232KB), chatD 2026-12-15 ② 보호자 원문 — 09:28 "이 천 장난감을 먹었을 수 있을것 같아요" / 09:28 병원 "네 확인하겠습니다." / 09:29 "두께 1미리 정도로 두껍네요" ③ 사진 소견 — 노랑·주황 플리스 모두 끝단이 뜯겨 구멍·너덜, 떨어진 조각은 사진에 없음. 08:46 구토는 투명·거품 섞인 액체에 점액 덩어리와 작은 갈색 부스러기 1점, 천 조각은 뚜렷하지 않음 ④ 원장님 판정 전이라 진단명 없이 확인할 것만(먹은 양·시점, 구토 횟수, 식욕·활력·복통, 변에서 천 조각, 12/7 파보 양성·장염 경과) 적음 ⑤ 다음 예약 12/21(월) 09:20 비대기 그대로 ⑥ 캐시 lumps·LUMPV v1215-1310 (직전 12/15 곰(차영랑) 흑색변 문의·변 사진 카드는 그대로) -->
 <!-- GCN v1215-1830 | ✅ 12/15 18:30 원장님 뷰 정리 — ① 우주(김현경)·곰(차영랑) 원장님 답변 스샷 03_검사과_공유 저장 + 문의 시트 39·40행 답변 완료 + today.json inq replied ② 도도(최성환) 오늘 09:40 진료로 답변 완료 ③ 문의 시트 코카(30)·정하늘(34)·타리(36) 상태 답변 완료 ④ 「📞 오늘 답변할 보호자 문의」 카드를 한 줄에 하나씩 전체 폭으로(.inqbox .chips 세로 배치) — 길이 들쭉날쭉·옆으로 밀려 안 보이던 것 수정 -->
@@ -424,6 +426,10 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .dept.pre{background:#FEF3C7;border:2px solid #FBBF24;border-left:6px solid #D97706;color:#78350F;font-weight:900;font-size:.97em;padding:8px 11px;white-space:pre-wrap;word-break:keep-all;box-shadow:0 1px 0 #FDE68A inset}
 .dept.hok{background:#ECFDF5;border:2px solid #6EE7B7;border-left:6px solid #047857;color:#064E3B;font-weight:800;font-size:.93em;padding:7px 10px;white-space:normal;word-break:keep-all}
 .hokttl{font-weight:900;font-size:.98em;color:#065F46;margin-bottom:2px}
+/* 🩺 혹 모음으로 가는 링크 — 제목·꼬리표 모양 그대로, 밑줄은 마우스를 올렸을 때만(12/16) */
+a.hokttl,a.hoklab,a.aflag{text-decoration:none}
+a.hokttl:hover,a.hoklab:hover{text-decoration:underline}
+a.hoklab{color:#065F46}
 .hokrow{margin:3px 0;line-height:1.5}
 .hoklab{display:inline-block;margin-right:2px;white-space:nowrap}
 .lumpfigs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
@@ -1154,7 +1160,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1215-1310'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1216-1030'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2339,7 +2345,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1215-1310',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1216-1030',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('gcnU/next.json?v=1215-1825',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
@@ -3024,6 +3030,8 @@ function ghLink(r){
   return '';
 }
 function lumpOf(r){ return LUMP[(r['아이']||'')+'|'+(r['보호자']||'')] || null; }
+/* 🩺 혹 모음(lumps.html)에서 이 아이로 검색한 화면 주소 — 카드의 혹 기록 칸을 눌러 바로 이동(12/16) */
+function lumpUrl(pet){ return 'lumps.html?q='+encodeURIComponent(pet||''); }
 /* =====================================================================
    📄 검사 자료 — 보호자가 가져온 검사 결과지(혈액검사 등)를 카드에서 바로
    lumps/index.json 등록값: docs(페이지 그림 파일) · docLabels(그림마다 이름) ·
@@ -4891,7 +4899,11 @@ function cardEl(r){
   head.appendChild(el('span','time',esc(r['시각'])));
   /* 🅰 이름 바로 앞 — 보호자 추가 내용이 있는 아이 (2026-12-08 지시) */
   var careA=careAOf(r);
-  if(careA){ var af=el('span','aflag','A'); af.title='보호자 추가 내용이 있는 아이 — '+careA.join(' · '); head.appendChild(af); }
+  /* 🅰 A 배지를 누르면 혹 모음(lumps.html)에서 이 아이 혹 기록·사진을 바로 연다(12/16 지적) */
+  if(careA){ var af=el('a','aflag','A'); af.href=lumpUrl(r['아이']); af.target='_blank'; af.rel='noopener noreferrer';
+    af.style.textDecoration='none';
+    af.title='보호자 추가 내용이 있는 아이 — '+careA.join(' · ')+' / 누르면 혹 모음에서 '+r['아이']+' 혹 기록·사진을 엽니다';
+    head.appendChild(af); }
   /* 🆘 G-SOS 배지 — 보호자가 링크에서 바로 올린 접수가 있는 아이(원장님 뷰) */
   if(S.view==='doc' && SOSROWS.length && sosFor(r).length){
     var sbf=el('span','aflag','🚨'); sbf.title='G-SOS 접수 — 보호자가 사진·영상과 4가지를 올렸습니다';
@@ -4926,7 +4938,17 @@ function cardEl(r){
       if(!_st.length) bw.appendChild(el('span','bdg surg','🩺 수술'));
       _st.forEach(function(k){ bw.appendChild(el('span','bdg surg',_sk[k]||'🩺 수술')); });
     }
-    if(r['배지']) String(r['배지']).split('|').forEach(function(t){var b=badgeEl(t); if(b) bw.appendChild(b);});
+    /* 🅰 'A 혹' 배지도 누르면 혹 모음에서 이 아이 혹 기록·사진을 연다(12/16 지적) */
+    if(r['배지']) String(r['배지']).split('|').forEach(function(t){
+      var b=badgeEl(t); if(!b) return;
+      if(/A\s*혹/.test(t)){
+        var ba=document.createElement('a');
+        ba.href=lumpUrl(r['아이']); ba.target='_blank'; ba.rel='noopener noreferrer';
+        ba.style.textDecoration='none';
+        ba.title='혹(종괴) 기록이 있는 아이 — 누르면 혹 모음에서 '+r['아이']+' 혹 기록·위치 그림·진료사진을 엽니다';
+        ba.appendChild(b); bw.appendChild(ba);
+      } else bw.appendChild(b);
+    });
     var apb=apoqBadgeEl(apoqOf(r)); if(apb) bw.appendChild(apb);   /* 💊 아포퀠 확인 배지 */
     if(surg){
       var sa=document.createElement('a');
@@ -5032,10 +5054,19 @@ function cardEl(r){
     if(xfigs.length) hasFig=true;
     if(rows.length || hasFig || hasVid){
       var hb=el('div','dept hok');
-      hb.appendChild(el('div','hokttl', rows.length?'🩺 ② 혹·이전 이상':'📷 보호자 사진·영상'));
+      /* 🩺 제목·🟣 기존 혹·□ 신규 칸도 눌러서 혹 모음으로 — 혹 그림이 아직 없어도 차트 기록을 바로 찾아본다(12/16 폴 지적) */
+      var luq=lumpUrl(r['아이']);
+      var luTip=' — 누르면 혹 모음(lumps.html)에서 '+r['아이']+' 혹 기록·위치 그림·진료사진을 검색해 엽니다';
+      var httl=el('a','hokttl',(rows.length?'🩺 ② 혹·이전 이상':'📷 보호자 사진·영상')+' ›');
+      httl.href=luq; httl.target='_blank'; httl.rel='noopener noreferrer';
+      httl.title=(rows.length?'🩺 ② 혹·이전 이상':'📷 보호자 사진·영상')+luTip;
+      hb.appendChild(httl);
       rows.forEach(function(L){
         var rw=el('div','hokrow');
-        rw.appendChild(el('b','hoklab',L[0]+' '+L[1]));
+        var hlb=el('a','hoklab',L[0]+' '+L[1]);
+        hlb.href=luq; hlb.target='_blank'; hlb.rel='noopener noreferrer';
+        hlb.title=L[0]+' '+L[1]+luTip;
+        rw.appendChild(hlb);
         rw.appendChild(document.createTextNode(' '+L[2]));
         if(L[3] && gl){
           var ga=el('a','hoklink','건강관리표 열기');
@@ -5197,6 +5228,13 @@ function cardEl(r){
           }}));
         }
       }
+      /* 🔎 혹 그림·사진이 아직 없어도 혹 모음에서 이 아이 기록을 바로 찾아볼 수 있게(12/16 폴 지적) */
+      var lumore=el('div','lumpcap');
+      var lua=el('a','','🔎 혹 모음에서 '+r['아이']+' 혹 기록·사진 찾아보기 ›');
+      lua.href=luq; lua.target='_blank'; lua.rel='noopener noreferrer';
+      lua.title='혹 모음(lumps.html)에서 '+r['아이']+' 이름으로 검색한 화면을 엽니다'+luTip;
+      lumore.appendChild(lua);
+      hb.appendChild(lumore);
       c.appendChild(hb);
     }
     /* 📌 30일 안 다음 예약 전달 메모 — 1번 장봉환 원장님 탭만 '확정 예약', 나머지 탭은 '비대기'(색·배지로 구분) */
@@ -6492,6 +6530,6 @@ if(window.GCN3_OK===true){ load(); } else { window.GCN3_RESUME=load; }
 </script>
 <script src="assets/g-counter.js?v=20261208c" data-page="gcn_director"></script>
 <!-- 마우스를 올리면 무엇인지·누르면 무엇이 열리는지 설명이 뜨는 G-시리즈 공통 기본규칙 (2026-12-16) -->
-<script src="assets/g-tip.js?v=20261216d" defer></script>
+<script src="assets/g-tip.js?v=20261216e" defer></script>
 </body>
 </html>
