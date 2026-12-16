@@ -2485,31 +2485,84 @@ function ghnRowsForCard(r){
   }
   return out;
 }
-/* 예약 시트 L열 '[GHN] 보호자 메모: …' → GHN 박스용 행 (모든 아이 공통) */
+/* 예약 시트 L열(검사·진료)의 [GHN] 블록 → GHN 박스용 행 (모든 아이 공통)
+   — GHN 웹훅은 예약표와 매칭된 접수는 문의 시트가 아니라 예약 시트 L열에만 적는다
+     (문의 시트에 GHN 행이 생기는 건 ‘시트 미매칭’ 건뿐). 그래서 L열을 읽어 카드에 띄운다. */
+function ghnLBlocks(t){
+  var s=String(t||'').replace(/\r/g,'');
+  if(s.indexOf('[GHN]')<0) return [];
+  var out=[];
+  s.split('[GHN]').slice(1).forEach(function(p){
+    p=String(p).replace(/^\s+/,'').replace(/\s+$/,'');
+    if(!p) return;
+    var m=p.match(/^([^:\n]{2,24}?)\s*:\s*([\s\S]*)$/);
+    if(m){ out.push({k:m[1].replace(/\s+/g,' ').trim(), v:String(m[2]).trim()}); return; }
+    /* 콜론 없이 적힌 블록(‘[GHN] 혹 기록 있음’)도 같은 칸으로 */
+    var m2=p.match(/^(보호자\s*메모|혹\s*기록\s*있음|혹\s*기록|변경\s*요청|다시\s*필요[^\n:]{0,8}|그림\s*\d+\s*번)\s*:?\s*([\s\S]*)$/);
+    if(m2) out.push({k:m2[1].replace(/\s+/g,' ').trim(), v:String(m2[2]).trim()});
+    else out.push({k:'', v:p});
+  });
+  return out;
+}
 function ghnSheetMemoRow(r){
-  var t=String((r&&r['검사·진료'])||'').replace(/\r/g,'');
-  if(!/\[GHN\]/.test(t)) return null;
-  var m=t.match(/\[GHN\]\s*보호자\s*메모\s*:\s*([\s\S]*?)(?=\s*\/?\s*\[GHN\]|$)/);
-  var memo=m?String(m[1]).trim():'';
-  var hok=/\[GHN\]\s*혹\s*기록\s*있음/.test(t);
-  if(!memo && !hok) return null;
+  var blocks=ghnLBlocks(r&&r['검사·진료']);
+  if(!blocks.length) return null;
+  var memo='', hok=null, extra=[];
+  blocks.forEach(function(b){
+    var k=b.k, v=b.v;
+    if(/보호자\s*메모/.test(k)) memo=(memo? memo+' / ':'')+v;
+    else if(/혹\s*기록/.test(k)) hok=(v||'있음');
+    else if(/변경\s*요청|다시\s*필요/.test(k)) extra.push([/다시\s*필요/.test(k)?'다시 필요해요':'변경 요청', v]);
+    else if(/^그림/.test(k)) extra.push([k, v]);
+    else if(/결과지/.test(k)) { /* 결과지 주소는 아래 ‘건강관리표 결과지 열기’ 단추로 */ }
+    else if(v) extra.push([k, v]);
+  });
+  if(!memo && hok===null && !extra.length) return null;
   var lines=[];
   if(memo){
-    var parts=memo.split(/\s+\/\s+/);
-    parts.forEach(function(p){
-      p=String(p).trim(); if(!p) return;
+    /* 셀 안에서 ‘1.’만 있는 줄과 내용이 다음 줄로 내려간 것(12/8 로미)은 한 줄로 붙인다 */
+    String(memo).split(/\s+\/\s+/).forEach(function(p){
+      p=String(p).replace(/(\d{1,2}[.)])[ \t]*\n[ \t]*/g,'$1 ').trim();
+      if(!p) return;
       var am=p.match(/^추가\s*메모\s*:\s*([\s\S]*)$/);
-      if(am){
-        lines.push('❓ 보호자 질문·추가 메모');
-        String(am[1]).replace(/\s*(\d+)\s*[.)]\s*/g,'\n$1. ').split('\n').forEach(function(L){ L=String(L).trim().replace(/^(\d+)\s*[.)]?\s*/,'$1. '); if(L) lines.push('   '+L); });
-      } else {
-        lines.push(p.replace(/^\d+\.\s*/,''));
-      }
+      if(am){ lines.push('❓ 보호자 질문·추가 메모'); p=String(am[1]).trim(); }
+      String(p).split('\n').forEach(function(L){
+        L=String(L).replace(/\s+$/,'').replace(/^\s+/,'');
+        if(!L) return;
+        /* ‘1. 자세히 보고 싶은 곳’·‘4 중성화’처럼 번호가 붙은 항목은 번호를 살려 한 줄로 */
+        var n=L.match(/^(\d{1,2})(?:[.)]\s*|\s+)(\S[\s\S]*)$/);
+        if(n) lines.push('   '+n[1]+'. '+n[2]);
+        else if(!/^\d{1,2}[.)]?$/.test(L)) lines.push(L);
+      });
     });
   }
-  if(hok) lines.push('혹 기록 있음 — 아래 🩺 ② 혹·이전 이상에서 확인');
+  if(hok!==null){
+    var hd=String(hok||'').trim().replace(/\s*\n\s*/g,' · ');
+    /* ‘1번 · 배쪽 · 가슴 …’ 위치 목록은 🩺 ② 혹·이전 이상 그림에서 보이므로 여기서는 상태·보호자 문장만 */
+    hd=hd.replace(/\s*·?\s*\d{1,2}\s*번\s*·[\s\S]*$/,'').replace(/^\s*·\s*/,'').trim();
+    /* 같은 말이 두 번(“그대로 · 그대로”)이면 한 번만 */
+    var hseen={}, hout=[];
+    hd.split(/\s+·\s+/).forEach(function(x){ x=x.trim(); if(!x||hseen[x]) return; hseen[x]=1; hout.push(x); });
+    hd=hout.join(' · ');
+    if(/^있음$/.test(hd)) hd='';
+    if(hd.length>140) hd=hd.slice(0,140)+'…';
+    lines.push('혹 기록 있음'+(hd? ' — '+hd+' · 위치 그림은 아래 🩺 ② 혹·이전 이상' : ' — 아래 🩺 ② 혹·이전 이상에서 확인'));
+  }
+  extra.forEach(function(e){
+    var k=String(e[0]||''), v=String(e[1]||'').trim();
+    if(!v) return;
+    if(/^필요한\s*물품/.test(v)) lines.push('🛍️ '+v);
+    else if(/차량/.test(v)||/차량/.test(k)) lines.push('🚗 '+v);
+    else lines.push(k+': '+v);
+  });
+  var kinds=[];
+  if(memo && extra.length) kinds.push('보호자 메모·요청');
+  else if(memo) kinds.push('보호자 메모·질문');
+  else if(extra.length) kinds.push('보호자 요청');
+  if(hok!==null) kinds.push('혹 기록');
   return {'아이':r['아이'],'보호자':r['보호자'],'날짜':'', '시각':'', '__sheet':1,
-          '요약':'보호자가 진료 전에 적은 내용 (예약 시트 GHN 메모)', '본문':lines.join('\n'), '자료링크':String(r['자료링크']||'')};
+          '__kinds':kinds.join('·'),
+          '요약':'보호자가 진료 전에 적은 내용 (예약 시트 GHN 기록)', '본문':lines.join('\n'), '자료링크':String(r['자료링크']||'')};
 }
 /* 📋 GHN 접수 박스 — 그 예약일 카드 안에 (12/15 마리·율리, 12/8 도담 …) */
 function ghnCardBoxEl(r){
@@ -2521,7 +2574,7 @@ function ghnCardBoxEl(r){
     ttl.appendChild(document.createTextNode('📋 GHN 건강관리표 접수 '));
     ttl.appendChild(el('span','ghnrk','📋 GHN 접수'));
     var when=String(q['날짜']||'').slice(5).replace('-','/')+(q['시각']?(' '+String(q['시각'])):'');
-    ttl.appendChild(document.createTextNode(q.__sheet? ' · 보호자 메모·질문 · 진료 전 참고' : (' · '+when+' 접수 · 진료 전 참고')));
+    ttl.appendChild(document.createTextNode(q.__sheet? (' · '+(q.__kinds||'보호자 메모·질문')+' · 진료 전 참고') : (' · '+when+' 접수 · 진료 전 참고')));
     box.appendChild(ttl);
     if(q['요약']) box.appendChild(el('div','ghnrow','· '+String(q['요약'])));
     if(q['본문']){
