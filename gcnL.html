@@ -2476,7 +2476,38 @@ function ghnRowsForCard(r){
     });
     out=out.slice(0,1);
   }
+  /* 📋 문의 시트에 GHN 행이 없어도, 웹훅이 예약 시트 L열(검사·진료)에 적은 [GHN] 보호자 메모를 카드에 띄운다 (12/16 비비·김민자 — 메모가 시트에만 있고 화면에 안 보이던 것) */
+  if(!out.length){
+    var sq=ghnSheetMemoRow(r);
+    if(sq) out=[sq];
+  }
   return out;
+}
+/* 예약 시트 L열 '[GHN] 보호자 메모: …' → GHN 박스용 행 (모든 아이 공통) */
+function ghnSheetMemoRow(r){
+  var t=String((r&&r['검사·진료'])||'').replace(/\r/g,'');
+  if(!/\[GHN\]/.test(t)) return null;
+  var m=t.match(/\[GHN\]\s*보호자\s*메모\s*:\s*([\s\S]*?)(?=\s*\/?\s*\[GHN\]|$)/);
+  var memo=m?String(m[1]).trim():'';
+  var hok=/\[GHN\]\s*혹\s*기록\s*있음/.test(t);
+  if(!memo && !hok) return null;
+  var lines=[];
+  if(memo){
+    var parts=memo.split(/\s+\/\s+/);
+    parts.forEach(function(p){
+      p=String(p).trim(); if(!p) return;
+      var am=p.match(/^추가\s*메모\s*:\s*([\s\S]*)$/);
+      if(am){
+        lines.push('❓ 보호자 질문·추가 메모');
+        String(am[1]).replace(/\s*(\d+)\s*[.)]\s*/g,'\n$1. ').split('\n').forEach(function(L){ L=String(L).trim().replace(/^(\d+)\s*[.)]?\s*/,'$1. '); if(L) lines.push('   '+L); });
+      } else {
+        lines.push(p.replace(/^\d+\.\s*/,''));
+      }
+    });
+  }
+  if(hok) lines.push('혹 기록 있음 — 아래 🩺 ② 혹·이전 이상에서 확인');
+  return {'아이':r['아이'],'보호자':r['보호자'],'날짜':'', '시각':'', '__sheet':1,
+          '요약':'보호자가 진료 전에 적은 내용 (예약 시트 GHN 메모)', '본문':lines.join('\n'), '자료링크':String(r['자료링크']||'')};
 }
 /* 📋 GHN 접수 박스 — 그 예약일 카드 안에 (12/15 마리·율리, 12/8 도담 …) */
 function ghnCardBoxEl(r){
@@ -2488,11 +2519,11 @@ function ghnCardBoxEl(r){
     ttl.appendChild(document.createTextNode('📋 GHN 건강관리표 접수 '));
     ttl.appendChild(el('span','ghnrk','📋 GHN 접수'));
     var when=String(q['날짜']||'').slice(5).replace('-','/')+(q['시각']?(' '+String(q['시각'])):'');
-    ttl.appendChild(document.createTextNode(' · '+when+' 접수 · 진료 전 참고'));
+    ttl.appendChild(document.createTextNode(q.__sheet? ' · 보호자 메모·질문 · 진료 전 참고' : (' · '+when+' 접수 · 진료 전 참고')));
     box.appendChild(ttl);
     if(q['요약']) box.appendChild(el('div','ghnrow','· '+String(q['요약'])));
     if(q['본문']){
-      var body=String(q['본문']).split('\n').filter(function(L){ return String(L).trim(); }).map(function(L){ var s=String(L).trim(); return /^[·•-]/.test(s)? s : '· '+s; }).join('\n');
+      var body=String(q['본문']).split('\n').filter(function(L){ return String(L).trim(); }).map(function(L){ if(q.__sheet && /^\s{3}\d/.test(L)) return L; var s=String(L).trim(); return /^[·•-]/.test(s)? s : '· '+s; }).join('\n');
       box.appendChild(el('div','ghnrow',body));
     }
     if(q['근거답변']) box.appendChild(el('div','ghnrow',/^\s*💡/.test(String(q['근거답변']))? String(q['근거답변']) : '💡 '+String(q['근거답변'])));
