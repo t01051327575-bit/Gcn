@@ -259,6 +259,19 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .ansurg{background:#FFFBEB;border:2px solid #F59E0B;border-left:6px solid #DC2626;border-radius:12px;padding:8px 11px;margin:10px 0 0;color:#7C2D12;font-size:.95em;word-break:keep-all}
 .ansurg b{display:block;color:#B91C1C;font-weight:900;font-size:1.02em;margin-bottom:3px}
 .ansurg .ansurgmemo{white-space:pre-line;font-weight:700;color:#92400E}
+/* 📩 답변용 카드 접기 (2026-12-16 지시 — "문의 내용은 단추로 클릭해서 나오게 · 길어서 보기 어려움") —
+   이름·배지·다음 예약만 먼저 보이고, 보호자 원문·근거 답변·사진·영상은 「문의 내용 보기」를 눌렀을 때만 펼친다. */
+.card.ansfoldcard .ansfold{display:none}
+.card.ansfoldcard.open .ansfold{display:block}
+.card.ansfoldcard .ansprev{display:block}
+.card.ansfoldcard.open .ansprev{display:none}
+.ansbtn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #93C5FD;background:#fff;color:#1D4ED8;
+  border-radius:999px;padding:5px 12px;font:800 .88em 'Noto Sans KR';cursor:pointer;margin:6px 0 2px;white-space:nowrap}
+.ansbtn:hover{background:#DBEAFE;border-color:#60A5FA}
+.card.ansfoldcard.open .ansbtn{background:#EFF6FF;border-color:#60A5FA}
+.ansprev{font:700 .86em 'Noto Sans KR';color:#3B5B86;margin:2px 0 0;word-break:keep-all}
+.ansfoldbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}
+.ansfoldbar .cnt{font:800 .84em 'Noto Sans KR';color:#1E40AF}
 .bdg.urg{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;font-weight:900}
 /* 🔪 수술 예정 카드는 확정 진료(초록)와 한눈에 다르게 — 레드 테두리(#DC2626) + 연한 레드 배경 */
 .card.surg{--bar:#DC2626;border-color:#FCA5A5;border-left-color:#DC2626;background:#FEF2F2}
@@ -1154,21 +1167,21 @@ setTimeout(wire,1500);
     <div class="row">
       <span class="lbl">📅 예약 날짜별 모아보기</span>
       <input type="date" id="date">
-      <button class="btn b-green" data-day="today">오늘</button>
-      <button class="btn b-green" data-day="tomorrow">내일</button>
-      <button class="btn b-green" data-day="week">주간</button>
-      <button class="btn b-green" data-day="month">월간</button>
+      <button class="btn b-green" data-day="today" title="오늘 예약을 시간 순서대로 봅니다 (기본 화면)">오늘</button>
+      <button class="btn b-green" data-day="tomorrow" title="내일 예약을 미리 봅니다 — 오늘 준비할 것을 미리 확인">내일</button>
+      <button class="btn b-green" data-day="week" title="이번 주 예약을 시간표로 봅니다 (08:00~19:00 · 월~일)">주간</button>
+      <button class="btn b-green" data-day="month" title="이번 달 예약을 달력 한 장으로 봅니다">월간</button>
     </div>
     <div class="row">
       <span class="lbl">보기</span>
-      <button class="btn b-green" data-view="lab">🔬 진료·검사과 뷰</button>
+      <button class="btn b-green" data-view="lab" title="진료·검사과가 보는 화면 — 검사·처치·검체 중심">🔬 진료·검사과 뷰</button>
     </div>
     <div class="row">
       <span class="lbl">글자</span>
-      <button class="btn b-gray" data-size="m">가- 기본</button>
-      <button class="btn b-gray" data-size="l">가+ 크게</button>
-      <button class="btn b-gray" data-size="xl">가++ 아주 크게</button>
-      <button class="btn b-gray" id="reset">초기화</button>
+      <button class="btn b-gray" data-size="m" title="글자를 기본 크기로 봅니다">가- 기본</button>
+      <button class="btn b-gray" data-size="l" title="글자를 한 단계 크게 봅니다">가+ 크게</button>
+      <button class="btn b-gray" data-size="xl" title="글자를 가장 크게 봅니다 — 화면에서 멀리 볼 때">가++ 아주 크게</button>
+      <button class="btn b-gray" id="reset" title="화면 설정(보기·글자 크기·날짜)만 처음 상태로 되돌립니다 — 저장된 기록은 지우지 않습니다">초기화</button>
     </div>
 <div class="row" id="gcn3editrow">
       <span class="lbl">✏️ 근무자 수정</span>
@@ -2014,6 +2027,8 @@ function accRemember(k,on){ var m=accMap(); m[k]=on?1:0; try{ localStorage.setIt
 function accBox(o){
   var w=el('div','acc'+(o.cls?' '+o.cls:''));
   var b=el('button','acch'); b.type='button';
+  b.title=o.tip||(String(o.title||'')+' — 누르면 이 묶음을 펼치거나 접습니다');
+  b.setAttribute('data-tip',b.title);
   b.appendChild(el('span','accttl',o.title));
   if(o.count) b.appendChild(el('span','acccnt',o.count));
   b.appendChild(el('span','accar','▾'));
@@ -3834,6 +3849,8 @@ function inquiryBox(dateIso){
     +(ghnToday.length? (' · 📋 GHN 접수 '+ghnToday.length+'건(참고)') : '')
     +(done.length? (' · ✅ 완료 '+done.length+'건은 아래 단추에 접어 둠') : '')
     +((wait.length||carry.length)? ' · 이름을 누르면 내용·근거 답변이 펼쳐져요' : ''));
+  h.title='보호자가 카톡으로 물어온 것 중 오늘 답해야 할 건 — 이름 단추를 누르면 보호자 원문·근거 답변·사진이 그 자리에 펼쳐집니다';
+  h.setAttribute('data-tip',h.title);
   box.appendChild(h);
   box.appendChild(el('div','inqcap','💬 바로 답변 = 보호자 카톡 문의(지금 답변할 건) · 📋 GHN 접수 = 내원 전 건강관리표(진료 전 참고·확인용). 두 가지는 색과 위치를 갈라 두었습니다.'));
   if(ghnMove.length){
@@ -3856,6 +3873,8 @@ function inquiryBox(dateIso){
     var car=isCarryoverInq(r,dateIso);
     var b=el('button','chip'+(amber?' amber':'')+(rp?' done':'')+(isGhnInq(r)?' ghn':'')+(car?' carry':''));
     b.type='button';
+    b.title='보호자 문의 — 누르면 보호자 원문·근거 답변·사진이 이 칩 아래에 펼쳐집니다';
+    b.setAttribute('data-tip',b.title);
     var head=el('b');
     if(car){
       var cb=el('span','rk carryb','🗓 '+carryLabel(r,dateIso)+' 미답변');
@@ -3998,9 +4017,14 @@ function answerBox(dateIso){
     +(wait.length? ('대기 '+wait.length+'건') : (carry.length? '오늘 새 문의 없음' : '대기 중인 문의 없음'))
     +(carry.length? (' · 🗓 지난 미답변 '+carry.length+'건') : '')
     +(done.length? (' · ✅ 완료 '+done.length+'건은 접어 둠') : '')+')'));
+  /* 마우스를 올리면 이 칸이 무엇인지 (2026-12-16) */
+  box.lastChild.title='오늘 진료 예약은 없고 보호자 문의에 답만 하면 되는 칸 — 카드마다 이름·배지만 보이고, 📩 문의 내용 보기를 눌러야 원문·근거 답변이 펼쳐집니다';
+  box.lastChild.setAttribute('data-tip',box.lastChild.title);
   if(ghnAns.length) box.appendChild(el('div','anscap','📋 GHN 건강관리표 접수 '+ghnAns.length+'건('+ghnAns.map(function(r){ return r['아이']; }).join('·')+')은 보호자 카톡 답변이 아니라 진료 전 참고 자료라 이 목록에서 빼고, 그 예약일 예약 카드에 📋 GHN 접수 박스로 붙여 두었습니다.'));
   box.appendChild(el('div','anscap','오늘 진료 예약이 없는 보호자 문의입니다 — 카드의 이름 옆에는 「진료 아님」 대신 그 아이의 다음 예약일(next.json 자동 연동)이 뜨고, 보호자 메모·사진·영상을 카드에서 바로 보고 답변을 정리하시면 됩니다.'
     +(done.length? (' ✅ 답변 완료 '+done.length+'건은 오늘 할 일이 아니라 기록이라 아래 단추에 접어 두었고, 그 아이의 다음 예약일 카드에도 「🩺 답변 전문」과 함께 남습니다.'):'')));
+  /* 📩 문의 내용은 카드마다 접혀 있다 — 한 번에 펼치는 단추 (2026-12-16 지시) */
+  if(wait.length || carry.length) box.appendChild(foldBar('문의 내용 모두 보기'));
   /* 카드 한 장 — rp=true면 ✅ 답변 완료 표기(초록 테두리) */
   function ansCardOf(q, rp){
     var nx=nextApptInfo(q['아이'], q['보호자']);
@@ -4012,7 +4036,78 @@ function answerBox(dateIso){
     };
     var card=cardEl(row);
     if(rp){ card.classList.add('done'); if(q['답변메모']) card.title=String(q['답변메모']); }
+    return foldAnsCard(card, q);
+  }
+  /* 📩 문의 내용 접기 (2026-12-16 지시 — "문의 내용은 단추로 클릭해서 나오게 · 길어서 보기 어려움")
+     이름·배지·다음 예약만 먼저 보이고, 보호자 원문·근거 답변·사진·영상은 「📩 문의 내용 보기」를 눌렀을 때만 펼친다.
+     (원무과·검사과 뷰는 이 카드를 그리지 않아 영향 없음 · 인쇄·복사에는 종전과 같이 전문이 들어간다) */
+  function foldAnsCard(card, q){
+    var keep=[];
+    Array.prototype.slice.call(card.childNodes).forEach(function(ch){
+      var isHead=(ch.nodeType===1)&&(ch.classList.contains('chead')||ch.classList.contains('badges'));
+      if(!isHead){ keep.push(ch); }
+    });
+    if(!keep.length) return card;                    /* 접을 내용이 없으면 그대로 */
+    /* 접힌 상태에서도 어떤 건지 알 수 있게 한 줄 요약 */
+    var prevTxt=String(q['요약']||'').trim();
+    if(!prevTxt){
+      var lines=String(q['본문']||'').split('\n').filter(function(L){ return String(L).trim(); });
+      prevTxt=lines.length?lines[0]:'';
+    }
+    var prev=el('div','ansprev', prevTxt?('📝 '+clipText(prevTxt,70)):'');
+    var fold=el('div','ansfold');
+    keep.forEach(function(ch){ fold.appendChild(ch); });
+    var btn=el('button','ansbtn');
+    btn.type='button';
+    btn.textContent='📩 문의 내용 보기';
+    btn.title='누르면 보호자 문의 원문·근거 답변·사진이 이 카드 안에서 펼쳐집니다';
+    btn.setAttribute('data-tip','누르면 보호자 문의 원문·근거 답변·사진이 이 카드 안에서 펼쳐집니다');
+    card.classList.add('ansfoldcard');
+    btn.addEventListener('click',function(ev){
+      if(ev && ev.stopPropagation) ev.stopPropagation();
+      var open=card.classList.toggle('open');
+      btn.textContent=open?'📩 문의 내용 접기':'📩 문의 내용 보기';
+      var tp=open?'누르면 다시 접어서 이름·배지만 보이게 합니다':'누르면 보호자 문의 원문·근거 답변·사진이 이 카드 안에서 펼쳐집니다';
+      btn.title=tp; btn.setAttribute('data-tip',tp);
+      if(open){ setTimeout(function(){ try{ card.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} },30); }
+    });
+    if(prevTxt) card.appendChild(prev);
+    card.appendChild(btn);
+    card.appendChild(fold);
     return card;
+  }
+  /* 📩 섹션 단추 — 한 번에 모두 펼치거나 모두 접는다 */
+  function foldBar(title){
+    var bar=el('div','ansfoldbar');
+    var b=el('button','ansbtn');
+    b.type='button';
+    b.textContent='📩 '+title;
+    b.title='누르면 이 칸의 문의 내용을 한 번에 모두 펼칩니다 (카드마다 따로 펼칠 수도 있습니다)';
+    b.setAttribute('data-tip','누르면 이 칸의 문의 내용을 한 번에 모두 펼칩니다');
+    var cnt=el('span','cnt');
+    function sync(){
+      var cards=Array.prototype.slice.call(box.querySelectorAll('.card.ansfoldcard'));
+      var open=cards.filter(function(c){ return c.classList.contains('open'); }).length;
+      cnt.textContent=cards.length?('문의 '+cards.length+'건 · 펼친 '+open+'건'):'';
+      b.textContent=(cards.length && open===cards.length)?'📦 문의 내용 모두 접기':('📩 '+title);
+    }
+    b.addEventListener('click',function(){
+      var cards=Array.prototype.slice.call(box.querySelectorAll('.card.ansfoldcard'));
+      var allOpen=cards.length && cards.every(function(c){ return c.classList.contains('open'); });
+      cards.forEach(function(c){
+        c.classList.toggle('open',!allOpen);
+        var cb=c.querySelector('.ansbtn');
+        if(cb){
+          cb.textContent=!allOpen?'📩 문의 내용 접기':'📩 문의 내용 보기';
+          var tp=!allOpen?'누르면 다시 접어서 이름·배지만 보이게 합니다':'누르면 보호자 문의 원문·근거 답변·사진이 이 카드 안에서 펼쳐집니다';
+          cb.title=tp; cb.setAttribute('data-tip',tp);
+        }
+      });
+      sync();
+    });
+    bar.appendChild(b); bar.appendChild(cnt);
+    setTimeout(sync,0);
+    return bar;
   }
   /* ⏳ 답변 전인 건만 오늘 카드로 세운다 */
   wait.forEach(function(q){
@@ -6145,5 +6240,7 @@ if(window.GCN3_OK===true){ load(); } else { window.GCN3_RESUME=load; }
 })();
 </script>
 <script src="assets/g-counter.js?v=20261208c" data-page="gcn_lab"></script>
+<!-- 마우스를 올리면 무엇인지·누르면 무엇이 열리는지 설명이 뜨는 G-시리즈 공통 기본규칙 (2026-12-16) -->
+<script src="assets/g-tip.js?v=20261216a" defer></script>
 </body>
 </html>
