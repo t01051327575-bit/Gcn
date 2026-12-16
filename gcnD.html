@@ -1,3 +1,4 @@
+<!-- GCN v1216-1720 | 🩺📷 12/16 17:00 회차 — 드라이브 `01_환자_검사·진료사진` 신규 33건 GCN·혹 기록 모음(lumps) 반영: ① 금동(박회영) 12/16 심장초음파 4장·흉부방사선 VHS/VLAS 2장 + 원장님 코멘트(좌심방 압력 조금 개선, MR 50% 이하) ② 어쭈(이진구) 12/16 담낭초음파 비교 4장 + 원장님 코멘트(악화 없고 일부 개선, 약물 유지) — 신규 키 ③ 살구(정희원) 12/16 귀내시경 4장·귀지 + 공지방캡처(인공 누액 처방) — 신규 키(동명이인 살구|박진영과 분리) ④ 토미(김윤경) 12/16 피부레이저·우드등·치아·발치치아 + 원장님 코멘트(흔들리는 앞니 발치) ⑤ 빈(양미선) 12/16 안과세극등 4장·노령성핵경화 공지방캡처·덴펫 치주염 키트 — 신규 키 ⑥ 폴(양미선) 12/16 덴펫 치주염 키트 ⑦ 밤순이(윤남형) 12/16 조영방사선 측면·복배 + 원장님 코멘트(소량 이물, 자연 배출 관찰) ⑧ lumps/index.json 캐시·LUMPV v1216-1720 -->
 <!-- GCN v1216-1030 | 🩺🅰 폴(양미선) 혹 이미지 복구 + 혹 칸 클릭 연결 + 툴팁 오매칭 수정 — ① lumps/index.json `폴|양미선` 신설: 03_검사과_공유의 원본 `251124 양미선님 폴 혹이미지.png`(드라이브) → `lumps/261124_폴_양미선_혹위치표시도.png` — 배쪽 배꼽 부위 빨간 점선 네모+빨간 점, oldD 2025-11-24, oldL 「혹 위치 표시도 — 배쪽 배꼽 부위 지방(2025-11-24)」, oldN에 차트 소견(배부위 mass는 배꼽 부위 지방, 커지면 탈장 가능 → 주기적 확인) ② 카드 🩺 ② 혹·이전 이상 제목·🟣 기존 혹·□ 신규 칸과 이름 앞 A 배지를 누르면 `lumps.html?q=아이`로 이동 ③ 혹 그림이 없어도 「🔎 혹 모음에서 ○○ 혹 기록·사진 찾아보기」 한 줄을 항상 둠 ④ lumps.html이 lump.json(텍스트 혹 기록)도 읽어 data.json·index.json에 없는 아이도 검색되게 ⑤ assets/g-tip.js v20261216e — 묶음 칸(안에 단추·링크가 있는 칸)에 설명을 달지 않고, 본문 속 GHN 글자로 「내원 전 건강관리표(GHN)」를, 「사진」 글자로 사진 고르기 설명을 붙이던 오매칭 수정(12/16 09:54 폴 카드 지적) ⑥ 캐시 LUMPV v1216-1030 -->
 
 <!-- GCN v1215-1830 | ✅ 12/15 18:30 원장님 뷰 정리 — ① 우주(김현경)·곰(차영랑) 원장님 답변 스샷 03_검사과_공유 저장 + 문의 시트 39·40행 답변 완료 + today.json inq replied ② 도도(최성환) 오늘 09:40 진료로 답변 완료 ③ 문의 시트 코카(30)·정하늘(34)·타리(36) 상태 답변 완료 ④ 「📞 오늘 답변할 보호자 문의」 카드를 한 줄에 하나씩 전체 폭으로(.inqbox .chips 세로 배치) — 길이 들쭉날쭉·옆으로 밀려 안 보이던 것 수정 -->
@@ -1250,7 +1251,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'des
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1216-1030'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1216-1720'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2210,7 +2211,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1216-1030',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1216-1720',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1215-1825',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
