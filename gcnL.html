@@ -272,6 +272,7 @@ input[type=date],input[type=text]{font:700 .9em 'Noto Sans KR';border:1.5px soli
 .ansprev{font:700 .86em 'Noto Sans KR';color:#3B5B86;margin:2px 0 0;word-break:keep-all}
 .ansfoldbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}
 .ansfoldbar .cnt{font:800 .84em 'Noto Sans KR';color:#1E40AF}
+@media print{.card.ansfoldcard .ansfold{display:block!important}.card.ansfoldcard .ansprev{display:none!important}.ansbtn,.ansfoldbar{display:none!important}}
 .bdg.urg{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;font-weight:900}
 /* 🔪 수술 예정 카드는 확정 진료(초록)와 한눈에 다르게 — 레드 테두리(#DC2626) + 연한 레드 배경 */
 .card.surg{--bar:#DC2626;border-color:#FCA5A5;border-left-color:#DC2626;background:#FEF2F2}
