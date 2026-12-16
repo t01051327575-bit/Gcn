@@ -2590,6 +2590,8 @@ function careAOf(r){
     if(lumpHasRecord(lmi)) why.push('혹·사진·영상 기록');
     if(ghLink(r)) why.push('GHN 건강관리표');
     var extra=String(r['보호자요청']||'')+' '+String(r['안내②']||'')+' '+String(r['원무과준비']||'')+' '+String(r['배지']||'');
+    /* 예약 시트 L열에 GHN 웹훅이 적은 접수([GHN] 보호자 메모·혹·요청)도 보호자가 남긴 내용 — 매칭된 접수는 문의 시트 행이 없다 */
+    if(/\[GHN\]/.test(String(r['검사·진료']||''))) extra+=' GHN';
     if(/GHN|건강관리표/.test(extra)) why.push('GHN 접수');
     else if(/보호자\s*(요청|사진|영상|문의)|구매\s*요청|다시\s*필요/.test(extra)) why.push('보호자 요청');
     var qi=inqAnyFor(r);
