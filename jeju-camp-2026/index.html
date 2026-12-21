@@ -79,6 +79,28 @@
   .hero{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
   .hero h1{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.2; text-wrap:balance}
   .hero .sub{margin-top:5px; font-size:13px; color:var(--quiet)}
+  .wx-strip{margin-top:10px; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:7px 12px; border-radius:12px; background:var(--card); border:1px solid var(--guide); font-size:13px; color:var(--text)}
+  .wx-strip b{color:var(--key); font-weight:700}
+  .wx-strip .wx-aq{color:var(--green); font-weight:600}
+  .wx-ico-sm{width:22px; height:22px; flex:none; vertical-align:middle}
+  .wx-ico-lg{width:54px; height:54px; flex:none}
+  .wx-card{display:flex; flex-direction:column; gap:12px}
+  .wx-now{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .wx-now-left{display:flex; align-items:center; gap:10px}
+  .wx-temp{font-size:28px; font-weight:800; color:var(--text); letter-spacing:-.02em; margin:0; line-height:1.1}
+  .wx-temp span{display:block; font-size:13px; font-weight:600; color:var(--quiet); margin-top:2px}
+  .wx-meta{font-size:12.5px; color:var(--quiet); margin:0}
+  .wx-grid{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px}
+  @media (max-width:440px){.wx-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+  .wx-day{background:var(--fill); border-radius:14px; padding:12px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px}
+  .wx-day .d-dt{font-size:12px; font-weight:700; color:var(--key)}
+  .wx-day .d-ico{width:46px; height:46px; display:block; margin:2px 0}
+  .wx-day .d-cd{font-size:12px; font-weight:700; color:var(--text)}
+  .wx-day .d-tp{font-size:12.5px; color:var(--quiet)}
+  .wx-day .d-tp b{color:var(--text)}
+  .wx-day .d-pop{font-size:11.5px; color:var(--quiet)}
+  .wx-attr{font-size:11.5px; color:var(--faint); margin:2px 0 0; line-height:1.45}
+  .wx-attr a{color:var(--quiet); text-decoration:underline}
   .tabbar{
     position:sticky; top:0; z-index:20;
     padding:8px 0 10px; margin:0 -14px;
@@ -292,13 +314,22 @@
   <header class="hero">
     <h1>2026 제주 AI 캠프</h1>
     <p class="sub">12.22(화) – 12.24(목) · 2박 3일 · 제주</p>
+    <div class="wx-strip" aria-label="제주 현재 날씨">
+      <svg class="wx-ico-sm" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M20 46h26a11 11 0 0 0 1-22 15 15 0 0 0-29-3A11 11 0 0 0 20 46z" fill="#90B4C8"/>
+        <path d="M16 50h24a9 9 0 0 0 0-18 12 12 0 0 0-23-2 9 9 0 0 0-1 20z" fill="#CFE4EE" stroke="#7A9EB2" stroke-width="1.5"/>
+      </svg>
+      <span>제주시 현재 <b>7°C</b> 흐림 (체감 6°C)</span>
+      <span>오늘 7° / 10° · 강수 0%</span>
+      <span class="wx-aq">초미세·미세먼지 좋음</span>
+    </div>
   </header>
 
   <nav class="tabbar" aria-label="화면 선택">
     <div class="tabs" role="tablist" aria-label="제주 AI 캠프 화면">
       <button class="tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">체크리스트 ①~⑦</button>
       <button class="tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">2박 3일 일정표</button>
-      <button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">발표·참가자 메모</button>
+      <button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">발표 메모</button>
     </div>
   </nav>
 
@@ -347,6 +378,73 @@
     <!-- ───── 탭 2: 일정표 ───── -->
     <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
       <div class="stack">
+        <div class="card wx-card" aria-label="제주 캠프 기간 날씨">
+          <div class="wx-now">
+            <div class="wx-now-left">
+              <svg class="wx-ico-lg" viewBox="0 0 64 64" role="img" aria-label="흐림">
+                <circle cx="43" cy="21" r="10" fill="#FFD166"/>
+                <path d="M20 44h26a10 10 0 0 0 1-20 14 14 0 0 0-27-3A10 10 0 0 0 20 44z" fill="#8FB3C7"/>
+                <path d="M14 49h28a9 9 0 0 0 1-18 12 12 0 0 0-23-3 9 9 0 0 0-6 21z" fill="#E3F0F6" stroke="#7FA3B8" stroke-width="1.8"/>
+              </svg>
+              <p class="wx-temp">7°C<span>제주시 · 흐림 (체감 6°C)</span></p>
+            </div>
+            <p class="wx-meta">습도 65% · 바람 4km/h · PM10 19 · PM2.5 12 (좋음)</p>
+          </div>
+          <div class="wx-grid">
+            <div class="wx-day">
+              <span class="d-dt">12.22 (화)</span>
+              <svg class="d-ico" viewBox="0 0 64 64" role="img" aria-label="대체로 흐림">
+                <circle cx="42" cy="20" r="9" fill="#FFD166"/>
+                <path d="M18 44h28a10 10 0 0 0 1-20 14 14 0 0 0-27-3A10 10 0 0 0 18 44z" fill="#90B4C8"/>
+                <path d="M14 49h28a9 9 0 0 0 1-18 12 12 0 0 0-23-3 9 9 0 0 0-6 21z" fill="#E6F2F8" stroke="#7FA3B8" stroke-width="1.8"/>
+              </svg>
+              <span class="d-cd">대체로 흐림</span>
+              <span class="d-tp">7° / <b>10°</b></span>
+              <span class="d-pop">강수 0% · 바람 5km/h</span>
+            </div>
+            <div class="wx-day">
+              <span class="d-dt">12.23 (수)</span>
+              <svg class="d-ico" viewBox="0 0 64 64" role="img" aria-label="이슬비">
+                <circle cx="44" cy="18" r="8" fill="#FFD166"/>
+                <path d="M16 39h30a9.5 9.5 0 0 0 1-19 13.5 13.5 0 0 0-26-2.5A9.5 9.5 0 0 0 16 39z" fill="#C9E1EE" stroke="#6E97B0" stroke-width="1.8"/>
+                <line x1="22" y1="45" x2="19" y2="53" stroke="#2D8CC4" stroke-width="3" stroke-linecap="round"/>
+                <line x1="33" y1="45" x2="30" y2="55" stroke="#2D8CC4" stroke-width="3" stroke-linecap="round"/>
+                <line x1="44" y1="45" x2="41" y2="52" stroke="#5AA7D6" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="d-cd">이슬비</span>
+              <span class="d-tp">8° / <b>13°</b></span>
+              <span class="d-pop">강수 71% · 바람 10km/h</span>
+            </div>
+            <div class="wx-day">
+              <span class="d-dt">12.24 (목)</span>
+              <svg class="d-ico" viewBox="0 0 64 64" role="img" aria-label="이슬비 밤 비">
+                <path d="M16 38h30a9.5 9.5 0 0 0 1-19 13.5 13.5 0 0 0-26-2.5A9.5 9.5 0 0 0 16 38z" fill="#9CBCC9" stroke="#5F869B" stroke-width="1.8"/>
+                <path d="M24 44c0 3-4 6-4 8a4 4 0 0 0 8 0c0-2-4-5-4-8z" fill="#2A86C8"/>
+                <path d="M36 42c0 3.5-4.5 7-4.5 9.5a4.5 4.5 0 0 0 9 0c0-2.5-4.5-6-4.5-9.5z" fill="#1D6FA8"/>
+                <line x1="46" y1="43" x2="44" y2="50" stroke="#4D9ED3" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+              <span class="d-cd">이슬비(밤 비)</span>
+              <span class="d-tp">10° / <b>12°</b></span>
+              <span class="d-pop">강수 56% · 바람 12km/h</span>
+            </div>
+            <div class="wx-day">
+              <span class="d-dt">12.25 (금)</span>
+              <svg class="d-ico" viewBox="0 0 64 64" role="img" aria-label="비 강풍">
+                <path d="M15 35h31a9 9 0 0 0 1-18 13 13 0 0 0-25-2.5A9 9 0 0 0 15 35z" fill="#7D9FB3" stroke="#4F7085" stroke-width="1.8"/>
+                <line x1="20" y1="40" x2="15" y2="51" stroke="#1E74B3" stroke-width="3" stroke-linecap="round"/>
+                <line x1="30" y1="40" x2="25" y2="51" stroke="#1E74B3" stroke-width="3" stroke-linecap="round"/>
+                <line x1="40" y1="40" x2="35" y2="51" stroke="#1E74B3" stroke-width="3" stroke-linecap="round"/>
+                <path d="M14 57h26a4 4 0 1 0-4-4" fill="none" stroke="#0A6577" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M44 46h10a3.5 3.5 0 1 0-3.5-3.5" fill="none" stroke="#0A6577" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span class="d-cd">비·강풍</span>
+              <span class="d-tp">4° / <b>11°</b></span>
+              <span class="d-pop">강수 86% · 바람 30km/h</span>
+            </div>
+          </div>
+          <p class="wx-attr">12/22 07:10 관측 · 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a> (이도동 측정소 07:00)</p>
+        </div>
+
         <div class="card tl-card">
           <h2 class="h2">한눈에 보는 2박 3일</h2>
           <p class="tl-cap">2026년 12월 22일(화) – 24일(목) · 참가자 약 20명 + 멘토·발제진<br>고정·강제 코스 없이 현장 니즈에 따라 유연하게 진행됩니다.</p>
@@ -402,8 +500,8 @@
             <div class="row"><span class="time">13:00–14:00</span><div><p class="what">오프닝·자기소개 및 과제 공유</p><p class="note">20명 × 3분</p></div></div>
             <div class="row"><span class="time">14:00–16:00</span><div><p class="what">서머리 특강 (2026 AI 진화 &amp; 2027 전망)</p><p class="note">최근 이슈·신종 도구 소개, 내년 스터디 방향 진단</p></div></div>
             <div class="row"><span class="time">16:00–16:30</span><div><p class="what">자유 휴식</p></div></div>
-            <div class="row"><span class="time">16:30–18:00</span><div><p class="what">현업 실전 사례·스킬 소개 (15분 발제)</p><p class="note">발제: 권영길·서희경·홍성훈·유희진·정선의·윤성임·윤영애 등</p></div></div>
-            <div class="row"><span class="time">저녁 이후</span><div><p class="what">자유 토론 &amp; 문제 해결</p><p class="note">노준환·김선영 팀 합류 · 과제별 짝꿍·멘토와 토론</p></div></div>
+            <div class="row"><span class="time">16:30–18:00</span><div><p class="what">현업 실전 사례·스킬 소개 (15분 발제)</p><p class="note">참가자별 현업 활용 사례·화면 공유</p></div></div>
+            <div class="row"><span class="time">저녁 이후</span><div><p class="what">자유 토론 &amp; 문제 해결</p><p class="note">과제별 짝꿍·멘토와 토론</p></div></div>
           </div>
         </div>
 
@@ -444,7 +542,7 @@
       </div>
     </section>
 
-    <!-- ───── 탭 3: 발표·참가자 메모 ───── -->
+    <!-- ───── 탭 3: 발표 메모 ───── -->
     <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
       <div class="stack">
         <div class="card">
@@ -456,7 +554,7 @@
           <div class="beat">
             <span class="beat-tag">30초</span>
             <h3>인사 + 정체성</h3>
-            <p>안녕하세요. 분당에서 남편(장봉환 원장)과 ‘굿모닝펫동물병원’을 운영하는 유희진입니다. 개발자가 없는 작은 병원인데, 지금 AI 비서와 에이전트 팀으로 병원 운영 전체를 굴리고 있어요.</p>
+            <p>안녕하세요. 분당에서 ‘굿모닝펫동물병원’을 운영하고 있어요. 개발자가 없는 작은 병원인데, 지금 AI 비서와 에이전트 팀으로 병원 운영 전체를 굴리고 있습니다.</p>
           </div>
           <div class="beat">
             <span class="beat-tag">1분 30초</span>
@@ -517,40 +615,7 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="memo-h">
-            <span class="time-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-user"></use></svg>참가자</span>
-            <h2 class="memo-title">참가자 관심사 한눈에</h2>
-          </div>
-          <p class="part-sub">이름·참여 방식·관심 주제만 정리했어요. (연락처 등 개인정보 없음)</p>
-
-          <div class="part-group">
-            <h3>관심 주제를 남긴 분</h3>
-            <div class="part key"><span class="p-name">정선의</span><span class="p-way">배움과 나눔 모두</span><span class="p-topic">맞춤 CRM</span></div>
-            <div class="part key"><span class="p-name">임대현</span><span class="p-way">배우며 프로젝트 완성</span><span class="p-topic">헤르메스로 업무 자동화를 하고 싶습니다</span></div>
-            <div class="part key"><span class="p-name">김선영</span><span class="p-way">배움과 나눔 모두</span><span class="p-topic">식물케어앱</span></div>
-            <div class="part key"><span class="p-name">문지우 (김선영 딸)</span><span class="p-way">배우며 프로젝트 완성</span><span class="p-topic">알바 리서치 및 자동 지원</span></div>
-            <div class="part key"><span class="p-name">문형서 (김선영 아들)</span><span class="p-way">배우며 프로젝트 완성</span><span class="p-topic">가족 음력 생일 알리미</span></div>
-            <div class="part key"><span class="p-name">유희진·장봉환</span><span class="p-way">배움과 나눔 모두</span><span class="p-topic">병원에서 사용하는 AI</span></div>
-            <div class="part key"><span class="p-name">엄만숙</span><span class="p-way">배우며 프로젝트 완성</span><span class="p-topic">지금부터</span></div>
-            <div class="part key"><span class="p-name">윤영애</span><span class="p-topic">생각해보겠습니다!</span></div>
-          </div>
-
-          <div class="part-group">
-            <h3>함께하는 참가자</h3>
-            <div class="part"><span class="p-name">노준환</span><span class="p-way">경험·스킬 나눔</span></div>
-            <div class="part"><span class="p-name">홍성훈</span><span class="p-way">배우며 프로젝트 완성</span></div>
-            <div class="part"><span class="p-name">윤성임</span><span class="p-way">배우며 프로젝트 완성</span></div>
-            <div class="part"><span class="p-name">김영미</span><span class="p-way">배움과 나눔 모두</span></div>
-            <div class="part"><span class="p-name">차지현</span><span class="p-way">배움과 나눔 모두</span></div>
-            <div class="part"><span class="p-name">오시연</span><span class="p-way">배우며 프로젝트 완성</span></div>
-            <div class="part"><span class="p-name">서희경</span><span class="p-way">배우며 프로젝트 완성</span></div>
-            <div class="part"><span class="p-name">윤하솜</span><span class="p-way">배우며 프로젝트 완성</span></div>
-            <div class="part"><span class="p-name">김태임</span><span class="p-way">배움과 나눔 모두</span></div>
-            <div class="part"><span class="p-name">김가원</span><span class="p-way">배움과 나눔 모두</span></div>
-          </div>
-        </div>
-        <p class="foot-note">출처: 손글씨 「2026.12.21 제주캠프 Check List ①~⑦」 · 「2026 제주 AI 캠프 일정표」 · 참가 신청 응답</p>
+        <p class="foot-note">출처: 손글씨 「2026.12.21 제주캠프 Check List ①~⑦」 · 「2026 제주 AI 캠프 일정표」 (개인 성함·연락처 제외)</p>
       </div>
     </section>
   </main>
