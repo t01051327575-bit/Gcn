@@ -3579,5 +3579,51 @@
         "note": "조제약"
       }
     ]
+  },
+  "메이|이현주": {
+    "docTitle": "📄 12/14 분당리더스 CT 검사 판독 — 방광 결절·신장 경색/결석",
+    "docSub": "24시분당리더스동물의료원 · CT 2026-12-14 16:55~17:06 (Abdomen/Adrenal/Renal AP) · 판독문 12/15 15:08 · DICOM 1,632장(323MB)",
+    "docD": "2026-12-14",
+    "docNow": true,
+    "docSummary": [
+      "🔴 Major — 방광 좌측 앞배쪽(Lt. Cranioventral UB) 결절 7.5×5.6×8.6mm(WHL) · 내부 조영증강 확인 — 양성/악성 모두 배제할 수 없어 감별은 조직검사 필요",
+      "🟠 Major — 만성 신장 변화(국소 경색 의심) + 결석: 양측 신장 피질 위축 소견, 신우 및 그 주변 결석 다수",
+      "🟢 전이 — 주변 림프절·비장·간·폐의 명확한 전이 의심소견 없음",
+      "Minor — 우측 비강 삼출물 소량 · 경미한 만성 기관지염 의심 · 분엽된 담낭 · 비장 경도 종대(전신마취 등 정상 변화 가능성 우선) · 복부 낫인대 지방(지방종 동반 가능성) · 양측 고관절 경미한 퇴행성 관절염"
+    ],
+    "docNote": "원문 판독(12/14 [Computed Tomography]) — Major: Lt. Cranioventral UB nodule (7.5*5.6*8.6mm, WHL): Benign/Malignant · Chronic renal change(Focal infarction susp.) with calculi / Minor: Rt. nasal discharge susp. · Mild chronic bronchitis susp. · Bilobed GB · Mild splenomegaly: Due to general anesthesia, Other splenopathy · Falciform fat with/without lipoma susp. · Mild bilateral hip joint osteoarthritis. Comment 요지 — 방광 좌측 앞배쪽 영역의 결절은 내부 조영증강이 확인되어 양성/악성 가능성 모두 배제할 수 없고 감별은 조직검사가 필요. 양측 신장 국소 경색 의심 피질 위축과 신우·주변 결석 다수. 주변 림프절·비장·간·폐의 명확한 전이 의심소견은 없음. 비장은 다소 크고 불균질한 조영증강이 있으나 초음파상 이질적인 에코가 확인되지 않아 전신마취 등에 의한 정상 변화 가능성을 우선 고려. 복부 낫인대 지방은 부피가 다소 커 간을 밀어내는 양상으로 지방종 동반 가능성 배제 못 함. ※ 판독 원문 그대로 정리 — 원장님 판단 전.",
+    "docMore": [
+      {
+        "docTitle": "📄 리더스 원본영상 보는 방법 안내 — 1·2 (6p)",
+        "docSub": "분당리더스동물의료원 첨부 안내문 · 원본 zip(323MB)을 풀어 INDEX.HTM의 DICOM 버튼 또는 CDViewer.exe로 DICOMDIR 열기",
+        "docD": "2026-12-15",
+        "docFile": "may_ct_leaders_viewing_guide.pdf",
+        "docFileLabel": "📄 리더스 원본영상 보는 방법 PDF 열기(6p)",
+        "docs": [
+          "may_ct_leaders_viewing_guide_p1.png",
+          "may_ct_leaders_viewing_guide_p2.png",
+          "may_ct_leaders_viewing_guide_p3.png",
+          "may_ct_leaders_viewing_guide_p4.png",
+          "may_ct_leaders_viewing_guide_p5.png",
+          "may_ct_leaders_viewing_guide_p6.png"
+        ],
+        "docLabels": [
+          "원본영상 보는 방법(1) 1p — zip 압축 해제 → CDViewer·DATA·IHE_PDI·IMAGE·WEBVIEW·DICOMDIR·INDEX 파일 확인",
+          "원본영상 보는 방법(1) 2p — INDEX.HTM을 Edge로 열기 → 환자 더블클릭 → 분홍색 DICOM 버튼 → CDViewer.exe 실행",
+          "원본영상 보는 방법(1) 3p — CDViewer 실행 시 DICOMDIR 파일을 찾아 열기(다운로드 폴더)",
+          "원본영상 보는 방법(1) 4p — 환자 폴더의 DICOMDIR 열기(다른 환자의 DICOMDIR 주의) · 안 되면 두 번째 방법",
+          "원본영상 보는 방법(2) 5p — CDViewer 폴더에서 CDViewer.exe 더블클릭 → 뷰어 바로 실행",
+          "원본영상 보는 방법(2) 6p — DICOMDIR 열기 · 호환성 문제 해결 → 환자 검사영상 열기"
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "d": "2026-12-14",
+        "label": "12/14 분당리더스 CT 검사 판독 — 방광 결절·신장 경색/결석",
+        "note": "12/14 [Computed Tomography] 판독 원문(분당리더스동물의료원 · 12/15 15:08 메일)\nMajor — Lt. Cranioventral UB nodule (7.5*5.6*8.6mm, WHL): Benign/Malignant · Chronic renal change(Focal infarction susp.) with calculi\nMinor — Rt. nasal discharge susp. · Mild chronic bronchitis susp. · Bilobed GB · Mild splenomegaly: Due to general anesthesia, Other splenopathy · Falciform fat with/without lipoma susp. · Mild bilateral hip joint osteoarthritis\nComment) Major — 방광 좌측 앞배쪽 영역의 결절 확인되며 내부 조영증강 확인됨. 양성/악성 가능성 모두 배제할 수 없으며 감별은 조직검사 필요함. 양측 신장 국소 경색 의심되는 피질 위축 소견들 확인되며 신우 및 그 주변 결석들 다수 확인됨. 주변 림프절, 비장, 간, 폐의 명확한 전이 의심소견 확인되지 않음.\nMinor — 우측 비강 내 소량의 삼출물 확인됨. 경미한 만성 기관지염 의심. 분엽된 담낭 확인됨. 비장 다소 크고, 불균질한 조영증강 확인되나 초음파 상 명확한 이질적인 에코로 확인되지 않아 전신마취 등에 의한 정상 변화 가능성 우선 고려됨. 복부 낫인대 영역의 지방 확인되며 부피 다소 커 간을 밀어내는 양상으로 의심됨. 지방종 동반 가능성 배제할 수 없음. 양측 고관절 경미한 퇴행성 변화 확인됨.\n원본 영상 — DICOM 1,632장·323MB zip (드라이브 백업: https://drive.google.com/file/d/1ltDEkiqdiK1_XvYTzfFJn22_H6kKdD-k/view)"
+      }
+    ],
+    "note": "12/15 15:08 분당리더스동물의료원(bdlamc@naver.com · 031-711-8275)이 보호자 앞 발송 → 12/22 21:52 보호자 서수경 님(soomei@naver.com)이 \"고양이 메이 CT검사자료 보내드립니다.\" 메일로 전달(Gmail thread 1a29dcf3f491af9c · 원본 파일명 20432 이현주 메이 CT 원본영상.zip 338,325,976B·323MB · 네이버 대용량 보관기한 2027-01-14).\n■ 구글 드라이브 03_검사과_공유/01_환자_검사·진료사진에 백업 — zip(323MB): https://drive.google.com/file/d/1ltDEkiqdiK1_XvYTzfFJn22_H6kKdD-k/view / 원본영상 보는 방법 PDF(6p): https://drive.google.com/file/d/10AMMBNu4mMQJq1zAeeEfbPZGe6rjtidS/view\n■ zip 내용 — DICOM 1,632장(8 series: PRE AXL 453 · PRE LUNG 161 · ARTERIAL AXL 93 · POST AXL 453 · POST LUNG 161 · VERTEBRAE 3 · DORSAL IMAGES 116 · SAGITTAL IMAGES 192) + CDViewer.exe · DICOMDIR · INDEX.HTM. 판독 리포트 PDF는 없음.\n■ DICOM 헤더 — PatientId 20432 · PatientName 메이 (REF. 더하임AH성남) · M · 2014-12-07생(12Y) · Study 2026-12-14 16:55:15 · Abdomen/Adrenal/Renal AP · Accession 2026121415430401.\n■ 주의 — 동명이묘 메이(이호정 님, `메이|이호정`)와 별개 아이. 이번 아이는 메이(이현주·서수경 님 · soomei@naver.com). 리더스 031-711-8275."
   }
 }
