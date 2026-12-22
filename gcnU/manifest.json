@@ -1,10 +1,10 @@
 {
- "synced_at": "2026-12-18T09:04:39.000075+09:00",
- "synced_at_text": "2026-12-18 09:04",
+ "synced_at": "2026-12-22T09:08:29.489623+09:00",
+ "synced_at_text": "2026-12-22 09:08",
  "base": {
   "today_sha": "8b4b5752790f",
-  "next_sha": "74c6d5003f64",
-  "index_sha": "84f3eee60646"
+  "next_sha": "2f80572c4e82",
+  "index_sha": "8f38ce7091a1"
  },
  "patch_files": [],
  "applied": [],
