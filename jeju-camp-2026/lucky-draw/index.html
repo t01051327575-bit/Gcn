@@ -268,6 +268,7 @@ body.og .ogview{display:flex;flex-direction:column;align-items:center;justify-co
   background:linear-gradient(180deg,#FDE68A 0%,#F59E0B 100%);box-shadow:0 2px 8px rgba(245,158,11,.28)}
 .aname{flex:1;min-width:0;font-weight:900;font-size:clamp(13.5px,1.45vw,17px);color:#F8FAFC;line-height:1.22;
   overflow-wrap:anywhere;word-break:keep-all}
+.aname.long{font-size:clamp(11.5px,1.15vw,14.5px)}
 .allgrid.shuffling .acard{border-color:rgba(94,234,212,.26)}
 .allgrid.shuffling .acard .aname{color:#5EEAD4}
 .acard.done{border-color:rgba(253,230,138,.7);background:linear-gradient(180deg,rgba(245,158,11,.20),rgba(2,6,23,.55));
@@ -1217,6 +1218,7 @@ function syncAllBoard(){
     var el = allEls[i];
     var nm = order ? order[i] : state.names[i];
     if(el.name.textContent !== nm) el.name.textContent = nm;
+    el.name.classList.toggle('long', nm.length > 16);
     el.li.classList.toggle('done', !!order);
     if(!order) el.li.classList.remove('pop');
   }
@@ -1275,7 +1277,9 @@ function startAllAssign(){
     for(var ci = 0; ci < n; ci++){
       if(locked[ci]) continue;
       if(t >= nextFlip[ci]){
-        allEls[ci].name.textContent = snapshot[(Math.random() * n) | 0];
+        var rn = snapshot[(Math.random() * n) | 0];
+        allEls[ci].name.textContent = rn;
+        allEls[ci].name.classList.toggle('long', rn.length > 16);
         nextFlip[ci] = t + 32 + Math.random() * 32;
       }
     }
@@ -1284,6 +1288,7 @@ function startAllAssign(){
       var idx = lockOrder[lockPtr];
       locked[idx] = true;
       allEls[idx].name.textContent = result[idx];
+      allEls[idx].name.classList.toggle('long', result[idx].length > 16);
       allEls[idx].li.classList.add('done', 'pop');
       lockPtr++;
     }
@@ -1308,6 +1313,7 @@ function finishAllAssign(snapshot, result){
   saveState();
   for(var i = 0; i < result.length; i++){
     allEls[i].name.textContent = result[i];
+    allEls[i].name.classList.toggle('long', result[i].length > 16);
     allEls[i].li.classList.add('done');
   }
   $('allActions').hidden = false;
