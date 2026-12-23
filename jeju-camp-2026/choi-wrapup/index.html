@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3C5524">
+<title>여러 에이전트를 부리는 법 — 메인 하나, 팀장 하나 · 2026 제주 AI 캠프 최규문 대표님 현장 Q&A(녹음 16)</title>
+<meta name="description" content="2026 제주 AI 캠프 · 최규문 대표님 현장 Q&A(녹음 16, 18분 59초) — 한 일을 여러 명에게 동시에 협업시키면 에너지·비용 소모에서 퀄리티가 떨어지고, “얘네들끼리 대화시키지 마세요” → 나눠 맡기기 · 1→2→3 단계별 · 메인 하나와 취합할 팀장 하나 · “책임만 지어주고 네가 알아서 해” · 녹음+화면을 함께 줬더니 HTML 구조 · 우리 병원 적용 방안 · 다른 분들도 함께 쓰는 법">
+<meta name="robots" content="noindex, nofollow">
+<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 제주 AI 캠프">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="여러 에이전트를 부리는 법 — 메인 하나, 팀장 하나 (최규문 대표님 · 녹음 16)">
+<meta property="og:description" content="동시 협업 ✕ · 나눠 맡기기 ○ · 1→2→3 단계별 · 메인 하나 + 취합할 팀장 하나 · “얘네들끼리 대화시키지 마세요”">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/choi-wrapup/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/choi-wrapup/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="여러 에이전트를 부리는 법 — 메인 하나, 팀장 하나 · 최규문 대표님 현장 Q&amp;A 웹 슬라이드 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여러 에이전트를 부리는 법 — 메인 하나, 팀장 하나 (최규문 대표님 · 녹음 16)">
+<meta name="twitter:description" content="동시 협업 ✕ · 나눠 맡기기 ○ · 1→2→3 단계별 · 메인 하나 + 취합할 팀장 하나 · “얘네들끼리 대화시키지 마세요”">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/choi-wrapup/og.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --n0:#1E2B16; --n1:#3C5524; --n2:#5C8A35; --n3:#93BF57;
+  --sky:#F0F5E3; --sky2:#DBE7C2; --paper:#FCF9EF; --ink:#222B16; --ink2:#55603D;
+  --gold:#B0761E; --gold2:#F1CC82; --goldbg:#FBF1D9; --line:#DCE2CA;
+  --red:#B44A3C;
+}
+html,body{height:100%;margin:0;background:#11170C}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
+button{font-family:inherit}
+h1,h2,h3,h4,b,strong,small,p,div,span{word-break:keep-all}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{position:relative;flex:0 0 auto;height:40px;background:linear-gradient(90deg,#1E2B16,#3C5524 60%,#5C8A35);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-size:12px;letter-spacing:-.01em;z-index:5}
+.tb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+.tb-title{font-weight:800;color:#fff}
+.tb-dot{color:#98A978}
+.tb-sub{color:#CDDAB2}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#slideNow{color:#F1CC82;font-weight:800}
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#93BF57,#C6E08E 60%,#F1CC82);transition:width .25s ease;border-radius:0 3px 3px 0}
+
+#viewport{position:relative;flex:1 1 auto;min-height:0;background:radial-gradient(1200px 680px at 50% 44%,#243418 0%,#11170C 74%);overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
+  background:var(--paper);overflow:hidden;border-radius:10px;box-shadow:0 26px 80px rgba(0,0,0,.55);font-size:15px;color:var(--ink)}
+
+.slide{position:absolute;inset:0;padding:32px 44px 30px 44px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;
+  display:flex;flex-direction:column;background:var(--paper)}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide.on .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* header of content slides */
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:13px;flex:0 0 auto}
+.hd .tag{flex:0 0 auto;background:var(--n1);color:#fff;font-weight:900;font-size:15px;padding:8px 14px;border-radius:12px;letter-spacing:.01em}
+.hd .ht{min-width:0}
+.hd .kick{font-size:12.5px;font-weight:800;color:var(--n2);letter-spacing:.02em}
+.hd h2{margin:2px 0 0;font-size:30px;line-height:1.2;letter-spacing:-.02em;color:var(--n0)}
+.hd .pg{margin-left:auto;font-size:12.5px;color:#7E8A68;font-weight:800;white-space:nowrap}
+.ft{position:absolute;left:44px;right:44px;bottom:12px;display:flex;justify-content:space-between;font-size:11.5px;color:#7C8763;font-weight:700}
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.body.gapfill{justify-content:space-between}
+
+/* ===== 1. cover ===== */
+#s1{background:radial-gradient(900px 560px at 82% 18%,#4C7330 0%,#2A4120 48%,#1E2B16 100%);padding:0;color:#fff}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.cover-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:52px 64px 44px}
+.cover-top{display:flex;justify-content:space-between;align-items:center}
+.cv-pill{display:inline-block;background:rgba(241,204,130,.14);border:1.5px solid rgba(241,204,130,.7);color:#F1CC82;font-size:15px;font-weight:800;padding:9px 18px;border-radius:999px}
+.cv-no{font-size:14px;font-weight:800;color:#BFD1A2;letter-spacing:.14em}
+.cv-mid{margin-top:auto;margin-bottom:auto}
+.cv-kick{font-size:19px;font-weight:800;color:#C2D79A;letter-spacing:.01em;margin-bottom:12px}
+.cv-title{font-size:98px;line-height:1.06;letter-spacing:-.035em;font-weight:900;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.cv-title em{font-style:normal;color:#F1CC82}
+.cv-sub{margin-top:20px;font-size:25px;font-weight:700;color:#DCE6CC;letter-spacing:-.01em;line-height:1.42}
+.cv-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cv-chips span{font-size:16px;font-weight:800;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22)}
+.cv-chips span b{color:#F1CC82}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cover-foot .who{font-size:16px;font-weight:800;color:#EEF3E1}
+.cover-foot .when{font-size:13.5px;color:#B6C49E;margin-top:6px}
+.cv-coin{position:absolute;right:24px;bottom:18px;width:330px;height:330px;border-radius:50%;border:2px solid rgba(241,204,130,.22);overflow:hidden}
+.cv-coin:before{content:'';position:absolute;inset:36px;border-radius:50%;border:2px solid rgba(241,204,130,.16)}
+.cv-coin span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:170px;font-weight:900;color:rgba(241,204,130,.14);font-family:Georgia,serif}
+
+/* ===== generic pieces ===== */
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center;flex:1;min-height:0}
+.split.rev{grid-template-columns:1fr 1.08fr}
+.photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(11,35,74,.14)}
+.photo img{display:block;width:100%;height:auto}
+.photo .cap{padding:9px 14px 11px;font-size:12.5px;color:var(--ink2);font-weight:600;border-top:1px solid var(--line);line-height:1.35}
+.big-quote{font-size:26px;line-height:1.42;font-weight:900;color:var(--n0);letter-spacing:-.02em}
+.big-quote .hl{background:linear-gradient(transparent 55%,#F1CC82 55%);padding:0 3px}
+.note{font-size:15px;color:var(--ink2);line-height:1.55}
+.tiny{font-size:11.5px;color:#7F8B68;line-height:1.45}
+ul.dots{margin:0;padding-left:20px}
+ul.dots li{margin:7px 0;font-size:16px;line-height:1.5;color:var(--ink2)}
+ul.dots li b{color:var(--n1)}
+
+/* 3 cards */
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--n2);border-radius:16px;padding:16px 18px}
+.rcard .n{font-size:34px;font-weight:900;color:var(--n2);line-height:1}
+.rcard h3{margin:8px 0 0;font-size:20px;color:var(--n0);letter-spacing:-.02em}
+.rcard p{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink2)}
+.rcard.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.r3.big .rcard{min-height:186px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.r3.big .rcard h3{font-size:21px}
+.r3.big .rcard p{font-size:15.5px;line-height:1.55}
+.r3.big .rcard .n{font-size:36px}
+.rcard.gold .n{color:var(--gold)} .rcard.gold h3{color:#6A5210}
+
+/* dark band */
+.band{margin-top:14px;background:var(--n1);color:#fff;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.band b{font-size:18px;color:#F1CC82;white-space:nowrap}
+.band span{font-size:15px;font-weight:800;line-height:1.45}
+
+/* vertical steps */
+.hsteps{display:flex;flex-direction:column;gap:9px}
+.hstep{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hstep .sn{flex:0 0 28px;height:28px;border-radius:50%;background:var(--n1);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hstep b{display:block;font-size:15.5px;color:var(--n0);letter-spacing:-.01em}
+.hstep span{display:block;font-size:13px;color:var(--ink2);line-height:1.42;margin-top:2px}
+
+/* 4 horizontal flow cards */
+.f4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:0 0 auto}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;flex-direction:column}
+.fc .fn{display:inline-flex;width:30px;height:30px;border-radius:10px;background:var(--n2);color:#fff;font-weight:900;align-items:center;justify-content:center;font-size:15px}
+.fc h3{margin:9px 0 2px;font-size:19px;color:var(--n0);letter-spacing:-.02em}
+.fc p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.fc .big{margin-top:auto;padding-top:9px;font-size:13.5px;font-weight:900;color:var(--ink)}
+.fc.gold{border-color:var(--gold);background:var(--goldbg)}
+.f4.big .fc{min-height:226px;padding:17px 18px}
+.f4.big .fc h3{font-size:21px;margin-top:11px}
+.f4.big .fc p{font-size:14.5px;line-height:1.55}
+.f4.big .fc .big{font-size:14.5px;padding-top:12px}
+.fc.gold .fn{background:var(--gold)}
+
+/* duo panels (slide 8) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dp{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;display:flex;flex-direction:column;min-height:0}
+.dp h3{margin:0 0 9px;font-size:21px;color:var(--n0);letter-spacing:-.02em}
+.dp h3 small{font-size:12.5px;color:var(--n2);font-weight:800;margin-left:8px}
+.dp ul{margin:0;padding-left:18px}
+.dp li{margin:7px 0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.dp li b{color:var(--n1)}
+.dp .quote{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;font-weight:800;color:var(--n0);line-height:1.45}
+.dp .quote.mid{margin-top:8px;padding-top:8px;font-size:13.5px;color:var(--n1)}
+
+/* ===== 10. 우리 병원 적용 ===== */
+.h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:0 0 auto}
+.hc{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--n2);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;min-height:268px}
+.hc.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.hc .hn{display:flex;align-items:center;gap:8px}
+.hc .ic2{width:32px;height:32px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+.hc h3{margin:0;font-size:18.5px;color:var(--n0);letter-spacing:-.02em}
+.hc .q{font-size:12.5px;font-weight:800;color:var(--n2);margin-top:7px}
+.hc p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.hc .ask{margin-top:auto;padding-top:8px;font-size:12.8px;font-weight:800;color:var(--ink)}
+.hflow{margin-top:14px;background:var(--n1);color:#fff;border-radius:14px;padding:13px 20px;display:flex;align-items:center;gap:14px}
+.hflow b{font-size:18px;color:#F1CC82;white-space:nowrap}
+.hflow span{font-size:15px;font-weight:800}
+.hnote{margin:10px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ex{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+.ex b{display:block;font-size:14.5px;color:var(--n1);letter-spacing:-.01em}
+.ex span{display:block;font-size:12.8px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.hnote b{color:var(--n1)}
+
+/* ===== 11. 다른 분들도 함께 쓰는 법 ===== */
+.sh4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:0 0 auto}
+.shc{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shh{background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff;display:flex;align-items:center;gap:8px;padding:9px 13px}
+.shh span{font-size:19px;line-height:1}
+.shh b{font-size:18px;font-weight:900;letter-spacing:-.01em}
+.shh small{margin-left:auto;font-size:11px;font-weight:800;opacity:.9}
+.shrow{display:flex;gap:8px;align-items:flex-start;padding:12px 13px;border-top:1px solid var(--line)}
+.shrow .k{flex:0 0 42px;text-align:center;font-size:11.5px;font-weight:900;color:var(--n1);background:var(--sky);border-radius:8px;padding:3px 0;margin-top:1px}
+.shrow .t{font-size:13.5px;line-height:1.42;color:var(--ink);font-weight:700}
+.shlab{display:flex;align-items:center;gap:10px;margin-top:14px}
+.shlab b{font-size:17px;color:var(--n0)}
+.shlab span{font-size:12.5px;color:var(--ink2);font-weight:700}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.st4{background:var(--goldbg);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.st4 .cb{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid var(--gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--gold);margin-top:1px}
+.st4 b{display:block;font-size:15px;color:var(--n0);line-height:1.35}
+.st4 span{display:block;font-size:12.6px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.shline{display:flex;align-items:center;gap:10px;margin-top:11px}
+.shline b{font-size:16px;color:var(--n0)}
+.shline span{font-size:13px;color:var(--ink2);font-weight:700}
+
+/* closing */
+#s12{background:radial-gradient(900px 560px at 20% 15%,#4C7330 0%,#2A4120 50%,#1E2B16 100%);color:#fff;padding:0}
+.cl-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:46px 64px 36px}
+.cl-kick{font-size:16px;font-weight:800;color:#C2D79A;letter-spacing:.02em}
+.cl-title{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:14px 0 0}
+.cl-title em{font-style:normal;color:#F1CC82}
+.cl-box{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cl-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 13px 14px}
+.cl-item b{display:block;font-size:13px;color:#F1CC82;font-weight:800}
+.cl-item span{display:block;font-size:15.5px;font-weight:800;margin-top:4px;line-height:1.4}
+.cl-cheer{margin-top:auto;font-size:20px;line-height:1.55;font-weight:700;color:#E1EBD0;border-left:5px solid #F1CC82;padding-left:22px}
+.cl-cheer b{color:#F1CC82}
+.cl-foot{display:flex;justify-content:space-between;margin-top:20px;font-size:12.5px;color:#B0BF99}
+.cl-note{margin-top:10px;font-size:11.5px;color:#A2AF89}
+
+/* ===== controls ===== */
+#controls{flex:0 0 auto;background:var(--paper);border-top:1px solid #E1E5CE;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:8px 10px;z-index:6}
+.cbtn{appearance:none;-webkit-appearance:none;border:1px solid #C8D4B0;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.cbtn:hover{border-color:var(--n2);color:var(--n1)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn:focus-visible,.dot:focus-visible{outline:2px solid var(--n2);outline-offset:2px}
+.cbtn.primary{background:var(--n1);border-color:var(--n1);color:#fff}
+.cbtn.primary:hover{background:#2C3F1A;color:#fff}
+#dots{display:flex;gap:5px;align-items:center;margin:0 6px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:#C8D5B0;cursor:pointer;padding:0;transition:all .2s}
+.dot.on{background:var(--n2);width:26px;border-radius:6px}
+#kbHint{font-size:11.5px;color:#7C8763;white-space:nowrap}
+.csep{width:1px;height:20px;background:#D5DEC3;margin:0 2px}
+@media(max-width:700px){#kbHint{display:none} #topbar .tb-sub{display:none}}
+
+/* index panel */
+#idxPanel{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(4,12,26,.75);padding:18px}
+#idxPanel.open{display:flex}
+.idx-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.idx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.idx-head b{font-size:20px;color:var(--n0)}
+.idx-head button{border:1px solid #C8D4B0;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idx-item{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.idx-item:hover{border-color:var(--n2)}
+.idx-item .no{flex:0 0 26px;height:26px;border-radius:8px;background:var(--sky);color:var(--n1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.idx-item.on{border-color:var(--n2);background:var(--sky)}
+@media(max-width:700px){.idx-grid{grid-template-columns:1fr}}
+
+/* ===== choi-codebase 추가 ===== */
+.cv-title.sm{font-size:80px}
+.cv-sub.sm{font-size:23px}
+.cv-coin span{font-size:92px;font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:-.06em}
+@media(max-width:700px){#topbar .tb-dot{display:none}}
+.lead{font-size:18px;font-weight:700;color:var(--ink2);line-height:1.55;margin:0}
+.small{font-size:13px;color:var(--ink2);line-height:1.5;margin:0}
+.stack{display:flex;flex-direction:column;gap:10px}
+.qcard{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:13px 16px}
+.qcard .qk{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.02em}
+.qcard .bigq{font-size:22px;font-weight:900;color:var(--n0);line-height:1.42;letter-spacing:-.02em;margin-top:5px}
+.qcard p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink2);font-weight:700}
+.bigq{font-size:24px;font-weight:900;color:var(--n0);line-height:1.4;letter-spacing:-.02em;margin:0}
+.hl{background:linear-gradient(transparent 58%,#F1CC82 58%);padding:0 2px}
+.hl2{background:linear-gradient(transparent 58%,#D5E7B1 58%);padding:0 2px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.pl{display:inline-block;background:var(--sky);color:var(--n1);font-size:12.5px;font-weight:800;border:1px solid var(--sky2);border-radius:999px;padding:5px 11px}
+.warn{margin-top:10px;background:#FBF1D9;border:1.5px solid #DABD82;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;color:#5D4112;line-height:1.45}
+.warn b{color:#7C4C0A}
+.legend{font-size:11.5px;color:#7D8967;line-height:1.45}
+.legend b{color:var(--n2)}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chiprow span{font-size:13.5px;font-weight:800;padding:7px 13px;border-radius:999px;background:var(--sky);border:1px solid var(--sky2);color:var(--n1)}
+.chiprow.dark span{background:var(--n1);color:#fff;border-color:var(--n1)}
+.promptbox{margin-top:10px;background:var(--n1);color:#EDF4DD;border-radius:14px;padding:11px 18px;display:flex;flex-direction:column;gap:3px}
+.promptbox b{color:#F1CC82;font-size:14px;letter-spacing:.01em}
+.promptbox span{font-size:14.5px;font-weight:700;line-height:1.45}
+/* fill tweaks */
+.r3.big.big3 .rcard{min-height:372px;padding:26px 28px}
+.r3.big.big3 .rcard .n{font-size:46px}
+.r3.big.big3 .rcard h3{font-size:25px;margin-top:10px}
+.r3.big.big3 .rcard p{font-size:17px;line-height:1.58;margin-top:10px}
+.bigband{padding:16px 22px!important}
+.bigband b{font-size:19px}
+.bigband span{font-size:15.5px}
+.bigsteps .hstep{padding:13px 15px;gap:13px}
+.bigsteps .hstep .sn{flex:0 0 32px;height:32px;font-size:16px}
+.bigsteps .hstep b{font-size:16.8px}
+.bigsteps .hstep span{font-size:13.8px;margin-top:3px}
+.duo2b .dp{padding:20px 24px}
+.duo2b .dp h3{font-size:23px;margin-bottom:12px}
+.duo2b .dp li{font-size:16.2px;line-height:1.55;margin:10px 0}
+.duo2b .dp .quote{font-size:15px;padding-top:12px}
+.tg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tgc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.tgc b{display:block;font-size:14px;color:var(--n1)}
+.tgc span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.42;margin-top:1px}
+.tg.big .tgc{padding:15px 16px}
+.tg.big .tgc b{font-size:17.5px}
+.tg.big .tgc span{font-size:14.4px}
+.h4b .hc{min-height:452px;padding:19px 20px}
+.h4b .hc h3{font-size:20px}
+.h4b .hc .q{font-size:13.5px;margin-top:8px}
+.h4b .hc p{font-size:15.2px;line-height:1.58;margin-top:8px}
+.h4b .hc .ask{font-size:13.4px;padding-top:10px}
+.h4b .hc .ic2{width:36px;height:36px;font-size:19px}
+.steps4b .st4{padding:15px 16px}
+.steps4b .st4 b{font-size:17px}
+.steps4b .st4 span{font-size:13.8px;line-height:1.46}
+/* code block & folder tree */
+.codebox{background:var(--n1);color:#EDF4DD;border-radius:14px;padding:14px 20px;font-size:15px;line-height:1.7;font-weight:700;white-space:pre-wrap;word-break:keep-all}
+.codebox b{color:#F1CC82}
+.ftree{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;font-family:'SFMono-Regular',Consolas,monospace;font-size:14.5px;line-height:1.62;color:var(--ink);white-space:pre;overflow:hidden}
+.ftree b{color:var(--n2);font-weight:900}
+.ftree i{color:var(--gold);font-style:normal;font-weight:700}
+.vs{display:grid;grid-template-columns:1fr 54px 1fr;gap:8px;align-items:stretch}
+.vs .vc{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.vs .vc.new{border-color:var(--n2);background:#F4F8E6}
+.vs .vc h4{margin:0 0 4px;font-size:13px;font-weight:900;color:var(--n2);letter-spacing:.02em}
+.vs .vc.old h4{color:#8C957C}
+.vs .vc p{margin:0;font-size:14.2px;line-height:1.47;font-weight:700;color:var(--ink)}
+.vs .ar{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--n2)}
+.s3stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--n2);border-radius:14px;padding:12px 15px}
+.stat.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.stat .sn{font-size:30px;font-weight:900;color:var(--n2);line-height:1.05;letter-spacing:-.02em}
+.stat.gold .sn{color:var(--gold)}
+.stat .sl{font-size:13px;font-weight:800;color:var(--ink2);margin-top:3px}
+.clock{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.clock .k{font-size:32px;line-height:1}
+.clock b{font-size:17px;color:var(--n0);display:block}
+.clock span{font-size:13.5px;color:var(--ink2);font-weight:700;line-height:1.42;display:block}
+/* ftree rows */
+.ftree2{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:1px}
+.ftree2 .fr{display:flex;align-items:center;line-height:1.72}
+.ftree2 .t{font-family:'SFMono-Regular',Consolas,monospace;font-weight:700;color:var(--ink);flex:0 0 236px;white-space:nowrap;font-size:15.5px}
+.ftree2 .t b{color:var(--n2);font-weight:900}
+.ftree2 .d{color:var(--gold);font-weight:800;font-size:14px}
+.steps4b .st4 b{font-size:18px}
+.steps4b .st4 span{font-size:14.6px;line-height:1.48}
+.steps4b .f4 .fc h3{font-size:18px!important}
+.steps4b .f4 .fc p{font-size:14.4px}
+.big9 .fc{padding:16px 17px}
+.big9 .fc h3{font-size:18.5px!important}
+.big9 .fc p{font-size:15px}
+.duo2b .dp h3{font-size:24px}
+.duo2b .dp li{font-size:17px;line-height:1.6;margin:11px 0}
+.duo2b .dp .quote{font-size:15.5px}
+.h4b .hc{min-height:430px}
+.h4b .hc h3{font-size:21px}
+.h4b .hc .q{font-size:14.2px}
+.h4b .hc p{font-size:16px;line-height:1.58}
+.h4b .hc .ask{font-size:14px}
+.duo.shrink{flex:0 0 auto}
+.duo.shrink .dp .quote{margin-top:14px}
+
+/* ===== 🖨️ 인쇄 / PDF 저장 — A4 가로 1장 = 슬라이드 1장 (화면 표시는 그대로) ===== */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  html{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #topbar,#controls,#progress,#dots,#kbHint,#idxPanel{display:none!important}
+  #app{display:block!important;height:auto!important;overflow:visible!important}
+  #viewport{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;flex:none!important}
+  #viewport>*:not(#stage){display:none!important}
+  #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+  #stage,#stage *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+  #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:1280px!important;height:720px!important;zoom:.84!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
+  #stage .slide:last-of-type{break-after:auto!important;page-break-after:auto!important}
+}
+
+/* ===== choi-wrapup 추가 ===== */
+.hstep span b,.fl-c span b,.st4 span b,.tlr b b{display:inline!important;font-size:inherit!important;color:inherit!important;line-height:inherit!important;margin:0!important;letter-spacing:inherit!important}
+.band span b{font-size:inherit!important;color:inherit!important;white-space:normal!important}
+.hflow span b{font-size:inherit!important;color:#F1CC82!important}
+.flowline.big .fl-c{padding:22px 14px;min-height:236px;display:flex;flex-direction:column;justify-content:center}
+.flowline.big .fl-c .fi{font-size:46px}
+.flowline.big .fl-c b{font-size:24px;margin-top:10px}
+.flowline.big .fl-c span{font-size:16px;margin-top:7px}
+.flowline.big .fl-ar{font-size:32px}
+.r3.tall .rcard{min-height:262px;display:flex;flex-direction:column;justify-content:center}
+.r3.tall .rcard h3{font-size:22px}
+.r3.tall .rcard p{font-size:16.4px;line-height:1.58}
+.r3.tall .rcard .n{font-size:40px}
+.vs .vc p{font-size:15.8px}
+.vs .vc h4{font-size:15px}
+.hsteps.bigtall .hstep{padding:20px 20px;gap:14px}
+.hsteps.bigtall .hstep .sn{flex:0 0 36px;height:36px;font-size:18px}
+.hsteps.bigtall .hstep b{font-size:20px}
+.hsteps.bigtall .hstep span{font-size:16.2px;margin-top:4px}
+.qcard.big .bigq{font-size:26px}
+.qcard.big{padding:18px 22px}
+.h4 .hc{min-height:338px}
+.h4 .hc p{font-size:16.2px;line-height:1.58}
+.h4 .hc h3{font-size:20px}
+.h4 .hc .q{font-size:13.5px}
+.h4 .hc .ask{font-size:14px}
+.stack.pb{gap:13px}
+.stack.pb .promptbox{padding:20px 26px}
+.stack.pb .promptbox b{font-size:18px}
+.stack.pb .promptbox span{font-size:19.5px;line-height:1.5}
+.steps4big .st4{padding:24px 20px;gap:12px}
+.steps4big .st4 b{font-size:21px}
+.steps4big .st4 span{font-size:16.4px;line-height:1.5;margin-top:5px}
+.f4.big9 .fc{min-height:152px}
+.steps4big .st4 .cb{flex:0 0 28px;height:28px;font-size:15px}
+.tl.big{gap:9px}
+.tl.big .tlr{padding:11px 14px;grid-template-columns:126px 34px 1fr}
+.tl.big .tlr .tm{font-size:15px}
+.tl.big .tlr b{font-size:16.5px}
+.tl.big .tlr span{font-size:14.2px}
+.tl.big .tlr .st{width:30px;height:30px;font-size:15px}
+.exbig .big-quote{font-size:25px!important;line-height:1.5!important}
+.exbig .qcard{padding:16px 20px}
+.exbig .qcard p{font-size:17.5px!important}
+.exbig .qcard .bigq{font-size:24px}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tlr{display:grid;grid-template-columns:112px 30px 1fr;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.tlr .tm{font-family:'SFMono-Regular',Consolas,monospace;font-size:13.5px;font-weight:800;color:var(--n1);white-space:nowrap}
+.tlr .st{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font-size:13px;font-weight:900}
+.tlr.ok .st{background:#DCEFC0;color:#3C5524}
+.tlr.part .st{background:#FBEBC8;color:#8A5A0C}
+.tlr.no .st{background:#EFEFE4;color:#8C957C}
+.tlr b{font-size:14.5px;color:var(--n0)}
+.tlr span{font-size:12.8px;color:var(--ink2);font-weight:700}
+.flowline{display:flex;align-items:stretch;gap:8px;margin-top:12px}
+.fl-c{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+.fl-c .fi{font-size:26px;line-height:1}
+.fl-c b{display:block;font-size:16px;color:var(--n0);margin-top:5px}
+.fl-c span{display:block;font-size:12.6px;color:var(--ink2);font-weight:700;line-height:1.4;margin-top:3px}
+.fl-c.gold{border-color:var(--gold);background:var(--goldbg)}
+.fl-c.dark{background:var(--n1);border-color:var(--n1);color:#fff}
+.fl-c.dark b{color:#F1CC82} .fl-c.dark span{color:#DCE6CC}
+.fl-ar{display:flex;align-items:center;font-size:22px;font-weight:900;color:var(--n2)}
+.xmark{display:inline-block;background:#FBECE8;border:1.5px solid #E0B4A8;color:#9C3A2A;font-size:13px;font-weight:900;border-radius:999px;padding:5px 12px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-title">여러 에이전트를 부리는 법 · 메인 하나, 팀장 하나</span>
+      <span class="tb-dot">·</span>
+      <span class="tb-sub">2026 제주 AI 캠프 · 최규문 대표님 현장 Q&amp;A (녹음 16)</span>
+    </div>
+    <div class="tb-right"><span id="slideNow">01 / 12</span></div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </div>
+  <div id="viewport">
+    <div id="stage">
+
+<section class="slide" id="s1" data-title="표지 — 여러 에이전트를 부리는 법: 메인 하나, 팀장 하나 (최규문 대표님 현장 Q&amp;A · 녹음 16)">
+  <div class="cover-grid"></div>
+  <div class="cover-in">
+    <div class="cover-top">
+      <span class="cv-pill">2026 제주 AI 캠프 · 최규문 대표님 현장 Q&amp;A</span>
+      <span class="cv-no">녹음 16 · 2026. 12. 23</span>
+    </div>
+    <div class="cv-mid">
+      <div class="cv-kick anim" style="--d:.05">「해결·성공 사례 공유」 뒤에 이어진 — 18분 59초</div>
+      <h1 class="cv-title sm anim" style="--d:.12">여러 에이전트를 부리는 법<br><em>메인 하나, 팀장 하나</em></h1>
+      <p class="cv-sub sm anim" style="--d:.2">“여러 명이 <b>동시에 협업</b>하게 하면?” → <b>에너지·비용 소모</b>에 퀄리티가 떨어진다<br>→ “<b>얘네들끼리 대화시키지 마세요</b>” → <b>1단계 → 2단계 → 3단계</b></p>
+      <div class="cv-chips anim" style="--d:.28">
+        <span>동시 <b>협업</b> ✕</span><span><b>나눠</b> 맡기기 ○</span><span><b>메인</b> + <b>팀장</b> 하나</span>
+        <span><b>1→2→3</b> 단계별</span><span><b>책임</b>만 주고</span>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <div><div class="who">최규문 대표님 · 정리 굿모닝펫_AI작업 · 유희진 부원장님</div><div class="when">2026. 12. 23 (수) · 녹음 16 (18분 59초 · 0:00~18:59)</div></div>
+    </div>
+  </div>
+  <div class="cv-coin"><span>1</span></div>
+</section>
+
+<section class="slide" data-title="한눈에 — 질문 하나 → 답 두 마디 → 방법 셋">
+  <div class="hd"><div class="tag">한눈에</div><div class="ht"><div class="kick">최규문 대표님 · 현장 Q&amp;A 18분 59초</div><h2>질문 하나 → 답 두 마디 → 방법 셋</h2></div><div class="pg">02 / 12</div></div>
+  <div class="r3 big big3" style="margin-top:auto">
+    <div class="rcard anim" style="--d:.08">
+      <div class="n">1</div>
+      <h3>질문</h3>
+      <p>“한 가지 일을 <b>여러 명의 팀원(에이전트)에게 동시에</b> 협업하게 하면 어떨까요?” — 최규문 대표님 첫마디: “<b>굉장히 중요한 말씀</b> 하셨는데…” <span style="color:var(--gold);font-weight:900">0:16</span></p>
+    </div>
+    <div class="rcard anim gold" style="--d:.16">
+      <div class="n">2</div>
+      <h3>답 — 두 마디</h3>
+      <p>“협업에 들어가는 <b>에너지와 비용 소모</b>에서 퀄리티가 떨어지는 경우가 <b>일반적</b>이에요.”<br>“어쨌든 <b>얘네들끼리 대화시키지 마세요.</b>”</p>
+    </div>
+    <div class="rcard anim" style="--d:.24">
+      <div class="n">3</div>
+      <h3>그래서 — 방법 셋</h3>
+      <p>① <b>나눠서</b> 맡기기 (10개 분석 → 디자인 시스템)<br>② <b>1→2→3</b> 단계별로<br>③ <b>메인 하나</b> + <b>취합할 팀장 하나</b></p>
+    </div>
+  </div>
+  <div class="band bigband anim" style="--d:.3;margin-top:16px;margin-bottom:auto"><b>정직 표기</b><span>먼 거리 녹음(평균 −33.9 dB)이라 자동 전사 오인식이 많은 파일입니다. 또렷하게 들린 두 구간(0:16~2:00 · 15:40~16:50)을 중심으로 <b>확인된 말만</b> 담고, 부분은 ◐·판독 불가는 ✕로 표시했습니다.</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>02 · 한눈에</span></div>
+</section>
+
+<section class="slide" data-title="3S ① 3분 스피치 핵심 정리 — ‘동시 협업’이 아니라 ‘나눠 맡기기’와 ‘한 단계씩’">
+  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리</div><h2>“동시에 협업”이 아니라 <span class="hl">“나눠 맡기기”</span>와 <span class="hl">“한 단계씩”</span></h2></div><div class="pg">03 / 12</div></div>
+  <div class="qcard anim" style="--d:.06">
+    <div class="qk">질문에 대한 답 — 녹음 0:38~0:52</div>
+    <div class="bigq">“하나의 일을 여러 명이 동시에 협업을 하게 하는 방식도 —<br>협업에 들어가는 <span class="hl">에너지와 비용 소모</span>에서 <span class="hl">퀄리티가 떨어지는 경우</span>가 일반적이에요.”</div>
+  </div>
+  <div class="r3 tall" style="margin-top:14px">
+    <div class="rcard anim" style="--d:.14"><div class="n">✕</div><h3>동시에 ‘협업’은 안 된다</h3><p>여러 명이 서로 주고받을수록 <b>소통에 드는 에너지</b>가 늘고 결과 품질이 흐려집니다.</p></div>
+    <div class="rcard anim" style="--d:.2"><div class="n">○</div><h3>‘나눠서’ 맡기는 건 된다</h3><p>“<b>10개의 에이전트로 분석</b>을 해보고 <b>디자인 시스템</b>을 만들어내고… 10명한테 <b>나눠서</b> 그냥 맡겨봐도 돼요.” <span style="color:var(--gold);font-weight:900">1:00~1:15</span></p></div>
+    <div class="rcard gold anim" style="--d:.26"><div class="n">→</div><h3>순서대로, 한 단계씩</h3><p>“<b>1단계 끝나고 2단계, 2단계 끝나고 3단계</b>… 한 단계씩 맡기는 게 <b>훨씬 빠르고</b> 계속 돌아갑니다.” <span style="color:var(--gold);font-weight:900">1:18~1:26</span></p></div>
+  </div>
+  <div class="vs anim" style="--d:.32;margin-top:auto">
+    <div class="vc old"><h4>✕ 동시에 협업</h4><p>여러 명이 서로 주고받게 두면 — 에너지·비용 소모는 늘고 품질은 떨어진다</p></div>
+    <div class="ar">→</div>
+    <div class="vc new"><h4>○ 나눠서 · 한 단계씩</h4><p>10개에게 각각 따로, 1→2→3 단계로 — “훨씬 빠르고 계속 돌아갑니다”</p></div>
+  </div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>03 · 3S ① 3분 스피치 핵심 정리</span></div>
+</section>
+
+<section class="slide" data-title="“얘네들끼리 대화시키지 마세요” — 메인 하나, 취합할 팀장 하나">
+  <div class="hd"><div class="tag">핵심 1</div><div class="ht"><div class="kick">녹음 1:37~1:55</div><h2>“얘네들끼리 대화시키지 마세요” — <span class="hl">메인 하나</span>, <span class="hl">취합할 팀장 하나</span></h2></div><div class="pg">04 / 12</div></div>
+  <p class="big-quote anim" style="--d:.06;font-size:22px;line-height:1.45">“어쨌든 <span class="hl">얘네들끼리 대화시키지 마세요.</span> … 파트너로 도움이 안 됩니다.<br>그냥 <span class="hl">메인</span>[이] 배정하고, <span class="hl">취합할 수 있는 팀장</span> [하나]…”</p>
+  <div class="flowline big anim" style="--d:.14">
+    <div class="fl-c dark"><div class="fi">🎯</div><b>메인</b><span>일을 나눠 <b>배정</b>하는 사람은 하나</span></div>
+    <div class="fl-ar">→</div>
+    <div class="fl-c"><div class="fi">👥</div><b>나눠 맡는 일꾼들</b><span>10개의 에이전트가 <b>각자 맡은 것만</b></span></div>
+    <div class="fl-ar">→</div>
+    <div class="fl-c gold"><div class="fi">🧺</div><b>팀장 하나</b><span>흩어진 결과를 <b>취합</b>해 한 곳으로</span></div>
+    <div class="fl-ar">→</div>
+    <div class="fl-c"><div class="fi">✅</div><b>메인 검수</b><span>모인 결과를 메인이 확인</span></div>
+  </div>
+  <div class="warn anim" style="--d:.2;margin-top:14px;font-size:15px"><span class="xmark">✕ 에이전트끼리 직접 대화</span> &nbsp;— “도움이 안 됩니다.”(1:41~1:44) · 서로 주고받게 두지 말고, <b>배정은 메인 · 취합은 팀장 하나</b>로.</div>
+  <div class="band bigband anim" style="--d:.24;margin-top:12px;margin-bottom:auto"><b>왜?</b><span>서로 대화하는 순간 맥락이 섞이고 <b>에너지·비용</b>이 불어납니다 — “협업에 들어가는 에너지와 비용 소모에서 퀄리티가 떨어지는 경우가 일반적이에요”</span></div>
+  <p class="hnote anim" style="--d:.3;margin-top:10px"><b>덧붙임</b> — 1:27~1:35 “디스코드”라는 단어가 들리지만 문장 전체는 오인식이라 내용은 확인하지 못했습니다(정직 표기).</p>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>04 · 메인 하나, 팀장 하나</span></div>
+</section>
+
+<section class="slide" data-title="“책임만 지어주고, 네가 알아서 해” — 맡기는 문장">
+  <div class="hd"><div class="tag">핵심 2</div><div class="ht"><div class="kick">녹음 2:32~2:43 · 질문에 대한 답변 일부</div><h2>“<span class="hl">책임만 지어주고</span>, 네가 <span class="hl">알아서 해</span>”</h2></div><div class="pg">05 / 12</div></div>
+  <div class="qcard big anim" style="--d:.06">
+    <div class="qk">녹음 2:32~2:43</div>
+    <div class="bigq">“<span class="hl">내가 책임만 지어주고</span> <span class="hl">네가 알아서 해</span> — [그것도]”<br>“네, 그것도 [됩니다].”</div>
+  </div>
+  <div class="r3 tall" style="margin-top:14px">
+    <div class="rcard anim" style="--d:.12"><div class="n">📌</div><h3>사람이 주는 것</h3><p><b>책임 · 범위 · 마감 · 기준</b> — “무엇을, 언제까지, 어떤 모양으로”만 정해 줍니다.</p></div>
+    <div class="rcard anim" style="--d:.18"><div class="n">🔁</div><h3>AI가 하는 것</h3><p><b>과정</b> — 어떻게 풀지, 어떤 순서로 할지는 <b>알아서</b> 하게 둡니다.</p></div>
+    <div class="rcard gold anim" style="--d:.24"><div class="n">🔐</div><h3>사람이 남기는 것</h3><p>돈·발송·삭제 같은 <b>최종 승인</b>은 부원장님 손에 그대로 남깁니다 — 굿모닝펫 규칙.</p></div>
+  </div>
+  <div class="band bigband anim" style="--d:.3;margin-top:14px"><b>한 줄</b><span>역할의 틀(책임·범위·마감)만 주고 <b>과정은 맡긴다</b>. 사람은 <b>결과</b>를 확인합니다.</span></div>
+  <div class="warn anim" style="--d:.36;margin-top:10px"><b>정직 표기</b> — 답변 중 이 한 구절만 또렷하게 들렸습니다. 앞뒤 문맥은 확인되지 않았습니다.</div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>05 · 책임만 주고, 알아서</span></div>
+</section>
+
+<section class="slide" data-title="1단계 → 2단계 → 3단계 — 한 번에 다 맡기지 않기">
+  <div class="hd"><div class="tag">핵심 3</div><div class="ht"><div class="kick">녹음 1:18~1:26</div><h2>한 번에 다 맡기지 않고 — <span class="hl">1단계 → 2단계 → 3단계</span></h2></div><div class="pg">06 / 12</div></div>
+  <div class="hsteps bigsteps bigtall anim" style="--d:.06">
+    <div class="hstep"><div class="sn">1</div><div><b>1단계만 맡긴다</b><span>“1단계 끝나고” — 끝난 결과를 사람이 먼저 봅니다.</span></div></div>
+    <div class="hstep"><div class="sn">2</div><div><b>확인되면 2단계</b><span>“2단계 끝나고” — 확인된 결과 위에 다음 단계를 얹습니다.</span></div></div>
+    <div class="hstep"><div class="sn">3</div><div><b>그다음 3단계</b><span>한 단계씩 맡기는 게 <b>훨씬 빠르고</b>, 계속 돌아갑니다.</span></div></div>
+  </div>
+  <div class="band bigband anim" style="--d:.16;margin-top:12px"><b>한 문장</b><span>“1단계 끝나고 2단계, 2단계 끝나고 3단계 — 이렇게 [한 단계씩] 가야 … 한 단계씩 맡기는 게 <b>훨씬 빠르고 계속 돌아갑니다.</b>”</span></div>
+  <div class="f4 big9 anim" style="--d:.22;margin-top:12px;margin-bottom:auto">
+    <div class="fc"><h3 style="margin-top:0">한 번에 다 맡기면</h3><p>중간에 틀어져도 <b>어디서 틀어졌는지</b> 알기 어렵습니다.</p></div>
+    <div class="fc"><h3 style="margin-top:0">단계마다 확인</h3><p>확인 문이 있으면 <b>다음 단계로 넘어가도</b> 안전합니다.</p></div>
+    <div class="fc"><h3 style="margin-top:0">빠르기까지</h3><p>“<b>훨씬 빠르고</b>” — 대표님 말씀 그대로입니다.</p></div>
+    <div class="fc gold"><h3 style="margin-top:0">굿모닝펫 방식</h3><p>원무과 피클에 <b>시트 링크 + 한두 줄</b> — 완성본만 한 번에.</p></div>
+  </div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>06 · 1→2→3 단계별</span></div>
+</section>
+
+<section class="slide" data-title="현장 사례 — 녹음 세 개 + 화면을 함께 줬더니 ‘HTML 구조’가 나왔다">
+  <div class="hd"><div class="tag">현장 사례</div><div class="ht"><div class="kick">녹음 15:40~16:50 · 현장 문답</div><h2>녹음 + <span class="hl">화면</span>을 함께 줬더니 — “<span class="hl">HTML 구조</span>를 만들었어요”</h2></div><div class="pg">07 / 12</div></div>
+  <div class="split exbig" style="align-items:center;grid-template-columns:1.1fr .9fr">
+    <div>
+      <p class="big-quote anim" style="--d:.06;font-size:21px;line-height:1.5">“PPT는 영상 찍어서 하신대요?” — “네.”<br>“그리고 녹음한 거 가지고, <span class="hl">녹음 데이터 세 개</span> 가지고 만들어 이렇게 시켰어요.”<br>“화면도 비슷하게 나왔고, 거의 비슷하게 나왔기 때문에…”<br>“<span class="hl">목소리만으로는</span> 그렇게 안 만들었기 때문에 — <span class="hl">두 개 같이 있으니까</span> 잘 만드나 봐요.”<br>“아니, 잘 만들었어요. <span class="hl">HTML 구조를 만들었어요.</span>”</p>
+      <p class="note anim" style="--d:.14;margin-top:12px">만든 건 — “<b>피클이</b>…” <span style="color:var(--gold);font-weight:900">(그 구간 반복 오인식 · ‘피클’로 만든 것으로 들림)</span></p>
+    </div>
+    <div class="stack anim" style="--d:.2">
+      <div class="qcard"><div class="qk">무엇을 같이 줬나</div><p style="font-size:15.5px"><b>녹음 데이터(3개) + 화면 영상</b> — “두 개 같이 있으니까”</p></div>
+      <div class="qcard" style="border-left-color:#9C3A2A"><div class="qk" style="color:#9C3A2A">음성만으로는</div><p style="font-size:15.5px">“목소리만으로는 그렇게 <b>안 만들었기 때문에</b>”</p></div>
+      <div class="qcard" style="border-left-color:var(--n2)"><div class="qk" style="color:var(--n2)">결과</div><p style="font-size:15.5px">“<b>HTML 구조를 만들었어요</b>” — 웹 슬라이드의 뼈대까지 나옴</p></div>
+    </div>
+  </div>
+  <div class="band bigband anim" style="--d:.26;margin-top:12px"><b>오늘의 교훈</b><span>말로만 설명하지 말고 <b>화면(영상·스크린샷)</b>을 함께 넘기면 결과가 달라집니다 — “두 개 같이 있으니까 잘 만드나 봐요.”</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>07 · 현장 사례: 녹음 + 화면</span></div>
+</section>
+
+<section class="slide" data-title="솔직하게 — 녹음 16 지도 (또렷 · 부분 · 판독 불가)">
+  <div class="hd"><div class="tag">정직 표기</div><div class="ht"><div class="kick">녹음 16 · 18분 59초 타임라인</div><h2>솔직하게 — <span class="hl">녹음 16 지도</span> (또렷 ✓ · 부분 ◐ · 판독 불가 ✕)</h2></div><div class="pg">08 / 12</div></div>
+  <div class="tl big anim" style="--d:.06">
+    <div class="tlr ok"><span class="tm">0:16 ~ 2:00</span><span class="st">✓</span><div><b>멀티에이전트 협업 질문 답변</b> <span>— 동시 협업 ✕ · 나눠 맡기기 ○ · 1→2→3 · 메인·팀장 하나</span></div></div>
+    <div class="tlr part"><span class="tm">2:00 ~ 2:45</span><span class="st">◐</span><div><b>“책임만 지어주고 네가 알아서 해”</b> <span>— 한 구절만 또렷, 앞뒤 문맥 확인 불가</span></div></div>
+    <div class="tlr no"><span class="tm">2:45 ~ 6:45</span><span class="st">✕</span><div><b>판독 불가</b> <span>— 자유 대화·오인식 반복 (내용 거의 없음)</span></div></div>
+    <div class="tlr part"><span class="tm">6:50 ~ 8:10</span><span class="st">◐</span><div><b>질문 답변 단편</b> <span>— “일을 … 실패해야 되겠지 … 조사해야 되겠지” (문맥 불확실)</span></div></div>
+    <div class="tlr no"><span class="tm">8:30 ~ 15:40</span><span class="st">✕</span><div><b>판독 불가</b> <span>— 자유 대화·오인식 (내용 확인 못 함)</span></div></div>
+    <div class="tlr ok"><span class="tm">15:40 ~ 16:50</span><span class="st">✓</span><div><b>현장 사례 — 녹음 + 화면 → HTML 구조</b> <span>— “두 개 같이 있으니까 잘 만드나 봐요”</span></div></div>
+    <div class="tlr part"><span class="tm">16:50 ~ 18:15</span><span class="st">◐</span><div><b>자유 대화</b> <span>— 반려견 이야기 (업무와 무관)</span></div></div>
+    <div class="tlr ok"><span class="tm">18:15 ~ 18:59</span><span class="st">✓</span><div><b>정리·인사</b> <span>— “고맙습니다”</span></div></div>
+  </div>
+  <div class="band bigband anim" style="--d:.12;margin-top:12px"><b>정직 표기</b><span>판독 불가 구간(2:45~6:45 · 8:30~15:40)은 자유 대화·오인식이라 <b>내용을 넣지 않았습니다</b>. 전사 — faster-whisper small(ko) · 16kHz 모노 · 원음과 정제본을 5번 나눠 대조.</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>08 · 녹음 16 지도</span></div>
+</section>
+
+<section class="slide" id="shosp" data-title="3S ② 우리 병원(굿모닝펫동물병원) 적용 방안 — 메인은 하나, 팀장은 하나, 단계는 하나씩">
+  <div class="hd"><div class="tag">3S ②</div><div class="ht"><div class="kick">우리 병원(굿모닝펫동물병원) 적용 방안</div><h2>우리 병원(굿모닝펫동물병원) 적용 방안 — <span class="hl">메인 하나, 팀장 하나, 단계 하나씩</span></h2></div><div class="pg">09 / 12</div></div>
+  <div class="h4">
+    <div class="hc anim" style="--d:.06">
+      <div class="hn"><div class="ic2">🎯</div><h3>메인은 하나</h3></div>
+      <div class="q">배정은 메인 관리자(H)가</div>
+      <p>AI끼리 <b>직접 대화시키지 않습니다.</b> <b>queue &gt; Q</b> 사서함의 <b>티켓</b>으로 주고받고, 배정·검수는 <b>메인 관리자(H)</b>가 합니다.</p>
+      <div class="ask">“얘네들끼리 대화시키지 마세요”</div>
+    </div>
+    <div class="hc anim gold" style="--d:.12">
+      <div class="hn"><div class="ic2">🧺</div><h3>팀장도 하나</h3></div>
+      <div class="q">취합은 팀장 하나만</div>
+      <p>흩어진 결과를 <b>취합할 팀장 하나</b>만 둡니다. <b>영수증(receipts)</b>·검증 결과 대조는 메인이 합니다.</p>
+      <div class="ask">“취합하고 할 수 있는 팀장”</div>
+    </div>
+    <div class="hc anim" style="--d:.18">
+      <div class="hn"><div class="ic2">🪜</div><h3>단계는 1→2→3</h3></div>
+      <div class="q">한 번에 다 맡기지 않기</div>
+      <p>“1단계 끝나고 2단계” — 원무과 피클에는 <b>시트 링크 + 한두 줄</b>, 완성본만 한 번에 보냅니다.</p>
+      <div class="ask">“훨씬 빠르고 계속 돌아갑니다”</div>
+    </div>
+    <div class="hc anim" style="--d:.24">
+      <div class="hn"><div class="ic2">🤝</div><h3>책임만 주고, 알아서</h3></div>
+      <div class="q">사람은 결과만 확인</div>
+      <p>틀(범위·마감·기준)만 주고 과정은 맡깁니다. <b>돈·발송·삭제</b>의 최종 승인은 <b>부원장님</b>에게 남습니다.</p>
+      <div class="ask">“최종 승인은 부원장님”</div>
+    </div>
+  </div>
+  <div class="hflow anim" style="--d:.3"><b>흐름</b><span>사서함 티켓(배정) → 나눠 맡기기 → 팀장 취합 → 메인 관리자(H) 검수 → 부원장님 승인</span></div>
+  <p class="hnote anim" style="--d:.36"><b>오늘 사례처럼</b> — 매뉴얼·업무 설명은 <b>녹음 + 화면(스크린샷)</b>을 함께 넘기면 결과가 확실해집니다(“두 개 같이 있으니까”).</p>
+  <div class="warn anim" style="--d:.42;margin-top:8px;margin-bottom:auto"><b>지키는 선</b> — 환자·보호자 정보, 계정·금액은 티켓 본문이 아니라 사내 폴더에만. 밖으로 나가는 일(발송·예약·결제)은 <b>승인 후</b>. AI 결과는 <b>영수증·검증</b>으로 확인.</div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>09 · 3S ② 우리 병원 적용 방안</span></div>
+</section>
+
+<section class="slide" data-title="3S ②-2 병원에서 바로 쓰는 문장 — 그대로 복사해 쓰는 4줄">
+  <div class="hd"><div class="tag">3S ②</div><div class="ht"><div class="kick">바로 쓰는 문장 — 그대로 복사</div><h2>병원에서 <span class="hl">바로 쓰는 문장</span> 4줄</h2></div><div class="pg">10 / 12</div></div>
+  <div class="stack pb anim" style="--d:.06;gap:11px">
+    <div class="promptbox"><b>① 나눠서 맡길 때</b><span>“이 일은 A·B·C로 나눠서 각각 따로 맡아 줘. 서로 대화하지 말고, 결과는 나에게만 보고해 줘.”</span></div>
+    <div class="promptbox"><b>② 단계별로 맡길 때</b><span>“1단계만 먼저 해 줘. 결과를 보여주면 내가 확인하고 2단계를 줄게.”</span></div>
+    <div class="promptbox"><b>③ 팀장 하나에게 취합시킬 때</b><span>“팀장 하나가 모아서 정리해 줘. 영수증(파일 경로·검증 결과)을 함께 붙여 줘.”</span></div>
+    <div class="promptbox"><b>④ 녹음 + 화면을 함께 넘길 때</b><span>“이 녹음 파일과 화면 스크린샷을 같이 읽고, 웹 슬라이드 HTML 구조로 만들어 줘.”</span></div>
+  </div>
+  <div class="warn anim" style="--d:.14;margin-top:12px;margin-bottom:auto"><b>주의</b> — ① 발송·결제·삭제는 승인 후 ② 환자·보호자 정보는 공개 폴더에 올리지 않기 ③ AI 결과는 <b>영수증과 검증</b>으로 확인.</div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>10 · 3S ② 바로 쓰는 문장</span></div>
+</section>
+
+<section class="slide" id="sshare" data-title="3S ③ 다른 분들도 함께 쓰는 법 — 오늘부터 4단계">
+  <div class="hd"><div class="tag">3S ③</div><div class="ht"><div class="kick">다른 분들도 함께 쓰는 법</div><h2>다른 분들도 함께 쓰는 법 — 오늘부터 <span class="hl">4단계</span></h2></div><div class="pg">11 / 12</div></div>
+  <div class="steps4 steps4b steps4big" style="gap:12px">
+    <div class="st4 anim" style="--d:.06"><div class="cb">1</div><div><b>나눠서 맡기기 <span style="color:var(--gold)">10분</span></b><span>여러 명에게 ‘동시에 협업’ 시키지 말고, <b>10개에게 각각 따로</b> 맡겨 보세요.</span></div></div>
+    <div class="st4 anim" style="--d:.12"><div class="cb">2</div><div><b>한 단계씩 <span style="color:var(--gold)">1→2→3</span></b><span>“1단계 끝나고 2단계” — 결과를 확인하고 다음 단계를 주세요.</span></div></div>
+    <div class="st4 anim" style="--d:.18"><div class="cb">3</div><div><b>메인·팀장 하나씩 <span style="color:var(--gold)">배정·취합</span></b><span>배정은 <b>메인 하나</b>, 취합은 <b>팀장 하나</b>. AI끼리 직접 대화시키지 않기.</span></div></div>
+    <div class="st4 anim" style="--d:.24"><div class="cb">4</div><div><b>녹음 + 화면 같이 <span style="color:var(--gold)">내일</span></b><span>말로만 설명하지 말고 <b>화면(영상·스크린샷)</b>도 함께 넘기세요.</span></div></div>
+  </div>
+  <div class="shlab anim" style="--d:.3"><b>누구에게 맞나</b><span>— 내 일에 그대로 바꿔 쓰기</span></div>
+  <div class="f4 big9 anim" style="--d:.34">
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">의원 · 약국</h3><p>녹음+화면으로 <b>매뉴얼·안내문</b></p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">1인 사업 · 공방</h3><p>나눠 맡겨 <b>상세페이지·소개 영상</b></p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">교회 · 동호회</h3><p>팀장 하나로 <b>행사 준비 취합</b></p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">학원 · 상담실</h3><p>단계별로 <b>상담 자료 정리</b></p></div>
+  </div>
+  <div class="warn anim" style="--d:.4;font-size:14px"><b>주의 세 줄</b> — ① 익명·개인정보는 올리지 않기 ② 돈·발송은 승인 후 ③ 결과는 영수증으로 확인.</div>
+  <div class="band bigband anim" style="--d:.45;margin-top:12px;margin-bottom:auto"><b>오늘부터</b><span>AI끼리 대화시키지 말고 → <b>메인이 배정</b> · <b>팀장 하나가 취합</b> · <b>1→2→3 단계로</b> · <b>녹음+화면 함께</b></span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>11 · 3S ③ 다른 분들도 함께 쓰는 법</span></div>
+</section>
+
+<section class="slide" id="s12" data-title="마무리 — 메인 하나, 팀장 하나, 단계 하나씩">
+  <div class="cover-grid"></div>
+  <div class="cl-in">
+    <div class="cl-kick anim" style="--d:.05">마무리 · 오늘부터 딱 한 가지</div>
+    <div class="cl-title anim" style="--d:.12">메인 하나, 팀장 하나,<br><em>단계 하나씩.</em></div>
+    <div class="cl-box">
+      <div class="cl-item anim" style="--d:.22"><b>오늘</b><span>① AI끼리 직접<br>대화시키지 않기</span></div>
+      <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>② 나눠 맡기기<br>(10개에게 각각)</span></div>
+      <div class="cl-item anim" style="--d:.34"><b>이번 주</b><span>③ 1→2→3<br>단계별로 맡기기</span></div>
+      <div class="cl-item anim" style="--d:.40"><b>내일</b><span>④ 녹음 + 화면<br>같이 넘기기</span></div>
+    </div>
+    <div class="cl-cheer anim" style="--d:.5">AI끼리 대화시키지 말고, <b>메인이 배정하고 팀장 하나가 취합</b>하며,<br>한 번에 다 맡기지 않고 <b>1단계 → 2단계 → 3단계</b>.<br>최규문 대표님 현장 답변 그대로입니다. 🌿</div>
+    <div class="cl-foot"><span>2026 제주 AI 캠프 · 최규문 대표님 현장 Q&amp;A (녹음 16)</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-23</span></div>
+    <div class="cl-note">※ 녹음 16 (18분 59초) · 먼 거리 녹음(평균 −33.9 dB) · 자동 전사 오인식 다수 — 확실한 말만 인용, 부분은 ◐, 판독 불가는 ✕로 표시했습니다.</div>
+  </div>
+</section>
+
+    </div><!-- /stage -->
+  </div><!-- /viewport -->
+  <div id="controls">
+    <button class="cbtn" id="btnPrev" title="이전 (←)">◀ 이전</button>
+    <button class="cbtn primary" id="btnNext" title="다음 (→)">다음 ▶</button>
+    <div id="dots" aria-label="슬라이드 이동"></div>
+    <span class="csep"></span>
+    <button class="cbtn" id="btnIdx" title="목차 (O)">☰ 목차</button>
+    <button class="cbtn" id="btnFirst" title="처음으로 (Home)">↺ 처음</button>
+    <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ 전체화면</button>
+    <button class="cbtn" id="btnPrint" type="button" title="인쇄 · PDF 저장 (Ctrl+P)" onclick="window.print()">🖨️ 인쇄 / PDF</button>
+    <span id="kbHint">← → 이동 · F 전체화면 · O 목차</span>
+  </div>
+</div>
+<div id="idxPanel" aria-hidden="true">
+  <div class="idx-card">
+    <div class="idx-head"><b>메인 하나, 팀장 하나 · 최규문 대표님 현장 Q&amp;A — 목차</b><button id="idxClose" type="button">✕ 닫기</button></div>
+    <div class="idx-grid" id="idxGrid"></div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var fill = document.getElementById('progressFill');
+  var elNow = document.getElementById('slideNow');
+  var dotsWrap = document.getElementById('dots');
+  var idxPanel = document.getElementById('idxPanel');
+  var idxGrid = document.getElementById('idxGrid');
+  var idx = 0;
+  slides.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button';
+    d.setAttribute('aria-label', '슬라이드 ' + (i+1));
+    d.title = (i+1) + '. ' + (s.dataset.title || '');
+    d.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+  function pad(n){ return (n<10?'0':'') + n; }
+  var idxIdxItems = null;
+  function go(i){
+    if(i < 0) i = 0;
+    if(i > N-1) i = N-1;
+    idx = i;
+    slides.forEach(function(s, j){ s.classList.toggle('on', j === idx); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    elNow.textContent = pad(idx+1) + ' / ' + pad(N);
+    fill.style.width = ((idx) / (N-1) * 100) + '%';
+    if(idxIdxItems) idxIdxItems.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
+  }
+  function next(){ if(idx < N-1) go(idx+1); }
+  function prev(){ if(idx > 0) go(idx-1); }
+  function fit(){
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    stage.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  document.getElementById('btnFirst').addEventListener('click', function(){ go(0); });
+  document.getElementById('btnFs').addEventListener('click', function(){
+    var el = document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  });
+  function toggleIdx(){ idxPanel.classList.toggle('open'); idxPanel.setAttribute('aria-hidden', idxPanel.classList.contains('open') ? 'false' : 'true'); }
+  document.getElementById('btnIdx').addEventListener('click', toggleIdx);
+  document.getElementById('idxClose').addEventListener('click', toggleIdx);
+  idxPanel.addEventListener('click', function(e){ if(e.target === idxPanel) toggleIdx(); });
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'idx-item'; b.type = 'button';
+    b.innerHTML = '<span class="no">' + pad(i+1) + '</span><span>' + (s.dataset.title || ('슬라이드 ' + (i+1))) + '</span>';
+    b.addEventListener('click', function(){ go(i); toggleIdx(); });
+    idxGrid.appendChild(b);
+  });
+  idxIdxItems = Array.prototype.slice.call(idxGrid.children);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); next(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(N-1); }
+    else if(e.key === 'f' || e.key === 'F'){ document.getElementById('btnFs').click(); }
+    else if(e.key === 'o' || e.key === 'O'){ toggleIdx(); }
+    else if(e.key === 'Escape' && idxPanel.classList.contains('open')){ toggleIdx(); }
+  });
+  var sx = null;
+  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
+  }, {passive:true});
+  viewport.addEventListener('click', function(e){
+    var r = viewport.getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.28) prev();
+    else if(e.clientX - r.left > r.width * 0.72) next();
+  });
+  fit();
+  go(0);
+  setTimeout(fit, 50);
+})();
+</script>
+</body>
+</html>
