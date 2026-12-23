@@ -1,3 +1,4 @@
+<!-- GCN v1223-1645 | 🩺📷 정하늘(정은혜 님) 12/23 15:10 보호자 카톡 식이 문의 — lumps/index.json `정하늘|정은혜` extra 맨 앞에 `261223_정하늘_정은혜_식이문의.jpg` 추가: ① 보호자 문의 요약 — 듀먼 아침 50g·저녁 50g 강제급여(100g은 안 먹음) · 아침 나샘 2알 강제급여 · 간식 삶은 닭가슴살 · A안(아침 나샘 2알·간식 닭가슴살·저녁 듀먼 50g) vs B안(아침·저녁 듀먼 50g·간식 닭가슴살) ② 기존 상담·검사 근거 4줄 — 2026-12-14 원장님 코멘트 듀먼 연어&채소 급여량(초기 140g→250g, 우선 아침 100g·저녁 100g 200g) · 2026-12-09 1년 종합검진 췌장 소화효소 상승(저지방·규칙적 식사) · 2025-07-09 장내 미생물(고단백·저탄수 시 유해균) · 2025-03-31 알러지(소·양·우유 강함 / 오리 약함, 닭 반응 기록 없음) + 나샘 플로니 닭 10/8·오리 4/15 이력 ③ 원장님 확인 포인트 — 총량 100g 부족 여부 · 나샘 혼용 시 췌장/장 부담 · 닭가슴살 양·비율 · 나샘 닭/오리 확인 (원장님 판단 대기, 보호자 발송 없음) ④ 기존 12/14·12/09 기록 유지 ⑤ lumps/index.json 캐시·LUMPV v1223-1645 (5개 화면: 원장님 뷰 lumps.html 포함) -->
 <!-- GCN v1223-1355 | 🩺📷 테디브라운(이희성) 12/23 카톡 사진·캡처 3장을 한 기록으로 묶어 카드 대표 썸네일로 순서 배치 — `261223_테디브라운_이희성_보호자카톡_1_오른쪽눈.jpg`→`_2_오른쪽코.jpg`→`_문의.png`: lumps/index.json `테디브라운|이희성` extra의 12/23 분리 기록 3건(같은 날짜 칩 3개)을 1건(사진 3장)으로 합침 — 문의 탭 12/23 13:30 행과 같은 날짜로 병합, 26.12.23 · 최종 기본 선택 시 눈·코 사진이 바로 보임 · 기존 12/07·12/06 기록 유지 · 우주·구름 12/23 기록(v1223-1350) 유지 · lumps/index.json 캐시·LUMPV v1223-1355 (5개 화면: 원장님 뷰 lumps.html 포함), 설정 탭 v1223-1355 -->
 <!-- GCN v1223-1350 | 🩺📷 12/23 보호자 문의 3건 사진·영상 연결 — lumps/index.json `테디브라운|이희성`(눈·코 사진 2·카톡)·`우주|김현경`(타원 12/19 엑스레이 4·소변검사 2·초음파 모음 3·영상 3·카톡)·`구름|조민지`(영상 1·카톡) extra 맨 앞에 추가. 드라이브에만 있고 여기에 없어 원장님 뷰에 안 뜨던 것 -->
 <!-- GCN v1223-1212 | 🩺📷 12/23 12:00 회차 — 드라이브 `01_환자_검사·진료사진` 신규 3건(조제약 봉투) GCN·혹 기록 모음(lumps) 누적 반영: ① 수지(성유진) `261222_수지_성유진_조제약.jpg` — 피부약, 30일분에 15일 손기재(30→15일 수정), 식후, 봉투 조제일 12/8 ② 싯포(너와함개냥) 신규 카드 `261222_싯포_너와함개냥_조제약.jpg` — 심장약, 2회·30일분, 식전(식사 1시간 전 급여), 조제일 12/22 ③ 루이(강현) 신규 카드 `261222_루이_강현_조제약.jpg` — 소화장애약, 2회·5일분, 식후, 조제일 12/22 ④ 파일명·md5 대조 중복 0건 ⑤ lumps/index.json 캐시·LUMPV v1223-1212 (5개 화면), 설정 탭 v1223-1212 -->
@@ -1262,7 +1263,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'des
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1223-1355'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1223-1645'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2222,7 +2223,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1223-1355',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1223-1645',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1216-1820',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
