@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D3B3B">
+<title>모든 문제는 이제 코드베이스로 · 2026 제주 AI 캠프 최규문 대표님 중간 강의 웹 슬라이드</title>
+<meta name="description" content="2026 제주 AI 캠프 · 최규문 대표님 중간 강의(녹음 14) — 클로드 오퍼스 5.6 리뷰 영상, “일부러 막아둔 것”과 탈진기, 앤트로픽 다리오 아모데이 글과 6주 미루기, 재귀적 자기 개선과 AGI, 이제 영상도 코드로, 모든 문제는 코드베이스로 · 우리 병원 적용 방안 · 다른 분들도 함께 쓰는 법 10장 웹 슬라이드.">
+<meta name="robots" content="noindex, nofollow">
+<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 제주 AI 캠프">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="모든 문제는 이제 코드베이스로 — 최규문 대표님 중간 강의 (10장)">
+<meta property="og:description" content="클로드 오퍼스 5.6 리뷰 영상 · “일부러 막아둔 것”과 탈진기 · 앤트로픽 6주 미루기 · 재귀적 자기 개선 · 이제 영상도 코드로 · 코드베이스">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/choi-codebase/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/choi-codebase/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="모든 문제는 이제 코드베이스로 — 최규문 대표님 중간 강의 웹 슬라이드 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모든 문제는 이제 코드베이스로 — 최규문 대표님 중간 강의 (10장)">
+<meta name="twitter:description" content="클로드 오퍼스 5.6 리뷰 영상 · “일부러 막아둔 것”과 탈진기 · 앤트로픽 6주 미루기 · 재귀적 자기 개선 · 이제 영상도 코드로 · 코드베이스">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/choi-codebase/og.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --n0:#12252A; --n1:#1D3B3B; --n2:#2E7D6B; --n3:#49B39A;
+  --sky:#E3F3EE; --sky2:#C7E7DC; --paper:#F5FAF8; --ink:#15262B; --ink2:#446067;
+  --gold:#A56A2C; --gold2:#E8C79A; --goldbg:#FBF2E6; --line:#D0E2DC;
+  --red:#B44444;
+}
+html,body{height:100%;margin:0;background:#0A1518}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
+button{font-family:inherit}
+h1,h2,h3,h4,b,strong,small,p,div,span{word-break:keep-all}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{position:relative;flex:0 0 auto;height:40px;background:linear-gradient(90deg,#12252A,#1D3B3B 60%,#2E7D6B);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-size:12px;letter-spacing:-.01em;z-index:5}
+.tb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+.tb-title{font-weight:800;color:#fff}
+.tb-dot{color:#6F9E94}
+.tb-sub{color:#B4D6CE}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#slideNow{color:#E8C79A;font-weight:800}
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#49B39A,#8FD8C4 60%,#E8C79A);transition:width .25s ease;border-radius:0 3px 3px 0}
+
+#viewport{position:relative;flex:1 1 auto;min-height:0;background:radial-gradient(1200px 680px at 50% 44%,#1A3A3A 0%,#0A1518 74%);overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
+  background:var(--paper);overflow:hidden;border-radius:10px;box-shadow:0 26px 80px rgba(0,0,0,.55);font-size:15px;color:var(--ink)}
+
+.slide{position:absolute;inset:0;padding:32px 44px 30px 44px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;
+  display:flex;flex-direction:column;background:var(--paper)}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide.on .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* header of content slides */
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:13px;flex:0 0 auto}
+.hd .tag{flex:0 0 auto;background:var(--n1);color:#fff;font-weight:900;font-size:15px;padding:8px 14px;border-radius:12px;letter-spacing:.01em}
+.hd .ht{min-width:0}
+.hd .kick{font-size:12.5px;font-weight:800;color:var(--n2);letter-spacing:.02em}
+.hd h2{margin:2px 0 0;font-size:30px;line-height:1.2;letter-spacing:-.02em;color:var(--n0)}
+.hd .pg{margin-left:auto;font-size:12.5px;color:#7C8F92;font-weight:800;white-space:nowrap}
+.ft{position:absolute;left:44px;right:44px;bottom:12px;display:flex;justify-content:space-between;font-size:11.5px;color:#84969A;font-weight:700}
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.body.gapfill{justify-content:space-between}
+
+/* ===== 1. cover ===== */
+#s1{background:radial-gradient(900px 560px at 82% 18%,#2A6A5B 0%,#163432 48%,#12252A 100%);padding:0;color:#fff}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.cover-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:52px 64px 44px}
+.cover-top{display:flex;justify-content:space-between;align-items:center}
+.cv-pill{display:inline-block;background:rgba(232,199,154,.14);border:1.5px solid rgba(232,199,154,.7);color:#E8C79A;font-size:15px;font-weight:800;padding:9px 18px;border-radius:999px}
+.cv-no{font-size:14px;font-weight:800;color:#9FC8BE;letter-spacing:.14em}
+.cv-mid{margin-top:auto;margin-bottom:auto}
+.cv-kick{font-size:19px;font-weight:800;color:#A7D6C9;letter-spacing:.01em;margin-bottom:12px}
+.cv-title{font-size:98px;line-height:1.06;letter-spacing:-.035em;font-weight:900;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.cv-title em{font-style:normal;color:#E8C79A}
+.cv-sub{margin-top:20px;font-size:25px;font-weight:700;color:#D3E5DF;letter-spacing:-.01em;line-height:1.42}
+.cv-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cv-chips span{font-size:16px;font-weight:800;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22)}
+.cv-chips span b{color:#E8C79A}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cover-foot .who{font-size:16px;font-weight:800;color:#E7F3EF}
+.cover-foot .when{font-size:13.5px;color:#A3C4BD;margin-top:6px}
+.cv-coin{position:absolute;right:24px;bottom:18px;width:330px;height:330px;border-radius:50%;border:2px solid rgba(232,199,154,.22);overflow:hidden}
+.cv-coin:before{content:'';position:absolute;inset:36px;border-radius:50%;border:2px solid rgba(232,199,154,.16)}
+.cv-coin span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:170px;font-weight:900;color:rgba(232,199,154,.14);font-family:Georgia,serif}
+
+/* ===== generic pieces ===== */
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center;flex:1;min-height:0}
+.split.rev{grid-template-columns:1fr 1.08fr}
+.photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(11,35,74,.14)}
+.photo img{display:block;width:100%;height:auto}
+.photo .cap{padding:9px 14px 11px;font-size:12.5px;color:var(--ink2);font-weight:600;border-top:1px solid var(--line);line-height:1.35}
+.big-quote{font-size:26px;line-height:1.42;font-weight:900;color:var(--n0);letter-spacing:-.02em}
+.big-quote .hl{background:linear-gradient(transparent 55%,#E8C79A 55%);padding:0 3px}
+.note{font-size:15px;color:var(--ink2);line-height:1.55}
+.tiny{font-size:11.5px;color:#7D8F92;line-height:1.45}
+ul.dots{margin:0;padding-left:20px}
+ul.dots li{margin:7px 0;font-size:16px;line-height:1.5;color:var(--ink2)}
+ul.dots li b{color:var(--n1)}
+
+/* 3 cards */
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--n2);border-radius:16px;padding:16px 18px}
+.rcard .n{font-size:34px;font-weight:900;color:var(--n2);line-height:1}
+.rcard h3{margin:8px 0 0;font-size:20px;color:var(--n0);letter-spacing:-.02em}
+.rcard p{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink2)}
+.rcard.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.r3.big .rcard{min-height:186px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.r3.big .rcard h3{font-size:21px}
+.r3.big .rcard p{font-size:15.5px;line-height:1.55}
+.r3.big .rcard .n{font-size:36px}
+.rcard.gold .n{color:var(--gold)} .rcard.gold h3{color:#7A5B08}
+
+/* dark band */
+.band{margin-top:14px;background:var(--n1);color:#fff;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.band b{font-size:18px;color:#E8C79A;white-space:nowrap}
+.band span{font-size:15px;font-weight:800;line-height:1.45}
+
+/* vertical steps */
+.hsteps{display:flex;flex-direction:column;gap:9px}
+.hstep{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hstep .sn{flex:0 0 28px;height:28px;border-radius:50%;background:var(--n1);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hstep b{display:block;font-size:15.5px;color:var(--n0);letter-spacing:-.01em}
+.hstep span{display:block;font-size:13px;color:var(--ink2);line-height:1.42;margin-top:2px}
+
+/* 4 horizontal flow cards */
+.f4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:0 0 auto}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;flex-direction:column}
+.fc .fn{display:inline-flex;width:30px;height:30px;border-radius:10px;background:var(--n2);color:#fff;font-weight:900;align-items:center;justify-content:center;font-size:15px}
+.fc h3{margin:9px 0 2px;font-size:19px;color:var(--n0);letter-spacing:-.02em}
+.fc p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.fc .big{margin-top:auto;padding-top:9px;font-size:13.5px;font-weight:900;color:var(--ink)}
+.fc.gold{border-color:var(--gold);background:var(--goldbg)}
+.f4.big .fc{min-height:226px;padding:17px 18px}
+.f4.big .fc h3{font-size:21px;margin-top:11px}
+.f4.big .fc p{font-size:14.5px;line-height:1.55}
+.f4.big .fc .big{font-size:14.5px;padding-top:12px}
+.fc.gold .fn{background:var(--gold)}
+
+/* duo panels (slide 8) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dp{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;display:flex;flex-direction:column;min-height:0}
+.dp h3{margin:0 0 9px;font-size:21px;color:var(--n0);letter-spacing:-.02em}
+.dp h3 small{font-size:12.5px;color:var(--n2);font-weight:800;margin-left:8px}
+.dp ul{margin:0;padding-left:18px}
+.dp li{margin:7px 0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.dp li b{color:var(--n1)}
+.dp .quote{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;font-weight:800;color:var(--n0);line-height:1.45}
+.dp .quote.mid{margin-top:8px;padding-top:8px;font-size:13.5px;color:var(--n1)}
+
+/* ===== 10. 우리 병원 적용 ===== */
+.h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:0 0 auto}
+.hc{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--n2);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;min-height:268px}
+.hc.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.hc .hn{display:flex;align-items:center;gap:8px}
+.hc .ic2{width:32px;height:32px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+.hc h3{margin:0;font-size:18.5px;color:var(--n0);letter-spacing:-.02em}
+.hc .q{font-size:12.5px;font-weight:800;color:var(--n2);margin-top:7px}
+.hc p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.hc .ask{margin-top:auto;padding-top:8px;font-size:12.8px;font-weight:800;color:var(--ink)}
+.hflow{margin-top:14px;background:var(--n1);color:#fff;border-radius:14px;padding:13px 20px;display:flex;align-items:center;gap:14px}
+.hflow b{font-size:18px;color:#E8C79A;white-space:nowrap}
+.hflow span{font-size:15px;font-weight:800}
+.hnote{margin:10px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ex{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+.ex b{display:block;font-size:14.5px;color:var(--n1);letter-spacing:-.01em}
+.ex span{display:block;font-size:12.8px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.hnote b{color:var(--n1)}
+
+/* ===== 11. 다른 분들도 함께 쓰는 법 ===== */
+.sh4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:0 0 auto}
+.shc{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shh{background:linear-gradient(90deg,var(--n1),var(--n2));color:#fff;display:flex;align-items:center;gap:8px;padding:9px 13px}
+.shh span{font-size:19px;line-height:1}
+.shh b{font-size:18px;font-weight:900;letter-spacing:-.01em}
+.shh small{margin-left:auto;font-size:11px;font-weight:800;opacity:.9}
+.shrow{display:flex;gap:8px;align-items:flex-start;padding:12px 13px;border-top:1px solid var(--line)}
+.shrow .k{flex:0 0 42px;text-align:center;font-size:11.5px;font-weight:900;color:var(--n1);background:var(--sky);border-radius:8px;padding:3px 0;margin-top:1px}
+.shrow .t{font-size:13.5px;line-height:1.42;color:var(--ink);font-weight:700}
+.shlab{display:flex;align-items:center;gap:10px;margin-top:14px}
+.shlab b{font-size:17px;color:var(--n0)}
+.shlab span{font-size:12.5px;color:var(--ink2);font-weight:700}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.st4{background:var(--goldbg);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.st4 .cb{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid var(--gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--gold);margin-top:1px}
+.st4 b{display:block;font-size:15px;color:var(--n0);line-height:1.35}
+.st4 span{display:block;font-size:12.6px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.shline{display:flex;align-items:center;gap:10px;margin-top:11px}
+.shline b{font-size:16px;color:var(--n0)}
+.shline span{font-size:13px;color:var(--ink2);font-weight:700}
+
+/* closing */
+#s12{background:radial-gradient(900px 560px at 20% 15%,#2A6A5B 0%,#163432 50%,#12252A 100%);color:#fff;padding:0}
+.cl-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:46px 64px 36px}
+.cl-kick{font-size:16px;font-weight:800;color:#A7D6C9;letter-spacing:.02em}
+.cl-title{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:14px 0 0}
+.cl-title em{font-style:normal;color:#E8C79A}
+.cl-box{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cl-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 13px 14px}
+.cl-item b{display:block;font-size:13px;color:#E8C79A;font-weight:800}
+.cl-item span{display:block;font-size:15.5px;font-weight:800;margin-top:4px;line-height:1.4}
+.cl-cheer{margin-top:auto;font-size:20px;line-height:1.55;font-weight:700;color:#D7ECE5;border-left:5px solid #E8C79A;padding-left:22px}
+.cl-cheer b{color:#E8C79A}
+.cl-foot{display:flex;justify-content:space-between;margin-top:20px;font-size:12.5px;color:#9FBDB5}
+.cl-note{margin-top:10px;font-size:11.5px;color:#8EADA6}
+
+/* ===== controls ===== */
+#controls{flex:0 0 auto;background:var(--paper);border-top:1px solid #D7E4E0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:8px 10px;z-index:6}
+.cbtn{appearance:none;-webkit-appearance:none;border:1px solid #C2D8D2;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.cbtn:hover{border-color:var(--n2);color:var(--n1)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn:focus-visible,.dot:focus-visible{outline:2px solid var(--n2);outline-offset:2px}
+.cbtn.primary{background:var(--n1);border-color:var(--n1);color:#fff}
+.cbtn.primary:hover{background:#16302E;color:#fff}
+#dots{display:flex;gap:5px;align-items:center;margin:0 6px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:#C4D8D2;cursor:pointer;padding:0;transition:all .2s}
+.dot.on{background:var(--n2);width:26px;border-radius:6px}
+#kbHint{font-size:11.5px;color:#84969A;white-space:nowrap}
+.csep{width:1px;height:20px;background:#D3E1DC;margin:0 2px}
+@media(max-width:700px){#kbHint{display:none} #topbar .tb-sub{display:none}}
+
+/* index panel */
+#idxPanel{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(4,12,26,.75);padding:18px}
+#idxPanel.open{display:flex}
+.idx-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.idx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.idx-head b{font-size:20px;color:var(--n0)}
+.idx-head button{border:1px solid #C2D8D2;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idx-item{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.idx-item:hover{border-color:var(--n2)}
+.idx-item .no{flex:0 0 26px;height:26px;border-radius:8px;background:var(--sky);color:var(--n1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.idx-item.on{border-color:var(--n2);background:var(--sky)}
+@media(max-width:700px){.idx-grid{grid-template-columns:1fr}}
+
+/* ===== choi-codebase 추가 ===== */
+.cv-title.sm{font-size:80px}
+.cv-sub.sm{font-size:23px}
+.cv-coin span{font-size:92px;font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:-.06em}
+@media(max-width:700px){#topbar .tb-dot{display:none}}
+.lead{font-size:18px;font-weight:700;color:var(--ink2);line-height:1.55;margin:0}
+.small{font-size:13px;color:var(--ink2);line-height:1.5;margin:0}
+.stack{display:flex;flex-direction:column;gap:10px}
+.qcard{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:13px 16px}
+.qcard .qk{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.02em}
+.qcard .bigq{font-size:22px;font-weight:900;color:var(--n0);line-height:1.42;letter-spacing:-.02em;margin-top:5px}
+.qcard p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink2);font-weight:700}
+.bigq{font-size:24px;font-weight:900;color:var(--n0);line-height:1.4;letter-spacing:-.02em;margin:0}
+.hl{background:linear-gradient(transparent 58%,#E8C79A 58%);padding:0 2px}
+.hl2{background:linear-gradient(transparent 58%,#B8E3D2 58%);padding:0 2px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.pl{display:inline-block;background:var(--sky);color:var(--n1);font-size:12.5px;font-weight:800;border:1px solid var(--sky2);border-radius:999px;padding:5px 11px}
+.warn{margin-top:10px;background:#FBF2E6;border:1.5px solid #DDBB90;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;color:#5C3F16;line-height:1.45}
+.warn b{color:#8A5410}
+.legend{font-size:11.5px;color:#7B8F92;line-height:1.45}
+.legend b{color:var(--n2)}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chiprow span{font-size:13.5px;font-weight:800;padding:7px 13px;border-radius:999px;background:var(--sky);border:1px solid var(--sky2);color:var(--n1)}
+.chiprow.dark span{background:var(--n1);color:#fff;border-color:var(--n1)}
+.promptbox{margin-top:10px;background:var(--n1);color:#E6F4EE;border-radius:14px;padding:11px 18px;display:flex;flex-direction:column;gap:3px}
+.promptbox b{color:#E8C79A;font-size:14px;letter-spacing:.01em}
+.promptbox span{font-size:14.5px;font-weight:700;line-height:1.45}
+/* fill tweaks */
+.r3.big.big3 .rcard{min-height:372px;padding:26px 28px}
+.r3.big.big3 .rcard .n{font-size:46px}
+.r3.big.big3 .rcard h3{font-size:25px;margin-top:10px}
+.r3.big.big3 .rcard p{font-size:17px;line-height:1.58;margin-top:10px}
+.bigband{padding:16px 22px!important}
+.bigband b{font-size:19px}
+.bigband span{font-size:15.5px}
+.bigsteps .hstep{padding:13px 15px;gap:13px}
+.bigsteps .hstep .sn{flex:0 0 32px;height:32px;font-size:16px}
+.bigsteps .hstep b{font-size:16.8px}
+.bigsteps .hstep span{font-size:13.8px;margin-top:3px}
+.duo2b .dp{padding:20px 24px}
+.duo2b .dp h3{font-size:23px;margin-bottom:12px}
+.duo2b .dp li{font-size:16.2px;line-height:1.55;margin:10px 0}
+.duo2b .dp .quote{font-size:15px;padding-top:12px}
+.tg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tgc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.tgc b{display:block;font-size:14px;color:var(--n1)}
+.tgc span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.42;margin-top:1px}
+.tg.big .tgc{padding:15px 16px}
+.tg.big .tgc b{font-size:17.5px}
+.tg.big .tgc span{font-size:14.4px}
+.h4b .hc{min-height:452px;padding:19px 20px}
+.h4b .hc h3{font-size:20px}
+.h4b .hc .q{font-size:13.5px;margin-top:8px}
+.h4b .hc p{font-size:15.2px;line-height:1.58;margin-top:8px}
+.h4b .hc .ask{font-size:13.4px;padding-top:10px}
+.h4b .hc .ic2{width:36px;height:36px;font-size:19px}
+.steps4b .st4{padding:15px 16px}
+.steps4b .st4 b{font-size:17px}
+.steps4b .st4 span{font-size:13.8px;line-height:1.46}
+/* code block & folder tree */
+.codebox{background:var(--n1);color:#E6F4EE;border-radius:14px;padding:14px 20px;font-size:15px;line-height:1.7;font-weight:700;white-space:pre-wrap;word-break:keep-all}
+.codebox b{color:#E8C79A}
+.ftree{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;font-family:'SFMono-Regular',Consolas,monospace;font-size:14.5px;line-height:1.62;color:var(--ink);white-space:pre;overflow:hidden}
+.ftree b{color:var(--n2);font-weight:900}
+.ftree i{color:var(--gold);font-style:normal;font-weight:700}
+.vs{display:grid;grid-template-columns:1fr 54px 1fr;gap:8px;align-items:stretch}
+.vs .vc{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.vs .vc.new{border-color:var(--n2);background:#F0FAF6}
+.vs .vc h4{margin:0 0 4px;font-size:13px;font-weight:900;color:var(--n2);letter-spacing:.02em}
+.vs .vc.old h4{color:#8A97A0}
+.vs .vc p{margin:0;font-size:14.2px;line-height:1.47;font-weight:700;color:var(--ink)}
+.vs .ar{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--n2)}
+.s3stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--n2);border-radius:14px;padding:12px 15px}
+.stat.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.stat .sn{font-size:30px;font-weight:900;color:var(--n2);line-height:1.05;letter-spacing:-.02em}
+.stat.gold .sn{color:var(--gold)}
+.stat .sl{font-size:13px;font-weight:800;color:var(--ink2);margin-top:3px}
+.clock{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.clock .k{font-size:32px;line-height:1}
+.clock b{font-size:17px;color:var(--n0);display:block}
+.clock span{font-size:13.5px;color:var(--ink2);font-weight:700;line-height:1.42;display:block}
+/* ftree rows */
+.ftree2{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:1px}
+.ftree2 .fr{display:flex;align-items:center;line-height:1.72}
+.ftree2 .t{font-family:'SFMono-Regular',Consolas,monospace;font-weight:700;color:var(--ink);flex:0 0 236px;white-space:nowrap;font-size:15.5px}
+.ftree2 .t b{color:var(--n2);font-weight:900}
+.ftree2 .d{color:var(--gold);font-weight:800;font-size:14px}
+.steps4b .st4 b{font-size:18px}
+.steps4b .st4 span{font-size:14.6px;line-height:1.48}
+.steps4b .f4 .fc h3{font-size:18px!important}
+.steps4b .f4 .fc p{font-size:14.4px}
+.big9 .fc{padding:16px 17px}
+.big9 .fc h3{font-size:18.5px!important}
+.big9 .fc p{font-size:15px}
+.duo2b .dp h3{font-size:24px}
+.duo2b .dp li{font-size:17px;line-height:1.6;margin:11px 0}
+.duo2b .dp .quote{font-size:15.5px}
+.h4b .hc{min-height:430px}
+.h4b .hc h3{font-size:21px}
+.h4b .hc .q{font-size:14.2px}
+.h4b .hc p{font-size:16px;line-height:1.58}
+.h4b .hc .ask{font-size:14px}
+.duo.shrink{flex:0 0 auto}
+.duo.shrink .dp .quote{margin-top:14px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-title">모든 문제는 이제 코드베이스로</span>
+      <span class="tb-dot">·</span>
+      <span class="tb-sub">2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span>
+    </div>
+    <div class="tb-right"><span id="slideNow">01 / 10</span></div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </div>
+  <div id="viewport">
+    <div id="stage">
+
+<section class="slide" id="s1" data-title="표지 — 모든 문제는 이제 코드베이스로 (최규문 대표님 중간 강의 · 녹음 14)">
+  <div class="cover-grid"></div>
+  <div class="cover-in">
+    <div class="cover-top">
+      <span class="cv-pill">2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span>
+      <span class="cv-no">녹음 14 · 2026. 12. 23</span>
+    </div>
+    <div class="cv-mid">
+      <div class="cv-kick anim" style="--d:.05">아침에 올린 영상 하나에서 시작해 — 5분 35초</div>
+      <h1 class="cv-title sm anim" style="--d:.12">모든 문제는 이제<br><em>코드베이스로</em></h1>
+      <p class="cv-sub sm anim" style="--d:.2">클로드 오퍼스 5.6 리뷰 영상 → “일부러 막아둔 것”과 <b>탈진기</b> → 앤트로픽 <b>6주 미루기</b><br>→ 재귀적 자기 개선 → 이제 <b>영상도 코드로</b> → 남은 시간은 각자 코드베이스로.</p>
+      <div class="cv-chips anim" style="--d:.28">
+        <span>오퍼스 <b>5.6</b></span><span><b>탈진기</b> 비유</span><span><b>6주</b> 미루기</span>
+        <span>재귀적 자기 개선</span><span>영상도 <b>코드로</b></span><span><b>코드베이스</b></span>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <div><div class="who">최규문 대표님 · 정리 굿모닝펫_AI작업 · 유희진 부원장님</div><div class="when">2026. 12. 23 (수) · 녹음 14 (5분 35초 · 0:00~5:35)</div></div>
+    </div>
+  </div>
+  <div class="cv-coin"><span>{ }</span></div>
+</section>
+
+<section class="slide" data-title="오늘의 흐름 — 영상 하나 → 일부러 막아둔 것 → 코드베이스">
+  <div class="hd"><div class="tag">오늘의 흐름</div><div class="ht"><div class="kick">최규문 대표님 · 중간 강의 5분 35초</div><h2>아침에 올린 영상 하나 → “일부러 막아둔 것” → 그리고 코드베이스</h2></div><div class="pg">02 / 10</div></div>
+  <div class="r3 big big3" style="margin-top:auto">
+    <div class="rcard anim" style="--d:.08">
+      <div class="n">1</div>
+      <h3>아침에 올린 영상</h3>
+      <p>카톡방에 올린 <b>‘클로드 오퍼스 5.6’</b> 리뷰 영상. “혹시 아침에 제가 영상 하나 올려드린 거 있는데 보신 분 계세요?” — 종합 <b>65점</b>, 단가는 이전과 같음.</p>
+    </div>
+    <div class="rcard anim gold" style="--d:.16">
+      <div class="n">2</div>
+      <h3>일부러 막아둔 것</h3>
+      <p>수학·AGI 질문이 거절된 이유 — <b>기계식 시계의 탈진기</b>. 그리고 앤트로픽의 다리오 아모데이 글: 다음 세대 학습 시작을 <b>적어도 6주</b> 미루겠다.</p>
+    </div>
+    <div class="rcard anim" style="--d:.24">
+      <div class="n">3</div>
+      <h3>이제 코드베이스로</h3>
+      <p>클로드 5.6은 <b>영상도 코드로</b> 짠다. “<b>여러분의 모든 문제는 이제 코드베이스로 해결하는 것입니다.</b> 각자 자기 문제를 스스로 해결하시기 바랍니다.”</p>
+    </div>
+  </div>
+  <div class="band bigband anim" style="--d:.3;margin-top:16px;margin-bottom:auto"><b>녹음 14 · 5분 35초</b><span>0:34~1:33은 영상 재생 구간(영상 소리 섞임) · 나머지는 최규문 대표님의 해설입니다. 세부 숫자는 영상 요약 카드·공개 기사와 교차 확인했습니다.</span></div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>02 · 오늘의 흐름</span></div>
+</section>
+
+<section class="slide" data-title="아침에 올린 영상 — ‘클로드 오퍼스 5.6’, 종합 65점 · 단가는 그대로">
+  <div class="hd"><div class="tag">영상</div><div class="ht"><div class="kick">아침에 카톡방에 올린 영상 · 0:00~1:33</div><h2>‘클로드 오퍼스 5.6’ — 종합 65점, 단가는 그대로</h2></div><div class="pg">03 / 10</div></div>
+  <div class="split" style="align-items:center;grid-template-columns:1.1fr .9fr">
+    <div>
+      <p class="big-quote anim" style="--d:.08;font-size:23px;line-height:1.45">“혹시 아까 아침에 제가 영상 하나 올려드린 거 있는데 혹시 보신 분 계세요?<br>우리 카톡방에다가 올려드렸는데 … <span class="hl">쉬는 시간에 잠깐 한 번 보세요.</span>”</p>
+      <ul class="dots anim" style="--d:.16;margin-top:14px;font-size:16.5px">
+        <li><b>오퍼스(Opus) 5.6</b> — 녹음 81초 부근 “이거 … 오퍼스 5.6” · 이후 “클로드 5.6” 여러 번</li>
+        <li><b>종합 점수 65점</b> — “종합 점수에서 65점을 받았습니다”</li>
+        <li><b>단가(가격)는 이전 모델과 같음</b> — “단가가 …” (영상 요약 카드로 교차 확인)</li>
+        <li><b>비주얼</b> — “비주얼을 분석해서 보세요. 비주얼” · 코드만으로 3D·영상까지</li>
+        <li><b>영상</b> — 코드깎는노인 「클로드 Opus 5.6 출시 분석」 (2026-12-22 · 16:41 · https://youtu.be/n_2uHb6A8XE)</li>
+      </ul>
+    </div>
+    <div class="anim" style="--d:.2">
+      <div class="s3stats">
+        <div class="stat gold"><div class="sn">65점</div><div class="sl">종합 평가 (1위)</div></div>
+        <div class="stat"><div class="sn">39→82</div><div class="sl">공간 추론 점수</div></div>
+        <div class="stat"><div class="sn">17%→3%</div><div class="sl">정답 몰래 쓰기</div></div>
+        <div class="stat"><div class="sn">3D · 영상</div><div class="sl">코드로 만든다</div></div>
+      </div>
+      <div class="warn anim" style="--d:.28"><b>정직 표기</b> — 녹음에서만 들린 숫자는 오인식이 있어, 위 숫자는 <b>영상 요약으로 확인한 값</b>만 옮겼습니다.</div>
+    </div>
+  </div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>03 · 아침에 올린 영상</span></div>
+</section>
+
+<section class="slide" data-title="“일부러 막아둔 겁니다” — 기계식 시계의 탈진기">
+  <div class="hd"><div class="tag">일부러 막아둔 것</div><div class="ht"><div class="kick">수학 문제·AGI 만드는 법 질문이 거절당했다 — 왜?</div><h2>“앤트로픽이 일부러 막아둔 겁니다” — 기계식 시계의 탈진기</h2></div><div class="pg">04 / 10</div></div>
+  <div class="split" style="align-items:center;grid-template-columns:1.18fr .82fr">
+    <div class="stack">
+      <div class="qcard anim" style="--d:.06">
+        <div class="qk">녹음 1:30~2:08</div>
+        <div class="bigq">“이 부품을 <span class="hl">탈진기</span>라고 부릅니다.”</div>
+        <p>“태엽을 감아 쓰는 기계식 시계 안에는, 태엽의 힘이 한꺼번에 풀리지 않도록 <b>조금씩 끊어서 내보내는 부품</b>이 있습니다.”</p>
+      </div>
+      <div class="qcard anim" style="--d:.14;border-left-color:var(--n2)">
+        <div class="qk" style="color:var(--n2)">탈진기가 없으면?</div>
+        <div class="bigq" style="font-size:20px">“태엽은 순식간에 풀려버리고, 시계는 시간을 잴 수가 없습니다.”</div>
+      </div>
+      <div class="band anim" style="--d:.22;margin-top:0"><b>이번 발표도 비슷해요</b><span>“모델의 힘을 더 세게 한 게 아니라, 그 힘을 <b>어디까지 내보낼지 정하는 정책</b>이 [핵심이었습니다].” — 녹음 일부 불명확</span></div>
+    </div>
+    <div class="anim" style="--d:.2">
+      <div class="clock">
+        <div class="k">🌀</div><div><b>태엽 = 모델의 힘</b><span>갈수록 더 세진다</span></div>
+        <div class="k">⚙️</div><div><b>탈진기 = 조금씩 끊어 내보내는 장치</b><span>“어디까지·얼마나 내보낼지”를 정한다</span></div>
+        <div class="k">🕰️</div><div><b>시계 = 시간을 잴 수 있는 상태</b><span>사람이 따라갈 수 있는 속도</span></div>
+      </div>
+      <div class="chiprow anim" style="--d:.3"><span>일부러 막아둠</span><span>한꺼번에 풀지 않는다</span><span>조금씩 내보낸다</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>04 · 탈진기</span></div>
+</section>
+
+<section class="slide" data-title="왜 막았나 — 재귀적 자기 개선과 앤트로픽의 6주 미루기">
+  <div class="hd"><div class="tag">왜?</div><div class="ht"><div class="kick">지난 11월 · 다리오 아모데이(CEO)의 글 · 1:40~3:15</div><h2>AI가 AI를 만드는 고리 — “사람이 이 속도를 따라갈 수 없다”</h2></div><div class="pg">05 / 10</div></div>
+  <div class="duo duo2b shrink">
+    <div class="dp anim" style="--d:.06">
+      <h3>① 재귀적 자기 개선<small>AI가 자기 코드를 고친다</small></h3>
+      <ul>
+        <li>“<b>AI가 더 좋은 AI를 만드는 일</b>을 하고, 그렇게 나온 AI가 <b>또 다음 AI를 만드는 거예요.</b>”</li>
+        <li>“이게 계속되면, 사람이 무슨 일이 일어나는지 모르는 채로 <b>AI가 AI를 만들 수도</b> 있습니다.”</li>
+        <li>“<b>자기가 자기 코드를 스스로 개선</b>을 하고 있는 날이 와버렸어요.”</li>
+        <li>“이런 것 보고 이제 <b>재귀적 자기 개선</b>이라고 하는 거거든요.”</li>
+        <li>“<b>스스로 다음 버전</b>을 스스로 만들어내는 날이 와버렸어요.”</li>
+        <li>“그러면 사람이 이 <b>진화 속도를 따라갈 수 없게</b> 되는 …”</li>
+      </ul>
+      <div class="quote">“그게 우리가 말하는 <b>AGI가 온 거예요.</b>” — 강사님의 해석</div>
+    </div>
+    <div class="dp anim gold" style="--d:.14">
+      <h3>② 앤트로픽의 선택<small>적어도 6주</small></h3>
+      <ul>
+        <li>“지난 [11]월, 앤트로픽의 다리오 아모데이가 글을 올렸습니다 — <b>안전하게 갈 수 있을 만큼 속도를 [늦추자는] 글</b>.”</li>
+        <li>“다음 세대 모델에게 <b>엄청난 양의 학습을 시키는 작업의 시작</b>을 <b>적어도 6주 미루겠다</b>고 밝혔습니다.”</li>
+        <li><b>공개 자료</b> — 다리오 아모데이 「We Must Pace the Frontier, Part 2」 (2026-11-30)</li>
+        <li>차세대 모델 <b>사전학습을 11월 → 1월</b>, 최소 6주 연기 (가중치 보안·정렬 품질)</li>
+        <li>새 모델 학습 뒤 <b>14일 대기 기간</b> 시험 · “재귀적 자기 개선(RSI) 고리를 늦춘다”</li>
+      </ul>
+      <div class="quote">“그걸 어떻게든 막아보겠다고 하는 거예요, 지금.” · “안 막았다가 나중에 [후회할] 것 같아서.”</div>
+    </div>
+  </div>
+  <div class="hflow anim" style="--d:.22;margin-top:10px"><b>쉬운 말로</b><span>AI가 <b>AI를 만드는 코드</b>를 고친다 → 그 AI가 <b>또 다음 AI</b>를 만든다 → 사람이 이해하기 전에 <b>다음 세대</b>가 나온다</span></div>
+  <div class="hnote anim" style="--d:.24;margin-top:8px"><b>녹음 일부 불명확</b> — “지난 [11]월”, “속도를 [늦추자는] 글” 등은 문맥으로 바로잡은 추정입니다. 공개 기사(AP·Ars Technica·TechCrunch, 2026-11-30)와 교차 확인했습니다.</div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>05 · 재귀적 자기 개선과 6주</span></div>
+</section>
+
+<section class="slide" data-title="이제 영상도 코드로 — 클로드 5.6, 프롬프트→이미지→컷 편집에서 코드로">
+  <div class="hd"><div class="tag">영상도 코드로</div><div class="ht"><div class="kick">클로드 5.6이 영상을 만드는 방법 · 3:40~5:10</div><h2>예전엔 프롬프트 → 이미지 → 8초 영상 → 컷 편집 … 이젠 <span style="color:var(--n2)">코드로</span></h2></div><div class="pg">06 / 10</div></div>
+  <div class="split" style="align-items:center;grid-template-columns:1.12fr .88fr">
+    <div class="anim" style="--d:.08">
+      <div class="vs" style="margin-bottom:8px"><div class="vc old"><h4>예전 — “1년 전만 하더라도”</h4><p>프롬프트를 써서 <b>이미지를 먼저</b> 뽑는다</p></div><div class="ar">→</div><div class="vc new"><h4>이제 — 클로드 5.6</h4><p><b>이미지를 코드로</b> 짠다</p></div></div>
+      <div class="vs" style="margin-bottom:8px"><div class="vc old"><h4>예전</h4><p>그 이미지에 <b>8초·10초 영상</b>으로 만들어 달라고 한다</p></div><div class="ar">→</div><div class="vc new"><h4>이제</h4><p><b>이미지·영상 자체를 코드로</b> 잡는다</p></div></div>
+      <div class="vs"><div class="vc old"><h4>예전</h4><p>그다음 <b>컷 편집</b>을 한다</p></div><div class="ar">→</div><div class="vc new"><h4>이제</h4><p><b>영상을 조합하는 프로그램</b>을 끼고 간다</p></div></div>
+      <div class="warn anim" style="--d:.24"><b>쉬운 말로</b> — 그림과 영상을 “만들어 달라” 대신, <b>그림·영상이 나오는 코드</b>를 짜게 한다. 그래서 다시 뽑기·바꾸기가 쉽다.</div>
+    </div>
+    <div class="stack anim" style="--d:.16">
+      <div class="qcard"><div class="qk">녹음 4:32~4:43</div><div class="bigq" style="font-size:20px">“이 영상 끝까지 보시면, 여기에 썼던 모든 영상은 <span class="hl">클로드 5.6으로 코드로 작성</span>한 것입니다.”</div></div>
+      <div class="qcard" style="border-left-color:var(--n2)"><div class="qk" style="color:var(--n2)">녹음 4:49~4:56</div><div class="bigq" style="font-size:19px">“어제 알려드렸던 <b>구글 코랩 뮤직비디오</b>로 만든 것도 <b>한 파일 코드로</b> 만든 것.”</div></div>
+      <div class="qcard" style="border-left-color:var(--n2)"><div class="qk" style="color:var(--n2)">녹음 5:01~5:08</div><div class="bigq" style="font-size:18px">“이미 에이전트가 저런 게 있는데 … 저 정도 <b>고퀄리티 영상을 코드로 구현하는 단계</b>까지 와 있다는 걸…”</div></div>
+    </div>
+  </div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>06 · 이제 영상도 코드로</span></div>
+</section>
+
+<section class="slide" data-title="오늘의 한 문장 — “여러분의 모든 문제는 이제 코드베이스로 해결하는 것입니다”">
+  <div class="hd"><div class="tag">코드베이스</div><div class="ht"><div class="kick">5분 35초 강의의 마지막 한 문장 · 5:10~5:35</div><h2>“여러분의 모든 문제는 이제 <span style="color:var(--n2)">코드베이스</span>로 해결하는 것입니다”</h2></div><div class="pg">07 / 10</div></div>
+  <div class="split" style="align-items:center;grid-template-columns:1.05fr .95fr">
+    <div class="stack">
+      <p class="big-quote anim" style="--d:.06;font-size:22px;line-height:1.44">“남은 시간, <span class="hl2">여러분의 모든 문제는 이제 코드베이스로</span> 해결하는 것입니다.<br>그거를 이해를 하시고, <b>각자 자기 문제를 스스로 해결하시기 바랍니다.</b>”</p>
+      <p class="note anim" style="--d:.14;margin-top:6px"><b>코드베이스(codebase)</b>가 뭔가요? — 쉽게 말해 <b>한 일에 필요한 파일·코드·설명서를 한 폴더에 모아 둔 ‘일터’</b>입니다. AI에게 “이 폴더 안에서만 일해”라고 하면 찾을 곳이 한 군데라 헤매지 않고, 결과도 같은 자리에 쌓입니다.</p>
+      <div class="chiprow anim" style="--d:.22"><span>폴더 하나</span><span>설명서 한 장</span><span>규칙 세 줄</span><span>결과도 같은 자리에</span></div>
+    </div>
+    <div class="anim" style="--d:.12">
+      <div class="ftree2">
+        <div class="fr"><span class="t"><b>내_폴더/</b></span><span class="d">← 코드베이스 (일터 하나)</span></div>
+        <div class="fr"><span class="t">├── <b>README.md</b></span><span class="d">← 뭐가 있는지 · 규칙 3줄</span></div>
+        <div class="fr"><span class="t">├── <b>00_자료/</b></span><span class="d">← 사진 · 원문 · 참고 링크</span></div>
+        <div class="fr"><span class="t">├── <b>01_작업/</b></span><span class="d">← 슬라이드 · 문서 · 영상 코드</span></div>
+        <div class="fr"><span class="t">├── <b>02_결과/</b></span><span class="d">← 완성본 (PDF · 이미지 · 영상)</span></div>
+        <div class="fr"><span class="t">└── <b>99_보관/</b></span><span class="d">← 지난 버전</span></div>
+      </div>
+      <div class="band anim" style="--d:.26;margin-top:12px"><b>오늘 강의와 이어지는 점</b><span>클로드 5.6이 영상을 ‘코드로’ 짠 것도, 코랩 뮤직비디오가 ‘한 파일’로 돈 것도 — 모두 <b>한 코드베이스 안</b>에서 돌아가는 일입니다.</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>07 · 코드베이스</span></div>
+</section>
+
+<section class="slide" id="shosp" data-title="우리 병원(굿모닝펫동물병원) 적용 방안 — 코드베이스 한 군데, 일마다 폴더 하나">
+  <div class="hd"><div class="tag">우리 병원</div><div class="ht"><div class="kick">굿모닝펫동물병원 적용 방안</div><h2>우리 병원(굿모닝펫동물병원) 적용 방안 — 코드베이스 한 군데, 일마다 폴더 하나</h2></div><div class="pg">08 / 10</div></div>
+  <div class="h4 h4b">
+    <div class="hc anim" style="--d:.06">
+      <div class="hn"><div class="ic2">🗂️</div><h3>코드베이스 한 군데</h3></div>
+      <div class="q">흩어진 파일을 한 일터로</div>
+      <p>구글 드라이브 <b>굿모닝펫_AI작업/</b>을 일터로 정하고, 맨 위에 <b>00_지도.md</b>(어디에 뭐가 있는지 · 규칙 3줄)를 둡니다.</p>
+      <p style="margin-top:8px"><b>예</b> — 오늘 결과물도 <b>12-23_오전세션_정리발표/</b> 폴더에 날짜별로 차곡차곡.</p>
+      <div class="ask">“어디 있지?”를 묻지 않게</div>
+    </div>
+    <div class="hc anim gold" style="--d:.12">
+      <div class="hn"><div class="ic2">📁</div><h3>새 일은 새 폴더로</h3></div>
+      <div class="q">일마다 폴더 하나</div>
+      <p><b>G-시리즈 새 페이지</b> · <b>보호자 안내문</b> · <b>캠프 슬라이드</b>처럼 일마다 폴더 하나를 만들고, 그 안에서만 작업합니다.</p>
+      <p style="margin-top:8px"><b>폴더 이름</b>은 <b>날짜_주제</b>로 통일 (예: <b>12-23_캠프슬라이드</b>).</p>
+      <div class="ask">결과가 같은 자리에 쌓인다</div>
+    </div>
+    <div class="hc anim" style="--d:.18">
+      <div class="hn"><div class="ic2">🧩</div><h3>코드로 만드는 것 늘리기</h3></div>
+      <div class="q">다시 뽑기 쉬운 결과물</div>
+      <p>웹 슬라이드 · 안내문 · 도식 · 영상 초안을 <b>코드로</b> 만들어 두면, 문구·사진만 바꿔 다시 뽑기가 쉽습니다.</p>
+      <p style="margin-top:8px"><b>예</b> — 오늘 웹 슬라이드 10장 · <b>og.png</b> · 핵심정리.md.</p>
+      <div class="ask">오늘 캠프 페이지도 코드로 찍어냈다</div>
+    </div>
+    <div class="hc anim" style="--d:.24">
+      <div class="hn"><div class="ic2">⏱️</div><h3>탈진기처럼 ‘한 칸씩’</h3></div>
+      <div class="q">속도보다 안전하게</div>
+      <p>공개 페이지 · 보호자 발송은 <b>검수 → 승인 → 발송</b> 순서를 기계적으로 지킵니다. 승인 없이 밖으로 나가지 않습니다.</p>
+      <p style="margin-top:8px"><b>탈진기처럼</b> — 조금씩 끊어서 <b>내보내는</b> 장치.</p>
+      <div class="ask">한 번에 다 내보내지 않는다</div>
+    </div>
+  </div>
+  <div class="hflow anim" style="--d:.3"><b>흐름</b><span>지도 한 장 → 일마다 폴더 하나 → 코드로 만들기 → 검수·승인 → 발송</span></div>
+  <p class="hnote anim" style="--d:.36"><b>지키는 선</b> — 환자·보호자 정보, 계정·키, 금액은 공개 페이지에 올리지 않습니다. 내부 자료는 검수 후, 공개는 원장님 확인 후. <b>오늘 캠프 페이지·정리·썸네일도 전부 work/jeju_1223_* 폴더에서 코드로 찍어낸 결과물</b>입니다.</p>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>08 · 우리 병원 적용 방안</span></div>
+</section>
+
+<section class="slide" id="sshare" data-title="다른 분들도 함께 쓰는 법 — 내 일터 폴더 하나에서 시작하는 4단계">
+  <div class="hd"><div class="tag">함께 쓰는 법</div><div class="ht"><div class="kick">다른 분들도 함께 쓰는 법</div><h2>다른 분들도 함께 쓰는 법 — 내 일터 폴더 하나에서 시작하는 4단계</h2></div><div class="pg">09 / 10</div></div>
+  <div class="steps4 steps4b" style="gap:11px">
+    <div class="st4 anim" style="--d:.06"><div class="cb">1</div><div><b>폴더 하나 <span style="color:var(--gold)">5분</span></b><span><b>내_일/</b> 아래에 <b>00_자료 · 01_작업 · 02_결과 · 99_보관</b> 네 칸만 만들어 보세요.</span></div></div>
+    <div class="st4 anim" style="--d:.12"><div class="cb">2</div><div><b>설명서 한 장 <span style="color:var(--gold)">5분</span></b><span>README.md에 ① 무슨 일을 하는 곳 ② 어디에 뭐가 있는지 ③ 지킬 규칙 3줄 — <b>세 줄이면 충분</b>합니다.</span></div></div>
+    <div class="st4 anim" style="--d:.18"><div class="cb">3</div><div><b>“이 폴더 안에서만” <span style="color:var(--gold)">한 줄</span></b><span>AI에게 새 파일도 <b>이 폴더 안에만</b> 만들라고 못 박으면, 파일을 아무 데나 흩뿌리지 않습니다.</span></div></div>
+    <div class="st4 anim" style="--d:.24"><div class="cb">4</div><div><b>복사해서 내 것으로 <span style="color:var(--gold)">내일</span></b><span>캠프 슬라이드·코랩 뮤직비디오처럼 <b>한 폴더짜리 작업</b>을 통째로 복사해 내 이름·사진만 바꿉니다.</span></div></div>
+  </div>
+  <div class="shlab anim" style="--d:.3"><b>누구에게 맞나</b><span>— 내 일에 그대로 바꿔 쓰기</span></div>
+  <div class="f4 big9 anim" style="--d:.34">
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">1인 미디어</h3><p>폴더 하나로 <b>인터넷 신문·뉴스레터</b></p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">소상공인 · 공방</h3><p>사진 10장이면 <b>메뉴 · 예약 페이지</b></p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">동호회 · 교회</h3><p><b>신청 폼</b> 하나면 회원 모집</p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">병원 · 상담실</h3><p><b>안내 페이지</b>와 예약 접수</p></div>
+  </div>
+  <div class="warn anim" style="--d:.4;font-size:14px"><b>주의 세 줄</b> — ① 남의 코드·디자인은 <b>구조만 참고</b>. ② 남의 사진·글·로고는 쓰지 않기. ③ 개인정보를 받는 폴더·폼은 꼭 확인.</div>
+  <div class="promptbox anim" style="--d:.46"><b>그대로 복사해 쓰는 두 문장</b><span>① "이 폴더(내_일/) 안의 파일과 설명서를 먼저 읽고, 이 폴더 안에서만 작업해 줘. 새 파일도 이 폴더 안에만 만들어 줘."</span><span>② "위 설명서(README.md)의 규칙을 지켜서, 내가 준 사진·문구로 결과물을 만들어 02_결과 폴더에 저장해 줘."</span></div>
+  <div class="ft"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>09 · 다른 분들도 함께 쓰는 법</span></div>
+</section>
+
+<section class="slide" id="s12" data-title="마무리 — 힘은 더 세게가 아니라, 한 칸씩 조절하며">
+  <div class="cover-grid"></div>
+  <div class="cl-in">
+    <div class="cl-kick anim" style="--d:.05">마무리 · 오늘부터 딱 한 가지</div>
+    <div class="cl-title anim" style="--d:.12">모든 문제는<br><em>이제 코드베이스로.</em></div>
+    <div class="cl-box">
+      <div class="cl-item anim" style="--d:.22"><b>오늘</b><span>① 일터가 될<br>폴더 하나 정하기</span></div>
+      <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>② README<br>설명서 세 줄</span></div>
+      <div class="cl-item anim" style="--d:.34"><b>이번 주</b><span>③ “이 폴더<br>안에서만” 한 줄</span></div>
+      <div class="cl-item anim" style="--d:.40"><b>내일</b><span>④ 작은 일 하나<br>맡겨 보기</span></div>
+    </div>
+    <div class="cl-cheer anim" style="--d:.5">힘은 더 세게가 아니라, <b>한 칸씩 조절하며</b>.<br>AI가 코드로 짓고 사람은 <b>무엇을 말할지</b>만 정합니다.<br>유희진 부원장님의 중간 강의 적용을 응원합니다. 🌿</div>
+    <div class="cl-foot"><span>2026 제주 AI 캠프 · 최규문 대표님 중간 강의</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-23</span></div>
+    <div class="cl-note">※ 녹음 14 (5분 35초) · 0:34~1:33 영상 재생 · 세부 숫자는 영상 요약 카드와 공개 자료(2026-11-30)로 교차 확인. “AGI가 온 거예요”는 강사님의 해석입니다.</div>
+  </div>
+</section>
+
+    </div><!-- /stage -->
+  </div><!-- /viewport -->
+  <div id="controls">
+    <button class="cbtn" id="btnPrev" title="이전 (←)">◀ 이전</button>
+    <button class="cbtn primary" id="btnNext" title="다음 (→)">다음 ▶</button>
+    <div id="dots" aria-label="슬라이드 이동"></div>
+    <span class="csep"></span>
+    <button class="cbtn" id="btnIdx" title="목차 (O)">☰ 목차</button>
+    <button class="cbtn" id="btnFirst" title="처음으로 (Home)">↺ 처음</button>
+    <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ 전체화면</button>
+    <span id="kbHint">← → 이동 · F 전체화면 · O 목차</span>
+  </div>
+</div>
+<div id="idxPanel" aria-hidden="true">
+  <div class="idx-card">
+    <div class="idx-head"><b>코드베이스 · 최규문 대표님 중간 강의 — 목차</b><button id="idxClose" type="button">✕ 닫기</button></div>
+    <div class="idx-grid" id="idxGrid"></div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var fill = document.getElementById('progressFill');
+  var elNow = document.getElementById('slideNow');
+  var dotsWrap = document.getElementById('dots');
+  var idxPanel = document.getElementById('idxPanel');
+  var idxGrid = document.getElementById('idxGrid');
+  var idx = 0;
+  slides.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button';
+    d.setAttribute('aria-label', '슬라이드 ' + (i+1));
+    d.title = (i+1) + '. ' + (s.dataset.title || '');
+    d.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+  function pad(n){ return (n<10?'0':'') + n; }
+  var idxIdxItems = null;
+  function go(i){
+    if(i < 0) i = 0;
+    if(i > N-1) i = N-1;
+    idx = i;
+    slides.forEach(function(s, j){ s.classList.toggle('on', j === idx); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    elNow.textContent = pad(idx+1) + ' / ' + pad(N);
+    fill.style.width = ((idx) / (N-1) * 100) + '%';
+    if(idxIdxItems) idxIdxItems.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
+  }
+  function next(){ if(idx < N-1) go(idx+1); }
+  function prev(){ if(idx > 0) go(idx-1); }
+  function fit(){
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    stage.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  document.getElementById('btnFirst').addEventListener('click', function(){ go(0); });
+  document.getElementById('btnFs').addEventListener('click', function(){
+    var el = document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  });
+  function toggleIdx(){ idxPanel.classList.toggle('open'); idxPanel.setAttribute('aria-hidden', idxPanel.classList.contains('open') ? 'false' : 'true'); }
+  document.getElementById('btnIdx').addEventListener('click', toggleIdx);
+  document.getElementById('idxClose').addEventListener('click', toggleIdx);
+  idxPanel.addEventListener('click', function(e){ if(e.target === idxPanel) toggleIdx(); });
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'idx-item'; b.type = 'button';
+    b.innerHTML = '<span class="no">' + pad(i+1) + '</span><span>' + (s.dataset.title || ('슬라이드 ' + (i+1))) + '</span>';
+    b.addEventListener('click', function(){ go(i); toggleIdx(); });
+    idxGrid.appendChild(b);
+  });
+  idxIdxItems = Array.prototype.slice.call(idxGrid.children);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); next(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(N-1); }
+    else if(e.key === 'f' || e.key === 'F'){ document.getElementById('btnFs').click(); }
+    else if(e.key === 'o' || e.key === 'O'){ toggleIdx(); }
+    else if(e.key === 'Escape' && idxPanel.classList.contains('open')){ toggleIdx(); }
+  });
+  var sx = null;
+  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
+  }, {passive:true});
+  viewport.addEventListener('click', function(e){
+    var r = viewport.getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.28) prev();
+    else if(e.clientX - r.left > r.width * 0.72) next();
+  });
+  fit();
+  go(0);
+  setTimeout(fit, 50);
+})();
+</script>
+</body>
+</html>
