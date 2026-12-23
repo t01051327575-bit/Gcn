@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8EC">
 <title>🧩 AI 활용 이해도 · 힌트 퀴즈 | 2026 제주 AI 캠프</title>
-<meta name="description" content="2026 제주 AI 캠프 — 먼저 쉬운 설명을 읽고, 확인 퀴즈를 풀고, 막히면 힌트를 보고 다시 도전하는 AI 이해도 힌트 퀴즈 (오늘 캠프 핵심 5문항 · 염만숙 대표님 맞춤 3문항)">
+<meta name="description" content="2026 제주 AI 캠프 — 먼저 쉬운 설명을 읽고, 확인 퀴즈를 풀고, 막히면 힌트를 보고 다시 도전하는 AI 이해도 힌트 퀴즈 (오늘 캠프 핵심 5문항 · 염만숙 대표님 맞춤 3문항 · 강사님별 릴레이 8문항)">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/hint-quiz/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230F9B8E'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="2026 제주 AI 캠프">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="🧩 AI 활용 이해도 · 힌트 퀴즈 — 2026 제주 AI 캠프">
-<meta property="og:description" content="📖 쉬운 설명 먼저 → 🧩 확인 퀴즈 → 💡 힌트 → 🎉 칭찬! 오늘 캠프 핵심 5문항 & 염만숙 대표님 맞춤 3문항">
+<meta property="og:description" content="📖 쉬운 설명 먼저 → 🧩 확인 퀴즈 → 💡 힌트 → 🎉 칭찬! 오늘 캠프 핵심 5문항 &amp; 염만숙 대표님 맞춤 3문항 &amp; 강사님별 릴레이 8문항">
 <meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/hint-quiz/">
 <meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/hint-quiz/og.png">
 <meta property="og:image:width" content="1200">
@@ -125,7 +125,7 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 .flow .arrow{color:var(--gold);font-weight:900;font-size:13px}
 
 /* 탭 */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
 .tab{display:flex;align-items:center;gap:10px;width:100%;min-width:0;border:0;background:transparent;border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink2);transition:background .18s ease, color .18s ease, box-shadow .18s ease}
 .tab:hover{background:var(--line2)}
 .tab:focus-visible{outline:3px solid var(--gold-b);outline-offset:2px}
@@ -138,6 +138,8 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 .tab[aria-selected="true"] .tab-txt small{color:rgba(255,255,255,.82)}
 .tab[aria-selected="true"] .tab-count{background:rgba(255,255,255,.2);color:#fff}
 .tab[data-tab="yms"][aria-selected="true"]{background:#B9821A;box-shadow:0 8px 18px rgba(185,130,26,.30)}
+.tab[data-tab="relay"][aria-selected="true"]{background:linear-gradient(135deg,#F58B5F,#E2633F);box-shadow:0 8px 18px rgba(226,99,63,.30)}
+.tab[data-tab="relay"] .tab-txt b{font-size:clamp(12.5px,1.6vw,14px)}
 @media (max-width:620px){
   .tabs{grid-template-columns:1fr;gap:6px;border-radius:20px}
   .tab{padding:10px 12px}
@@ -166,6 +168,26 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 /* 탭 안내 배너 */
 .note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;border-radius:16px;padding:12px 15px;font-size:clamp(12.5px,1.7vw,14px);font-weight:600;line-height:1.6;border:1px solid var(--teal-b);background:#F2FBFA;color:#2C4F4A}
 .note.gold{border-color:var(--gold-b);background:#FFF9EA;color:#5F4A1E}
+.note.coral{border-color:var(--coral-b);background:#FFF5F0;color:#6A3324}
+
+/* 탭 3 — 강사님별 바로가기 칩 */
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:8px;width:100%;min-width:0;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 10px;cursor:pointer;text-align:left;box-shadow:0 3px 10px rgba(90,70,20,.06);transition:border-color .15s ease, background .15s ease, transform .1s ease, box-shadow .15s ease}
+.chip:hover{border-color:var(--coral-b);background:#FFF6F2;box-shadow:0 6px 14px rgba(226,99,63,.14)}
+.chip:active{transform:translateY(1px)}
+.chip:focus-visible{outline:3px solid var(--gold-b);outline-offset:2px}
+.chip .chip-n{flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--coral-l);border:1px solid var(--coral-b);color:#B0482B;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.chip .chip-t{display:flex;flex-direction:column;min-width:0;gap:1px}
+.chip .chip-t b{font-size:clamp(11.5px,1.5vw,13px);font-weight:900;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .chip-t small{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .chip-st{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:900;color:var(--muted)}
+.chip.done{border-color:var(--teal-b);background:#F1FBF9}
+.chip.done .chip-n{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.done .chip-st{color:var(--teal-d)}
+.chip.cur{border-color:var(--coral);box-shadow:0 0 0 3px rgba(244,124,92,.16)}
+@media (max-width:620px){
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+}
 .note .note-ico{font-size:18px;flex:0 0 auto;line-height:1.35}
 .note b{font-weight:900;color:inherit}
 
@@ -177,6 +199,7 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 18px 0}
 .qbadge{display:inline-grid;place-items:center;min-width:40px;height:28px;padding:0 9px;border-radius:999px;background:var(--teal);color:#fff;font-weight:900;font-size:13px;letter-spacing:.01em}
 .qcard[data-tab="yms"] .qbadge{background:#B9821A}
+.qcard[data-tab="relay"] .qbadge{background:#E2633F}
 .qtopic{font-size:clamp(12px,1.6vw,13.5px);font-weight:800;color:var(--ink2);background:var(--line2);padding:4px 10px;border-radius:999px;min-width:0}
 .qstate{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
 .qstate.ok{color:var(--teal-d)}
@@ -244,6 +267,10 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 .pr-why{margin-top:10px;background:#fff;border:1px solid var(--teal-b);border-radius:13px;padding:10px 12px;font-size:clamp(12.5px,1.65vw,14px);color:#36504B;font-weight:600;line-height:1.65}
 .pr-why b{display:block;font-size:12px;font-weight:900;color:#C94F32;letter-spacing:.01em;margin-bottom:2px}
 .pr-why b .wy{font-weight:900}
+.slide-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.slide-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--teal-d);text-decoration:none;border-bottom:1.5px dashed var(--teal-b);padding-bottom:1px;line-height:1.45}
+.slide-link:hover{color:var(--teal-x);border-bottom-color:var(--teal)}
+.slide-link:focus-visible{outline:3px solid var(--gold-b);outline-offset:2px;border-radius:4px}
 .btn-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:15px;cursor:pointer;
   background:linear-gradient(135deg,#F58B5F,#E2633F);color:#fff;font-size:clamp(14.5px,1.9vw,16.5px);font-weight:900;box-shadow:0 10px 20px rgba(226,99,63,.28);transition:transform .12s ease, filter .15s ease}
 .btn-next:hover{filter:brightness(1.04)}
@@ -258,6 +285,7 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 .fin-emoji{font-size:46px;line-height:1;animation:bob 2.2s ease-in-out infinite}
 .fin-badge{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:var(--teal);color:#fff;font-weight:900;font-size:clamp(13.5px,1.8vw,15px);padding:8px 16px;border-radius:999px;box-shadow:0 8px 18px rgba(15,155,142,.26);letter-spacing:.01em}
 .finish.gold .fin-badge{background:#B9821A;box-shadow:0 8px 18px rgba(185,130,26,.28)}
+.finish.relay .fin-badge{background:linear-gradient(135deg,#F58B5F,#E2633F);box-shadow:0 8px 18px rgba(226,99,63,.28)}
 .finish h2{margin:13px 0 6px;font-size:clamp(19px,3vw,25px);font-weight:900;letter-spacing:-.03em;color:#173B37;line-height:1.35}
 .finish .fin-sub{margin:0;font-size:clamp(13px,1.75vw,14.5px);font-weight:700;color:var(--ink2);line-height:1.6}
 .finish .fin-score{margin:10px auto 0;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--gold-l);border:1px solid var(--gold-b);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;color:#7A5208}
@@ -273,6 +301,7 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 .btn-again{border:1.5px solid var(--teal-b);background:var(--teal-l);color:#0A6B63}
 .btn-other{border:0;background:linear-gradient(135deg,#D39A2A,#B9821A);color:#fff;box-shadow:0 8px 18px rgba(185,130,26,.26)}
 .btn-other.teal{background:linear-gradient(135deg,#12A797,#0A7C72);box-shadow:0 8px 18px rgba(15,155,142,.26)}
+.btn-other.coral{background:linear-gradient(135deg,#F58B5F,#E2633F);box-shadow:0 8px 18px rgba(226,99,63,.26)}
 .btn-again:hover,.btn-other:hover{filter:brightness(1.04)}
 .btn-again:active,.btn-other:active{transform:translateY(1px)}
 .btn-again:focus-visible,.btn-other:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -354,6 +383,11 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
       <span class="tab-txt"><b>염만숙 대표님 맞춤</b><small>「책으로 세상공부」 · 3문항</small></span>
       <span class="tab-count" id="cnt-yms">0/3</span>
     </button>
+    <button class="tab" role="tab" id="tab-relay" aria-controls="panel" aria-selected="false" data-tab="relay" tabindex="-1" type="button" aria-label="강사님별 릴레이 (8문항)">
+      <span class="tab-emoji" aria-hidden="true">🎓</span>
+      <span class="tab-txt"><b>강사님별 릴레이 (8문항)</b><small>강사 8명 · 강의별 1문항</small></span>
+      <span class="tab-count" id="cnt-relay">0/8</span>
+    </button>
   </nav>
 
   <section class="panel" id="panel" role="tabpanel" aria-labelledby="tab-camp">
@@ -369,6 +403,7 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
       <span class="note-ico" id="noteIco" aria-hidden="true">📌</span>
       <div id="tabNoteTxt"></div>
     </div>
+    <div class="chips" id="relayChips" aria-label="강사님별 문항 바로가기" hidden></div>
     <div id="cardHost" aria-live="polite"></div>
   </section>
 
@@ -570,18 +605,225 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
           takeaway: 'AI는 초안 · 최종 확인과 승인은 대표님'
         }
       ]
+    },
+    relay: {
+      key: 'relay',
+      name: '강사님별 릴레이',
+      emoji: '🎓',
+      note: '오늘 제주 AI 캠프에서 함께한 <b>8명 강사님</b>의 웹슬라이드에서 핵심만 한 문제씩 골랐어요. 위의 <b>강사님 칩</b>을 누르면 그 강사님 문항으로 바로 점프! 처음부터 1번부터 쭉 풀어도 좋아요.',
+      finishMsg: '<b>8명의 강사님 핵심 모두 정복!</b> 노준환 · 정선의 · 윤영애(3부 가계부) · 김영기 · 박철수 · 권영길 · 최규문 대표님 — 오늘 8개의 강의를 내 것으로 만들었어요.',
+      welcome: '8명의 강사님 강의 핵심을 모두 통과했어요!',
+      items: [
+        {
+          who: '노준환 선생님',
+          short: 'SAVE 5장부',
+          tag: '① 노준환 선생님 · SAVE 5장부',
+          title: '실패 로그(워스 데이터)까지 남겨야 다음엔 더 잘해요',
+          lines: [
+            '노준환 선생님이 1부에서 소개한 <b>SAVE 5장부</b>는 일한 내용을 <b>일지 · 아젠다(진행표) · 결정록 · 프로세스 · 체크리스트</b> 다섯 칸 서랍장에 나눠 쌓는 방법이에요.',
+            '그중 <b>워스 데이터</b>는 모든 작업의 로그를 담는 폴더예요. 성공한 것만이 아니라 <b>실패한 것과 에러가 난 곳까지 그대로 저장</b>해 둬요.',
+            '일이 끝나면 그 로그를 분석해 <b>에러와 개선할 점 20~30가지</b>를 뽑아요. 그러면 AI가 주로 어떤 지점에서 실수하는지, <b>사고 패턴</b>까지 보여요.'
+          ],
+          analogy: '📓 수학 오답 노트처럼, 틀린 이유를 적어 둬야 다음 시험에서 또 틀리지 않아요!',
+          q: '노준환 선생님은 모든 작업을 할 때 <b>워스 데이터</b> 폴더를 만들어 둡니다. 그 안에 무엇을 저장하고, 어떻게 쓰나요?',
+          opts: [
+            '성공한 작업만 골라 저장하고, 에러는 지운다',
+            '성공 · 실패 · 에러까지 모든 작업 로그를 저장해 두고, 끝나면 분석해 개선점을 뽑는다',
+            '에러가 난 대화는 그냥 새로 시작하고 잊어버린다'
+          ],
+          ok: 1,
+          hint: '실패 로그는 부끄러운 기록이 아니라, <b>다음 판의 재료</b>예요!',
+          praise: '정답이에요! 노준환 선생님은 실패와 에러까지 <b>내 데이터</b>로 남겨야 한다고 했어요.',
+          why: '실패를 지우면 AI도 나도 똑같은 사고를 반복해요. 에러 로그를 분석하면 AI가 실패하는 사고 패턴이 보이고, 다음 작업이 더 잘하게 됩니다.',
+          takeaway: '워스 데이터 — 성공·실패·에러 로그를 남겨 다음 판의 재료로',
+          slides: [{ href: '../part1-action-plan/', label: '1부 활용 방안 — 관련 슬라이드 바로 보기 ↗' }]
+        },
+        {
+          who: '정선의 선생님',
+          short: '가업승계L 저널',
+          tag: '② 정선의 선생님 · 가업승계L 저널',
+          title: 'AI가 지어낸 ‘없는 판례’를 막으려면 — 기록·역할·검증을 미리 정해 둬요',
+          lines: [
+            '정선의 선생님(정엘가업승계연구소 · 가업승계L 저널)은 AI가 초안을 쓰고, 사람은 <b>‘승인 발행’</b>만 누르는 신문 운영을 보여 줬어요.',
+            '기사·자료를 먼저 모으고 <b>원문·법령과 교차 검증</b>해 “없는 판례” 같은 사고를 막고, 그래도 마지막은 <b>사람이 꼭 확인</b>해요.',
+            '일을 맡기기 전에 <b>업무 프로세스 1장</b>과 <b>업무별 프로젝트 폴더</b>에 원천 자료를 쌓아 두면(“거기서 찾아서 만들어”), AI가 설명 없이도 그 자료를 근거로 일해요.'
+          ],
+          analogy: '📰 신문사 교열실처럼, 원문과 대조하고 데스크(사람)의 승인을 받아야 기사가 나가요!',
+          q: '정선의 선생님의 <b>가업승계L 저널</b>은 AI가 쓴 기사를 그대로 내보내지 않아요. 신뢰를 지키기 위한 방식은?',
+          opts: [
+            'AI가 쓴 것은 빠르니까 검증 없이 바로 발행한다',
+            '업무별 프로젝트 폴더에 원천 자료를 쌓고, 원문·법령으로 교차 검증한 뒤 사람이 확인해 ‘승인 발행’한다',
+            '기억에 의존해 매번 처음부터 다시 설명하고, AI가 판례를 찾게 둔다'
+          ],
+          ok: 1,
+          hint: 'AI는 초안까지, 원문·법령 대조와 마지막 확인·승인은 <b>사람</b> 몫이에요!',
+          praise: '정답이에요! 정선의 선생님은 “업무를 시키기 전에 내 업무 프로세스 정리가 먼저”라고 했어요.',
+          why: 'AI는 “없는 판례”를 그럴듯하게 지어낼 수 있어요. 원천 자료를 폴더에 쌓고 원문·법령으로 교차 검증하며 사람이 승인해야 신뢰가 지켜집니다.',
+          takeaway: '프로세스 1장 · 프로젝트 폴더에 기록 → 원문 교차 검증 → 사람이 승인 발행',
+          slides: [{ href: '../succession-journal/', label: '가업승계L 저널 — 관련 슬라이드 바로 보기 ↗' }]
+        },
+        {
+          who: '3부 · 가계부',
+          short: '윤영애 대표',
+          tag: '③ 3부 · 가계부 · 눈에 보이는 돈관리',
+          title: '영수증·명세를 한곳에 모아야 돈이 ‘눈에 보여요’',
+          lines: [
+            '3부 가계부 강의 — 원페이지금융스쿨 <b>윤영애 대표</b>는 “집은 어질러지면 보이니 정리하지만, <b>돈은 안 보이니 눈에 보이게</b> 만들어야 한다”고 했어요.',
+            '“말·기억이 아니라 <b>실제 계좌 · 카드 명세서 · 영수증 원본</b>으로 대조”하고, 카드 명세 · 통장 · 구독 결제를 <b>자동으로 한곳에 모으는 구조</b>로 만들어요.',
+            '“귀찮아서 못 적는” 게 가계부 실패 1번 이유였으니, 흩어진 내역을 모아 <b>한눈에 장악</b>하는 게 먼저예요. “가계부는 쓰는 것이 아니라 읽는 것”이라고 했어요.'
+          ],
+          analogy: '🧾 영수증을 지갑 구석구석에 두면 어디 썼는지 모르듯, 한 서랍에 모아야 한눈에 보여요!',
+          q: '윤영애 대표의 <b>눈에 보이는 돈관리</b>에서 “정확한 근거 크로스체크”는 어떻게 하라고 했나요?',
+          opts: [
+            '기억과 비슷한 금액으로 대략 맞춰 본다',
+            '실제 계좌 · 카드 명세서 · 영수증 원본으로 대조하고, 카드·통장·구독 내역을 자동으로 한곳에 모은다',
+            '수입이 많으면 지출은 신경 쓰지 않아도 된다'
+          ],
+          ok: 1,
+          hint: '기억 말고 <b>원본</b>! 이미 가진 카드 명세서 · 통장 · 결제 내역으로 충분해요.',
+          praise: '정답이에요! 가계부는 쓰는 게 아니라 한눈에 장악하고 <b>읽는 것</b>이래요.',
+          why: '기억으로 적으면 틀리고, 귀찮아서 멈춰요. 계좌·카드 명세서·영수증 원본을 자동으로 한곳에 모으면 지출의 흐름이 눈에 보여, 절약이 아니라 장악이 됩니다.',
+          takeaway: '계좌·카드 명세서·영수증 원본을 한곳에 모아 대조 — 가계부는 읽는 것',
+          slides: [{ href: '../ledger-money/', label: '눈에 보이는 돈관리 — 관련 슬라이드 바로 보기 ↗' }]
+        },
+        {
+          who: '김영기 공학박사님',
+          short: '사주는 온도의 함수다',
+          tag: '④ 김영기 공학박사님 · 사주는 온도의 함수다',
+          title: '사주는 온도의 함수 — 인생을 파동으로 보는 참고 도구예요',
+          lines: [
+            '김영기 공학박사님은 사주를 <b>온도의 함수</b>, 풍수를 에너지의 함수, 인생을 사랑의 함수로 설명해요. <b>L = f(t)</b> — 인생(L)도 시간(t)에 따라 계절처럼 오르내린다고 봐요.',
+            '인생을 <b>100년짜리 사인곡선</b>으로 놓고 <b>20년씩 다섯 등분</b>, 10년 주기로 오는 봄·여름·가을·겨울의 흐름을 읽어요.',
+            '다만 강의도 <b>“참고 · 재미 · 자기이해용”</b>이라고 못박아요. “사주는 재미로, 삶은 내가” — 진료·투자·계약 같은 중요한 판단은 의학 근거와 숫자·데이터로 해요.'
+          ],
+          analogy: '🌡️ 1년 계절이 봄→여름→가을→겨울로 정해져 있듯, 인생의 오를 때와 내려갈 때를 미리 보고 준비하는 날씨 예보 같은 것!',
+          q: '김영기 공학박사님의 <b>사주는 온도의 함수다</b> 강의에서, 사주와 인생 파동을 대하는 바른 태도는?',
+          opts: [
+            '사주대로 된다고 믿고 투자·진료·계약을 결정한다',
+            'L = f(t)와 인생 주기·파동을 참고 도구로 보고, 큰 결정은 숫자·근거·데이터로 한다',
+            '타고난 사주가 모든 것을 결정하니 노력해도 소용없다'
+          ],
+          ok: 1,
+          hint: '강의 슬라이드에도 “⚠ 참고·재미·자기이해용 — 의학적·재무적 판단의 근거로 쓰지 않습니다”라고 적혀 있어요!',
+          praise: '정답이에요! 공학자답게 <b>함수</b>로 설명하신 분도, 사주는 참고로만 보라고 했어요.',
+          why: '사주는 나를 돌아보는 재미와 참고로 쓰면 좋지만, 의학·재무 결정의 근거로 쓰면 위험해요. 큰 결정일수록 숫자·근거·데이터와 전문가의 의견으로 해야 합니다.',
+          takeaway: 'L = f(t) · 인생 주기·파동은 참고로만, 큰 결정은 데이터·근거로',
+          slides: [{ href: '../saju-ai/', label: '사주는 온도의 함수다 — 관련 슬라이드 바로 보기 ↗' }]
+        },
+        {
+          who: '박철수 코치님',
+          short: '멘탈은 조율이다',
+          tag: '⑤ 박철수 코치님 · 멘탈은 조율이다',
+          title: '흔들릴 때는 결과가 아니라 — 먼저 호흡 한 번, 마음을 조율해요',
+          lines: [
+            '박철수 코치님(국가대표 멘탈 코치)은 <b>기량이 두 가지</b>라고 해요 — 연습으로 쌓는 <b>기술 기량</b>과, 무대에서 꺼내는 <b>발휘 기량</b>. 10년 훈련해도 무대에 서면 다 못 꺼내요.',
+            '자신감은 오르내리는 <b>변수</b>지만, 멘탈은 <b>조율</b>이에요 — 추우면 떨고 더우면 땀 흘리듯 흔들리면 <b>되돌아오는 힘</b>(항상성, 호메오스타시스)이에요.',
+            '그래서 중요한 진료·수술·검진 앞에선 <b>호흡 한 번</b> 고르고 “오늘 내 컨디션은?”을 한 줄 체크해요. 실수 뒤에도 자책 대신 “무엇이 나를 흔들었고, 무엇이 나를 되돌리나?”를 물어요.'
+          ],
+          analogy: '🏹 활시위가 흔들려도 다시 중심으로 돌아오려는 힘 — 흔들리는 게 정상이고, 되돌아오는 힘을 길러요!',
+          q: '박철수 코치님의 <b>멘탈은 조율이다</b>. 무대에서 기량을 다 못 꺼내고 돌아왔을 때, 코치님의 관점은?',
+          opts: [
+            '능력이 없어서니 아예 포기하게 한다',
+            '자신감은 변하는 것이니, 흔들리면 되돌아오는 힘(조율·항상성)을 기른다 — 호흡 한 번, 컨디션 체크',
+            '실수한 이유를 찾아 스스로를 더 몰아붙인다'
+          ],
+          ok: 1,
+          hint: '멘탈은 한 번 마음먹기가 아니라 <b>유지</b>의 문제 — 추우면 떨고 더우면 땀 흘리듯 <b>되돌아오는 힘</b>이에요!',
+          praise: '정답이에요! “흔들리는 게 정상입니다 — 되돌아오는 힘을 길러요.”',
+          why: '자책만 하면 흔들린 상태에서 더 깊이 빠져요. 호흡으로 마음을 먼저 가라앉히고 조율하면, 가진 기량을 무대에서 꺼낼 수 있습니다.',
+          takeaway: '흔들리면 호흡 한 번 → 되돌아오는 힘(조율·항상성) 기르기',
+          slides: [{ href: '../mental-coaching/', label: '멘탈은 조율이다 — 관련 슬라이드 바로 보기 ↗' }]
+        },
+        {
+          who: '권영길 선생님',
+          short: 'AI의 구조적 절차',
+          tag: '⑥ 권영길 선생님 · AI의 구조적 절차',
+          title: 'AI는 ‘다음 말 예측기’ — 시작 주어·순서·출처를 또렷이 적어요',
+          lines: [
+            '권영길 선생님은 AI를 “정답을 꺼내는 검색기”가 아니라 <b>“그럴듯한 다음 말을 이어 붙이는 예측가”</b>로 설명해요. 그래서 유창해도 틀릴 수 있어요.',
+            '복잡한 일은 “정답만” 대신 <b>CoT(생각의 사슬)</b> — “기준 정리 → 비교 → 결론” 순서로 생각하게 하고, “~면 A, 아니면 B”의 <b>IF → THEN</b>으로 경우를 나눠 지시해요.',
+            '첫 줄에는 <b>역할·시작 주어</b>를(“나는 ~”과 “유희진은 ~”은 다른 길!), 마지막 줄에는 원하는 형식을 적어요. 숫자·날짜·인용은 <b>참조(출처)를 확인</b>하고 도구로 한 번 더 대조해요.'
+          ],
+          analogy: '🧭 내비게이션에도 출발지와 경유지를 넣어야 도착지가 나오듯, AI에도 시작 주어·순서·경우를 적어 줘야 원하는 곳에 가요!',
+          q: '권영길 선생님의 <b>AI의 구조적 절차</b>. AI에게 복잡한 일을 맡길 때 올바른 방법은?',
+          opts: [
+            '“알아서 잘해줘”라고 짧게 한 줄만 던진다',
+            '첫 줄에 역할·주어, “기준 정리 → 비교 → 결론” 순서(CoT), IF → THEN 경우를 적고 출처·숫자는 도구로 확인한다',
+            'AI가 유창하게 말하면 그대로 믿고 발송한다'
+          ],
+          ok: 1,
+          hint: 'AI는 “그럴듯한 다음 말”을 잇는 예측가 — <b>시작(정체성) · 순서(CoT) · 조건(IF → THEN) · 출처 확인</b>!',
+          praise: '정답이에요! “AI의 유창함은 사실 보증이 아님 — 설계하고, 확인하라.”',
+          why: 'AI는 말하지 않은 전제를 짐작으로 채우고, 그럴듯하지만 틀린 답을 자신 있게 말해요. 시작 주어와 순서를 설계하고 출처·숫자를 도구로 대조해야 결과가 정확해집니다.',
+          takeaway: '시작 주어 · CoT 순서 · IF → THEN · 출처(참조) 확인',
+          slides: [{ href: '../ai-structure/', label: 'AI의 구조적 절차 — 관련 슬라이드 바로 보기 ↗' }]
+        },
+        {
+          who: '최규문 대표님 ①',
+          short: '디자인 도감 · 코드베이스',
+          tag: '⑦ 최규문 대표님 ① · 디자인 도감 &amp; 코드베이스',
+          title: '디자인 도감(YAML)과 코드베이스가 있으면 — 매번 처음부터 설명 안 해도 돼요',
+          lines: [
+            '최규문 대표님은 마음에 드는 사이트의 <b>색 · 글꼴 · 여백 · 버튼 · 카드 · 배치 규칙</b>을 <b>‘디자인 도감’(YAML) 설명서 한 장</b>으로 뽑아 둬요. 사이트를 통째로 베끼는 게 아니라 구조만 적어 오는 거예요.',
+            '그러면 다음엔 “<b>이 도감으로 이 콘텐츠를 홈페이지로</b>” 한 줄이면 같은 얼굴의 페이지가 20~35분에 나와요.',
+            '또 <b>코드베이스</b>는 한 일에 필요한 파일·코드·설명서를 <b>폴더 하나</b>에 모아 둔 일터예요. README에 규칙 3줄을 적고 “<b>이 폴더 안에서만 일해</b>”라고 하면, AI가 어디를 찾아야 할지 헤매지 않아요.'
+          ],
+          analogy: '📐 한번 그려 둔 도면(도감)과 정리된 공구함(코드베이스)이 있으면, 새 집을 지을 때마다 처음부터 설계하지 않아도 돼요!',
+          q: '최규문 대표님의 <b>디자인 도감(YAML)</b>과 <b>코드베이스</b>. 매번 처음부터 설명하지 않아도 되는 이유는?',
+          opts: [
+            '사이트를 통째로 복사해 와서 남의 사진·글·로고를 그대로 쓴다',
+            '색·글꼴·여백·버튼 규칙을 ‘설명서 한 장(YAML)’으로 뽑고, 한 일의 자료·규칙을 폴더 하나(코드베이스)에 모아 “이 도감으로 / 이 폴더 안에서만”이라고 맡긴다',
+            'AI가 알아서 내 취향과 자료를 추측하게 둔다'
+          ],
+          ok: 1,
+          hint: '도감은 <b>구조만 참고</b>, 남의 사진·글·로고는 가져오지 않아요! 코드베이스는 <b>일터 하나</b>(README 규칙 3줄 + 폴더 네 칸).',
+          praise: '정답이에요! “이기는 건 도구가 아니라, 내 콘텐츠를 가진 사람.”',
+          why: '매번 설명하면 시간도 들고 AI도 내 자료를 몰라 헤매요. 도감(YAML)과 코드베이스(설명서·규칙·자료를 담은 일터)를 한 번 만들어 두면, 다음 일부터는 한 줄로 같은 결과를 다시 뽑습니다.',
+          takeaway: '디자인 도감(YAML) 한 장 + 코드베이스 폴더 하나 — 한 줄로 다시 뽑기',
+          slides: [
+            { href: '../choi-afternoon/', label: '① 디자인 도감(오후 강의) — 관련 슬라이드 바로 보기 ↗' },
+            { href: '../choi-codebase/', label: '② 코드베이스(중간 강의) — 관련 슬라이드 바로 보기 ↗' }
+          ]
+        },
+        {
+          who: '최규문 대표님 ②',
+          short: 'queue > Q 4칸',
+          tag: '⑧ 최규문 대표님 ② · queue &gt; Q 사서함',
+          title: '티켓이 5분째 수신함에 그대로면 — 꺼진 것으로 보고 사람이 깨워요',
+          lines: [
+            '최규문 대표님은 공용 폴더 <b>queue &gt; Q</b> 아래 <b>수신함(inbox) → 처리함(working) → 완료함(done) → 영수증(receipts)</b> 네 칸 사서함을 쓰고, 일은 <b>티켓 한 장</b>(누구에게 · 언제까지 · 무엇을)으로 맡겨요.',
+            '스케줄러가 <b>5분마다</b> 수신함을 확인해요. 서랍 위치만 봐도 상태를 알아요 — 수신함에 있으면 아직 안 집었고, 처리함이면 하고 있고, 완료함이면 끝난 거예요.',
+            '그런데 <b>5분이 지나도 수신함에 그대로</b>면 꺼졌거나 멈춘 거예요. 기다리기만 하면 일이 며칠째 묵으니, <b>사람이 위치를 찾아 깨워요</b>(“어디 있는지, 잡아서 깨워”).'
+          ],
+          analogy: '📮 회사 서류함에 결재 서류가 5분째 그대로 있고 아무도 안 집으면, “혹시 자리 비웠나?” 하고 확인하러 가는 것!',
+          q: '최규문 대표님의 <b>queue &gt; Q</b> 사서함에서, 티켓을 수신함에 넣은 지 <b>5분이 지나도 그대로</b>일 때 올바른 행동은?',
+          opts: [
+            '5분은 금방이니 그냥 더 오래 기다려 본다',
+            '꺼졌거나 멈춘 것으로 보고, 누가 어디서 멈췄는지 찾아 사람이 깨운다',
+            '티켓을 하나 더 보내 본다'
+          ],
+          ok: 1,
+          hint: '5분은 기다리라는 신호가 아니라, <b>멈춘 것을 빨리 알아채라는 신호</b>예요!',
+          praise: '정확해요! “5분 지났는데도 보고가 안 와 — 어디 있는지, 잡아서 깨워.”',
+          why: '타임아웃을 모르고 계속 기다리면 티켓이 며칠째 수신함에 묵어요. 5분이 지나면 바로 깨워야 일이 멈추지 않아요.',
+          takeaway: 'queue > Q 4칸 · 5분 지나면 꺼진 것으로 보고 사람이 깨우기',
+          slides: [{ href: '../mailbox-team/', label: '사서함 하나로, 여러 PC가 한 팀 — 관련 슬라이드 바로 보기 ↗' }]
+        }
+      ]
     }
   };
 
+  var TABS = ['camp', 'yms', 'relay'];
   var state = {
     active: 'camp',
     tab: {
       camp: { idx: 0, phase: 'explain', solved: [], wrong: [] },
-      yms:  { idx: 0, phase: 'explain', solved: [], wrong: [] }
+      yms:  { idx: 0, phase: 'explain', solved: [], wrong: [] },
+      relay: { idx: 0, phase: 'explain', solved: [], wrong: [] }
     }
   };
   (function initTabs(){
-    ['camp','yms'].forEach(function(k){
+    TABS.forEach(function(k){
       var n = QUIZ[k].items.length;
       state.tab[k].solved = new Array(n).fill(false);
       state.tab[k].wrong = new Array(n).fill(0);
@@ -619,9 +861,8 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       btn.tabIndex = on ? 0 : -1;
     });
-    $('panel').setAttribute('aria-labelledby', k === 'camp' ? 'tab-camp' : 'tab-yms');
-    $('cnt-camp').textContent = solvedCount('camp') + '/' + totalOf('camp');
-    $('cnt-yms').textContent = solvedCount('yms') + '/' + totalOf('yms');
+    $('panel').setAttribute('aria-labelledby', 'tab-' + k);
+    TABS.forEach(function(key){ $('cnt-' + key).textContent = solvedCount(key) + '/' + totalOf(key); });
 
     /* 진행 바 */
     var done = solvedCount(k);
@@ -640,15 +881,52 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
 
     /* 안내 배너 */
     var note = $('tabNote');
-    note.className = 'note' + (k === 'yms' ? ' gold' : '');
-    $('noteIco').textContent = k === 'yms' ? '💛' : '📌';
+    note.className = 'note' + (k === 'yms' ? ' gold' : (k === 'relay' ? ' coral' : ''));
+    $('noteIco').textContent = k === 'yms' ? '💛' : (k === 'relay' ? '🎓' : '📌');
     $('tabNoteTxt').innerHTML = data.note;
+
+    /* 탭 3 — 강사님별 바로가기 칩 */
+    renderChips(k);
 
     if (isFinish){
       renderFinish(k);
       return;
     }
     renderQuestion(k);
+  }
+
+  function renderChips(k){
+    var box = $('relayChips');
+    if (k !== 'relay'){ box.hidden = true; box.innerHTML = ''; return; }
+    var data = tabData('relay');
+    var st = tabState('relay');
+    var atFinish = st.idx >= data.items.length;
+    var html = '';
+    data.items.forEach(function(it, i){
+      var done = st.solved[i];
+      var cur = !atFinish && st.idx === i;
+      html += '<button class="chip' + (done ? ' done' : '') + (cur ? ' cur' : '') + '" type="button" data-jump="' + i + '" aria-label="' + (i + 1) + '번 ' + it.who + ' — ' + it.short + (done ? ' (정답 확인)' : '') + '"' + (cur ? ' aria-current="true"' : '') + '>' +
+                '<span class="chip-n" aria-hidden="true">' + (done ? '✓' : (i + 1)) + '</span>' +
+                '<span class="chip-t"><b>' + it.who + '</b><small>' + it.short + '</small></span>' +
+                '<span class="chip-st" aria-hidden="true">' + (done ? '정답' : '→') + '</span>' +
+              '</button>';
+    });
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  function jumpTo(i){
+    var st = tabState('relay');
+    st.idx = i;
+    st.phase = st.solved[i] ? 'solved' : 'explain';
+    render();
+    var qc = host.querySelector('.qcard');
+    if (qc){
+      var y = qc.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      var rb = $('revealBtn');
+      if (rb) setTimeout(function(){ rb.focus({ preventScroll: true }); }, 120);
+    }
   }
 
   function renderQuestion(k){
@@ -713,6 +991,13 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
         html +=   '<div class="praise" id="praise" role="status">';
         html +=     '<div class="pr-head"><span class="pr-ico" aria-hidden="true">🎉</span><span>' + item.praise + '</span></div>';
         html +=     '<div class="pr-why"><b>🌱 안 하면 생기는 문제 · 왜 중요할까?</b>' + item.why + '</div>';
+        if (item.slides && item.slides.length){
+          html +=   '<div class="slide-links">';
+          item.slides.forEach(function(sl){
+            html += '<a class="slide-link" href="' + sl.href + '" target="_blank" rel="noopener">📊 ' + sl.label + '</a>';
+          });
+          html +=   '</div>';
+        }
         html +=     '<button class="btn-next" id="nextBtn" type="button">' + (last ? '🎊 결과 보기' : '다음 문제 →') + '</button>';
         html +=   '</div>';
       }
@@ -821,9 +1106,12 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
     var n = totalOf(k);
     var one = firstTryCount(k);
     var html = '';
-    html += '<section class="finish' + (k === 'yms' ? ' gold' : '') + '" id="finishCard">';
-    html +=   '<div class="fin-emoji" aria-hidden="true">' + (k === 'yms' ? '🎓' : '🎊') + '</div>';
-    html +=   '<div><span class="fin-badge">🏅 이해도 체크 완료!</span></div>';
+    var finCls = k === 'yms' ? ' gold' : (k === 'relay' ? ' relay' : '');
+    var finEmoji = k === 'yms' ? '🎓' : (k === 'relay' ? '🏆' : '🎊');
+    var finBadge = k === 'relay' ? '🏅 8명의 강사님 핵심 모두 정복!' : '🏅 이해도 체크 완료!';
+    html += '<section class="finish' + finCls + '" id="finishCard">';
+    html +=   '<div class="fin-emoji" aria-hidden="true">' + finEmoji + '</div>';
+    html +=   '<div><span class="fin-badge">' + finBadge + '</span></div>';
     html +=   '<h2>' + data.emoji + ' ' + data.name + ' ' + n + '문항 모두 통과!</h2>';
     html +=   '<p class="fin-sub">' + data.welcome + '</p>';
     html +=   '<div class="fin-score"><span>🎯 한 번에 맞힘 ' + one + '개</span><span>·</span><span>💪 다시 도전해서 맞힘 ' + (n - one) + '개</span></div>';
@@ -835,16 +1123,16 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
     html +=   '<div class="fin-msg">' + data.finishMsg + (data.fine ? '<span class="fine">' + data.fine + '</span>' : '') + '</div>';
     html +=   '<div class="fin-btns">';
     html +=     '<button class="btn-again" id="retryBtn" type="button">🔄 다시 풀기</button>';
-    if (k === 'camp'){
-      html +=   '<button class="btn-other" id="otherBtn" type="button">📚 염만숙 대표님 맞춤 3문항도 풀어보기 →</button>';
-    } else {
-      html +=   '<button class="btn-other teal" id="otherBtn" type="button">🧠 오늘 캠프 핵심 5문항 풀어보기 →</button>';
-    }
+    var nextTab = k === 'camp' ? 'yms' : (k === 'yms' ? 'relay' : 'camp');
+    var otherCls = nextTab === 'camp' ? ' teal' : (nextTab === 'relay' ? ' coral' : '');
+    var otherLabel = nextTab === 'yms' ? '📚 염만숙 대표님 맞춤 3문항도 풀어보기 →'
+                   : (nextTab === 'relay' ? '🎓 강사님별 릴레이 8문항도 풀어보기 →' : '🧠 오늘 캠프 핵심 5문항 풀어보기 →');
+    html +=     '<button class="btn-other' + otherCls + '" id="otherBtn" type="button">' + otherLabel + '</button>';
     html +=   '</div>';
     html += '</section>';
     host.innerHTML = html;
     $('retryBtn').addEventListener('click', function(){ retryTab(k); });
-    $('otherBtn').addEventListener('click', function(){ switchTab(k === 'camp' ? 'yms' : 'camp'); });
+    $('otherBtn').addEventListener('click', function(){ switchTab(nextTab); });
   }
 
   function retryTab(k){
@@ -873,12 +1161,21 @@ body.og #ogView::before{content:"";position:absolute;inset:0;opacity:.55;
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
         e.preventDefault();
         var k = btn.getAttribute('data-tab');
-        var next = k === 'camp' ? 'yms' : 'camp';
+        var at = TABS.indexOf(k);
+        var next = TABS[(at + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
         switchTab(next);
         var nb = document.querySelector('.tab[data-tab="' + next + '"]');
         if (nb) nb.focus();
       }
     });
+  });
+
+  $('relayChips').addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== this && !(el.classList && el.classList.contains('chip'))) el = el.parentNode;
+    if (!el || el === this) return;
+    var i = Number(el.getAttribute('data-jump'));
+    if (!isNaN(i)) jumpTo(i);
   });
 
   /* ===== 작은 폭죽 (Canvas, 외부 라이브러리 없음) ===== */
