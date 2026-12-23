@@ -465,6 +465,21 @@ ul.dots li b{color:var(--n1)}
 #s12 .cl-cheer{margin-top:26px}
 #s12 .cl-box{margin-top:24px}
 
+
+/* ===== 🖨️ 인쇄 / PDF 저장 — A4 가로 1장 = 슬라이드 1장 (화면 표시는 그대로) ===== */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  html{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #topbar,#controls,#progress,#dots,#kbHint,#idxPanel{display:none!important}
+  #app{display:block!important;height:auto!important;overflow:visible!important}
+  #viewport{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;flex:none!important}
+  #viewport>*:not(#stage){display:none!important}
+  #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+  #stage,#stage *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+  #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:1280px!important;height:720px!important;zoom:.84!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
+  #stage .slide:last-of-type{break-after:auto!important;page-break-after:auto!important}
+}
 </style>
 </head>
 <body>
@@ -795,6 +810,7 @@ ul.dots li b{color:var(--n1)}
     <button class="cbtn" id="btnIdx" title="목차 (O)">☰ 목차</button>
     <button class="cbtn" id="btnFirst" title="처음으로 (Home)">↺ 처음</button>
     <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ 전체화면</button>
+    <button class="cbtn" id="btnPrint" type="button" title="인쇄 · PDF 저장 (Ctrl+P)" onclick="window.print()">🖨️ 인쇄 / PDF</button>
     <span id="kbHint">← → 이동 · F 전체화면 · O 목차</span>
   </div>
 </div>

@@ -634,6 +634,26 @@ h2,h3,h4,b,strong,small,p,div{word-break:keep-all}
   .active .anim,.active .s1-img,.active .s9-photo img,.active .grid30 i.on,.active .acc.anim .acc-row:first-child,.active .acc.anim .acc-fixrow,.active .s9-card.t.bounce,.slide.active .woah.anim{animation:none!important}
   .hacp:last-child,.ph-float,.heartwrap img,.ask-ripple,.ba-arrow,.az i,.s9-wait{animation:none!important}
 }
+
+/* ===== 🖨️ 인쇄 / PDF 저장 — A4 가로 1장 = 슬라이드 1장 (화면 표시는 그대로) ===== */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  html{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #topbar,#controls,#progress,#dots,#kbHint,#scriptPanel,#rotateBox{display:none!important}
+  #app{display:block!important;height:auto!important;overflow:visible!important}
+  #viewport{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;flex:none!important}
+  #viewport>*:not(#stage){display:none!important}
+  #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+  #stage,#stage *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+  #stage .slide{position:relative!important;inset:auto!important;display:block!important;width:1280px!important;height:720px!important;zoom:.84!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
+  #stage .slide:last-of-type{break-after:auto!important;page-break-after:auto!important}
+  #stage .anim,#stage .anim.pop,#stage .anim.bounce{opacity:1!important;transform:none!important}
+  #stage .s9-wait{display:none!important}
+  #stage .grid30 i.on{opacity:1!important;transform:none!important}
+  #stage .acc-fixrow{opacity:1!important;transform:none!important}
+  #stage .s9-card.t.bounce{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1251,6 +1271,7 @@ h2,h3,h4,b,strong,small,p,div{word-break:keep-all}
     <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ <span class="lg">전체화면</span></button>
     <button class="cbtn" id="btnBgm" title="배경음악 켜기/끄기">♪ BGM</button>
     <button class="cbtn" id="btnScript" title="발표 대본 보기 (N)">📝 <span class="lg">대본</span></button>
+    <button class="cbtn" id="btnPrint" type="button" title="인쇄 · PDF 저장 (Ctrl+P)" onclick="window.print()">🖨️ 인쇄 / PDF</button>
     <div id="dots" aria-label="슬라이드 이동"></div>
     <span id="kbHint">← → 이동 · Space 재생/정지 · F 전체화면 · R 처음부터</span>
   </div>
