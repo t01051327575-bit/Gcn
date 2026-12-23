@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B33">
+<title>AI의 구조적 절차로 이해하는 AI 활용법 · 2026 제주 AI 캠프 권영길 선생님 웹 슬라이드</title>
+<meta name="description" content="2026 제주 AI 캠프 · 권영길 선생님 「AI의 구조적 절차로 이해하는 AI 활용법」 — 다음 토큰 예측, 컨텍스트 윈도우와 작업 기억, 생각의 사슬(CoT), 확률적 샘플링, 지식 컷오프 vs 외부 도구. 우리 병원(굿모닝펫동물병원) 적용 방안과 다른 분들도 함께 쓰는 법. 넘겨 보는 인터랙티브 웹 슬라이드 12장.">
+<meta name="robots" content="noindex, nofollow">
+<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 제주 AI 캠프">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI의 구조적 절차로 이해하는 AI 활용법 — 권영길 선생님 (12장)">
+<meta property="og:description" content="다음 토큰 예측 · 컨텍스트 윈도우 · 생각의 사슬(CoT) · 확률적 샘플링 · 지식 컷오프 vs 외부 도구 — 우리 병원 적용과 함께 쓰는 법">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/ai-structure/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/ai-structure/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="AI의 구조적 절차로 이해하는 AI 활용법 — 권영길 선생님 강의 웹 슬라이드 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI의 구조적 절차로 이해하는 AI 활용법 — 권영길 선생님 (12장)">
+<meta name="twitter:description" content="다음 토큰 예측 · 컨텍스트 윈도우 · 생각의 사슬(CoT) · 확률적 샘플링 · 지식 컷오프 vs 외부 도구 — 우리 병원 적용과 함께 쓰는 법">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/ai-structure/og.png?v=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --in0:#0F1B33; --in1:#1B3566; --in2:#2C5CA8; --in3:#5C87D6;
+  --lav:#E7EEF8; --lav2:#D2DEF2; --paper:#F6F9FD; --ink:#14203A; --ink2:#44536B;
+  --gold:#B9820F; --gold2:#E9B949; --gold-bg:#FBF3DC; --line:#CBD8EA;
+  --vio:#5B4FE0; --vio-bg:#EEEDFD;
+  --red:#B44444; --red-bg:#FBEDED;
+}
+html,body{height:100%;margin:0;background:#091325}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
+button{font-family:inherit}
+h1,h2,h3,h4,b,strong,small,p,div,span,li{word-break:keep-all}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{position:relative;flex:0 0 auto;height:40px;background:linear-gradient(90deg,#0F1B33,#1B3566 55%,#2C5CA8);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-size:12px;letter-spacing:-.01em;z-index:5}
+.tb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+.tb-title{font-weight:800;color:#fff}
+.tb-dot{color:#8FA9D8}
+.tb-sub{color:#B9CBEA}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#slideNow{color:#F2CE7A;font-weight:800}
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#2C5CA8,#5B4FE0 60%,#E9B949);transition:width .25s ease;border-radius:0 3px 3px 0}
+
+#viewport{position:relative;flex:1 1 auto;min-height:0;background:radial-gradient(1200px 680px at 50% 44%,#122346 0%,#091325 74%);overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
+  background:var(--paper);overflow:hidden;border-radius:10px;box-shadow:0 26px 80px rgba(0,0,0,.55);font-size:15px;color:var(--ink)}
+
+.slide{position:absolute;inset:0;padding:34px 44px 30px 44px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;
+  display:flex;flex-direction:column;background:var(--paper)}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide.on .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex:0 0 auto}
+.hd .tag{flex:0 0 auto;background:var(--in1);color:#fff;font-weight:900;font-size:15px;padding:8px 14px;border-radius:12px;letter-spacing:.01em}
+.hd .tag.gold{background:var(--gold)}
+.hd .tag.vio{background:var(--vio)}
+.hd .ht{min-width:0}
+.hd .kick{font-size:12.5px;font-weight:800;color:var(--in2);letter-spacing:.02em}
+.hd h2{margin:2px 0 0;font-size:30px;line-height:1.2;letter-spacing:-.02em;color:var(--in0)}
+.hd .pg{margin-left:auto;font-size:12.5px;color:#7C8DA8;font-weight:800;white-space:nowrap}
+.ft{position:absolute;left:44px;right:44px;bottom:12px;display:flex;justify-content:space-between;font-size:11.5px;color:#7C8DA8;font-weight:700}
+
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+
+/* ===== cover ===== */
+#s1{background:radial-gradient(1000px 620px at 80% 14%,#2C5CA8 0%,#1B3566 44%,#0B1730 100%);padding:0;color:#fff}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.cover-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:52px 64px 44px}
+.cover-top{display:flex;justify-content:space-between;align-items:center}
+.cv-pill{display:inline-block;background:rgba(233,185,73,.16);border:1.5px solid rgba(233,185,73,.7);color:#F2CE7A;font-size:15px;font-weight:800;padding:9px 18px;border-radius:999px}
+.cv-no{font-size:14px;font-weight:800;color:#A8C0E8;letter-spacing:.14em}
+.cv-mid{margin-top:auto;margin-bottom:auto;max-width:790px}
+.cv-kick{font-size:19px;font-weight:800;color:#B6CBEC;letter-spacing:.01em;margin-bottom:12px}
+.cv-title{font-size:84px;line-height:1.07;letter-spacing:-.035em;font-weight:900;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.cv-title em{font-style:normal;color:#F2CE7A}
+.cv-sub{margin-top:20px;font-size:23px;font-weight:700;color:#D2E0F7;letter-spacing:-.01em}
+.cv-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cv-chips span{font-size:15.5px;font-weight:800;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}
+.cv-chips span b{color:#F2CE7A}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cover-foot .who{font-size:20px;font-weight:900;color:#EAF1FC}
+.cover-foot .when{font-size:13.5px;color:#9DB4D8;margin-top:6px}
+.cv-bars{position:absolute;right:44px;bottom:108px;width:330px;height:200px;z-index:1;opacity:.9}
+
+/* ===== generic ===== */
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center;flex:1;min-height:0}
+.big-quote{font-size:26px;line-height:1.42;font-weight:900;color:var(--in0);letter-spacing:-.02em}
+.big-quote .hl{background:linear-gradient(transparent 55%,#F2D68A 55%);padding:0 3px}
+ul.dots{margin:0;padding-left:20px}
+ul.dots li{margin:7px 0;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+ul.dots li b{color:var(--in1)}
+.small{font-size:12.5px;color:#6F829B;font-weight:600}
+.quote{font-size:19px;line-height:1.48;font-weight:800;color:var(--in0);background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--in2);border-radius:12px;padding:14px 18px}
+.quote .hl{background:linear-gradient(transparent 55%,#F2D68A 55%);padding:0 2px}
+.note{font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* 3 function cards */
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(16,35,70,.06)}
+.fc .top{display:flex;align-items:center;gap:10px}
+.fc .fn{width:46px;height:46px;border-radius:14px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fc h3{margin:0;font-size:24px;letter-spacing:-.02em;color:var(--in0)}
+.fc .eq{margin-top:14px;font-size:26px;font-weight:900;color:var(--in1);letter-spacing:-.02em;line-height:1.25}
+.fc .eq em{font-style:normal;color:var(--gold)}
+.fc p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.fc .foot{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--in2)}
+.fc.gold{border-color:#E0C077;background:linear-gradient(180deg,#FFFDF4,#FBF4DC)}
+.fc.gold .fn{background:#fff;color:var(--gold)}
+.fc.vio{border-color:#C5BFF5;background:linear-gradient(180deg,#FBFAFF,#EFEDFD)}
+.fc.vio .fn{background:#fff;color:var(--vio)}
+
+/* grid2 cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 18px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 16px rgba(16,35,70,.05)}
+.gc .gno{flex:0 0 40px;height:40px;border-radius:12px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
+.gc h3{margin:0;font-size:19px;color:var(--in0);letter-spacing:-.02em}
+.gc p{margin:4px 0 0;font-size:14px;line-height:1.48;color:var(--ink2)}
+.gc.gold{background:var(--gold-bg);border-color:#E0C077}
+
+/* two cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px}
+.dcard.gold{background:var(--gold-bg);border-color:#E0C077}
+.dcard.vio{background:var(--vio-bg);border-color:#C5BFF5}
+.dcard h3{margin:0 0 6px;font-size:19px;color:var(--in0);letter-spacing:-.02em}
+.dcard p{margin:4px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.dcard p b{color:var(--in1)}
+
+/* apply / share cards */
+.ap4{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;align-content:center}
+.ap{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:13px;align-items:center}
+.ap .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--lav);color:var(--in1);display:flex;align-items:center;justify-content:center;font-size:23px}
+.ap b.t{font-size:18.5px;color:var(--in0);display:block;letter-spacing:-.01em}
+.ap .tx{font-size:15px;color:var(--ink2);line-height:1.5;display:block;margin-top:4px}
+.ap .line{display:block;font-size:13.8px;color:#7A5410;font-weight:700;margin-top:5px}
+.ap .eg{display:block;font-size:13.6px;color:var(--in2);font-weight:700;margin-top:5px;background:var(--lav);border-radius:8px;padding:4px 9px}
+.warnbar{margin-top:10px;background:var(--red-bg);border:1.5px solid #E2B6B6;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#7A2B2B;text-align:center}
+.goldbar{margin-top:10px;background:var(--gold-bg);border:1.5px solid #E0C077;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#6A4F0A;text-align:center}
+.viobar{margin-top:10px;background:var(--vio-bg);border:1.5px solid #C5BFF5;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#3A2F8F;text-align:center}
+
+/* closing */
+#s12{background:radial-gradient(900px 560px at 20% 15%,#2C5CA8 0%,#172F5C 50%,#0B1730 100%);color:#fff;padding:0}
+.cover-grid2{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.12))}
+.cl-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:46px 64px 36px}
+.cl-kick{font-size:16px;font-weight:800;color:#B6CBEC;letter-spacing:.02em}
+.cl-title{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:14px 0 0}
+.cl-title em{font-style:normal;color:#F2CE7A}
+.cl-box{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cl-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 13px 14px}
+.cl-item b{display:block;font-size:13px;color:#F2CE7A;font-weight:800}
+.cl-item span{display:block;font-size:15.5px;font-weight:800;margin-top:4px}
+.cl-cheer{margin-top:auto;font-size:20px;line-height:1.55;font-weight:700;color:#DDE0FB;border-left:5px solid #E9B949;padding-left:22px}
+.cl-cheer b{color:#F2CE7A}
+.cl-foot{display:flex;justify-content:space-between;margin-top:20px;font-size:12.5px;color:#A5ABDF}
+
+/* ===== controls ===== */
+#controls{flex:0 0 auto;background:var(--paper);border-top:1px solid #D2DEF2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:8px 10px;z-index:6}
+.cbtn{appearance:none;-webkit-appearance:none;border:1px solid #B5C6E0;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.cbtn:hover{border-color:var(--in2);color:var(--in1)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn:focus-visible,.dot:focus-visible{outline:2px solid var(--in2);outline-offset:2px}
+.cbtn.primary{background:var(--in1);border-color:var(--in1);color:#fff}
+.cbtn.primary:hover{background:#122A54;color:#fff}
+#dots{display:flex;gap:5px;align-items:center;margin:0 6px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:#BFD0E6;cursor:pointer;padding:0;transition:all .2s}
+.dot.on{background:var(--in2);width:26px;border-radius:6px}
+#kbHint{font-size:11.5px;color:#6F829B;white-space:nowrap}
+.csep{width:1px;height:20px;background:#D2DEF2;margin:0 2px}
+@media(max-width:700px){#kbHint{display:none} #topbar .tb-sub{display:none} #topbar .tb-dot{display:none}}
+
+#idxPanel{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(9,19,37,.76);padding:18px}
+#idxPanel.open{display:flex}
+.idx-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.idx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.idx-head b{font-size:20px;color:var(--in0)}
+.idx-head button{border:1px solid #B5C6E0;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idx-item{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.idx-item:hover{border-color:var(--in2)}
+.idx-item .no{flex:0 0 26px;height:26px;border-radius:8px;background:var(--lav);color:var(--in1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.idx-item.on{border-color:var(--in2);background:var(--lav)}
+@media(max-width:700px){.idx-grid{grid-template-columns:1fr}}
+
+/* ===== ai-structure additions ===== */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800;color:var(--in1)}
+.pills span.off{background:var(--lav);border-color:#B5C6E0}
+.eyebrow{font-size:12.5px;font-weight:800;color:var(--in2);letter-spacing:.02em;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.step .sn{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--lav);color:var(--in1);font-weight:900;align-items:center;justify-content:center;font-size:15px}
+.step b{display:block;margin-top:8px;font-size:16.5px;color:var(--in0);letter-spacing:-.01em}
+.step span{display:block;margin-top:4px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.step.gold{background:linear-gradient(180deg,#FFFDF4,#FBF4DC);border-color:#E0C077}
+
+table.pr{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.42}
+table.pr th{background:var(--in1);color:#fff;font-weight:800;padding:8px 12px;text-align:left;font-size:14px;letter-spacing:.01em}
+table.pr td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle;background:#fff}
+table.pr td:first-child{font-weight:900;color:var(--in0);white-space:nowrap}
+table.pr td.td2{color:var(--ink2)}
+table.pr td.td3{color:#5A4712;font-weight:700;background:#FFFCF2}
+table.pr tr.goldrow td{background:#FFFCF2}
+table.pr tr:nth-child(odd) td{background:#FAFCFF}
+table.pr tr:nth-child(odd) td.td3{background:#FFFDF5}
+table.pr.big{font-size:16.5px}
+table.pr.big th{font-size:15px;padding:11px 14px}
+table.pr.big td{padding:13px 14px}
+.tw{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(16,35,70,.06)}
+
+.flow3{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:0;align-items:stretch}
+.fbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fbox .fh{display:inline-flex;align-items:center;gap:6px;background:var(--in1);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;align-self:flex-start}
+.fbox .q{font-size:15px;font-weight:800;color:var(--in0);background:var(--lav);border-radius:10px;padding:8px 10px;line-height:1.4}
+.fbox .cap{font-size:12.5px;color:var(--ink2);font-weight:700}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--in2);font-weight:900;padding:0 4px}
+.pb{display:flex;flex-direction:column;gap:5px}
+.pb .row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink2)}
+.pb .lab{width:38px;color:var(--in0)}
+.pb .bar{height:18px;border-radius:6px;background:linear-gradient(90deg,#C3D0E4,#A8BBD9)}
+.pb .row.sel .bar{background:linear-gradient(90deg,#2C5CA8,#5B4FE0)}
+.pb .pct{width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.pb .selchip{font-size:11.5px;background:var(--vio);color:#fff;border-radius:999px;padding:2px 8px;font-weight:800}
+.loopbar{margin-top:8px;background:var(--in1);color:#EAF1FC;border-radius:999px;text-align:center;font-size:13.5px;font-weight:800;padding:7px 12px}
+
+.mem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;flex:1;min-height:0}
+.mcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 11px;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(16,35,70,.05)}
+.mchip{display:inline-block;align-self:flex-start;background:var(--vio-bg);border:1px solid #C5BFF5;color:#3A2F8F;font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.mcard b.mt{display:block;margin-top:8px;font-size:18px;color:var(--in0);letter-spacing:-.02em;line-height:1.3}
+.mcard span.mx{display:block;margin-top:5px;font-size:14.5px;color:var(--ink2);line-height:1.5;font-weight:600}
+.mcard code{display:block;margin-top:auto;padding-top:6px;font-family:inherit;font-size:13.8px;color:var(--in2);font-weight:800;background:var(--lav);border-radius:8px;padding:6px 9px;line-height:1.35}
+.mcard.gold{border-color:#E0C077;background:linear-gradient(180deg,#FFFEFA,#FBF4DC)}
+.mcard.gold .mchip{background:#fff;border-color:#E0C077;color:#7A5410}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-title">AI의 구조적 절차로 이해하는 AI 활용법</span>
+      <span class="tb-dot">·</span>
+      <span class="tb-sub">2026 제주 AI 캠프 · 권영길 선생님</span>
+    </div>
+    <div class="tb-right"><span id="slideNow">01 / 12</span></div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </div>
+  <div id="viewport">
+    <div id="stage">
+
+      <section class="slide" id="s1" data-title="표지 — AI의 구조적 절차로 이해하는 AI 활용법">
+        <div class="cover-grid"></div>
+        <svg class="cv-bars" viewBox="0 0 360 210" aria-hidden="true">
+          <g fill="none" stroke="rgba(233,185,73,.35)" stroke-width="1">
+            <line x1="0" y1="20" x2="360" y2="20"/><line x1="0" y1="60" x2="360" y2="60"/>
+            <line x1="0" y1="100" x2="360" y2="100"/><line x1="0" y1="140" x2="360" y2="140"/>
+          </g>
+          <rect x="14" y="24" width="150" height="26" rx="7" fill="#5B4FE0" opacity=".9"/>
+          <rect x="14" y="64" width="96" height="26" rx="7" fill="#5C87D6" opacity=".8"/>
+          <rect x="14" y="104" width="58" height="26" rx="7" fill="#5C87D6" opacity=".6"/>
+          <rect x="14" y="144" width="32" height="26" rx="7" fill="#5C87D6" opacity=".45"/>
+          <rect x="14" y="184" width="22" height="16" rx="5" fill="#5C87D6" opacity=".35"/>
+          <text x="176" y="43" fill="#F2CE7A" font-size="16" font-weight="800" font-family="sans-serif">42%</text>
+          <text x="122" y="83" fill="#C7D9F5" font-size="14" font-weight="700" font-family="sans-serif">27%</text>
+          <text x="84" y="123" fill="#C7D9F5" font-size="13" font-weight="700" font-family="sans-serif">16%</text>
+          <text x="58" y="163" fill="#C7D9F5" font-size="12" font-weight="700" font-family="sans-serif">9%</text>
+          <text x="48" y="197" fill="#C7D9F5" font-size="11" font-weight="700" font-family="sans-serif">6%</text>
+        </svg>
+        <div class="cover-in">
+          <div class="cover-top">
+            <span class="cv-pill anim" style="--d:.05">2026 제주 AI 캠프 · 12.23</span>
+            <span class="cv-no anim" style="--d:.1">STRUCTURE EDITION · 12</span>
+          </div>
+          <div class="cv-mid">
+            <div class="cv-kick anim" style="--d:.14">'그럴듯한 다음 말을 이어 붙이는 예측가'를 제어하는 원리와 실전 태도</div>
+            <h1 class="cv-title anim" style="--d:.2">AI의 구조적 절차로<br><em>이해하는 AI 활용법</em></h1>
+            <div class="cv-sub anim" style="--d:.28">다음 토큰 예측 · 컨텍스트 윈도우 · 생각의 사슬(CoT) · 확률적 샘플링 · 지식 컷오프 vs 외부 도구</div>
+            <div class="cv-chips anim" style="--d:.36">
+              <span><b>원리 1</b> 다음 토큰 예측</span>
+              <span><b>원리 2</b> 컨텍스트 윈도우</span>
+              <span><b>원리 3</b> 생각의 사슬(CoT)</span>
+              <span><b>원리 4</b> 확률적 샘플링</span>
+              <span><b>원리 5</b> 컷오프 vs 외부 도구</span>
+            </div>
+          </div>
+          <div class="cover-foot">
+            <div><div class="who">권영길 선생님</div><div class="when">2026-12-23 (수) · 제주 · 정리: 굿모닝펫_AI작업 · 유희진 부원장님</div></div>
+            <div class="when">원본 · 녹음 (13) · 31분 19초</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="s2" data-title="관점 전환 — 검색기가 아닌 '예측가'로">
+        <div class="hd"><div class="tag">도입</div><div class="ht"><div class="kick">강의 첫 질문 — AI가 도대체 어떻게 생겼길래 이런 답이 나오나</div><h2>검색기가 아닌 '예측가'로의 관점 전환</h2></div><div class="pg">02 / 12</div></div>
+        <div class="body" style="justify-content:center;gap:14px">
+          <div class="big-quote anim" style="--d:.05;font-size:24px">"AI는 답을 미리 떠올린 뒤 적는 것이 아니라, <span class="hl">말을 쓰면서 동시에 생각</span>하는 구조를 가진 '다음 말 예측기'입니다."</div>
+          <div class="grid2 anim" style="--d:.12">
+            <div class="gc"><div class="gno">1</div><div><h3>속으로 생각하지 못함</h3><p>인간처럼 답변 전에 머릿속으로 미리 검토하고 정리하는 <b>내부 독백 과정이 없습니다.</b></p></div></div>
+            <div class="gc"><div class="gno">2</div><div><h3>출력하며 동시에 추론</h3><p>방금 생성한 단어가 곧 다음 단어를 예측하는 입력값이 되어 <b>실시간으로 생각이 이어집니다.</b></p></div></div>
+            <div class="gc"><div class="gno">3</div><div><h3>확률 기반의 단어 연결</h3><p>정답을 DB에서 꺼내오는 검색기가 아니라, 맥락상 <b>가장 그럴듯한 말</b>을 한 칸씩 이어 붙입니다.</p></div></div>
+            <div class="gc gold"><div class="gno">4</div><div><h3>제어의 핵심은 '설계'</h3><p>AI의 유창함에 기대기보다 사용자가 <b>맥락(입력)과 생각의 순서를 먼저 설계</b>해야 결과가 좋아집니다.</p></div></div>
+          </div>
+          <div class="goldbar anim" style="--d:.2">선생님은 이 강의 자료 자체를 자신의 AI 작업실 <b>'닻AI'</b>에서 v2 → v3로 만들며 시연 — 프로젝트명 "AI는 '그럴듯한 다음 말'을 잇는 예측기다" · 화면에 Claude Opus 5.5 · Gemini 4 Helium</div>
+          <div class="small anim" style="--d:.24;text-align:center">※ 4칸 문구는 강의 화면(닻AI 슬라이드 2/10) 원문 그대로 · 현장 사진 1000099096·97·98 · 시연 화면에 보이는 제품명입니다</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>AI의 구조적 절차로 이해하는 AI 활용법</span></div>
+      </section>
+
+      <section class="slide" id="s3" data-title="한눈에 보는 AI 구조·원리 5가지와 태도">
+        <div class="hd"><div class="tag">한눈에</div><div class="ht"><div class="kick">오늘의 전체 지도 — 강의 슬라이드 원문 표</div><h2>AI 구조·원리 5가지와 태도</h2></div><div class="pg">03 / 12</div></div>
+        <div class="body" style="justify-content:center;gap:14px">
+          <div class="tw anim" style="--d:.05">
+            <table class="pr big">
+              <thead><tr><th style="width:19%">핵심 원리</th><th style="width:39%">작동 방식 (구조)</th><th>사용자의 생각 태도</th></tr></thead>
+              <tbody>
+                <tr><td>1. 다음 토큰 예측</td><td class="td2">맥락상 확률 높은 단어를 한 칸씩 이어 씀</td><td class="td3">유창함을 사실 보증으로 믿지 말고 항상 검증</td></tr>
+                <tr><td>2. 컨텍스트 윈도우</td><td class="td2">현재 대화창 텍스트만 기억, 길어지면 앞부분 흐려짐</td><td class="td3">전제·예시를 명시하고 주제 전환 시 새 창으로 리셋</td></tr>
+                <tr><td>3. CoT (생각의 사슬)</td><td class="td2">먼저 쓴 중간 풀이가 다음 추론의 발판이 됨</td><td class="td3">"정답만" 대신 단계별 추론 순서를 설계해 지시</td></tr>
+                <tr><td>4. 확률적 샘플링</td><td class="td2">확률 분포 안에서 매번 다른 경로로 답이 달라짐</td><td class="td3">단번에 100점을 기대하기보다 고르는 편집자 관점</td></tr>
+                <tr><td>5. 컷오프 vs 외부 도구</td><td class="td2">학습 데이터만으론 최신 정보·정확한 계산에 취약</td><td class="td3">기억 의존 일과 검색·코드·파일로 확인할 일을 구분</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="goldbar anim" style="--d:.14">다섯 원리 모두 <b>같은 결론</b>으로 모입니다 — AI의 유창함을 믿지 말고, 설계하고, 확인하라</div>
+          <div class="small anim" style="--d:.18;text-align:center">출처: 현장 슬라이드 사진 1000099104 (원문 그대로)</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>AI의 구조적 절차로 이해하는 AI 활용법</span></div>
+      </section>
+
+      <section class="slide" id="s4" data-title="원리 1. 다음 토큰 예측 — 확률 높은 단어를 한 칸씩">
+        <div class="hd"><div class="tag">원리 1</div><div class="ht"><div class="kick">한 칸씩, '그럴듯한 다음 말'을 잇는다</div><h2>다음 토큰 예측 — 확률이 가장 높은 단어를 고른다</h2></div><div class="pg">04 / 12</div></div>
+        <div class="body" style="justify-content:space-between;gap:10px">
+          <div class="quote anim" style="--d:.05;font-size:17px">사용자 태도 — AI의 유창함은 '확신'이나 '사실 보증'이 아니라 <span class="hl">확률 계산의 결과</span>이므로, 핵심 사실은 항상 검증 대상으로 봅니다.</div>
+          <div class="flow3 anim" style="--d:.12">
+            <div class="fbox">
+              <span class="fh">① 현재 문맥 입력</span>
+              <div class="q">"오늘 회의의<br>핵심 목표는 ___"</div>
+              <div class="cap">DB 검색 ✗ · 다음 단어 계산 ○</div>
+            </div>
+            <div style="display:flex;align-items:center"><div class="arrow">→</div><div class="fbox" style="flex:1">
+              <span class="fh">② 다음 토큰 확률 예측</span>
+              <div class="pb">
+                <div class="row sel"><span class="lab">일정</span><span class="bar" style="width:42%"></span><span class="pct">42%</span><span class="selchip">선택</span></div>
+                <div class="row"><span class="lab">예산</span><span class="bar" style="width:27%"></span><span class="pct">27%</span></div>
+                <div class="row"><span class="lab">방향</span><span class="bar" style="width:16%"></span><span class="pct">16%</span></div>
+                <div class="row"><span class="lab">장소</span><span class="bar" style="width:9%"></span><span class="pct">9%</span></div>
+                <div class="row"><span class="lab">기타</span><span class="bar" style="width:6%"></span><span class="pct">6%</span></div>
+              </div>
+              <div class="cap">확률 분포에서 가장 그럴듯한 1개 채택</div>
+            </div></div>
+            <div style="display:flex;align-items:center"><div class="arrow">→</div><div class="fbox" style="flex:1">
+              <span class="fh">③ 한 칸씩 이어 쓰기</span>
+              <div class="q">오늘 회의의 핵심 목표는 <b style="color:#5B4FE0">[일정]</b> ▸ ▸ ?</div>
+              <div class="cap">방금 쓴 단어를 다시 입력에 덧붙임</div>
+            </div></div>
+          </div>
+          <div class="loopbar anim" style="--d:.18">↺ 반복: 새 단어 포함 → 다시 다음 확률 예측</div>
+          <div class="two anim" style="--d:.22">
+            <div class="dcard"><h3>쉬운 말로 — 스마트폰 키보드의 다음 단어 추천</h3><p>다만 고르는 후보가 <b>수만 단어</b>이고, 고른 말까지 다시 읽고 또 다음 말을 고릅니다. '맞는 말'이 아니라 <b>'그럴듯한 말'</b>이라 술술 말해도 틀릴 수 있어요.</p></div>
+            <div class="dcard gold"><h3>녹음에서 — 계산을 못 한다</h3><p>"1+1은 2라고 답하지만 1024×2024 같은 계산은 틀린다 — <b>계산을 하는 게 아니라 확률로 찍기 때문</b>." (표현은 오인식 있음)</p></div>
+          </div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>원리 1. 다음 토큰 예측 · 사진 1000099105</span></div>
+      </section>
+
+      <section class="slide" id="s5" data-title="원리 2. 컨텍스트 윈도우와 작업 기억 — 대화창이 곧 책상">
+        <div class="hd"><div class="tag">원리 2</div><div class="ht"><div class="kick">대화창이 곧 작업 기억 — 책상 위에 펼친 서류만 본다</div><h2>컨텍스트 윈도우와 작업 기억</h2></div><div class="pg">05 / 12</div></div>
+        <div class="body" style="gap:10px">
+          <div class="split" style="gap:20px">
+            <div style="display:flex;flex-direction:column;gap:8px" class="anim">
+              <div class="dcard"><h3>대화창이 곧 작업 기억</h3><p>지금 창에 올라온 텍스트만 기억하며 <b>이전 창 밖의 맥락은 알지 못함</b></p></div>
+              <div class="dcard"><h3>길어지면 앞부분이 흐려짐</h3><p>대화가 누적될수록 초반에 정한 <b>조건·디테일에 대한 집중력이 떨어짐</b></p></div>
+              <div class="dcard gold"><h3>생략된 전제는 추측으로 채움</h3><p>머릿속 배경을 빼고 물으면 AI가 <b>임의의 가정으로 빈칸을 메움</b></p></div>
+              <div class="dcard"><h3>배경·제약·예시를 명시</h3><p>목적·대상·형식·피할 조건을 입력창에 <b>구체적으로</b> 적어 둠</p></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px" class="anim">
+              <div class="fbox" style="background:#EEF3FB">
+                <span class="fh" style="background:#8AA4CB">① 앞부분 (오래된 대화) · 집중도 저하</span>
+                <div class="q" style="background:#fff;font-size:13.5px">처음 정한 배경 · 톤앤매너 · 제외 조건 · 출력 형식</div>
+                <div class="cap">대화가 길어질수록 초반 디테일이 서서히 누락</div>
+              </div>
+              <div class="fbox" style="background:#E4ECF8">
+                <span class="fh" style="background:#5C87D6">② 중간 대화 (누적 영역) · 포화도 85%</span>
+                <div class="q" style="background:#fff;font-size:13.5px">무관한 대화가 쌓일수록 — 이전 주제 간섭 증가</div>
+                <div class="cap">현재 답변의 정확도가 떨어짐</div>
+              </div>
+              <div class="fbox" style="border-color:#9AA7F2;background:#EEEDFD">
+                <span class="fh" style="background:#5B4FE0">③ 최근 대화 (현재 초점) · ★ 집중도 최고</span>
+                <div class="q" style="background:#fff;font-size:13.5px">방금 입력한 질문 · 직전 답변 · 현재 지시사항</div>
+                <div class="cap">AI가 지금 가장 강하게 반영하는 작업 기억 영역</div>
+              </div>
+            </div>
+          </div>
+          <div class="two anim" style="--d:.2">
+            <div class="dcard gold"><h3>전략 1. 전제 명시</h3><p>배경·제약·예시를 생략 없이 대화창 안에 구체적으로 작성</p></div>
+            <div class="dcard gold"><h3>전략 2. 새 창으로 리셋</h3><p>주제가 바뀌면 창을 새로 열어 핵심 전제만 깔끔하게 재전달</p></div>
+          </div>
+          <div class="small anim" style="--d:.24;text-align:center">쉽게 말하면 — 조수는 책상 위 서류만 보고, 내 머릿속은 못 봅니다. 말하지 않은 건 짐작으로 채워요. · 사진 1000099107·1000099108</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>원리 2. 컨텍스트 윈도우와 작업 기억</span></div>
+      </section>
+
+      <section class="slide" id="s6" data-title="원리 3. 생각의 사슬(CoT) — 기준 정리 → 비교 → 결론">
+        <div class="hd"><div class="tag">원리 3</div><div class="ht"><div class="kick">"정답만" 말고, 생각의 순서를 설계해 지시</div><h2>생각의 사슬(CoT) — 기준 정리 → 비교 → 결론</h2></div><div class="pg">06 / 12</div></div>
+        <div class="body" style="justify-content:space-between;gap:10px">
+          <div class="quote anim" style="--d:.05;font-size:19px">요청 공식 — 복잡한 문제는 “정답만 알려줘” 대신 <span class="hl">“기준 정리 → 비교 → 결론 순서로 단계별 추론해 줘”</span>라고 지시하세요.</div>
+          <div class="anim" style="--d:.12;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="flex:0 0 120px;background:#33415C;color:#fff;font-weight:900;font-size:14px;border-radius:12px;padding:10px 8px;text-align:center;line-height:1.25">즉답 요청<br><small style="font-weight:700;font-size:11.5px;opacity:.85">얕은 예측</small></span>
+              <div class="fbox" style="flex:1;background:#F1F4F9"><div style="font-size:15px;font-weight:800;color:var(--in0)">복잡한 질문 <span style="font-weight:600;color:var(--ink2)">— 단 한 번의 예측</span></div></div>
+              <span class="arrow" style="font-size:22px">→</span>
+              <div class="fbox" style="flex:1.2;background:#F1F4F9"><div style="font-size:15px;font-weight:800;color:var(--in0)">중간 풀이 생략 <span style="font-weight:600;color:var(--ink2)">— 다음 추론의 발판 없음</span></div></div>
+              <span class="arrow" style="font-size:22px">→</span>
+              <div class="fbox" style="flex:1;background:#FBEDED;border-color:#E2B6B6"><div style="font-size:15px;font-weight:800;color:#7A2B2B">바로 결론 출력 <span style="font-weight:600">— 그럴듯하게 찍을 위험 ↑</span></div></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="flex:0 0 120px;background:var(--in1);color:#fff;font-weight:900;font-size:14px;border-radius:12px;padding:10px 8px;text-align:center;line-height:1.25">단계 요청<br><small style="font-weight:700;font-size:11.5px;opacity:.85">CoT 추론</small></span>
+              <div class="fbox" style="flex:1"><div style="font-size:15px;font-weight:800;color:var(--in0)">질문 + 순서 <span style="font-weight:600;color:var(--ink2)">— 기준→비교→결론</span></div></div>
+              <span class="arrow" style="font-size:22px">→</span>
+              <div class="fbox" style="flex:1"><div style="font-size:15px;font-weight:800;color:var(--in0)">① 기준 정리 <span style="font-weight:600;color:var(--ink2)">— 판단 조건·제약</span></div></div>
+              <span class="arrow" style="font-size:22px">→</span>
+              <div class="fbox" style="flex:1"><div style="font-size:15px;font-weight:800;color:var(--in0)">② 비교·검토 <span style="font-weight:600;color:var(--ink2)">— 장단점·근거 대조</span></div></div>
+              <span class="arrow" style="font-size:22px">→</span>
+              <div class="fbox" style="flex:1;border-color:#9AA7F2;background:#EEEDFD"><div style="font-size:15px;font-weight:800;color:#3A2F8F">③ 결론 도출 <span style="font-weight:600">— 정확도·설득력 ↑</span></div></div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;padding-left:128px">
+              <span style="flex:1;text-align:center;background:var(--lav);color:var(--in1);border-radius:999px;font-size:13px;font-weight:800;padding:6px 8px">생각의 순서 설계</span>
+              <span style="flex:1;text-align:center;background:#7A2B2B;color:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:6px 8px">쓴 글자가 다음 발판</span>
+              <span style="flex:1;text-align:center;background:var(--vio);color:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:6px 8px">앞선 비교 위에서 추론</span>
+            </div>
+          </div>
+          <div class="two anim" style="--d:.2">
+            <div class="dcard gold"><h3>쉬운 비유 — 암산보다 식을 쓰며 풀 때 덜 틀린다</h3><p>앞 줄이 다음 줄의 발판이 됩니다. 쓴 글자가 다음 발판, 앞선 비교 위에서 추론.</p></div>
+            <div class="dcard"><h3>녹음에서 — 조건 지시도 CoT</h3><p>"이런 경우에는 이렇게, 이런 경우에는 저렇게" 하고 <b>경우를 나눠 주는 것</b>이 지시어가 됩니다. · 질문은 순서대로</p></div>
+          </div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>원리 3. 생각의 사슬(CoT) · 사진 1000099109·1000099110</span></div>
+      </section>
+
+      <section class="slide" id="s7" data-title="시작이 가장 세다 — 첫 문장(정체성)과 마지막 문장(형식)">
+        <div class="hd"><div class="tag vio">시작과 끝</div><div class="ht"><div class="kick">첫 줄에 정체성을 박고, 마지막 줄에 형식을 적는다</div><h2>AI는 앞과 끝을 가장 잘 따른다 — 시작이 가장 세다</h2></div><div class="pg">07 / 12</div></div>
+        <div class="body" style="justify-content:space-between;gap:10px">
+          <div class="viobar anim" style="--d:.05">부원장님 현장 메모 — “<b>나는으로 시작 vs 유희진은으로 시작할 때 다르다! 시작을 알려줘야 한다</b>”</div>
+          <div class="two anim" style="--d:.12">
+            <div class="dcard vio"><h3>앞 — 정체성(역할)</h3><p>"너는 무슨 전문가야"로 <b>시작을 알려준다.</b> 첫 단어에 따라 이어지는 말의 확률이 달라진다. — 첫 부분을 가장 잘 따른다.</p></div>
+            <div class="dcard gold"><h3>끝 — 원하는 출력 형식</h3><p>마지막에 "표로", "3줄로", "예시 없이" — <b>원하는 형식을 적는다.</b> — 마지막 부분도 잘 따른다.</p></div>
+          </div>
+          <div class="anim" style="--d:.18;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div class="step"><span class="sn">1</span><b>시작 주어</b><span>"나는 ~"과 "유희진은 ~"은 다른 길. 역할·주어·관점을 첫 줄에</span></div>
+            <div class="step"><span class="sn">2</span><b>AI에겐 '맨날'이 없다</b><span>사람은 '맨날'을 알지만 AI는 알 수 없다 — 하나씩 지시</span></div>
+            <div class="step gold"><span class="sn">3</span><b>IF → THEN</b><span>조건은 경우를 나눠 지시하고, 결과는 한 번 더 체크</span></div>
+          </div>
+          <div class="anim" style="--d:.22;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="quote" style="font-size:15.5px;border-left-color:#9BA7B9;background:#F5F7FA">❌ "예약 정리해줘"</div>
+            <div class="quote" style="font-size:15.5px">⭕ "너는 굿모닝펫 경영비서다. <b>유희진은</b> 아래 예약을 <b>표로 3줄</b> 정리해 달라"</div>
+          </div>
+          <div class="small anim" style="--d:.26;text-align:center">녹음 — "너는 무슨 전문가야"로 시작을 준다 · 앞에는 정체성, 마지막에는 원하는 출력 형식 · 가운데는 흐려진다 (표현은 오인식 있음)</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>시작(정체성) · 첫 문장과 마지막 문장</span></div>
+      </section>
+
+      <section class="slide" id="s8" data-title="원리 4. 확률적 샘플링 — 같은 질문, 다른 답">
+        <div class="hd"><div class="tag">원리 4</div><div class="ht"><div class="kick">같은 질문, 다른 답 — 단번에 100점보다 고르는 편집자</div><h2>확률적 샘플링 — 확률 분포 안에서 매번 다른 길</h2></div><div class="pg">08 / 12</div></div>
+        <div class="body" style="justify-content:space-between;gap:10px">
+          <div class="quote anim" style="--d:.05;font-size:18px">확률 분포 안에서 다음 단어 후보 중 하나를 뽑아 이어 씁니다. 첫 단어 하나가 달라지면 이후 경로도 <span class="hl">연쇄적으로 바뀝니다.</span></div>
+          <div class="anim" style="--d:.12;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:0;align-items:center">
+            <div class="fbox"><span class="fh">동일한 질문 입력</span><div class="q">"신제품 홍보 문구를 써줘"</div></div>
+            <div style="display:flex;align-items:center"><div class="arrow">→</div><div class="fbox" style="flex:1"><span class="fh">다음 단어 확률 분포 (샘플링)</span>
+              <div class="pb">
+                <div class="row"><span class="lab">후보 A</span><span class="bar" style="width:55%"></span><span class="pct">55%</span></div>
+                <div class="row"><span class="lab">후보 B</span><span class="bar" style="width:30%"></span><span class="pct">30%</span></div>
+                <div class="row"><span class="lab">후보 C</span><span class="bar" style="width:15%"></span><span class="pct">15%</span></div>
+              </div></div></div>
+            <div style="display:flex;align-items:center"><div class="arrow">→</div><div class="fbox" style="flex:1;border-color:#9AA7F2;background:#FBFAFF"><span class="fh" style="background:#5B4FE0">초안 A · B ★ · C</span>
+              <div class="q" style="background:#EEEDFD;font-size:13.5px">직관적·정석형 / 호기심·감성형 / 도발적·참신형</div>
+              <div class="cap">편집자 관점: <b>비교 후 선별·조합</b> — 여러 안 중 최선 채택</div></div></div>
+          </div>
+          <div class="two anim" style="--d:.18">
+            <div class="dcard gold"><h3>달라서 좋은 일 — 여러 버전 받아 고르기</h3><p>“3가지 버전으로 제안해 줘” — 초안·문구·문제 만들기는 <b>다양한 안을 받아 비교·선별</b>할 때 완성도가 높습니다.</p></div>
+            <div class="dcard"><h3>조심할 일 — 숫자는 원본으로 확인</h3><p>용량·수치·진단 기준은 답이 바뀌면 원본 자료로 확인. <b>매번 같은 답이라도 맞다는 보장은 없습니다.</b></p></div>
+          </div>
+          <div class="small anim" style="--d:.22;text-align:center">후보 55/30/15%와 초안 예시는 수강생 참고 정리본(비공식)의 이해용 예시입니다 · 본 강의 슬라이드 요지: "확률 분포 안에서 매번 다른 경로로 답이 달라짐"</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>원리 4. 확률적 샘플링</span></div>
+      </section>
+
+      <section class="slide" id="s9" data-title="원리 5. 지식 컷오프 vs 외부 도구 — 책 덮고 보는 시험, 책 펴고 보는 시험">
+        <div class="hd"><div class="tag">원리 5</div><div class="ht"><div class="kick">책 덮고 보는 시험 vs 책 펴고 보는 시험</div><h2>지식 컷오프 vs 외부 도구</h2></div><div class="pg">09 / 12</div></div>
+        <div class="body" style="justify-content:space-between;gap:8px">
+          <div class="tw anim" style="--d:.05">
+            <table class="pr" style="font-size:13.5px">
+              <thead><tr><th style="width:14%">구분</th><th style="width:35%">내부 기억 의존 (기본 대화)</th><th>외부 도구 연결 (검색·파일·코드)</th></tr></thead>
+              <tbody>
+                <tr><td>작동 방식</td><td class="td2">학습 시점까지의 패턴을 확률적으로 인출</td><td class="td3">실시간 검색·문서 조회·코드 실행 결과를 직접 참조</td></tr>
+                <tr><td>적합한 작업</td><td class="td2">초안 작성, 요약, 구조화, 개념 설명, 아이디어 발산</td><td class="td3">최신 뉴스·시세 확인, 사내 문서 분석, 정확한 수치 계산</td></tr>
+                <tr><td>주요 한계</td><td class="td2">지식 컷오프 이후 정보 부재, 계산·인용 오류 가능</td><td class="td3">부정확한 검색어·부실한 파일 제공 시 잘못된 근거 인용</td></tr>
+                <tr><td>활용 수단</td><td class="td2">별도 도구 없이 프롬프트와 대화 맥락만으로 처리</td><td class="td3">웹 검색, PDF·엑셀 파일 업로드, 코드 실행(계산기)</td></tr>
+                <tr><td>지시 방법</td><td class="td2">배경·어조·형식 조건을 구체적으로 제시</td><td class="td3">“도구로 근거를 확인하고 출처·수식을 함께 보여줘”</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="goldbar anim" style="--d:.14">핵심 태도 — 기억에 의존할 일과 <b>검색·파일·계산기로 근거를 확인시킬 일을 구분</b>해서 맡기세요.</div>
+          <div class="two anim" style="--d:.2">
+            <div class="dcard"><h3>녹음에서 — 지식 컷오프와 도구</h3><p>옛 챗지피티는 "최근 소식을 알 수 없습니다"라고 답했다. 지금은 <b>도구(검색·계산기)</b>가 생겼다. 트랜스포머 구조는 그대로, <b>바뀐 것은 도구와 답하는 방법</b>.</p></div>
+            <div class="dcard gold"><h3>녹음에서 — 레퍼런스와 팩트체크</h3><p>"레퍼런스 없는 지식은 쓰레기" — 미국에서 AI가 지어낸 판례를 그대로 제출한 사례. <b>출처가 어디냐고 묻고, 도구로 직접 확인</b>하라.</p></div>
+          </div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>원리 5. 지식 컷오프 vs 외부 도구 · 사진 1000099112</span></div>
+      </section>
+
+      <section class="slide" id="s10" data-title="우리 병원(굿모닝펫동물병원) 적용 방안 — 부원장님 현장 메모 6줄">
+        <div class="hd"><div class="tag gold">우리 적용</div><div class="ht"><div class="kick">우리 병원(굿모닝펫동물병원) 적용 방안 — 부원장님 실시간 메모 6줄 그대로</div><h2>선생님의 원리를 병원 일에 옮기는 6칸</h2></div><div class="pg">10 / 12</div></div>
+        <div class="body" style="gap:8px">
+          <div class="mem">
+            <div class="mcard anim" style="--d:.05">
+              <span class="mchip">“프롬프트 짤 때 CoT 확인”</span>
+              <b class="mt">복잡한 일은 순서를 적는다</b>
+              <span class="mx">"기준 정리 → 비교 → 결론" 순서를 프롬프트에 먼저 적어 둔다.</span>
+              <code>우선순위 기준 → 후보 비교 → 결론</code>
+            </div>
+            <div class="mcard gold anim" style="--d:.08">
+              <span class="mchip">“나는 vs 유희진은 — 시작을 알려줘야”</span>
+              <b class="mt">첫 줄에 역할·주어를 박는다</b>
+              <span class="mx">"나는 ~"과 "유희진은 ~"은 다른 길. 역할·관점을 첫 줄에 지정.</span>
+              <code>너는 굿모닝펫 경영비서다. 유희진은…</code>
+            </div>
+            <div class="mcard anim" style="--d:.11">
+              <span class="mchip">“IF → THEN으로!! 확인하고 한 번 더 체크”</span>
+              <b class="mt">조건은 나눠 지시, 결과는 재확인</b>
+              <span class="mx">경우를 나눠 지시하고, 받은 결과는 한 번 더 체크한다.</span>
+              <code>재진이면 A, 초진이면 B · 원본 대조</code>
+            </div>
+            <div class="mcard anim" style="--d:.14">
+              <span class="mchip">“질문을 순서대로 하라”</span>
+              <b class="mt">한 번에 하나, 단계별로 묻는다</b>
+              <span class="mx">여러 개를 한꺼번에 묻지 말고 차례대로. AI에겐 '맨날'이 없다.</span>
+              <code>① 기준 → ② 비교 → ③ 결론</code>
+            </div>
+            <div class="mcard anim" style="--d:.17">
+              <span class="mchip">“참조도 잘 확인해야 해”</span>
+              <b class="mt">출처를 달게 한다</b>
+              <span class="mx">파일명·쪽수·링크·날짜를 달게 한다. 레퍼런스 없는 문장은 쓰지 않는다.</span>
+              <code>출처 어디야? 근거 파일명 달아줘</code>
+            </div>
+            <div class="mcard gold anim" style="--d:.2">
+              <span class="mchip">“거짓말하지 말고 헷갈리면 안 됨”</span>
+              <b class="mt">모르면 모른다고 · 수치는 원본 대조</b>
+              <span class="mx">지어내지 않게 지시하고, 환자·보호자 수치는 원본과 대조한다.</span>
+              <code>자료에 없으면 '없음'이라고 해줘</code>
+            </div>
+          </div>
+          <div class="goldbar anim" style="--d:.24">한 줄 원칙 — <b>모르면 모른다고.</b> 수치는 원본 대조 후 사용 · 개인정보 최소화(환자 이름 대신 케이스 번호)</div>
+          <div class="warnbar anim" style="--d:.27">AI의 유창함은 사실 보증이 아님 — 확률·수치·출처는 도구로 확인하고, 의료 판단은 의학 근거로</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>⑩ 우리 병원 적용 방안</span></div>
+      </section>
+
+      <section class="slide" id="s11" data-title="다른 분들도 함께 쓰는 법 — 내 일·업종에 바꿔 쓰기">
+        <div class="hd"><div class="tag gold">함께 쓰기</div><div class="ht"><div class="kick">다른 분들도 함께 쓰는 법</div><h2>내 일·업종에 그대로 바꿔 쓰는 4칸 가이드</h2></div><div class="pg">11 / 12</div></div>
+        <div class="body">
+          <div class="ap4">
+            <div class="ap anim" style="--d:.05"><div class="ic">🔤</div><div><b class="t">1. 첫 줄·마지막 줄만 바꿔도</b><span class="tx">시작 주어("나는" → "○○는")·역할을 지정하고, 마지막에 원하는 형식을 적습니다.</span><span class="line">"표로 3줄" · "예시 없이"</span><span class="eg">학원 안내문 · 견적서 · 회의록</span></div></div>
+            <div class="ap anim" style="--d:.1"><div class="ic">🪜</div><div><b class="t">2. 답만 말고 순서대로</b><span class="tx">복잡한 일은 "기준 → 비교 → 결론" 순서를 적어 주고, 질문은 한 번에 하나씩.</span><span class="line">기준 정리 → 비교 → 결론</span><span class="eg">가게 상권 비교 · 메뉴 정리 · 팀 일정</span></div></div>
+            <div class="ap anim" style="--d:.15"><div class="ic">🔀</div><div><b class="t">3. 경우를 나눠 IF → THEN</b><span class="tx">"~면 A, 아니면 B" · "모르면 모른다고 말해" — 지어내지 않게 합니다.</span><span class="line">조건 분기 + 확인 한 번 더</span><span class="eg">프리랜서 견적 기준 · 진료 분기 안내</span></div></div>
+            <div class="ap anim" style="--d:.2"><div class="ic">✅</div><div><b class="t">4. 한 번 더 확인한다</b><span class="tx">같은 질문을 두 번, 다른 버전 3개를 받아 고르기, 출처·숫자는 직접 확인.</span><span class="line">단번에 100점 대신 고르는 편집자</span><span class="eg">최신 법령·지침은 검색·파일로 확인</span></div></div>
+          </div>
+          <div class="goldbar anim" style="--d:.24">복사해 쓰는 3줄 — ① 너는 (역할)이다 &nbsp;② (기준 정리 → 비교 → 결론) 순서로 단계별로 정리해 줘 &nbsp;③ 자료에 없으면 없다고 말하고 출처(파일명·쪽수)를 밝혀 줘</div>
+        </div>
+        <div class="ft"><span>2026 제주 AI 캠프 · 권영길 선생님</span><span>⑪ 다른 분들도 함께 쓰는 법</span></div>
+      </section>
+
+      <section class="slide" id="s12" data-title="마무리 — 구조를 알면, 제어가 보인다">
+        <div class="cover-grid2"></div>
+        <div class="cl-in">
+          <div class="cl-kick anim" style="--d:.05">마무리 · 오늘부터 딱 세 가지</div>
+          <div class="cl-title anim" style="--d:.12">구조를 알면,<br><em>제어가 보인다</em></div>
+          <div class="cl-box">
+            <div class="cl-item anim" style="--d:.22"><b>오늘</b><span>첫 줄에 역할·시작<br>한 줄 박기</span></div>
+            <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>복잡한 일은<br>기준 → 비교 → 결론</span></div>
+            <div class="cl-item anim" style="--d:.34"><b>늘</b><span>숫자·날짜·출처는<br>도구로 한 번 더</span></div>
+          </div>
+          <div class="cl-cheer anim" style="--d:.5">AI는 그럴듯한 다음 말을 잇는 예측가입니다.<br>유창함을 사실 보증으로 믿지 말고 — <b>시작과 순서를 설계하고, 한 번 더 확인하세요.</b><br>권영길 선생님 세션을 응원합니다. 🌟</div>
+          <div class="cl-foot"><span>2026 제주 AI 캠프 · 권영길 선생님 「AI의 구조적 절차로 이해하는 AI 활용법」</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-23</span></div>
+        </div>
+      </section>
+
+    </div><!-- /stage -->
+  </div><!-- /viewport -->
+
+  <div id="controls">
+    <button class="cbtn" id="btnPrev" title="이전 (←)">◀ 이전</button>
+    <button class="cbtn primary" id="btnNext" title="다음 (→)">다음 ▶</button>
+    <div id="dots" aria-label="슬라이드 이동"></div>
+    <span class="csep"></span>
+    <button class="cbtn" id="btnIdx" title="목차 (O)">☰ 목차</button>
+    <button class="cbtn" id="btnFirst" title="처음으로 (Home)">↺ 처음</button>
+    <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ 전체화면</button>
+    <span id="kbHint">← → 이동 · F 전체화면 · O 목차</span>
+  </div>
+</div>
+
+<div id="idxPanel" aria-hidden="true">
+  <div class="idx-card">
+    <div class="idx-head"><b>AI의 구조적 절차로 이해하는 AI 활용법 — 목차</b><button id="idxClose" type="button">✕ 닫기</button></div>
+    <div class="idx-grid" id="idxGrid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var fill = document.getElementById('progressFill');
+  var elNow = document.getElementById('slideNow');
+  var dotsWrap = document.getElementById('dots');
+  var idxPanel = document.getElementById('idxPanel');
+  var idxGrid = document.getElementById('idxGrid');
+  var idx = 0;
+
+  slides.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button';
+    d.setAttribute('aria-label', '슬라이드 ' + (i+1));
+    d.title = (i+1) + '. ' + (s.dataset.title || '');
+    d.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function pad(n){ return (n<10?'0':'') + n; }
+  function go(i){
+    if(i < 0) i = 0;
+    if(i > N-1) i = N-1;
+    idx = i;
+    slides.forEach(function(s, j){ s.classList.toggle('on', j === idx); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    elNow.textContent = pad(idx+1) + ' / ' + pad(N);
+    fill.style.width = ((idx) / (N-1) * 100) + '%';
+    if(idxIdxItems) idxIdxItems.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
+  }
+  var idxIdxItems = null;
+
+  function next(){ if(idx < N-1) go(idx+1); }
+  function prev(){ if(idx > 0) go(idx-1); }
+
+  function fit(){
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    stage.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  document.getElementById('btnFirst').addEventListener('click', function(){ go(0); });
+  document.getElementById('btnFs').addEventListener('click', function(){
+    var el = document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  });
+  function toggleIdx(){ idxPanel.classList.toggle('open'); idxPanel.setAttribute('aria-hidden', idxPanel.classList.contains('open') ? 'false' : 'true'); }
+  document.getElementById('btnIdx').addEventListener('click', toggleIdx);
+  document.getElementById('idxClose').addEventListener('click', toggleIdx);
+  idxPanel.addEventListener('click', function(e){ if(e.target === idxPanel) toggleIdx(); });
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'idx-item'; b.type = 'button';
+    b.innerHTML = '<span class="no">' + pad(i+1) + '</span><span>' + (s.dataset.title || ('슬라이드 ' + (i+1))) + '</span>';
+    b.addEventListener('click', function(){ go(i); toggleIdx(); });
+    idxGrid.appendChild(b);
+  });
+  idxIdxItems = Array.prototype.slice.call(idxGrid.children);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); next(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(N-1); }
+    else if(e.key === 'f' || e.key === 'F'){ document.getElementById('btnFs').click(); }
+    else if(e.key === 'o' || e.key === 'O'){ toggleIdx(); }
+    else if(e.key === 'Escape' && idxPanel.classList.contains('open')){ toggleIdx(); }
+  });
+
+  var sx = null;
+  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
+  }, {passive:true});
+  viewport.addEventListener('click', function(e){
+    var r = viewport.getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.28) prev();
+    else if(e.clientX - r.left > r.width * 0.72) next();
+  });
+
+  fit();
+  go(0);
+  setTimeout(fit, 50);
+})();
+</script>
+</body>
+</html>
