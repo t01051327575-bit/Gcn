@@ -1,3 +1,4 @@
+<!-- GCN v1223-1350 | 🩺📷 12/23 보호자 문의 3건 사진·영상 연결 — lumps/index.json `테디브라운|이희성`(눈·코 사진 2·카톡)·`우주|김현경`(타원 12/19 엑스레이 4·소변검사 2·초음파 모음 3·영상 3·카톡)·`구름|조민지`(영상 1·카톡) extra 맨 앞에 추가. 드라이브에만 있고 여기에 없어 원장님 뷰에 안 뜨던 것 -->
 <!-- GCN v1223-1212 | 🩺📷 12/23 12:00 회차 — 드라이브 `01_환자_검사·진료사진` 신규 3건(조제약 봉투) GCN·혹 기록 모음(lumps) 누적 반영: ① 수지(성유진) `261222_수지_성유진_조제약.jpg` — 피부약, 30일분에 15일 손기재(30→15일 수정), 식후, 봉투 조제일 12/8 ② 싯포(너와함개냥) 신규 카드 `261222_싯포_너와함개냥_조제약.jpg` — 심장약, 2회·30일분, 식전(식사 1시간 전 급여), 조제일 12/22 ③ 루이(강현) 신규 카드 `261222_루이_강현_조제약.jpg` — 소화장애약, 2회·5일분, 식후, 조제일 12/22 ④ 파일명·md5 대조 중복 0건 ⑤ lumps/index.json 캐시·LUMPV v1223-1212 (5개 화면), 설정 탭 v1223-1212 -->
 <!-- GCN v1222-2205 | 🩺📄 메이(이현주·서수경 님, soomei@naver.com) — 12/14 분당리더스 CT 검사 판독·원본영상(323MB) 반영: ① lumps/index.json `메이|이현주` 신설 — docTitle 「📄 12/14 분당리더스 CT 검사 판독 — 방광 결절·신장 경색/결석」 · docD 2026-12-14 · docSummary(Major 방광 좌측 앞배쪽 결절 7.5×5.6×8.6mm 양성/악성 감별 조직검사 필요·신장 국소 경색 의심+결석·전이 의심 없음 / Minor 비강 삼출·기관지염·분엽 담낭·비장 경도 종대·낫인대 지방·고관절 퇴행) · docNote 원문 Comment 요약 · docNow ② extra에 판독 원문 기록 ③ docMore — 리더스 원본영상 보는 방법 안내 6p 이미지화(may_ct_leaders_viewing_guide_p1~p6.png·PDF) ④ 원본 zip 323MB(338,325,976B·DICOM 1,632장)는 구글 드라이브 03_검사과_공유/01_환자_검사·진료사진에 업로드(https://drive.google.com/file/d/1ltDEkiqdiK1_XvYTzfFJn22_H6kKdD-k/view) · 보는 방법 PDF도 드라이브 백업 ⑤ 동명이묘 메이|이호정과 분리 ⑥ 캐시 lumps/index.json·LUMPV v1222-2205 (5개 화면) -->
 <!-- GCN v1221-1915 | 🩺📷 12/21 19:15 회차 — 드라이브 `01_환자_검사·진료사진` 신규 32건 GCN·혹 기록 모음(lumps) 누적 반영: ① 담비(염수진) 발패드 사진 2장·공지방 1장 — 정상 조직(부종 아님) ② 조이(김정환) 안과 사진 2장·공지방 1장 — 결막 부종·각막염·결막염·전포도막염(안내염)·안압 우22 좌21 ③ 우리(박정태) 오후 추가 22장 — 오픈수술실 5·치과처치 9·치과엑스레이 3+공지방·피부혹제거 2·덴펫 페리오 키트+치주염검사 공지방, 원장님 오후 코멘트(발치 3개·피부 혹 2개 제거·2주 뒤 발사) ④ 뽀미(박정태) 신규 2장 — 덴펫 페리오 키트·공지방, 세포검사 피지샘상피종(양성) ⑤ 인절미(권선주) 2장 — 왼쪽 가슴 혈청종 사진·공지방 ⑥ G-F-N 대조 새 사료·보조제 권고 없음 ⑦ lumps/index.json 캐시·LUMPV v1221-1915 (5개 화면), 설정 탭 v1221-1915 -->
@@ -1258,7 +1259,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'lab
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1223-1212'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1223-1350'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2218,7 +2219,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1223-1212',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1223-1350',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('next.json?v=1216-1820',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
