@@ -241,6 +241,85 @@ body.og .ogview{display:flex;flex-direction:column;align-items:center;justify-co
 .og-dice.r{right:72px;bottom:70px;transform:rotate(14deg)}
 .og-sign{margin-top:26px;font-size:26px;font-weight:800;color:#FDBA74;letter-spacing:.01em}
 .ogdot{position:absolute;border-radius:50%;opacity:.9}
+
+/* ===== 모드 탭 (🎁 전원 한 번에 배정 / 🎯 1명씩 뽑기) ===== */
+.mode-tabs{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;border-radius:999px;
+  background:rgba(2,6,23,.55);border:1px solid rgba(253,230,138,.26);width:fit-content;max-width:100%;margin:0 auto;
+  box-shadow:0 10px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06)}
+.mode-tab{appearance:none;border:0;background:transparent;color:#CBD5E1;font:inherit;font-weight:900;cursor:pointer;
+  padding:10px 16px;border-radius:999px;font-size:clamp(12.5px,1.5vw,16px);letter-spacing:-.01em;white-space:nowrap;
+  transition:background .2s, color .2s, box-shadow .2s; -webkit-tap-highlight-color:transparent}
+.mode-tab:hover{color:#fff}
+.mode-tab[aria-selected="true"]{color:#231400;background:linear-gradient(180deg,#FFF1C9 0%,#FCD34D 42%,#FB923C 100%);
+  box-shadow:0 6px 18px rgba(251,146,60,.38), inset 0 1px 0 rgba(255,255,255,.65)}
+.mode-tab:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* ===== 🎁 전원 한 번에 배정 ===== */
+.allstage{padding-bottom:clamp(16px,2.4vw,26px)}
+.allhint{margin:12px 0 0;font-size:clamp(12px,1.35vw,14px);line-height:1.55;color:var(--muted);font-weight:700}
+.allhint b{color:#FDE68A}
+.allstage .draw-btn{margin-top:12px}
+.allgrid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acard{display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:6px 9px;border-radius:13px;
+  background:rgba(2,6,23,.5);border:1px solid rgba(253,230,138,.18);
+  transition:border-color .2s, box-shadow .25s, background .25s}
+.ano{flex:0 0 46px;height:30px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:14.5px;letter-spacing:-.02em;color:#231400;white-space:nowrap;
+  background:linear-gradient(180deg,#FDE68A 0%,#F59E0B 100%);box-shadow:0 2px 8px rgba(245,158,11,.28)}
+.aname{flex:1;min-width:0;font-weight:900;font-size:clamp(13.5px,1.45vw,17px);color:#F8FAFC;line-height:1.22;
+  overflow-wrap:anywhere;word-break:keep-all}
+.allgrid.shuffling .acard{border-color:rgba(94,234,212,.26)}
+.allgrid.shuffling .acard .aname{color:#5EEAD4}
+.acard.done{border-color:rgba(253,230,138,.7);background:linear-gradient(180deg,rgba(245,158,11,.20),rgba(2,6,23,.55));
+  box-shadow:0 0 0 1px rgba(253,230,138,.22), 0 8px 22px rgba(245,158,11,.14)}
+.acard.done .ano{box-shadow:0 3px 12px rgba(245,158,11,.5)}
+.acard.done .aname{color:#FEF3C7}
+.acard.pop{animation:apop .36s cubic-bezier(.2,1.6,.35,1) both}
+@keyframes apop{0%{transform:scale(.88);filter:brightness(1.6)}55%{transform:scale(1.06)}100%{transform:scale(1);filter:none}}
+#allCheer{margin:14px 0 0}
+.all-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.all-actions .goldbtn,.all-actions .ghost{min-height:50px;border-radius:14px;font-size:clamp(14px,1.55vw,16.5px)}
+#allRedoBtn{grid-column:1 / -1;min-height:46px}
+#namesCard{margin:0 auto;width:100%;max-width:760px}
+@media (min-width:700px){
+  .allgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .acard{min-height:54px;padding:8px 12px;gap:10px}
+  .ano{flex-basis:52px;height:34px;font-size:16px}
+}
+@media (min-width:1120px){
+  .allgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .acard{min-height:62px}
+  .ano{flex-basis:50px}
+}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:80;
+  padding:12px 24px;border-radius:999px;background:linear-gradient(180deg,#FFF1C9,#FCD34D);color:#231400;
+  font-weight:900;font-size:16px;letter-spacing:-.01em;box-shadow:0 14px 34px rgba(0,0,0,.42);
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 인쇄 전용 영역 (화면에서는 숨김) */
+#printArea{display:none}
+
+/* ===== 인쇄 / PDF — 깔끔한 1장 배정표 ===== */
+@media print{
+  @page{size:A4 portrait;margin:11mm}
+  html,body{background:#fff !important;height:auto !important;min-height:0 !important;overflow:visible !important}
+  body > *{display:none !important}
+  body #printArea{display:block !important;color:#111;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+  #printArea .pr-head{text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
+  #printArea .pr-title{font-size:21px;font-weight:900;letter-spacing:-.02em}
+  #printArea .pr-sub{margin-top:4px;font-size:13px;font-weight:800;color:#333}
+  #printArea .pr-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  #printArea .pr-grid li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    border:1.5px solid #444;border-radius:8px;padding:6px 5px;min-height:39mm;text-align:center;break-inside:avoid;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .pr-no{font-size:15px;font-weight:900;color:#111;background:#FDE68A;border-radius:999px;padding:3px 12px;white-space:nowrap}
+  #printArea .pr-name{font-size:15px;font-weight:900;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
+  #printArea .pr-name.long{font-size:12.5px}
+  #printArea .pr-foot{margin-top:10px;text-align:center;font-size:12px;font-weight:800;color:#333}
+}
 </style>
 </head>
 <body>
@@ -262,7 +341,44 @@ body.og .ogview{display:flex;flex-direction:column;align-items:center;justify-co
     <p class="sub2"><b>온 마음을 다해 응원</b> · <b>소중한 오늘 감사</b> — 제주 AI 캠프 피날레</p>
   </header>
 
-  <main class="grid">
+  <nav class="mode-tabs" role="tablist" aria-label="럭키드로우 방식 선택">
+    <button class="mode-tab" id="tabAll" type="button" role="tab" aria-selected="true" aria-controls="panelAll">🎁 전원 한 번에 배정 <span id="tabAllN">(1~25번)</span></button>
+    <button class="mode-tab" id="tabOne" type="button" role="tab" aria-selected="false" aria-controls="panelOne" tabindex="-1">🎯 1명씩 뽑기</button>
+  </nav>
+
+  <!-- ===== 탭 1 (기본): 🎁 전원 한 번에 배정 (1~N번) ===== -->
+  <section class="stage allstage" id="panelAll" role="tabpanel" aria-labelledby="tabAll">
+    <div class="stage-top">
+      <span class="pill" id="allCountPill">총 25명 · 1~25번</span>
+      <div class="topbtns">
+        <button class="chipbtn test" id="testBtnAll" type="button" aria-label="사운드 테스트 — 두구두구·팡파레 미리 듣기">🎵 사운드 테스트</button>
+        <button class="chipbtn" id="soundBtnAll" type="button" aria-pressed="true">🔊 소리</button>
+      </div>
+    </div>
+
+    <p class="allhint">번호 카드에 이름이 <b>중복 없이 공정하게</b> 한 번에 배정됩니다. 명단을 바꾸면 번호도 자동으로 <b>1~N번</b>에 맞춰져요.</p>
+
+    <button class="draw-btn" id="allStartBtn" type="button"><span class="dice" aria-hidden="true">🎲</span> <span id="allStartTxt">전원 번호 배정 시작!</span></button>
+
+    <ol class="allgrid" id="allGrid" aria-label="1번~25번 번호 배정표"></ol>
+
+    <div class="cheer" id="allCheer" role="status" aria-live="polite" hidden></div>
+
+    <div class="all-actions" id="allActions" hidden>
+      <button class="goldbtn" id="allCopyBtn" type="button">📋 카톡 공유용 복사</button>
+      <button class="ghost" id="allPrintBtn" type="button">🖨️ 인쇄 / PDF</button>
+      <button class="ghost" id="allRedoBtn" type="button">🔄 다시 돌리기</button>
+    </div>
+
+    <div class="opts">
+      <div class="actrow">
+        <button class="ghost" id="namesToggleAll" type="button" aria-expanded="false" aria-controls="namesCard">📝 명단 수정 / 붙여넣기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 탭 2: 🎯 1명씩 뽑기 (기존 그대로) ===== -->
+  <div class="grid" id="panelOne" role="tabpanel" aria-labelledby="tabOne" hidden>
     <section class="stage" id="stage" aria-label="럭키드로우 추첨">
       <div class="stage-top">
         <span class="pill" id="countPill">총 25명 · 남은 25명</span>
@@ -306,24 +422,27 @@ body.og .ogview{display:flex;flex-direction:column;align-items:center;justify-co
         <ol class="winlist" id="winList"></ol>
         <p class="empty" id="emptyMsg">아직 당첨자가 없어요.<br><b>🎲 추첨 시작!</b>을 눌러 첫 주인공을 뽑아 보세요.</p>
       </section>
-
-      <section class="card names" id="namesCard" hidden aria-label="명단 편집">
-        <div class="card-head"><h2>📝 명단 편집</h2><span class="badge" id="nameBadge">25명</span></div>
-        <p class="hint">카톡방 멤버 이름을 <b>한 줄에 한 명</b>씩 붙여넣으면 바로 반영되고 이 기기에 저장됩니다.</p>
-        <textarea id="namesArea" rows="12" spellcheck="false" autocomplete="off" aria-label="참가자 명단 (한 줄에 한 명)"></textarea>
-        <div class="actrow">
-          <button class="goldbtn" id="applyNames" type="button">저장하고 반영</button>
-          <button class="ghost" id="defaultNames" type="button">기본 명단 복원</button>
-        </div>
-        <p class="status" id="namesStatus"></p>
-      </section>
     </div>
-  </main>
+  </div>
+
+  <!-- ===== 명단 편집 (두 탭 공용 — 어느 탭에서 열어도 같은 명단) ===== -->
+  <section class="card names" id="namesCard" hidden aria-label="명단 편집">
+    <div class="card-head"><h2>📝 명단 편집</h2><span class="badge" id="nameBadge">25명</span></div>
+    <p class="hint">카톡방 멤버 이름을 <b>한 줄에 한 명</b>씩 붙여넣으면 바로 반영되고 이 기기에 저장됩니다. 이름을 추가·삭제하면 <b>1~N번</b> 번호도 자동으로 맞춰져요.</p>
+    <textarea id="namesArea" rows="12" spellcheck="false" autocomplete="off" aria-label="참가자 명단 (한 줄에 한 명)"></textarea>
+    <div class="actrow">
+      <button class="goldbtn" id="applyNames" type="button">저장하고 반영</button>
+      <button class="ghost" id="defaultNames" type="button">기본 명단 복원</button>
+    </div>
+    <p class="status" id="namesStatus"></p>
+  </section>
 
   <footer class="foot">굿모닝펫동물병원 유희진 진심경영멘토 · 아듀 2026</footer>
 </div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
 
 <!-- OG 이미지 전용 뷰 (스크린샷용, 평소엔 숨김) -->
 <div class="ogview" id="ogView" aria-hidden="true">
@@ -370,7 +489,7 @@ var DEFAULT_NAMES = [
 ];
 
 var LS_KEY = 'jejuLuckyDraw2026_v1';
-var state = { names: DEFAULT_NAMES.slice(), winners: [], exclude: true, prize: '', sound: true };
+var state = { names: DEFAULT_NAMES.slice(), winners: [], exclude: true, prize: '', sound: true, allResult: null };
 
 function $(id){ return document.getElementById(id); }
 
@@ -390,6 +509,10 @@ function loadState(){
     if(typeof d.exclude === 'boolean') state.exclude = d.exclude;
     if(typeof d.prize === 'string') state.prize = d.prize.slice(0, 40);
     if(typeof d.sound === 'boolean') state.sound = d.sound;
+    if(d.allResult && Array.isArray(d.allResult.names) && Array.isArray(d.allResult.order)){
+      state.allResult = { names: d.allResult.names.slice(), order: d.allResult.order.slice() };
+      if(!validAllResult()) state.allResult = null;   /* 명단이 바뀌었거나 깨진 결과는 폐기 */
+    }
   }catch(e){}
 }
 function saveState(){
@@ -412,6 +535,31 @@ function rand(){ // 0 ~ 1
     return a[0] / 4294967296;
   }catch(e){ return Math.random(); }
 }
+
+/* 공정한 Fisher-Yates 셔플 (원본 불변, 중복 0 · 누락 0) */
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(rand() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function namesEqual(a, b){
+  if(!a || !b || a.length !== b.length) return false;
+  for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) return false;
+  return true;
+}
+function validAllResult(){
+  var r = state.allResult;
+  if(!r || !Array.isArray(r.names) || !Array.isArray(r.order)) return false;
+  if(r.names.length !== state.names.length || r.order.length !== state.names.length) return false;
+  if(!namesEqual(r.names, state.names)) return false;
+  var a = r.names.slice().sort(), b = r.order.slice().sort();
+  for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) return false;
+  return true;
+}
+function allResultOrder(){ return validAllResult() ? state.allResult.order : null; }
 
 /* ---------- 세로 슬롯 릴 (아래→위로 쭈르륵, 감속 정지) ---------- */
 var reelEl = $('reel');
@@ -891,7 +1039,7 @@ function playFanfare(ac, bus, t, compact){
 
 /* --- 사운드 테스트: 0.9초 두구두구 → 압축 팡파레 (약 2.9초) --- */
 function testSound(){
-  if(spinning) return;
+  if(spinning || allAnimating) return;
   unlockAudio();
   if(!state.sound){
     state.sound = true;
@@ -908,11 +1056,13 @@ function testSound(){
 
   testing = true;
   $('testBtn').textContent = '🎵 재생 중…';
+  $('testBtnAll').textContent = '🎵 재생 중…';
   updateControls(true);
   clearTimeout(testTimer);
   testTimer = setTimeout(function(){
     testing = false;
     $('testBtn').textContent = '🎵 사운드 테스트';
+    $('testBtnAll').textContent = '🎵 사운드 테스트';
     updateControls(true);
   }, 3100);
 }
@@ -1024,6 +1174,252 @@ var confetti = (function(){
   return { fire: fire, resize: resize };
 })();
 
+/* ========== 🎁 전원 한 번에 배정 (1~N번, Fisher-Yates) ==========
+   · 드럼롤 2.47초 + 라이즈 0.18초 = 2.65초 동안 이름 칸이 빠르게 섞이다가
+     무작위 순서로 “탁! 탁!” 감속하며 하나씩 정지 → 팡파레·박수·환호 + 컨페티 */
+var ALL_DUR = 2650, ALL_LOCK_START = 1150, ALL_LOCK_END = 2630;
+var allAnimating = false, allRafId = 0, allEls = [];
+
+function buildAllBoard(){
+  var grid = $('allGrid');
+  grid.textContent = '';
+  allEls = [];
+  for(var i = 0; i < state.names.length; i++){
+    var li = document.createElement('li');
+    li.className = 'acard';
+    var no = document.createElement('span');
+    no.className = 'ano'; no.textContent = (i + 1) + '번';
+    var nm = document.createElement('span');
+    nm.className = 'aname';
+    li.appendChild(no); li.appendChild(nm);
+    grid.appendChild(li);
+    allEls.push({ li: li, name: nm });
+  }
+}
+
+function hideAllCheer(){ var el = $('allCheer'); if(el) el.hidden = true; }
+function showAllCheer(animate){
+  var el = $('allCheer');
+  el.textContent = '🎉 1~' + state.names.length + '번 전원 번호 배정 완료! 온 마음을 다해 응원 · 소중한 오늘 감사!';
+  if(el.hidden || animate){
+    el.hidden = false;
+    if(animate){ el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+  }
+}
+
+/* 명단(또는 저장된 결과)에 맞춰 1~N번 카드판을 다시 그린다 */
+function syncAllBoard(){
+  if(allAnimating) return;
+  if(allEls.length !== state.names.length) buildAllBoard();
+  var order = allResultOrder();
+  $('allGrid').classList.remove('shuffling');
+  for(var i = 0; i < state.names.length; i++){
+    var el = allEls[i];
+    var nm = order ? order[i] : state.names[i];
+    if(el.name.textContent !== nm) el.name.textContent = nm;
+    el.li.classList.toggle('done', !!order);
+    if(!order) el.li.classList.remove('pop');
+  }
+  $('allActions').hidden = !order;
+  if(order) showAllCheer(false); else hideAllCheer();
+  updateControls(true);
+}
+
+function startAllAssign(){
+  if(allAnimating || spinning) return;
+  var snapshot = state.names.slice();
+  var n = snapshot.length;
+  if(!n) return;
+  var result = shuffle(snapshot);   /* 최종 번호 1~N = result[0..N-1] — 중복 0 · 누락 0 */
+
+  allAnimating = true;
+  state.allResult = null;
+  saveState();
+  hideAllCheer();
+  $('allActions').hidden = true;
+  if(allEls.length !== n) buildAllBoard();
+  $('allGrid').classList.add('shuffling');
+  for(var i = 0; i < n; i++) allEls[i].li.classList.remove('done', 'pop');
+  updateControls(true);
+
+  var t0 = performance.now();   /* 클릭 순간부터 2.65초 타임라인(오디오·카드 정지 공통 기준) */
+
+  /* [전원 번호 배정 시작!] 첫 클릭 제스처 안에서 AudioContext unlock + 드럼롤·라이즈 예약 */
+  if(state.sound){
+    var ac = unlockAudio();
+    if(ac){
+      if(ac.state === 'suspended') ac.resume();
+      var bus = newBus(ac);
+      var a0 = ac.currentTime + 0.015;
+      scheduleDrumroll(ac, bus, a0, ROLL_SEC);
+      scheduleRise(ac, bus, a0 + ROLL_SEC, RISE_SEC);
+    }
+  }
+
+  /* 정지 순서는 무작위, 정지 간격은 점점 길어지며 감속 (탁탁탁…탁…탁) */
+  var lockOrder = shuffle(snapshot.map(function(_, idx){ return idx; }));
+  var r = n > 1 ? Math.pow(4, 1 / (n - 1)) : 1;
+  var unit = 0;
+  for(var k = 0; k < n; k++) unit += Math.pow(r, k);
+  var firstInt = (ALL_LOCK_END - ALL_LOCK_START) / unit;
+  var lockTimes = [], acc = ALL_LOCK_START;
+  for(k = 0; k < n; k++){ lockTimes.push(acc); acc += firstInt * Math.pow(r, k); }
+
+  var nextFlip = [], locked = [];
+  for(k = 0; k < n; k++){ nextFlip.push(0); locked.push(false); }
+  var lockPtr = 0;
+
+  function frame(){
+    var t = performance.now() - t0;
+    /* 아직 안 멈춘 카드들은 이름을 빠르게 섞는다 */
+    for(var ci = 0; ci < n; ci++){
+      if(locked[ci]) continue;
+      if(t >= nextFlip[ci]){
+        allEls[ci].name.textContent = snapshot[(Math.random() * n) | 0];
+        nextFlip[ci] = t + 32 + Math.random() * 32;
+      }
+    }
+    /* 정해진 시각에 하나씩 탁! 멈춤 */
+    while(lockPtr < n && t >= lockTimes[lockPtr]){
+      var idx = lockOrder[lockPtr];
+      locked[idx] = true;
+      allEls[idx].name.textContent = result[idx];
+      allEls[idx].li.classList.add('done', 'pop');
+      lockPtr++;
+    }
+    if(t < ALL_DUR){
+      allRafId = requestAnimationFrame(frame);
+    } else {
+      finishAllAssign(snapshot, result);
+    }
+  }
+  allRafId = requestAnimationFrame(frame);
+}
+
+function finishAllAssign(snapshot, result){
+  allAnimating = false;
+  if(allRafId){ cancelAnimationFrame(allRafId); allRafId = 0; }
+  $('allGrid').classList.remove('shuffling');
+  if(!namesEqual(snapshot, state.names)){   /* 배정 중 명단이 바뀐 경우에는 결과 폐기 */
+    syncAllBoard();
+    return;
+  }
+  state.allResult = { names: snapshot.slice(), order: result.slice() };
+  saveState();
+  for(var i = 0; i < result.length; i++){
+    allEls[i].name.textContent = result[i];
+    allEls[i].li.classList.add('done');
+  }
+  $('allActions').hidden = false;
+  showAllCheer(true);
+  confetti.fire();
+  /* 정지 순간: 시상식 팡파레 + 심벌 크래시 + 박수·환호 */
+  if(state.sound){
+    var acf = getAC();
+    if(acf){
+      if(acf.state === 'suspended') acf.resume();
+      var fbus = newBus(acf);
+      playFanfare(acf, fbus, acf.currentTime + 0.008, false);
+    }
+  } else {
+    stopBus();
+  }
+  updateControls(true);
+}
+
+/* ---------- 복사 · 인쇄 · 다시 돌리기 · 토스트 ---------- */
+var toastTimer = null;
+function showToast(msg){
+  var el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+}
+function allCopyText(){
+  var order = allResultOrder();
+  if(!order) return '';
+  return order.map(function(nm, i){ return (i + 1) + '번 ' + nm; }).join('\n');
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    try{ ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyAll(){
+  var text = allCopyText();
+  if(!text) return;
+  var fail = function(){ showToast('복사가 안 됐어요 — 다시 한 번 눌러 주세요'); };
+  var ok = function(){ showToast('복사됐어요!'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, function(){ legacyCopy(text) ? ok() : fail(); });
+  } else {
+    legacyCopy(text) ? ok() : fail();
+  }
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function buildPrintArea(){
+  var order = allResultOrder();
+  var area = $('printArea');
+  area.textContent = '';
+  if(!order) return;
+  var d = new Date();
+  var ds = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+
+  var head = document.createElement('div'); head.className = 'pr-head';
+  var tt = document.createElement('div'); tt.className = 'pr-title'; tt.textContent = '🎉 2026 제주 AI 캠프 · 럭키드로우 — 전원 번호 배정표';
+  var ss = document.createElement('div'); ss.className = 'pr-sub'; ss.textContent = '아듀 2026 · 총 ' + order.length + '명 · ' + ds;
+  head.appendChild(tt); head.appendChild(ss);
+
+  var grid = document.createElement('ol'); grid.className = 'pr-grid';
+  for(var i = 0; i < order.length; i++){
+    var li = document.createElement('li');
+    var no = document.createElement('span'); no.className = 'pr-no'; no.textContent = (i + 1) + '번';
+    var nm = document.createElement('span'); nm.className = 'pr-name'; nm.textContent = order[i];
+    if(order[i].length > 16) nm.className = 'pr-name long';
+    li.appendChild(no); li.appendChild(nm);
+    grid.appendChild(li);
+  }
+  var foot = document.createElement('div'); foot.className = 'pr-foot';
+  foot.textContent = '굿모닝펫동물병원 유희진 진심경영멘토 · 아듀 2026';
+
+  area.appendChild(head); area.appendChild(grid); area.appendChild(foot);
+}
+function printAll(){
+  if(!validAllResult()) return;
+  buildPrintArea();
+  window.print();
+}
+function redoAll(){
+  if(allAnimating || spinning) return;
+  if(validAllResult()){
+    if(!confirm('번호를 다시 배정할까요? 지금 결과는 새 번호로 바뀝니다.')) return;
+  }
+  startAllAssign();
+}
+
+/* ---------- 탭 전환 ---------- */
+var currentTab = 'all';
+function switchTab(tab){
+  if(tab !== 'all' && tab !== 'one') return;
+  currentTab = tab;
+  var isAll = tab === 'all';
+  $('tabAll').setAttribute('aria-selected', isAll ? 'true' : 'false');
+  $('tabOne').setAttribute('aria-selected', isAll ? 'false' : 'true');
+  $('tabAll').tabIndex = isAll ? 0 : -1;
+  $('tabOne').tabIndex = isAll ? -1 : 0;
+  $('panelAll').hidden = !isAll;
+  $('panelOne').hidden = isAll;
+}
+
 /* ---------- 상태 표시 ---------- */
 var spinning = false;
 
@@ -1041,9 +1437,25 @@ function updateControls(keepDisplay){
   $('undoBtn').disabled = spinning || state.winners.length === 0;
   $('resetBtn').disabled = spinning || state.winners.length === 0;
   $('emptyMsg').hidden = state.winners.length > 0;
-  $('soundBtn').textContent = state.sound ? '🔊 소리' : '🔇 꺼짐';
+  /* 🎁 전원 한 번에 배정 탭 */
+  $('allCountPill').textContent = '총 ' + total + '명 · 1~' + total + '번';
+  $('tabAllN').textContent = '(1~' + total + '번)';
+  $('allGrid').setAttribute('aria-label', '1번~' + total + '번 번호 배정표');
+  var hasAll = !!allResultOrder() && !allAnimating;
+  $('allStartBtn').hidden = hasAll;
+  $('allStartBtn').disabled = allAnimating || spinning;
+  $('allStartBtn').classList.toggle('spinning', allAnimating);
+  $('allStartTxt').textContent = allAnimating ? '번호 배정 중…' : '전원 번호 배정 시작!';
+  $('allActions').hidden = !hasAll;
+  $('allRedoBtn').disabled = allAnimating || spinning;
+  /* 소리 버튼(두 탭 공용 상태) */
+  var sbTxt = state.sound ? '🔊 소리' : '🔇 꺼짐';
+  $('soundBtn').textContent = sbTxt;
   $('soundBtn').setAttribute('aria-pressed', state.sound ? 'true' : 'false');
-  if($('testBtn')) $('testBtn').disabled = spinning || testing;
+  $('soundBtnAll').textContent = sbTxt;
+  $('soundBtnAll').setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+  if($('testBtn')) $('testBtn').disabled = spinning || testing || allAnimating;
+  if($('testBtnAll')) $('testBtnAll').disabled = spinning || testing || allAnimating;
   if(!spinning && rem === 0 && !keepDisplay){
     reelEl.classList.remove('win');
     $('reelLabel').textContent = '모든 참가자가 당첨됐어요 🎊';
@@ -1087,7 +1499,7 @@ function renderRecords(){
 
 /* ---------- 추첨 ---------- */
 function draw(){
-  if(spinning) return;
+  if(spinning || allAnimating) return;
   var p = pool();
   if(!p.length) return;
 
@@ -1214,17 +1626,62 @@ function applyNames(silent){
     return;
   }
   state.names = arr;
+  if(state.allResult && !namesEqual(state.allResult.names, state.names)) state.allResult = null;   /* 명단이 바뀌면 이전 배정 결과는 폐기 */
   saveState();
   $('namesStatus').textContent = '✅ 반영·저장됨 · 총 ' + arr.length + '명';
-  updateControls(true);
+  syncAllBoard();
   if(!silent) $('namesArea').blur();
 }
 
 var nameTimer = null;
+function toggleNames(){
+  var card = $('namesCard');
+  var open = card.hidden;
+  card.hidden = !open;
+  ['namesToggle', 'namesToggleAll'].forEach(function(id){
+    $(id).setAttribute('aria-expanded', open ? 'true' : 'false');
+    $(id).textContent = open ? '📝 명단 편집 닫기' : '📝 명단 수정 / 붙여넣기';
+  });
+  if(open){
+    $('namesArea').value = state.names.join('\n');
+    $('namesStatus').textContent = '';
+    try{ card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
+  }
+}
 function bind(){
   $('drawBtn').addEventListener('click', draw);
   $('undoBtn').addEventListener('click', undo);
   $('resetBtn').addEventListener('click', resetAll);
+
+  /* 탭 */
+  $('tabAll').addEventListener('click', function(){ switchTab('all'); });
+  $('tabOne').addEventListener('click', function(){ switchTab('one'); });
+  $('tabAll').addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); switchTab('one'); $('tabOne').focus(); }
+  });
+  $('tabOne').addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); switchTab('all'); $('tabAll').focus(); }
+  });
+
+  /* 🎁 전원 한 번에 배정 */
+  $('allStartBtn').addEventListener('click', startAllAssign);
+  $('allCopyBtn').addEventListener('click', copyAll);
+  $('allPrintBtn').addEventListener('click', printAll);
+  $('allRedoBtn').addEventListener('click', redoAll);
+  $('testBtnAll').addEventListener('click', testSound);
+  $('soundBtnAll').addEventListener('click', function(){
+    state.sound = !state.sound;
+    saveState();
+    if(state.sound){
+      unlockAudio();
+      updateControls(true);
+      beep(880, 0.09, 'triangle', 0.05);
+    } else {
+      stopBus();
+      updateControls(true);
+    }
+  });
+  $('namesToggleAll').addEventListener('click', toggleNames);
 
   $('excludeChk').addEventListener('change', function(){
     state.exclude = $('excludeChk').checked;
@@ -1252,20 +1709,7 @@ function bind(){
     }
   });
 
-  $('namesToggle').addEventListener('click', function(){
-    var card = $('namesCard');
-    var open = card.hidden;
-    card.hidden = !open;
-    $('namesToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
-    if(open){
-      $('namesArea').value = state.names.join('\n');
-      $('namesStatus').textContent = '';
-      $('namesToggle').textContent = '📝 명단 편집 닫기';
-      try{ card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
-    } else {
-      $('namesToggle').textContent = '📝 명단 수정 / 붙여넣기';
-    }
-  });
+  $('namesToggle').addEventListener('click', toggleNames);
 
   $('namesArea').addEventListener('input', function(){
     clearTimeout(nameTimer);
@@ -1280,14 +1724,16 @@ function bind(){
   $('defaultNames').addEventListener('click', function(){
     if(!confirm('기본 명단(25명)으로 되돌릴까요? (당첨 기록은 그대로 유지됩니다)')) return;
     state.names = DEFAULT_NAMES.slice();
+    state.allResult = null;
     saveState();
     $('namesArea').value = state.names.join('\n');
     $('namesStatus').textContent = '✅ 기본 명단 25명으로 복원했어요.';
-    updateControls(true);
+    syncAllBoard();
   });
 
   document.addEventListener('keydown', function(e){
     if(e.code !== 'Space' && e.key !== ' ') return;
+    if(currentTab !== 'one') return;
     var tag = (e.target && e.target.tagName) || '';
     if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'SELECT') return;
     e.preventDefault();
@@ -1332,9 +1778,13 @@ if(state.winners.length){
 } else {
   setStatic('준비됐나요?', false);
 }
+switchTab('all');
+syncAllBoard();
 updateControls(true);
 
 window.__luckyDraw = { draw: draw, state: state, pool: pool, setStatic: setStatic,
+  all: { start: startAllAssign, result: function(){ return state.allResult; }, copyText: allCopyText,
+         copy: copyAll, redo: redoAll, print: printAll, tab: switchTab, shuffle: shuffle },
   audio: { unlock: unlockAudio, test: testSound, stop: stopBus, renderOffline: renderOffline,
            ctx: function(){ return audioCtx; }, live: function(){ return liveBus; } } };
 })();
