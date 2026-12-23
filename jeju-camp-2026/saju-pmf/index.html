@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3A2A20">
-<title>사주는 온도의 함수, 시장은 검증의 함수 · 2026 제주 AI 캠프 저녁 특강(녹음 17)</title>
-<meta name="description" content="2026 제주 AI 캠프 · 저녁 특강(녹음 17, 2시간 9분 10초) — 김영기 공학박사 「사주는 온도의 함수다」 이어 강의 + AI 페르소나·시장 적합성(PMF)·PSR 기획서·MVP 자동 생성 + 합성 데이터 편향 경고">
+<title>사주는 온도의 함수다 · 김영기 공학박사 — 2026 제주 AI 캠프 저녁 특강 1부(녹음 17)</title>
+<meta name="description" content="2026 제주 AI 캠프 · 저녁 특강 1부(녹음 17) — 김영기 공학박사 「사주는 온도의 함수다」 이어 강의 + 질의응답. 24절기·오행 · 올해 낮 12시 → 내년 낮 2시 · 다섯 성향 · 흑·은·금수저 · 10년 주기 사계절 · 고수할 때와 스톱할 때 · 공간과 사람">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233A2A20'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle' fill='%23fff'%3E%F0%9F%8C%A1%3C/text%3E%3C/svg%3E">
-<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630) -->
+<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630 · ?v=2 캐시 우회) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 제주 AI 캠프">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="사주는 온도의 함수, 시장은 검증의 함수 (제주 AI 캠프 저녁 특강 · 녹음 17)">
-<meta property="og:description" content="온도의 함수 · 10년 주기 사계절 · PMF 먼저 · Nemotron 한국어 페르소나 · PSR 프레임워크 → MVP · 합성 데이터 주의">
+<meta property="og:title" content="사주는 온도의 함수다 — 김영기 공학박사 (제주 AI 캠프 · 녹음 17 · 1부)">
+<meta property="og:description" content="온도의 함수 · 24절기·오행 · 다섯 성향 · 10년 주기 사계절 · 고수할 때와 스톱할 때 · 공간과 사람">
 <meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/saju-pmf/">
-<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/saju-pmf/og.png">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/saju-pmf/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="사주는 온도의 함수, 시장은 검증의 함수 · 제주 AI 캠프 저녁 특강 웹 슬라이드 표지">
+<meta property="og:image:alt" content="사주는 온도의 함수다 — 10년 주기 사계절 · 제주 AI 캠프 저녁 특강 1부 웹 슬라이드 표지">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="사주는 온도의 함수, 시장은 검증의 함수 (제주 AI 캠프 저녁 특강 · 녹음 17)">
-<meta name="twitter:description" content="온도의 함수 · 10년 주기 사계절 · PMF 먼저 · Nemotron 한국어 페르소나 · PSR 프레임워크 → MVP · 합성 데이터 주의">
-<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/saju-pmf/og.png">
+<meta name="twitter:title" content="사주는 온도의 함수다 — 김영기 공학박사 (제주 AI 캠프 · 녹음 17 · 1부)">
+<meta name="twitter:description" content="온도의 함수 · 24절기·오행 · 다섯 성향 · 10년 주기 사계절 · 고수할 때와 스톱할 때 · 공간과 사람">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/saju-pmf/og.png?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -430,85 +430,118 @@ ul.dots li b{color:var(--n1)}
 .fl-c.dark b{color:#E7BE84} .fl-c.dark span{color:#DCCEB8}
 .fl-ar{display:flex;align-items:center;font-size:22px;font-weight:900;color:var(--n2)}
 .xmark{display:inline-block;background:#FBECE6;border:1.5px solid #E0B3A4;color:#9C3A2A;font-size:13px;font-weight:900;border-radius:999px;padding:5px 12px}
+
+/* ===== saju-pmf (1부 전용) 추가 ===== */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fcard{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--n2);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;min-height:292px}
+.fcard .fn{font-size:26px;font-weight:900;color:var(--n2);line-height:1.05}
+.fcard h3{margin:9px 0 0;font-size:21px;color:var(--n0);letter-spacing:-.02em;line-height:1.25}
+.fcard p{margin:9px 0 0;font-size:15.6px;font-weight:700;line-height:1.52;color:var(--ink2)}
+.fcard.gold{border-color:var(--gold);border-top-color:var(--gold);background:var(--goldbg)}
+.fcard.gold .fn{color:var(--gold)} .fcard.gold h3{color:#6A5210}
+.hnote b{color:var(--n1)}
+.nextdeck{margin-top:16px;display:flex;align-items:center;gap:14px}
+.nextbtn{display:inline-flex;align-items:center;gap:10px;background:#E7BE84;color:#2A1E15;font-weight:900;font-size:17px;padding:12px 22px;border-radius:999px;text-decoration:none;letter-spacing:-.01em;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.nextbtn:hover{filter:brightness(1.06)}
+.nextnote{font-size:12.5px;color:#BBA88C;font-weight:700}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="topbar">
     <div class="tb-left">
-      <span class="tb-title">사주는 온도의 함수, 시장은 검증의 함수</span>
+      <span class="tb-title">사주는 온도의 함수다 — 김영기 공학박사</span>
       <span class="tb-dot">·</span>
-      <span class="tb-sub">2026 제주 AI 캠프 · 저녁 특강 (녹음 17)</span>
+      <span class="tb-sub">2026 제주 AI 캠프 · 저녁 특강 1부 (녹음 17)</span>
     </div>
-    <div class="tb-right"><span id="slideNow">01 / 12</span></div>
+    <div class="tb-right"><span id="slideNow">01 / 10</span></div>
     <div id="progress"><div id="progressFill"></div></div>
   </div>
   <div id="viewport">
     <div id="stage">
 
-<section class="slide" id="s1" data-title="표지 — 사주는 온도의 함수, 시장은 검증의 함수 (제주 AI 캠프 저녁 특강 · 녹음 17)">
+<section class="slide" id="s1" data-title="표지 — 사주는 온도의 함수다 (김영기 공학박사 · 녹음 17 1부)">
   <div class="cover-grid"></div>
   <div class="cover-in">
     <div class="cover-top">
-      <span class="cv-pill">2026 제주 AI 캠프 · 저녁 특강</span>
+      <span class="cv-pill">2026 제주 AI 캠프 · 저녁 특강 · 1부</span>
       <span class="cv-no">녹음 17 · 2026. 12. 23</span>
     </div>
     <div class="cv-mid">
-      <div class="cv-kick anim" style="--d:.05">「사주는 온도의 함수다」 이어 강의 + AI 시장 검증 시연 · 2시간 9분 10초</div>
-      <h1 class="cv-title sm anim" style="--d:.12">사주는 온도의 함수,<br><em>시장은 검증의 함수</em></h1>
-      <p class="cv-sub sm anim" style="--d:.2">① 김영기 공학박사 — 온도·계절·10년 주기 사계절<br>② AI 페르소나로 <b>시장(PMF) 검증</b> → <b>PSR 기획서</b> → <b>MVP 자동 생성</b></p>
+      <div class="cv-kick anim" style="--d:.05">김영기 공학박사 「사주는 온도의 함수다」 이어 강의 + 질의응답 · 20:00~20:20 (추정)</div>
+      <h1 class="cv-title sm anim" style="--d:.12">사주는<br><em>온도의 함수다</em></h1>
+      <p class="cv-sub sm anim" style="--d:.2">24절기·오행으로 읽는 기질 — 올해 낮 12시 → <b>내년 낮 2시</b><br><b>10년 주기 사계절</b> · 고수할 때와 스톱할 때 · 사는 공간과 사람</p>
       <div class="cv-chips anim" style="--d:.28">
-        <span><b>온도</b>의 함수</span><span><b>10년</b> 주기 사계절</span><span><b>PMF</b> 먼저</span>
-        <span><b>PSR</b> 프레임워크</span><span><b>합성 데이터</b> 주의</span>
+        <span><b>온도</b>의 함수</span><span><b>24절기</b>·오행</span><span><b>다섯</b> 성향</span>
+        <span><b>10년</b> 주기 사계절</span><span><b>고수</b>·스톱</span>
       </div>
     </div>
     <div class="cover-foot">
-      <div><div class="who">김영기 공학박사(사주 파트) · 정리 굿모닝펫_AI작업 · 유희진 부원장님</div><div class="when">2026. 12. 23 (수) · 녹음 17 (2시간 9분 10초 · 19:10~21:19)</div></div>
+      <div><div class="who">김영기 공학박사 (사주 파트) · 정리 굿모닝펫_AI작업 · 유희진 부원장님</div><div class="when">2026. 12. 23 (수) · 녹음 17 1부 (20:00~20:20 추정) · 전체 2시간 9분 10초 중</div></div>
     </div>
   </div>
   <div class="cv-coin"><span>17</span></div>
 </section>
 
-<section class="slide" data-title="한눈에 — 저녁 특강 두 갈래: 사주(온도) 그리고 AI(시장 검증)">
-  <div class="hd"><div class="tag">한눈에</div><div class="ht"><div class="kick">2026 제주 AI 캠프 · 저녁 특강 (녹음 17 · 2시간 9분 10초)</div><h2>저녁 특강 두 갈래 — <span class="hl">사주</span>(온도) 그리고 <span class="hl">AI</span>(시장 검증)</h2></div><div class="pg">02 / 12</div></div>
+<section class="slide" data-title="한눈에 — 1부 지도: 온도의 함수 · 다섯 성향 · 10년 주기 사계절">
+  <div class="hd"><div class="tag">한눈에</div><div class="ht"><div class="kick">2026 제주 AI 캠프 · 저녁 특강 · 녹음 17 · 1부 (20:00~20:20 추정)</div><h2>1부 지도 — <span class="hl">온도의 함수</span> · <span class="hl">다섯 성향</span> · <span class="hl">10년 주기 사계절</span></h2></div><div class="pg">02 / 10</div></div>
   <div class="r3 big big3" style="margin-top:auto">
     <div class="rcard anim" style="--d:.08">
       <div class="n">1</div>
-      <h3>사주 — 온도의 함수</h3>
-      <p>“<b>사주는 태어난 순간의 온도다.</b>” 24절기·계절·오행으로 기질이 갈리고, <b>10년 주기 사계절</b>로 인생이 흐릅니다. <span style="color:var(--gold);font-weight:900">20:00~20:20</span></p>
+      <h3>사주는 온도의 함수</h3>
+      <p>“<b>사주는 태어난 순간의 온도다.</b>” 24절기·계절·오행으로 기질이 갈리고, <b>올해 낮 12시 → 내년 낮 2시</b> — “내년이 더 뜨거워요.” <span style="color:var(--gold);font-weight:900">20:00~20:06</span></p>
     </div>
     <div class="rcard anim gold" style="--d:.16">
       <div class="n">2</div>
-      <h3>AI — 시장 검증(PMF)</h3>
-      <p>“<b>시장에서 먹히는가</b>를 먼저 검증한다.” NVIDIA <b>Nemotron</b> 한국어 페르소나로 <b>가상 인터뷰</b> → <b>PSR 기획서</b> → <b>MVP 사이트</b>. <span style="color:var(--gold);font-weight:900">20:20~20:41</span></p>
+      <h3>다섯 성향 · 흑·은·금수저</h3>
+      <p>편인·정인 / 주장 강한 형 / 식신·상관 / 편재 / 편관 — “<b>대부분은 한 가지만</b> 타고난다.” 출발선은 달라도 <b>3대가 적선하면 금수저</b>. <span style="color:var(--gold);font-weight:900">20:05~20:10</span></p>
     </div>
     <div class="rcard anim" style="--d:.24">
       <div class="n">3</div>
-      <h3>경고 — 합성 데이터</h3>
-      <p>“합성 페르소나는 <b>소수자를 지운다.</b>” 장애인 0명·자살 시도 0명처럼 비어 버린 사람을 조심하고, <b>실제 데이터로 다시 검증</b>. <span style="color:var(--gold);font-weight:900">20:41~21:00</span></p>
+      <h3>10년 주기 사계절</h3>
+      <p>봄 뿌리고 · 여름 열매 · 가을 거두고 · 겨울 기획 — “<b>고수할 때와 스톱할 때</b>를 알아야 된다. 그리고 <b>살아가는 공간과 사람</b>을 잘 선택하라.” <span style="color:var(--gold);font-weight:900">20:08~20:10</span></p>
     </div>
   </div>
-  <div class="band bigband anim" style="--d:.3;margin-top:16px;margin-bottom:auto"><b>정직 표기</b><span>2시간 9분 10초 중 앞 50분(19:10~20:00)은 식사·잡담이라 <b>내용이 거의 없습니다</b>. 그 뒤로 <b>확실하게 들린 말만</b> 담았습니다.</span></div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>02 · 한눈에</span></div>
+  <div class="band bigband anim" style="--d:.32;margin-top:16px;margin-bottom:auto"><b>정직 표기</b><span>2시간 9분 10초 중 이 1부는 <b>20:00~20:20(추정)</b>. 앞 50분(19:10~20:00)은 식사·잡담이라 내용이 거의 없고, 자동 전사(ASR)라 <b>확실하게 들린 말만</b> 담았습니다.</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>02 · 한눈에 (1부 지도)</span></div>
 </section>
 
-<section class="slide" data-title="3S ① 3분 스피치 핵심 정리 — 사주는 태어난 순간의 온도다">
-  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · 사주 파트</div><h2>사주는 <span class="hl">태어난 순간의 온도</span>다 — 올해보다 <span class="hl">내년이 더 뜨겁다</span></h2></div><div class="pg">03 / 12</div></div>
-  <div class="qcard anim" style="--d:.06">
+<section class="slide" data-title="3S ① 사주는 태어난 순간의 온도다 — 올해보다 내년이 더 뜨겁다">
+  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · 사주 파트 (1/3)</div><h2>사주는 <span class="hl">태어난 순간의 온도</span>다 — 올해보다 <span class="hl">내년이 더 뜨겁다</span></h2></div><div class="pg">03 / 10</div></div>
+  <div class="qcard big anim" style="--d:.06">
     <div class="qk">녹음 20:01 · 전사 오인식 부분 정리</div>
     <div class="bigq">“인생은 [에너지]의 함수입니다. … <span class="hl">사주는 태어난 순간의 온도다.</span>”<br>“올해는 낮 12시라고 치면 내년은 낮 2시예요. … <span class="hl">내년이 더 뜨거워요.</span>”</div>
   </div>
   <div class="r3 tall" style="margin-top:14px">
     <div class="rcard anim" style="--d:.14"><div class="n">🌡</div><h3>24절기 · 계절 · 오행</h3><p>1년 24절기 중 <b>어느 때 태어났는지</b>가 삶의 패턴을 가른다 — “24가지의 종류의 삶의 패턴이 있다.” 겨울은 물(수), 봄은 나무(목), 여름은 불(화), 가을은 쇠(금).</p></div>
-    <div class="rcard anim" style="--d:.2"><div class="n">5</div><h3>다섯 가지 성향</h3><p>편인·정인(공부·봉사) · 주장 강한 형 · 식신·상관(자유) · 편재(돈) · 편관(존경). “<b>대부분은 한 가지</b>만 타고난다.”</p></div>
-    <div class="rcard gold anim" style="--d:.26"><div class="n">📈</div><h3>흑수저 · 은수저 · 금수저</h3><p>출발선은 다르지만 <b>그래프를 거쳐 간다</b> — “<b>3대가 적선하면 금수저가 된다.</b>” 나는 지금 어느 위치인지부터 본다.</p></div>
+    <div class="rcard gold anim" style="--d:.2"><div class="n">📈</div><h3>올해 낮 12시 → 내년 낮 2시</h3><p>“올해하고 내년이 가장 뜨거운 해” — “<b>내년이 더 뜨거워요.</b> 그래서 내년을 좀 더 <b>냉철하게 대비</b>를 해야 됩니다.”</p></div>
+    <div class="rcard anim" style="--d:.26"><div class="n">🤝</div><h3>나를 반대하는 사람</h3><p>내가 가진 것과 반대되는 기운이 필요하다 — “<b>그게 나한테 필요한 에너지</b>라는 뜻이에요.” 결혼도 반대 성향이 잘 어울린다.</p></div>
   </div>
-  <div class="band bigband anim" style="--d:.32;margin-top:auto"><b>한 줄</b><span>나를 반대하는 사람이 있어야 한다 — “<b>그게 나한테 필요한 에너지</b>라는 뜻이에요.”</span></div>
+  <div class="band bigband anim" style="--d:.32;margin-top:auto"><b>한 줄</b><span>“<b>겨울에 태어난 사람은 봄에 태어난 사람의 도움을 받고 살아간다.</b>” — 서로 반대되는 기운이 서로를 채운다.</span></div>
   <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>03 · 3S ① 사주: 온도의 함수</span></div>
 </section>
 
-<section class="slide" data-title="3S ① (2/4) — 10년마다 사계절이 온다: 고수할 때와 스톱할 때">
-  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · 사주 파트 (2)</div><h2>10년마다 <span class="hl">사계절</span>이 온다 — <span class="hl">고수할 때와 스톱할 때</span></h2></div><div class="pg">04 / 12</div></div>
+<section class="slide" data-title="3S ① (2/3) — 다섯 가지 성향과 흑·은·금수저">
+  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · 사주 파트 (2/3)</div><h2>다섯 가지 성향 — “<span class="hl">대부분은 한 가지만 타고난다</span>”</h2></div><div class="pg">04 / 10</div></div>
+  <div class="five anim" style="--d:.06;margin-top:4px">
+    <div class="fcard"><div class="fn">①</div><h3>편인 · 정인</h3><p>공부를 좋아하고, 남을 돕기를 좋아하는 사람</p></div>
+    <div class="fcard"><div class="fn">②</div><h3>비견·겁재 계열</h3><p>자기 주장이 강하고 정치적 성향·고집이 강한 사람 <span style="color:var(--gold)">◐</span></p></div>
+    <div class="fcard"><div class="fn">③</div><h3>식신 · 상관</h3><p>혼자 돌아다니며 밖에서 뭔가 하는 사람</p></div>
+    <div class="fcard"><div class="fn">④</div><h3>편재</h3><p>“돈이 안 벌리면 일 안 하는” — 돈을 보는 사람</p></div>
+    <div class="fcard gold"><div class="fn">⑤</div><h3>편관</h3><p>존경받고 높이 가면 된다고 생각하는 사람</p></div>
+  </div>
+  <div class="band bigband anim" style="--d:.18;margin-top:14px"><b>성향 한 줄</b><span>“이걸 다 가질 수 없어. <b>대부분은 한두 가지, 정말 하나만</b> 가.” <span style="opacity:.8;font-weight:700">(20:06~20:10 · ◐)</span></span></div>
+  <div class="vs anim" style="--d:.26;margin-top:12px">
+    <div class="vc old"><h4>✕ 출발선이 다르면 끝?</h4><p>흑수저 · 은수저 · 금수저 — 출발선은 다르지만 <b>그래프를 거쳐 간다.</b></p></div>
+    <div class="ar">→</div>
+    <div class="vc new"><h4>○ “3대가 적선하면 금수저가 된다”</h4><p>나는 지금 어느 위치인지부터 보고, 내가 쌓는 몫을 봅니다.</p></div>
+  </div>
+  <div class="band bigband anim" style="--d:.34;margin-top:12px;margin-bottom:auto"><b>좋은 숫자·방향·색</b><span>사람마다 <b>좋은 숫자·좋은 방향·좋은 색</b>이 따로 있다 — “본인의 에너지를 돋우는 색깔.” <span style="opacity:.8;font-weight:700">(20:10 · ◐)</span></span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>04 · 3S ① 다섯 성향 · 흑·은·금수저</span></div>
+</section>
+
+<section class="slide" data-title="3S ① (3/3) — 10년마다 사계절이 온다: 고수할 때와 스톱할 때">
+  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · 사주 파트 (3/3)</div><h2>10년마다 <span class="hl">사계절</span>이 온다 — <span class="hl">고수할 때와 스톱할 때</span></h2></div><div class="pg">05 / 10</div></div>
   <div class="flowline big anim" style="--d:.06">
     <div class="fl-c dark"><div class="fi">❄️</div><b>겨울</b><span>방 안에서 <b>기획</b>. 이때 씨앗을 뿌리면 “10년 동안 먹을 게 없어진다”</span></div>
     <div class="fl-ar">→</div>
@@ -525,149 +558,105 @@ ul.dots li b{color:var(--n1)}
     <div class="vc new"><h4>○ 고수·스톱을 알기</h4><p>“<b>고수할 때와 스톱할 때</b>를 알아야 된다. 그리고 <b>살아가는 공간과 사람</b>을 잘 선택하라.”</p></div>
   </div>
   <div class="band bigband anim" style="--d:.3;margin-top:12px;margin-bottom:auto"><b>원리</b><span>“운명은 파동으로 순환하기 때문에 <b>60년·10년 주기</b>를 잘 알고 거기에 대응해야 된다.”</span></div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>04 · 3S ① 10년 주기 사계절</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>05 · 3S ① 10년 주기 사계절</span></div>
 </section>
 
-<section class="slide" data-title="3S ① (3/4) — 아이디어보다 시장(PMF)이 먼저다">
-  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · AI 파트</div><h2>아이디어보다 <span class="hl">시장(PMF)</span>이 먼저다 — 페르소나에게 묻는다</h2></div><div class="pg">05 / 12</div></div>
+<section class="slide" data-title="사주 Q&amp;A — 80% 이상 · 병원 시각 · 쌍둥이 · AI 사주 자기 편향">
+  <div class="hd"><div class="tag">Q&amp;A</div><div class="ht"><div class="kick">녹음 20:11~20:20 · 사주 질의응답 (전사 ◐)</div><h2>사주 Q&amp;A — <span class="hl">80% 이상</span> · 병원 시각 · 쌍둥이 · AI 사주 자기 편향</h2></div><div class="pg">06 / 10</div></div>
   <div class="qcard big anim" style="--d:.06">
-    <div class="qk">녹음 20:24 · PMF (Product-Market Fit)</div>
-    <div class="bigq">“PMF라고 들어 보셨습니까? … <span class="hl">시장 적합성</span>. 내가 어떤 사업 아이디어를 가졌을 때<br>가장 기본적으로 <span class="hl">시장에서 먹히는가</span>는 검증해야 되잖아요.”</div>
+    <div class="qk">“사주를 어느 정도 믿으시나요?”</div>
+    <div class="bigq">“정적으로 생각을 할 때 어느 정도가 맞다고 생각을 하냐면 — <span class="hl">80% 이상 맞다는 거죠.</span>”</div>
   </div>
-  <div class="r3 tall" style="margin-top:14px">
-    <div class="rcard anim" style="--d:.12"><div class="n">1</div><h3>먼저 <b>문제·시장</b></h3><p>좋은 아이디어(먹히지 않으면 소용없다) — “가설을 세우고 <b>검증</b>하고” 다시 피봇팅.</p></div>
-    <div class="rcard anim" style="--d:.18"><div class="n">2</div><h3>한국어 페르소나 데이터</h3><p>NVIDIA <b>Nemotron</b> 한국어 페르소나 데이터셋 — “대한민국 인구 통계학 기준으로 <b>소비자 조사</b>를 할 수 있어요” (100만 명).</p></div>
-    <div class="rcard gold anim" style="--d:.24"><div class="n">3</div><h3>가상 인터뷰(FGI)</h3><p>“의사들의 페르소나 다섯 개 만들어 줘 … <b>페르소나들끼리 대화</b>하는 가상 인터뷰” — 내 제품의 니즈를 묻는다.</p></div>
+  <div class="f4 big9 anim" style="--d:.14;margin-top:14px">
+    <div class="fc"><h3 style="margin-top:0;font-size:17.5px">🏥 병원에서 태어난 시각</h3><p>“아홉 달 만에 태어나니 … 주어진 날짜는 <b>2주일밖에 없어</b>.” 병원 사정·응급 환자로 어긋난다 — 마음대로 고를 수 없다.</p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17.5px">👯 쌍둥이도 다르다</h3><p>같은 날 태어나도 “환경이 바뀌니 패턴이 멀어져 간다. 그러나 <b>근원은 바뀌지 않는다</b>.”</p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17.5px">🤖 AI로 사주 풀기</h3><p>사주 데이터를 주고 “<b>중학교 수준으로</b> 설명해 줘”, “<b>평생 그래프</b>를 그려 줘”처럼 물으면 된다.</p></div>
+    <div class="fc gold"><h3 style="margin-top:0;font-size:17.5px">⚠️ AI 사주는 자기 편향</h3><p>“자기 AI 돌리면 <b>자기한테 편향돼 있어</b> … 자기가 가진 데이터베이스로 보는 경향이 있다.” <span style="color:var(--gold)">(◐ 20:17)</span></p></div>
   </div>
-  <div class="band bigband anim" style="--d:.3;margin-top:14px"><b>속도</b><span>“시장 조사 1천 명·2천 명에 드는 비용 대비 <b>10분도 안 들어간다</b>. 다만 질문 범주에 따라 편차가 크다.”</span></div>
-  <p class="hnote anim" style="--d:.36;margin-top:10px"><b>주의</b> — ① 합성 데이터 결과는 <b>방향 참고</b> ② 실제 데이터 기반이어도 질문에 따라 편차 ③ 다음 슬라이드의 <b>편향 경고</b>를 꼭 함께.</p>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>05 · 3S ① PMF 먼저</span></div>
+  <div class="warn anim" style="--d:.24;margin-top:12px"><b>한 줄</b> — 사주는 “한 번 정해지면 바꿀 수 없다” — “환경이 상당히 달라질 수 있지만 <b>이미 많은 것들이 정해져 있다</b>.” <span style="opacity:.75">(◐)</span> &nbsp;→ <b>참고표로만</b> 보고, 결정은 숫자와 근거로.</div>
+  <div class="stack pb anim" style="--d:.3;gap:9px;margin-top:12px;margin-bottom:auto">
+    <div class="promptbox"><b>① 결혼·재운·사업운을 물어볼 때</b><span>“이 사주 데이터로 내가 몇 살에 결혼했을지, 앞으로 삶이 어떻게 될지 추측해 줘.”</span></div>
+    <div class="promptbox"><b>② 평생 그래프를 그려 달라고 할 때</b><span>“내 평생 그래프를 그래프로 그려줘 — 60대 피크 같은 흐름으로 보여 줘.”</span></div>
+  </div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>06 · 사주 Q&amp;A</span></div>
 </section>
 
-<section class="slide" data-title="3S ① (4/4) — PSR 프레임워크 → 기획서 → MVP 자동 생성">
-  <div class="hd"><div class="tag">3S ①</div><div class="ht"><div class="kick">3분 스피치 핵심 정리 · AI 파트 (2)</div><h2>세 질문 → <span class="hl">PSR 프레임워크</span> → 기획서 → <span class="hl">MVP 사이트</span></h2></div><div class="pg">06 / 12</div></div>
-  <div class="hsteps bigsteps bigtall anim" style="--d:.06">
-    <div class="hstep"><div class="sn">1</div><div><b>질문 세 개</b><span>① 해결하려는 문제는? ② 핵심 가치는? ③ MVP가 성공했는지 어떻게 판단하나?</span></div></div>
-    <div class="hstep"><div class="sn">2</div><div><b>PSR 프레임워크</b><span>Problem(문제) → Solution(해결) → Result(기대 결과)로 정리해 기획서를 만든다.</span></div></div>
-    <div class="hstep"><div class="sn">3</div><div><b>기획서 → MVP 사이트</b><span>유저 스토리 · 수용 조건 · 기능 정의(MoSCoW) · 성공 지표 · 사용자 흐름까지 → 실제 사이트까지.</span></div></div>
+<section class="slide" id="shosp" data-title="3S ② 우리 병원(굿모닝펫동물병원) 적용 방안 — 타이밍 점검표 (참고용으로만)">
+  <div class="hd"><div class="tag">3S ②</div><div class="ht"><div class="kick">우리 병원(굿모닝펫동물병원) 적용 방안 · 사주 파트</div><h2>우리 병원(굿모닝펫동물병원) 적용 방안 — <span class="hl">타이밍 점검표</span> <span style="font-size:19px;color:var(--gold)">(참고용으로만)</span></h2></div><div class="pg">07 / 10</div></div>
+  <div class="r3 big big3" style="margin-top:4px">
+    <div class="rcard anim" style="--d:.06">
+      <div class="n">🗓</div>
+      <h3>타이밍 점검표 — 한 줄 적기</h3>
+      <p>새 사업·투자·확장은 <b>뿌릴 때(봄)인지, 거둘 때(가을)인지, 기다릴 때(겨울)인지</b> 한 줄 적어 두고 판단합니다. “<b>지금은 어느 계절인가?</b>”</p>
+    </div>
+    <div class="rcard gold anim" style="--d:.14">
+      <div class="n">⏸</div>
+      <h3>고수와 스톱 — 한 번 멈추기</h3>
+      <p>“<b>고수할 때와 스톱할 때</b>를 알아야 된다.” 확장·투자 결정 전에 계절부터 확인 — 지금이 <b>뿌릴 때인지 참을 때인지</b> 냉철하게 봅니다.</p>
+    </div>
+    <div class="rcard anim" style="--d:.22">
+      <div class="n">🏡</div>
+      <h3>공간과 사람 — 참고 질문</h3>
+      <p>“<b>살아가는 공간과 사람</b>을 잘 선택하라.” 새 공간·새 인연·동업을 점검할 때 <b>나에게 없는 기운을 채워 주는지</b> 스스로 물어봅니다.</p>
+    </div>
   </div>
-  <div class="band bigband anim" style="--d:.16;margin-top:12px"><b>현장 예시</b><span>“제주도 게스트하우스·숙박 운영자들이 <b>외국인 홍보</b>에 어려움이 많다” → 숙소 등록·홍보·픽업 서비스 + 운영자 로그인 페이지까지 <b>MVP 사이트</b>가 만들어졌다.</span></div>
-  <div class="f4 big9 anim" style="--d:.22;margin-top:12px;margin-bottom:auto">
-    <div class="fc"><h3 style="margin-top:0">프레임워크를 아는 게</h3><p>“굉장히 좋아요” — 자기 분야의 <b>틀</b>을 스킬·프롬프트에 녹이면 된다.</p></div>
-    <div class="fc"><h3 style="margin-top:0">기획이 먼저</h3><p>“무엇을 만드느냐보다 <b>기획</b>이 중요하다” — AI가 생각 못 한 것까지 채워 준다.</p></div>
-    <div class="fc"><h3 style="margin-top:0">작은 MVP부터</h3><p>기획서가 나오면 <b>작은 웹사이트</b>부터 자동으로 만들어 본다.</p></div>
-    <div class="fc gold"><h3 style="margin-top:0">굿모닝펫 방식</h3><p>새 서비스도 <b>PSR 1쪽</b>으로 정리하고, 작은 시범(MVP)부터.</p></div>
-  </div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>06 · 3S ① PSR → MVP</span></div>
+  <div class="warn anim" style="--d:.3;margin-top:14px"><b>참고용으로만</b> — 사주는 경영의 “참고표”일 뿐입니다. 결정은 <b>숫자와 근거</b>로 합니다. &nbsp;·&nbsp; <b>지키는 선</b> — ① 사주·운세는 참고표 ② 결정은 숫자·근거·실제 반응으로 ③ 큰 지출·계약은 승인 후.</div>
+  <div class="band bigband anim" style="--d:.36;margin-top:12px;margin-bottom:auto"><b>점검 질문</b><span>“지금은 뿌릴 때인가, 거둘 때인가, 기다릴 때인가?” — 한 줄 적고 <b>숫자와 함께</b> 봅니다.</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>07 · 3S ② 우리 병원 적용 방안 (타이밍 점검표)</span></div>
 </section>
 
-<section class="slide" data-title="경고 — 합성 데이터는 소수자를 지운다">
-  <div class="hd"><div class="tag">경고</div><div class="ht"><div class="kick">녹음 20:41~21:00 · 합성 데이터 편향</div><h2>합성 데이터는 <span class="hl">소수자를 지운다</span> — 그대로 믿지 말 것</h2></div><div class="pg">07 / 12</div></div>
-  <p class="big-quote anim" style="--d:.06;font-size:22px;line-height:1.45">“소수자와 사회적 고통을 <span class="hl">자기 의도와 무관하게 지웁니다.</span>” …<br>“복지·돌봄에서 <span class="hl">장애인을 한 명도 상상하지 못하고</span>, 정신 건강 정책에서 <span class="hl">자살을 시도한 사람은 하나도 없다</span>는 식의 답을 한다.” — 논문 소개(전사 ◐)</p>
-  <div class="r3 tall" style="margin-top:14px">
-    <div class="rcard anim" style="--d:.12"><div class="n">100만</div><h3>가상의 인물</h3><p>“실제 한국인 데이터가 아니고, 공개 지표에 기반해 <b>가상의 AI 페르소나</b>를 만들어 합성한 데이터.” (Nemotron 한국어 페르소나)</p></div>
-    <div class="rcard anim" style="--d:.18"><div class="n">0</div><h3>지워진 사람</h3><p>“무응답은 <b>없는 것으로 간주</b>” — 장애인·자살 시도자처럼 부정적일 수 있는 답이 사라진다.</p></div>
-    <div class="rcard gold anim" style="--d:.24"><div class="n">!</div><h3>그대로 믿지 말 것</h3><p>“내려보고 [검토한 다음] 믿어야 해요. <b>특히 합성 데이터는 그냥 넣으면 안 돼요.</b>” — 실제 데이터로 다시 확인.</p></div>
+<section class="slide" id="sshare" data-title="3S ③ 다른 분들도 함께 쓰는 법 — 사주 데이터를 AI로 쉽게 풀기 4단계">
+  <div class="hd"><div class="tag">3S ③</div><div class="ht"><div class="kick">다른 분들도 함께 쓰는 법 · 사주 파트</div><h2>다른 분들도 함께 쓰는 법 — 오늘부터 <span class="hl">4단계</span></h2></div><div class="pg">08 / 10</div></div>
+  <div class="steps4 steps4b steps4big" style="gap:12px">
+    <div class="st4 anim" style="--d:.06"><div class="cb">1</div><div><b>타이밍 한 줄 <span style="color:var(--gold)">오늘</span></b><span>“지금은 뿌릴 때인가, 거둘 때인가, 기다릴 때인가” — 한 줄 적어 봅니다.</span></div></div>
+    <div class="st4 anim" style="--d:.12"><div class="cb">2</div><div><b>사주 데이터 정리 <span style="color:var(--gold)">10분</span></b><span>생년월일·시각을 데이터로 두고 AI에게 “중학교 수준으로 설명해 줘”라고 물어봅니다.</span></div></div>
+    <div class="st4 anim" style="--d:.18"><div class="cb">3</div><div><b>평생 그래프 보기 <span style="color:var(--gold)">그래프로</span></b><span>“내 평생 그래프를 이렇게 그래프로 그려줘” — 좋은 숫자·방향·색도 함께.</span></div></div>
+    <div class="st4 anim" style="--d:.24"><div class="cb">4</div><div><b>참고표로만 <span style="color:var(--gold)">내일</span></b><span>AI 사주는 자기 편향을 의심하고, 결정은 숫자와 근거·실제 반응으로 확인하세요.</span></div></div>
   </div>
-  <div class="warn anim" style="--d:.3;margin-top:12px"><b>반대편 예</b> — 2만 명 AI 페르소나는 <b>엠브레인 패널 조사</b>의 실제 응답 데이터를 기반으로 학습했다고 소개 (20:52~20:58 · 업체 설명 인용). 합성이라도 <b>근거 데이터가 무엇인지</b> 봐야 한다.</div>
-  <div class="band bigband anim" style="--d:.36;margin-top:12px;margin-bottom:auto"><b>한 줄</b><span>“AI 조사 결과는 방향 참고 — <b>실제 보호자 반응·설문</b>으로 다시 검증한다.”</span></div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>07 · 경고: 합성 데이터</span></div>
+  <div class="shlab anim" style="--d:.3"><b>그대로 복사해 쓰는 문장</b><span>— 사주 데이터를 AI에 물을 때</span></div>
+  <div class="stack pb anim" style="--d:.34;gap:9px;margin-top:4px">
+    <div class="promptbox"><b>① 쉽게 풀어 달라고 할 때</b><span>“이 생년월일·시각을 데이터로 두고, 내가 이해할 수 있는 중학교 수준으로 설명해 줘.”</span></div>
+    <div class="promptbox"><b>② 평생 그래프를 그려 달라고 할 때</b><span>“내 평생 그래프를 이렇게 그래프로 그려줘.” &nbsp;·&nbsp; “본인에게 좋은 숫자·방향·색을 정리해 줘.”</span></div>
+  </div>
+  <div class="warn anim" style="--d:.4;font-size:14px;margin-top:10px"><b>주의 세 줄</b> — ① 사주·운세는 참고표 ② AI 사주는 자기 편향을 의심 ③ 결정은 숫자와 근거·실제 반응으로 확인.</div>
+  <div class="ft" style="margin-top:auto"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>08 · 3S ③ 다른 분들도 함께 쓰는 법</span></div>
 </section>
 
-<section class="slide" data-title="솔직하게 — 녹음 17 지도 (또렷 · 부분 · 판독 불가)">
-  <div class="hd"><div class="tag">정직 표기</div><div class="ht"><div class="kick">녹음 17 · 2시간 9분 10초 타임라인 (추정 시각)</div><h2>솔직하게 — <span class="hl">녹음 17 지도</span> (또렷 ✓ · 부분 ◐ · 판독 불가 ✕)</h2></div><div class="pg">08 / 12</div></div>
+<section class="slide" data-title="정직 표기 — 녹음 17 1부 지도 (또렷 · 부분 · 판독 불가)">
+  <div class="hd"><div class="tag">정직 표기</div><div class="ht"><div class="kick">녹음 17 · 2시간 9분 10초 중 1부 (추정 시각)</div><h2>솔직하게 — <span class="hl">녹음 17 1부 지도</span> (또렷 ✓ · 부분 ◐ · 판독 불가 ✕)</h2></div><div class="pg">09 / 10</div></div>
   <div class="tl big anim" style="--d:.06">
     <div class="tlr no"><span class="tm">19:10 ~ 20:00</span><span class="st">✕</span><div><b>식사 · 잡담</b> <span>— 발화가 거의 없고 오인식 파편만 (앞 50분)</span></div></div>
     <div class="tlr ok"><span class="tm">20:00 ~ 20:06</span><span class="st">✓</span><div><b>사주 강의 — 온도 · 24절기 · 오행</b> <span>— “올해 12시 → 내년 2시, 내년이 더 뜨겁다”</span></div></div>
-    <div class="tlr ok"><span class="tm">20:06 ~ 20:10</span><span class="st">✓</span><div><b>다섯 가지 성향 · 흑수저 그래프 · 10년 주기 사계절</b> <span>— “고수할 때와 스톱할 때”</span></div></div>
+    <div class="tlr ok"><span class="tm">20:06 ~ 20:10</span><span class="st">✓</span><div><b>다섯 가지 성향 · 흑·은·금수저 · 10년 주기 사계절</b> <span>— “고수할 때와 스톱할 때”</span></div></div>
     <div class="tlr part"><span class="tm">20:11 ~ 20:20</span><span class="st">◐</span><div><b>사주 Q&amp;A</b> <span>— 80% 이상 · 병원 시각 · 쌍둥이 · AI 사주 자기 편향</span></div></div>
-    <div class="tlr ok"><span class="tm">20:20 ~ 20:41</span><span class="st">✓</span><div><b>AI 파트 — PMF · Nemotron · PSR · MVP 사이트</b> <span>— “8시 20분이 됐고요”</span></div></div>
-    <div class="tlr ok"><span class="tm">20:41 ~ 21:00</span><span class="st">✓</span><div><b>시장조사 · 합성 데이터 편향 · 엠브레인 패널</b> <span>— “지금 41분이니까 … 9시에 마무리”</span></div></div>
-    <div class="tlr part"><span class="tm">21:00 ~ 21:15</span><span class="st">◐</span><div><b>마무리 소감 · 선물 추첨</b> <span>— “유희진 선생님께서 크리스마스 선물을 준비하셨으니까”</span></div></div>
-    <div class="tlr ok"><span class="tm">21:15 ~ 21:19</span><span class="st">✓</span><div><b>마지막 소감 · 감사 인사</b> <span>— “감사합니다”</span></div></div>
   </div>
-  <div class="band bigband anim" style="--d:.12;margin-top:12px"><b>정직 표기</b><span>시각은 전사문 안의 시각 발화(“8시 20분”·“지금 41분”)와 파일 시각(19:10:23~21:19:33)·길이(2:09:10)로 보정한 <b>추정 근사치</b>입니다 — NotebookLM은 타임스탬프를 주지 않습니다.</span></div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>08 · 녹음 17 지도</span></div>
+  <div class="f4 big9 anim" style="--d:.14;margin-top:14px">
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">⏱ 시각은 추정</h3><p>전사문 안 시각 발화와 파일 시각(19:10:23~21:19:33)·길이(2:09:10)로 보정한 <b>추정 근사치</b> — NotebookLM은 타임스탬프를 주지 않습니다.</p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">🎙 자동 전사(ASR)</h3><p>고유명사·숫자 오인식이 많습니다 — <b>확실하게 들린 말만</b> 인용, 부분은 ◐, 판독 불가는 ✕.</p></div>
+    <div class="fc"><h3 style="margin-top:0;font-size:17px">🧑‍🏫 화자</h3><p>“김박사님” 호칭이 반복되고 오전 「사주는 온도의 함수다」와 이어져 <b>김영기 공학박사</b>로 표기 — <b>명찰 확인 필요</b>.</p></div>
+    <div class="fc gold"><h3 style="margin-top:0;font-size:17px">➡ 다음 2부</h3><p>20:20 이후는 <b>2부</b>로 분리했습니다 — 마지막 슬라이드의 링크 버튼에서 이어서 볼 수 있습니다.</p></div>
+  </div>
+  <div class="band bigband anim" style="--d:.22;margin-top:12px;margin-bottom:auto"><b>정직 표기</b><span>이 1부는 녹음 17(2시간 9분 10초)의 <b>20:00~20:20(추정)</b> 구간입니다. 확실하지 않은 부분은 표시와 함께 남겼습니다.</span></div>
+  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>09 · 녹음 17 1부 지도</span></div>
 </section>
 
-<section class="slide" id="shosp" data-title="3S ② 우리 병원(굿모닝펫동물병원) 적용 방안 — 타이밍 점검 · 보호자 페르소나 · PSR · 합성 데이터 주의">
-  <div class="hd"><div class="tag">3S ②</div><div class="ht"><div class="kick">우리 병원(굿모닝펫동물병원) 적용 방안</div><h2>우리 병원(굿모닝펫동물병원) 적용 방안 — <span class="hl">타이밍 · 시장 검증 · PSR · 주의</span></h2></div><div class="pg">09 / 12</div></div>
-  <div class="h4">
-    <div class="hc anim" style="--d:.06">
-      <div class="hn"><div class="ic2">🗓</div><h3>타이밍 점검표</h3></div>
-      <div class="q">“고수할 때와 스톱할 때”</div>
-      <p>새 사업·투자·확장은 <b>뿌릴 때(봄)인지, 거둘 때(가을)인지, 기다릴 때(겨울)인지</b> 한 줄 적어 두고 판단합니다.</p>
-      <div class="ask">“지금은 어느 계절인가?” · 사주 기준 참고표로만</div>
-    </div>
-    <div class="hc anim gold" style="--d:.12">
-      <div class="hn"><div class="ic2">🧑‍🤝‍🧑</div><h3>시장 검증(PMF) 먼저</h3></div>
-      <div class="q">보호자 페르소나 인터뷰</div>
-      <p>좋은 아이디어보다 <b>“보호자가 실제로 원하는가”</b>를 먼저 묻습니다. 초진·노령견·유치원생 보호자 등 <b>가상 인터뷰</b>로 10분 만에 첫 가설을 세웁니다.</p>
-      <div class="ask">“시장에서 먹히는가?”</div>
-    </div>
-    <div class="hc anim" style="--d:.18">
-      <div class="hn"><div class="ic2">📝</div><h3>PSR 기획서 → MVP</h3></div>
-      <div class="q">문제–해결–기대 결과</div>
-      <p><b>Problem → Solution → Result</b> 세 칸으로 시작해 유저 스토리·수용 조건·성공 지표를 뽑고, <b>작은 시범(MVP)</b>을 먼저 만듭니다. (예: 건강관리표·예약 안내·보호자 교육 1개)</p>
-      <div class="ask">“작은 MVP부터”</div>
-    </div>
-    <div class="hc anim" style="--d:.24">
-      <div class="hn"><div class="ic2">⚠️</div><h3>합성 데이터 주의</h3></div>
-      <div class="q">방향 참고로만</div>
-      <p>페르소나 조사 결과는 <b>방향 참고</b>로만 — “장애인 0명·자살 시도 0명”처럼 지워진 사람이 없는지 의심하고, <b>실제 보호자 반응·설문·후기</b>로 다시 확인합니다.</p>
-      <div class="ask">“실제 데이터로 다시 검증”</div>
-    </div>
-  </div>
-  <div class="hflow anim" style="--d:.3"><b>흐름</b><span>보호자 페르소나 인터뷰 → PSR(문제·해결·결과) → 1쪽 기획서 → 작은 MVP → 실제 반응으로 검증</span></div>
-  <div class="warn anim" style="--d:.36;margin-top:8px;margin-bottom:auto"><b>지키는 선</b> — ① 환자·보호자 개인정보는 페르소나·공개 폴더에 넣지 않기 ② 금액·발송·예약 확정은 <b>승인 후</b> ③ 사주·운세는 <b>참고표</b>, 결정은 숫자와 근거로.</div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>09 · 3S ② 우리 병원 적용 방안</span></div>
-</section>
-
-<section class="slide" data-title="3S ②-2 병원에서 바로 쓰는 문장 — 그대로 복사해 쓰는 4줄">
-  <div class="hd"><div class="tag">3S ②</div><div class="ht"><div class="kick">바로 쓰는 문장 — 그대로 복사</div><h2>병원에서 <span class="hl">바로 쓰는 문장</span> 4줄</h2></div><div class="pg">10 / 12</div></div>
-  <div class="stack pb anim" style="--d:.06;gap:11px">
-    <div class="promptbox"><b>① 새 서비스 아이디어를 검증할 때</b><span>“우리 병원 새 서비스(○○)를 보호자 A·B·C 유형 페르소나 5명과 가상 인터뷰해 줘. 궁금한 점 3개를 질문해 줘.”</span></div>
-    <div class="promptbox"><b>② PSR로 정리할 때</b><span>“이 아이디어를 문제(Problem)–해결(Solution)–기대 결과(Result) 세 칸으로 정리해 줘.”</span></div>
-    <div class="promptbox"><b>③ 기획서로 만들 때</b><span>“이 PSR을 유저 스토리·수용 조건·성공 지표(MVP 기준)까지 포함한 1쪽 기획서로 만들어 줘.”</span></div>
-    <div class="promptbox"><b>④ 사주 데이터를 볼 때</b><span>“이 생년월일·시각을 데이터로 두고, 내가 이해할 수 있는 중학교 수준으로 설명해 줘.”</span></div>
-  </div>
-  <div class="warn anim" style="--d:.14;margin-top:12px;margin-bottom:auto"><b>주의</b> — ① 발송·결제·삭제는 승인 후 ② 환자·보호자 정보는 공개 폴더에 올리지 않기 ③ AI 결과는 <b>영수증과 검증</b>으로 확인.</div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>10 · 3S ② 바로 쓰는 문장</span></div>
-</section>
-
-<section class="slide" id="sshare" data-title="3S ③ 다른 분들도 함께 쓰는 법 — 오늘부터 4단계">
-  <div class="hd"><div class="tag">3S ③</div><div class="ht"><div class="kick">다른 분들도 함께 쓰는 법</div><h2>다른 분들도 함께 쓰는 법 — 오늘부터 <span class="hl">4단계</span></h2></div><div class="pg">11 / 12</div></div>
-  <div class="steps4 steps4b steps4big" style="gap:12px">
-    <div class="st4 anim" style="--d:.06"><div class="cb">1</div><div><b>타이밍 한 줄 <span style="color:var(--gold)">오늘</span></b><span>“지금은 뿌릴 때인가, 거둘 때인가, 기다릴 때인가” — 한 줄 적어 봅니다.</span></div></div>
-    <div class="st4 anim" style="--d:.12"><div class="cb">2</div><div><b>시장 먼저 · 페르소나 인터뷰 <span style="color:var(--gold)">10분</span></b><span>아이디어 전에 페르소나 5명에게 가상 인터뷰 — Nemotron 링크만 던져 주면 됩니다.</span></div></div>
-    <div class="st4 anim" style="--d:.18"><div class="cb">3</div><div><b>PSR로 기획서 · MVP <span style="color:var(--gold)">문제→해결→결과</span></b><span>세 칸 → 유저 스토리·성공 지표 → 작은 MVP를 먼저.</span></div></div>
-    <div class="st4 anim" style="--d:.24"><div class="cb">4</div><div><b>합성 데이터 · 개인정보 주의 <span style="color:var(--gold)">내일</span></b><span>AI가 지운 사람이 없는지 확인하고, 실제 데이터로 다시 검증하세요.</span></div></div>
-  </div>
-  <div class="shlab anim" style="--d:.3"><b>누구에게 맞나</b><span>— 내 일에 그대로 바꿔 쓰기</span></div>
-  <div class="f4 big9 anim" style="--d:.34">
-    <div class="fc"><h3 style="margin-top:0;font-size:17px">의원 · 약국</h3><p>보호자 페르소나로 <b>새 프로그램 검증</b></p></div>
-    <div class="fc"><h3 style="margin-top:0;font-size:17px">1인 사업 · 공방</h3><p>PSR로 <b>상세페이지·서비스 기획</b></p></div>
-    <div class="fc"><h3 style="margin-top:0;font-size:17px">교회 · 동호회</h3><p>페르소나로 <b>행사 아이디어 점검</b></p></div>
-    <div class="fc"><h3 style="margin-top:0;font-size:17px">학원 · 상담실</h3><p>가상 인터뷰로 <b>학부모 니즈 파악</b></p></div>
-  </div>
-  <div class="warn anim" style="--d:.4;font-size:14px"><b>주의 세 줄</b> — ① 개인정보는 넣지 않기 ② 합성 데이터 결과는 참고로만 ③ 결정은 숫자와 실제 반응으로 확인.</div>
-  <div class="band bigband anim" style="--d:.45;margin-top:12px;margin-bottom:auto"><b>오늘부터</b><span>타이밍 한 줄 적고 → <b>시장 먼저 묻고</b> → <b>PSR로 기획서</b> → <b>작은 MVP</b> → 실제 반응으로 검증</span></div>
-  <div class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토</span><span>11 · 3S ③ 다른 분들도 함께 쓰는 법</span></div>
-</section>
-
-<section class="slide" id="s12" data-title="마무리 — 온도를 읽고, 시장에 묻는다">
+<section class="slide" id="s12" data-title="마무리 — 온도를 읽고, 때를 안다 (2부 특강 링크)">
   <div class="cover-grid"></div>
   <div class="cl-in">
-    <div class="cl-kick anim" style="--d:.05">마무리 · 오늘부터 딱 두 가지</div>
-    <div class="cl-title anim" style="--d:.12">온도를 읽고,<br><em>시장에 묻는다.</em></div>
+    <div class="cl-kick anim" style="--d:.05">마무리 · 사주 1부 오늘의 한 줄</div>
+    <div class="cl-title anim" style="--d:.12">온도를 읽고,<br><em>때를 안다.</em></div>
     <div class="cl-box">
       <div class="cl-item anim" style="--d:.22"><b>오늘</b><span>① 타이밍 한 줄<br>(뿌릴 때·거둘 때·기다릴 때)</span></div>
-      <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>② 보호자 페르소나<br>5명 인터뷰</span></div>
-      <div class="cl-item anim" style="--d:.34"><b>이번 주</b><span>③ PSR 1쪽<br>기획서</span></div>
-      <div class="cl-item anim" style="--d:.40"><b>내일</b><span>④ 합성 데이터 주의 —<br>실제 반응으로 검증</span></div>
+      <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>② 내 사주 데이터를<br>AI로 쉽게 풀어보기</span></div>
+      <div class="cl-item anim" style="--d:.34"><b>이번 주</b><span>③ 다섯 성향 중<br>나는 어디인지</span></div>
+      <div class="cl-item anim" style="--d:.40"><b>내일</b><span>④ 참고표로만 —<br>결정은 숫자와 근거로</span></div>
     </div>
-    <div class="cl-cheer anim" style="--d:.5">“<b>고수할 때와 스톱할 때</b>를 알아야 하고, 사는 <b>공간과 사람</b>을 잘 선택하라.”<br>“<b>시장에서 먹히는가</b>를 먼저 검증하고, <b>PSR</b>로 기획서를, <b>MVP</b>는 작게.”<br>김영기 공학박사 · 저녁 특강에서 나온 말 그대로입니다. 🧭</div>
-    <div class="cl-foot"><span>2026 제주 AI 캠프 · 저녁 특강 (녹음 17)</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-23</span></div>
+    <div class="cl-cheer anim" style="--d:.5">“<b>고수할 때와 스톱할 때</b>를 알아야 하고, 사는 <b>공간과 사람</b>을 잘 선택하라.”<br>“<b>사주는 태어난 순간의 온도다.</b>”<br>김영기 공학박사 · 저녁 특강 1부에서 나온 말 그대로입니다. 🌡</div>
+    <div class="nextdeck anim" style="--d:.58">
+      <a class="nextbtn" href="../persona-pmf/">2부 특강 — AI 페르소나 · PMF · PSR → MVP 보기 →</a>
+      <span class="nextnote">녹음 17 · 2부 (20:20~21:00)</span>
+    </div>
+    <div class="cl-foot"><span>2026 제주 AI 캠프 · 저녁 특강 1부 (녹음 17)</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-23</span></div>
     <div class="cl-note">※ 녹음 17 (2시간 9분 10초) · 자동 전사 오인식 다수 — 확실한 말만 인용, 부분은 ◐, 판독 불가는 ✕로 표시했습니다.</div>
   </div>
 </section>
@@ -688,7 +677,7 @@ ul.dots li b{color:var(--n1)}
 </div>
 <div id="idxPanel" aria-hidden="true">
   <div class="idx-card">
-    <div class="idx-head"><b>사주는 온도의 함수, 시장은 검증의 함수 — 목차</b><button id="idxClose" type="button">✕ 닫기</button></div>
+    <div class="idx-head"><b>사주는 온도의 함수다 — 목차 (1부)</b><button id="idxClose" type="button">✕ 닫기</button></div>
     <div class="idx-grid" id="idxGrid"></div>
   </div>
 </div>
