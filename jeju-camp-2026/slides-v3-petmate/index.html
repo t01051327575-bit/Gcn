@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13223F">
+<title>개발자 없는 2인 병원의 AI 실전 운영기 · 2026 제주 AI 캠프 3분 발표 (v3 · 펫메이트 추가)</title>
+<meta name="description" content="2026 제주 AI 캠프 3분 발표 v3 — 보호자 알림 ‘펫메이트 자료’ 슬라이드 추가판. 3분 자동 재생 모션 슬라이드. 이전·일시정지·다음·전체화면·키보드로 조작할 수 있습니다.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/slides-v3-petmate/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F26B1D'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='800' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%F0%9F%8D%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<!-- 카톡·SNS 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 제주 AI 캠프 · 유희진 3분 발표">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="개발자 없는 2인 병원의 AI 실전 운영기 · 3분 모션 슬라이드 v3">
+<meta property="og:description" content="2026 제주 AI 캠프 3분 발표 v3 — 보호자 알림은 ‘펫메이트’ 자료로 한 번에. 3분 자동 재생 모션 슬라이드.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/slides-v3-petmate/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/slides-v3-petmate/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 제주 AI 캠프 3분 발표 v3 모션 슬라이드 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개발자 없는 2인 병원의 AI 실전 운영기 · 3분 모션 슬라이드 v3">
+<meta name="twitter:description" content="2026 제주 AI 캠프 3분 발표 v3 — 보호자 알림 ‘펫메이트 자료’ 추가판.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/slides-v3-petmate/og-image.png">
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#FFFDF9; --ink:#1E2A38; --navy:#17284A; --navy2:#2B3F66; --gray:#5B6573; --muted:#8A94A6;
+  --line:#E0E5EC; --soft:#F3F6FA;
+  --orange:#F26B1D; --orange-d:#C24A0A; --orange-p:#FFF0E3; --orange-p2:#F8C6A6;
+  --teal:#0E8C97; --teal-d:#0A6B74; --teal-p:#E5F5F7;
+  --pink:#D6456B; --pink-p:#FDEEF3; --red:#C93B3B; --red-p:#FDECEC;
+  --green:#2E8B57; --green-p:#E7F5EC; --yellow-p:#FFF7DC; --blue:#2F6FED; --blue-p:#EAF1FD;
+}
+html,body{height:100%;margin:0;background:#0F1B33}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
+button{font-family:inherit}
+h2,h3,h4,b,strong,small,p,div{word-break:keep-all}
+
+/* ===== App chrome ===== */
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{position:relative;flex:0 0 auto;height:38px;background:#13223F;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-size:12px;letter-spacing:-.01em;z-index:5}
+.tb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title{font-weight:800;color:#fff}
+.tb-dot{color:#6F84AE}
+.tb-sub{color:#B9C7E2}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#slideNow{color:#FFB37A;font-weight:800}
+#remain{color:#B9C7E2}
+#clock{color:#fff;font-weight:800;background:rgba(255,255,255,.10);padding:3px 9px;border-radius:999px}
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#F26B1D,#FFB46B);transition:width .12s linear;border-radius:0 3px 3px 0}
+
+#viewport{position:relative;flex:1 1 auto;min-height:0;background:radial-gradient(1200px 620px at 50% 46%,#1C3159 0%,#0D1930 72%);overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;background:var(--bg);overflow:hidden;border-radius:8px;box-shadow:0 26px 80px rgba(0,0,0,.5);font-size:15px;color:var(--ink)}
+#rotateBox{display:none;position:absolute;left:0;right:0;bottom:14px;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#rotateBtn{pointer-events:auto;appearance:none;-webkit-appearance:none;border:1.5px solid #FFA05C;background:rgba(242,107,29,.14);color:#FFC79E;font-size:13px;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer}
+#rotateBtn:active{transform:scale(.98)}
+#rotateHint{text-align:center;font-size:11.5px;color:#9FB2D4}
+
+/* ===== Controls ===== */
+#controls{flex:0 0 auto;background:#FFFDF9;border-top:1px solid #E2E7ED;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:8px 10px;z-index:6}
+.cbtn{appearance:none;-webkit-appearance:none;border:1px solid #D9E0E8;background:#fff;color:var(--ink);font-size:13px;font-weight:700;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.cbtn:hover{border-color:#F26B1D;color:#C24A0A}
+.cbtn:active{transform:translateY(1px)}
+.cbtn:focus-visible,.dot:focus-visible{outline:2px solid #F26B1D;outline-offset:2px}
+.cbtn.primary{background:#F26B1D;border-color:#F26B1D;color:#fff;font-weight:800;min-width:110px;justify-content:center;box-shadow:0 4px 12px rgba(242,107,29,.28)}
+.cbtn.primary:hover{background:#E05E13;border-color:#E05E13;color:#fff}
+.cbtn.on{background:#17284A;border-color:#17284A;color:#fff}
+.csep{width:1px;height:22px;background:#E2E7ED;margin:0 2px}
+#dots{display:flex;align-items:center;gap:4px;margin:0 3px}
+.dot{width:25px;height:25px;border-radius:50%;border:1px solid #D9E0E8;background:#fff;color:#5B6573;font-size:11px;font-weight:800;cursor:pointer;padding:0;display:grid;place-items:center;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.dot:hover{border-color:#F26B1D;color:#C24A0A}
+.dot.done{background:#FFE9D9;border-color:#FFD2B3;color:#B44508}
+.dot.now{background:#F26B1D;border-color:#F26B1D;color:#fff;transform:scale(1.1);box-shadow:0 3px 8px rgba(242,107,29,.35)}
+#kbHint{font-size:11px;color:#8A94A6;margin-left:4px;white-space:nowrap}
+
+/* ===== Script panel ===== */
+#scriptPanel{position:fixed;inset:0;background:rgba(8,15,30,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+#scriptPanel.open{display:flex}
+.sp-card{width:min(780px,100%);max-height:80vh;background:#FFFDF9;color:var(--ink);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.sp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#17284A;color:#fff;font-size:14px}
+.sp-head b{font-weight:800}
+.sp-head small{color:#B9C7E2;font-weight:600;margin-left:6px}
+.sp-head button{appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.sp-head button:hover{background:rgba(255,255,255,.26)}
+#spBody{padding:16px 22px 22px;overflow:auto;font-size:15px;line-height:1.72;color:#233040}
+#spBody p{margin:0 0 9px}
+#spBody .sp-time{font-size:12.5px;font-weight:800;color:#0A6B74;background:#E5F5F7;display:inline-block;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+#spBody .pause{font-style:normal;font-weight:800;color:#fff;background:#F26B1D;padding:1px 8px;border-radius:6px;font-size:13px;white-space:nowrap}
+#spBody .sp-tip{font-size:12.5px;color:#7A8798}
+#spBody b{color:#17284A}
+.sp-foot{font-size:11.5px;color:#8A94A6;margin-top:12px;border-top:1px solid #E0E5EC;padding-top:10px}
+
+/* ===== Slide base ===== */
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transform:scale(1.012) translateY(6px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s linear .55s;overflow:hidden;z-index:1}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s;z-index:2}
+.slide.leaving{opacity:0;visibility:visible;transform:scale(.996);z-index:1;transition:opacity .55s ease,transform .55s ease}
+.slide.leaving .anim{animation:none!important;opacity:1!important;transform:none!important}
+.slide.snap .anim{animation:none!important;opacity:1!important;transform:none!important}
+.slide.snap .s1-img{animation:none!important;transform:none!important}
+.slide.snap .s9-wait{display:none!important}
+.slide.snap .grid30 i.on{animation:none!important;opacity:1!important;transform:none!important}
+.slide.snap .acc-fixrow{animation:none!important;opacity:1!important;transform:none!important}
+.slide.snap .acc-row:first-child{animation:none!important}
+.leaving .acc-fixrow{opacity:1!important;transform:none!important}
+
+.anim{opacity:0;transform:translateY(18px)}
+.active .anim{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*1s)}
+.anim.pop{transform:scale(.86)}
+.active .anim.pop{animation:popIn .8s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(var(--d,0)*1s)}
+.anim.bounce{transform:translateY(14px) scale(.7)}
+.active .anim.bounce{animation:bounceIn .95s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--d,0)*1s)}
+.anim.fade{transform:none}
+.active .anim.fade{animation:fadeIn .9s ease both;animation-delay:calc(var(--d,0)*1s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.86) translateY(10px)}60%{opacity:1;transform:scale(1.02) translateY(-2px)}100%{opacity:1;transform:none}}
+@keyframes bounceIn{0%{opacity:0;transform:translateY(16px) scale(.6)}55%{opacity:1;transform:translateY(-8px) scale(1.08)}78%{transform:translateY(3px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+
+/* header / footer */
+.hd{position:relative;display:flex;align-items:center;gap:14px;padding:22px 40px 0 40px;height:90px}
+.beat{flex:0 0 auto;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:31px;font-weight:900;letter-spacing:-.02em;box-shadow:0 6px 16px rgba(20,30,50,.14)}
+.beat.o{background:var(--orange)}
+.beat.t{background:var(--teal)}
+.beat.n{background:var(--navy)}
+.hd-t{min-width:0}
+.kicker{font-size:13.5px;font-weight:800;letter-spacing:-.005em;line-height:1.2}
+.kicker.o{color:var(--orange)}
+.kicker.t{color:var(--teal)}
+.kicker.n{color:var(--navy)}
+.hd h2{margin:3px 0 0;font-size:31px;line-height:1.16;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+.toks{position:absolute;right:32px;top:24px;display:flex;gap:6px}
+.tk{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#EEF1F5;color:#A8B1BF}
+.tk.on.o{background:var(--orange);color:#fff}
+.tk.on.t{background:var(--teal);color:#fff}
+.tk.on.n{background:var(--navy);color:#fff}
+.ft{position:absolute;left:40px;right:40px;bottom:10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E6EAF0;padding-top:7px;font-size:10.5px;color:#8A94A6;letter-spacing:-.005em}
+.ft span:last-child{font-variant-numeric:tabular-nums}
+.body{position:absolute;left:40px;right:40px;top:96px;bottom:38px}
+
+/* generic pills */
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-weight:800;white-space:nowrap}
+.npill{background:var(--orange);color:#fff;font-size:12px;padding:5px 12px}
+.tpill{background:var(--teal);color:#fff;font-size:12px;padding:5px 12px}
+.navybar{background:var(--navy);color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;letter-spacing:-.01em}
+.peachbar{background:var(--orange-p);border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--orange-d);font-weight:800;letter-spacing:-.01em}
+.peachbar b{font-weight:900}
+
+/* ============ S1 · 여는 말 (사진 먼저) ============ */
+.s1{background:#FFF8EE}
+.s1-bg{position:absolute;inset:-2%}
+.s1-img{width:100%;height:100%;object-fit:cover;display:block}
+.active .s1-img{animation:kenburns 13s ease-out both}
+@keyframes kenburns{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.10) translate3d(-1.4%,-1.2%,0)}}
+.s1-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,251,244,.95) 0%,rgba(255,251,244,.9) 36%,rgba(255,251,244,.5) 52%,rgba(255,251,244,0) 66%),linear-gradient(90deg,rgba(255,251,244,.8) 0%,rgba(255,251,244,0) 52%)}
+.s1-head{position:absolute;left:40px;top:24px;right:110px;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.s1-pill{background:var(--orange);color:#fff;font-size:13px;font-weight:800;padding:7px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(242,107,29,.25)}
+.s1-deck{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+.s1-deck b{color:var(--orange-d);font-weight:900}
+.s1 .toks{top:24px;right:32px}
+.s1-lines{position:absolute;left:40px;top:92px;right:60px}
+.s1-l1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.28;color:#1B2838}
+.s1-l1 b{color:#E85D0B;font-weight:900}
+.s1-l2{margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:#1B2838}
+.s1-l2 em{font-style:normal;color:#E85D0B;font-weight:900}
+.s1-l3{margin-top:7px;font-size:21px;font-weight:800;color:#2B3F66;letter-spacing:-.02em;display:inline-block;background:linear-gradient(transparent 64%,rgba(14,140,151,.22) 64%)}
+.s1-l4{margin-top:12px;font-size:19px;font-weight:700;color:#3B4A5E;letter-spacing:-.015em}
+.s1-two{display:flex;align-items:center;gap:14px;margin-top:8px}
+.s1-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:900;letter-spacing:-.02em;font-size:33px;line-height:1;padding:11px 28px 13px}
+.s1-chip.one{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(242,107,29,.30)}
+.s1-chip.two{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(23,40,74,.28)}
+.s1-foot{position:absolute;left:40px;right:40px;bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.s1-tag{background:rgba(255,255,255,.94);color:var(--navy);font-size:14px;font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(40,50,70,.14);white-space:nowrap}
+.s1-quote{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#33455C;font-size:12px;font-weight:700;padding:9px 16px;border-radius:12px;box-shadow:0 4px 14px rgba(40,50,70,.10);text-align:right;line-height:1.45}
+
+/* ============ S2 · [착] ============ */
+.s2-body{display:flex;flex-direction:column;gap:11px}
+.s2-top{flex:1 1 auto;display:flex;gap:16px;min-height:0}
+.s2-left{width:548px;display:flex;flex-direction:column;gap:11px}
+.ask{position:relative;flex:1 1 auto;background:#FFF4EA;border:1.6px solid var(--orange);border-radius:18px;padding:15px 22px 14px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.ask-pill{display:inline-block;background:var(--orange);color:#fff;font-size:12.5px;font-weight:800;padding:5px 13px;border-radius:999px}
+.ask-q{margin-top:10px;font-size:27px;line-height:1.32;font-weight:800;letter-spacing:-.025em;color:#1E2A38}
+.ask-q span{color:#E85D0B}
+.ask-ripple{position:absolute;right:-26px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.16) 0%,rgba(242,107,29,0) 70%);animation:softPulse 3s ease-in-out infinite}
+@keyframes softPulse{0%,100%{transform:scale(.9);opacity:.65}50%{transform:scale(1.25);opacity:1}}
+.intent{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 18px 12px;display:flex;flex-direction:column}
+.intent-h{font-size:12.5px;font-weight:800;color:var(--teal-d);letter-spacing:-.01em}
+.intent-row{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;margin-top:8px}
+.ib{border-radius:12px;padding:8px 6px 7px;text-align:center;background:#F3F6FA}
+.ib small{display:block;font-size:9.5px;font-weight:800;color:#8A94A6;letter-spacing:.06em;line-height:1.2}
+.ib b{display:block;font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;margin-top:1px}
+.ib span{display:block;font-size:10.5px;color:#6B7789;margin-top:1px}
+.ib.why{background:var(--orange);box-shadow:0 8px 18px rgba(242,107,29,.25)}
+.ib.why small{color:rgba(255,255,255,.82)}
+.ib.why b{color:#fff;font-size:16px}
+.intent-f{margin-top:auto;padding-top:7px;font-size:11.5px;font-weight:800;color:var(--orange-d)}
+.s2-right{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.s2-cap{font-size:12.5px;font-weight:800;color:var(--teal-d);margin-bottom:8px}
+.stats{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:11px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 8px rgba(20,30,50,.04)}
+.stat .num{font-size:40px;font-weight:900;letter-spacing:-.035em;line-height:1.02;display:block;font-variant-numeric:tabular-nums}
+.stat .num em{font-style:normal;font-size:.6em;font-weight:800;margin-left:2px;letter-spacing:-.02em}
+.stat .num.o{color:var(--orange)}
+.stat .num.t{color:var(--teal)}
+.stat .num.od{color:#D2570F}
+.stat .num.n{color:var(--navy)}
+.stat strong{font-size:14px;font-weight:800;color:var(--navy);margin-top:7px;letter-spacing:-.015em}
+.stat > span{font-size:11.5px;color:var(--gray);margin-top:2px;letter-spacing:-.01em}
+.s2-bars{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+.s2-bars .navybar{height:52px;font-size:15.5px}
+.s2-bars .peachbar{height:38px;font-size:13.5px}
+
+/* ============ S3 · [탁]① 맞춤 CRM ============ */
+.s3-body{display:flex;flex-direction:column}
+.flow{display:flex;align-items:stretch;gap:0;height:86px;flex:0 0 auto}
+.fdata{width:342px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center}
+.fdata .fl{font-size:11px;font-weight:800;color:var(--orange-d);letter-spacing:-.01em}
+.fdata .fpills{display:flex;gap:6px;margin-top:7px}
+.fdata .fpills i{flex:1;font-style:normal;text-align:center;background:#F3F6FA;border-radius:999px;padding:8px 2px;font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap}
+.fmatch{width:158px;margin-left:0;background:var(--orange);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;box-shadow:0 8px 18px rgba(242,107,29,.25)}
+.fmatch b{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.fmatch span{font-size:11px;font-weight:700;color:rgba(255,255,255,.9);margin-top:3px}
+.fsame{flex:1;background:#FFF6EE;border:1.6px solid var(--orange);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fsame b{font-size:20px;font-weight:900;color:var(--orange-d);letter-spacing:-.02em;line-height:1.15}
+.fsame span{font-size:12px;color:var(--gray);font-weight:700;margin-top:3px}
+.arw{flex:0 0 auto;width:42px;display:grid;place-items:center}
+.arw::after{content:"";display:block;width:0;height:0;border-left:15px solid var(--orange);border-top:9px solid transparent;border-bottom:9px solid transparent;animation:arwPulse 1.7s ease-in-out infinite}
+@keyframes arwPulse{0%,100%{transform:translateX(-4px);opacity:.55}50%{transform:translateX(4px);opacity:1}}
+.s3-branch{position:relative;height:26px;flex:0 0 auto}
+.s3-branch::before{content:"";position:absolute;left:23.5%;right:23.5%;top:5px;border-top:3px solid var(--orange)}
+.s3-branch::after{content:"";position:absolute;left:50%;top:-2px;width:3px;height:8px;background:var(--orange);transform:translateX(-50%)}
+.s3-branch .dn{position:absolute;top:5px;width:3px;height:14px;background:var(--orange)}
+.s3-branch .dn.l{left:23.5%}
+.s3-branch .dn.r{right:23.5%}
+.s3-branch .dn::after{content:"";position:absolute;left:-5px;bottom:-8px;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-top:9px solid var(--orange)}
+.s3-cards{flex:1 1 auto;display:flex;gap:16px;min-height:0}
+.crm-card{flex:1;border-radius:18px;padding:14px 20px 13px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.crm-card.ghn{background:#FFF8F2;border:1.7px solid var(--orange)}
+.crm-card.gcn{background:#F2FBFC;border:1.7px solid var(--teal)}
+.crm-head{display:flex;align-items:center;justify-content:space-between}
+.crm-head .who{font-size:12.5px;padding:5px 13px}
+.crm-head .ccount{font-size:14.5px;font-weight:800}
+.crm-card.ghn .crm-head .ccount{color:var(--orange-d)}
+.crm-card.gcn .crm-head .ccount{color:var(--teal-d)}
+.crm-card h3{margin:9px 0 3px;font-size:29px;font-weight:900;letter-spacing:-.03em;line-height:1.18}
+.crm-card.ghn h3{color:#C24A0A}
+.crm-card.gcn h3{color:var(--teal-d)}
+.crm-card ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.85;color:#2B3A4C;font-weight:600;letter-spacing:-.015em}
+.crm-card ul li{position:relative;padding-left:11px}
+.crm-card ul li::before{content:"";position:absolute;left:1px;top:.72em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.65}
+.gcn-pills{display:flex;gap:6px;margin:6px 0 5px}
+.gcn-pills i{flex:1;font-style:normal;text-align:center;border:1.3px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:8px;padding:5px 0;font-size:12px;font-weight:800}
+.crm-note{border-radius:11px;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.65;letter-spacing:-.01em;color:#3E4F66;background:rgba(255,255,255,.72)}
+.crm-note b{font-weight:900}
+.crm-card.ghn .crm-note b{color:var(--orange-d)}
+.crm-card.gcn .crm-note b{color:var(--teal-d)}
+.crm-hl{background:#fff;border-radius:12px;padding:9px 10px;text-align:center;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.015em;color:var(--navy)}
+.crm-card.ghn .crm-hl{border:1px solid #F8C6A6}
+.crm-card.gcn .crm-hl{border:1px solid #B9E4E8}
+.crm-hl .or{color:#C24A0A}
+.crm-hl .tl{color:var(--teal-d)}
+.s3-foots{flex:0 0 auto;display:flex;gap:16px;margin-top:10px}
+.s3-foots > div{flex:1;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.s3-foots .l{background:var(--orange-p);color:var(--orange-d)}
+.s3-foots .r{background:var(--teal-p);color:var(--teal-d)}
+
+/* ============ S4 · [탁] 진짜 화면 ============ */
+.s4-body{display:flex;gap:20px}
+.s4-phone{flex:0 0 240px;position:relative;display:flex;flex-direction:column;align-items:center}
+.ph-tag{background:var(--orange);color:#fff;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px;white-space:nowrap;position:relative;z-index:2;box-shadow:0 5px 12px rgba(242,107,29,.28)}
+.ph-float{margin-top:8px;animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ph-frame{width:210px;height:510px;border-radius:26px;border:5px solid #10203F;overflow:hidden;background:#fff;box-shadow:0 16px 34px rgba(16,32,63,.25)}
+.ph-frame img{display:block;width:100%;height:auto}
+.ph-note{font-size:9.5px;color:var(--muted);text-align:center;line-height:1.4;margin-top:8px;letter-spacing:-.01em}
+.s4-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.s4-cap{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-bottom:8px;white-space:nowrap}
+.s4-mid{display:flex;gap:16px;align-items:center}
+.s4-cards{flex:0 0 520px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 4px 14px rgba(20,30,50,.05)}
+.s4-cards img{display:block;width:100%;height:auto;border-radius:10px}
+.s4-side{flex:1;min-width:0}
+.s4-side h3{margin:9px 0 8px;font-size:26px;font-weight:900;letter-spacing:-.025em;color:var(--navy);line-height:1.2}
+.s4-side p{margin:0;font-size:14px;line-height:1.68;color:var(--gray);font-weight:600;letter-spacing:-.01em}
+.s4-bot{display:flex;gap:14px}
+.g30,.gc30{flex:1;border-radius:16px;padding:12px 18px;position:relative;min-height:140px}
+.g30{background:#F0FAFB;border:1.6px solid var(--teal)}
+.gc30{background:#FFF6EE;border:1.6px solid var(--orange)}
+.g30 h4,.gc30 h4{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.g30 h4{color:var(--teal-d)}
+.gc30 h4{color:var(--orange-d)}
+.g30 > b,.gc30 > b{display:block;font-size:14.5px;font-weight:800;color:var(--navy);margin-top:2px;letter-spacing:-.015em}
+.g30 ul,.gc30 ul{margin:7px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.7;color:#33455A;font-weight:600}
+.g30 ul li::before{content:"· ";font-weight:900;color:var(--teal)}
+.gc30 ul li::before{content:"· ";font-weight:900;color:var(--orange)}
+.g30 ul{width:70%}
+.grid30{position:absolute;right:18px;top:16px;display:grid;grid-template-columns:repeat(6,12px);gap:2.5px}
+.grid30 i{width:12px;height:12px;border-radius:2.5px;border:1.2px solid var(--teal);background:#fff}
+.grid30 i.on{background:var(--teal)}
+.active .grid30 i.on{animation:cellPop .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.8s + var(--i,0)*.05s)}
+@keyframes cellPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.gridcap{position:absolute;right:18px;top:110px;width:85px;text-align:center;font-size:10px;font-weight:800;color:var(--teal-d)}
+.s4-bar{height:34px;margin-top:10px;font-size:13px}
+
+/* ============ S5 · [탁]② G-시리즈 ============ */
+.s5-body{display:flex;flex-wrap:wrap;gap:12px 16px;align-content:flex-start}
+.s5-left{width:318px;background:#FFF6EE;border-radius:16px;padding:13px 16px 12px;display:flex;flex-direction:column}
+.why-h{font-size:13.5px;font-weight:900;color:var(--orange-d);letter-spacing:-.01em}
+.why-q{margin-top:5px;font-size:14.5px;font-weight:800;line-height:1.42;color:var(--navy);letter-spacing:-.02em}
+.ba{margin-top:7px;border-radius:10px;padding:7px 11px}
+.ba small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#8A94A6;line-height:1.2}
+.ba p{margin:2px 0 0;font-size:12.5px;font-weight:700;line-height:1.42;color:var(--navy);letter-spacing:-.015em}
+.ba.before p span{color:var(--pink);font-weight:800}
+.ba.before{background:#fff;border:1px solid var(--line)}
+.ba.now{background:#fff;border:1.6px solid var(--orange)}
+.ba.now small{color:var(--orange)}
+.ba.now p{color:var(--navy)}
+.ba.now p span{color:var(--orange-d);font-weight:900}
+.ba-arrow{height:17px;display:grid;place-items:center;color:var(--orange);font-size:13px;line-height:1;animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+.made{margin-top:7px;font-size:14.5px;font-weight:800;line-height:1.38;color:var(--navy);letter-spacing:-.02em}
+.made-s{font-size:11px;color:var(--gray);font-weight:600;margin-top:2px}
+.az-cap{font-size:10.5px;font-weight:800;color:#7A6756;margin-top:7px;letter-spacing:-.01em}
+.az{display:grid;grid-template-columns:repeat(13,1fr);gap:2.5px 2px;margin-top:5px}
+.az i{height:22px;border-radius:5px;border:1.2px solid #F0B48C;background:#fff;color:#7A4B28;font-style:normal;font-weight:800;font-size:10px;display:grid;place-items:center;animation:chipWave 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.085s)}
+@keyframes chipWave{0%,100%{background:#fff;color:#7A4B28;transform:translateY(0)}45%{background:#FFE2CD;color:#B44508;border-color:#F26B1D;transform:translateY(-1.5px)}}
+.s5-mid{width:370px;display:flex;flex-direction:column;gap:7px}
+.caph{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.caph.t{color:var(--teal-d)}
+.caph.o{color:var(--orange-d)}
+.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 12px;display:flex;gap:11px;align-items:center;flex:1}
+.step .nump{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:14px}
+.nump.o{background:var(--orange)}
+.nump.t{background:var(--teal)}
+.nump.nv{background:var(--navy)}
+.step b{display:block;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.3}
+.step p{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:var(--gray);font-weight:600;letter-spacing:-.01em}
+.same{margin-top:1px;background:var(--teal-p);border:1.4px solid #B9E4E8;border-radius:13px;padding:9px 13px;flex:1}
+.same b{display:block;font-size:14px;font-weight:900;color:var(--teal-d);letter-spacing:-.015em}
+.same p{margin:3px 0 0;font-size:11.5px;line-height:1.5;color:#2B4652;font-weight:600;letter-spacing:-.01em}
+.s5-right{width:478px;display:flex;flex-direction:column;align-items:center}
+.hac{display:flex;gap:12px;margin-top:7px;align-items:flex-start}
+.hacp{width:214px;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(20,30,50,.16);border:1px solid #E7E3F0;background:#fff}
+.hacp:last-child{margin-top:10px;animation:floaty 5s ease-in-out infinite}
+.hacp img{display:block;width:100%;height:auto}
+.hac-cap{margin-top:8px;font-size:13.5px;font-weight:800;color:var(--navy);text-align:center;line-height:1.42;letter-spacing:-.015em}
+.hac-note{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
+.s5-bar{flex:0 0 100%;height:40px;background:var(--orange);color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:-.015em;box-shadow:0 6px 16px rgba(242,107,29,.22)}
+
+/* ============ S6 · [탁]③ AI 사원팀 ============ */
+.s6-body{display:flex;flex-direction:column;gap:8px}
+.flow5{display:flex;align-items:center;flex:0 0 auto}
+.f5{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 10px;display:flex;align-items:center;gap:8px;height:52px}
+.f5 .n{flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:12px}
+.f5 .n.o{background:var(--orange)} .f5 .n.nv{background:var(--navy)} .f5 .n.t{background:var(--teal)} .f5 .n.pk{background:var(--pink)}
+.f5 b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.24;white-space:nowrap}
+.f5 span{display:block;font-size:10px;color:var(--gray);font-weight:600;white-space:nowrap;margin-top:1px}
+.arw2{flex:0 0 16px;height:52px;display:grid;place-items:center}
+.arw2::after{content:"";width:0;height:0;border-left:9px solid var(--orange);border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;animation:arwPulse 1.6s ease-in-out infinite}
+.cols3{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;min-height:0}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chead{height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:-.015em;margin-bottom:7px;flex:0 0 auto}
+.chead.o{background:var(--orange)} .chead.t{background:var(--teal)} .chead.nv{background:var(--navy)}
+.ccard{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.chat{gap:5px}
+.bub{max-width:88%;border-radius:13px;padding:8px 11px;font-size:11.5px;line-height:1.5;font-weight:700;letter-spacing:-.01em}
+.bub.me{align-self:flex-end;background:var(--orange);color:#fff;border-bottom-right-radius:4px;margin-left:28px;text-align:left}
+.bub.h{align-self:flex-start;background:#FFF6EE;color:var(--navy);border:1.4px solid var(--orange);border-bottom-left-radius:4px;margin-right:18px}
+.blab{font-size:10px;font-weight:800;color:#8A94A6;margin-top:-1px}
+.blab.r{text-align:right;color:var(--orange-d);margin-right:2px}
+.blab.l{color:var(--navy);margin-left:2px}
+.chat .tip{margin-top:auto;background:var(--teal-p);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;color:var(--teal-d);line-height:1.42;letter-spacing:-.01em}
+.row{background:#FAFBFD;border:1px solid #E7EBF1;border-radius:11px;padding:7px 10px 8px;margin-bottom:6px}
+.row-h{display:flex;align-items:baseline;gap:6px}
+.row-h b{font-size:15px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.row-h span{font-size:10px;color:var(--gray);font-weight:600}
+.row-h em{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.row-h em.done{background:var(--green-p);color:var(--green)}
+.row-h em.doing{background:var(--yellow-p);color:#9A6B00;animation:glowPulse 1.9s ease-in-out infinite}
+.row-h em.inbox{background:var(--blue-p);color:var(--blue)}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,170,0,.0)}50%{box-shadow:0 0 0 4px rgba(240,170,0,.18)}}
+.states{display:flex;gap:5px;margin-top:5px}
+.states i{flex:1;font-style:normal;text-align:center;font-size:9.5px;font-weight:700;padding:3.5px 0;border-radius:7px;border:1px solid #E0E5EC;color:#A0A9B7;background:#fff}
+.states i.act{color:#fff;font-weight:800}
+.states.g i.act{background:var(--green);border-color:var(--green)}
+.states.y i.act{background:#E8A100;border-color:#E8A100}
+.states.b i.act{background:var(--blue);border-color:var(--blue)}
+.hermes{margin-top:auto;text-align:center;font-size:11px;font-weight:800;color:var(--navy);padding-top:4px;letter-spacing:-.01em}
+.tg{padding:0;border:none;background:transparent;gap:6px}
+.tg-h{background:var(--teal);color:#fff;border-radius:12px 12px 0 0;padding:8px 13px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.tg-row{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:-.015em}
+.tg-row b{font-weight:900;color:var(--teal-d);margin-right:6px;font-variant-numeric:tabular-nums}
+.tg-row.hi{border:1.5px solid var(--teal);background:#F3FBFC;color:var(--teal-d);font-weight:800}
+.tg-cap{margin-top:auto;text-align:center;font-size:10.5px;color:var(--gray);font-weight:600;line-height:1.5}
+.gov{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:nowrap}
+.gov b{font-size:12px;font-weight:900;color:var(--navy);white-space:nowrap;margin-right:3px}
+.gov i{font-style:normal;background:#F1F4F8;border:1px solid #E2E7ED;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;color:#3E4F66;white-space:nowrap}
+.twobars{display:flex;gap:13px;flex:0 0 auto}
+.twobars .bbar{flex:1;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;letter-spacing:-.015em}
+.bbar.o{background:var(--orange-p);color:var(--orange-d)}
+.bbar.t{background:var(--teal-p);color:var(--teal-d)}
+.s6-note{font-size:10px;color:var(--muted);margin-top:-2px;letter-spacing:-.01em}
+
+/* ============ S7 · [확]① AI 사고 4가지 ============ */
+.s7-sub{margin:2px 0 0 72px;font-size:12.5px;font-weight:600;color:var(--gray);letter-spacing:-.01em}
+.s7-grid{position:absolute;left:40px;right:40px;top:122px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:436px}
+.acc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 20px 13px 16px;display:flex;gap:13px;align-items:stretch;box-shadow:0 3px 10px rgba(20,30,50,.04);overflow:hidden;position:relative}
+.acc-no{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900;align-self:flex-start;margin-top:2px}
+.acc-main{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.acc-row{display:flex;align-items:center;gap:9px}
+.tag{flex:0 0 auto;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:-.005em;white-space:nowrap}
+.tag.sago{background:var(--red-p);color:var(--red)}
+.tag.lock{background:var(--teal-p);color:var(--teal-d)}
+.acc-t{font-size:19px;font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.acc-desc{margin:5px 0 0 2px;font-size:13.5px;font-weight:600;color:var(--gray);letter-spacing:-.015em;line-height:1.4}
+.acc-fixrow{margin-top:9px;display:flex;align-items:center;gap:9px}
+.acc-f{font-size:19px;font-weight:900;color:var(--teal-d);letter-spacing:-.02em;line-height:1.22}
+.acc-sub{margin:4px 0 0 2px;font-size:12px;color:#7A8798;font-weight:600;letter-spacing:-.01em}
+.active .acc.anim .acc-row:first-child{animation:sagoShake .55s ease both;animation-delay:calc(var(--d,0)*1s + .5s)}
+@keyframes sagoShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.active .acc.anim .acc-fixrow{animation:lockIn .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--d,0)*1s + .85s)}
+@keyframes lockIn{0%{opacity:0;transform:scale(1.35)}55%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+.s7-bar{position:absolute;left:40px;right:40px;top:572px;height:50px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff}
+.s7-bar .gov-pill{background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.s7-bar b{font-size:14.5px;font-weight:800;letter-spacing:-.015em}
+
+/* ============ S8 · [확]② 오늘 가져갈 3가지 ============ */
+.s8-cards{display:flex;gap:14px;height:372px}
+.gcard{flex:1;background:#fff;border-radius:20px;padding:18px 20px 14px;display:flex;flex-direction:column;border:2px solid #E0E5EC;position:relative}
+.gcard.o{border-color:var(--orange)}
+.gcard.t{border-color:var(--teal)}
+.gcard.n{border-color:var(--navy)}
+.gcard .g-top{display:flex;align-items:center;gap:12px}
+.gcard .gnum{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900}
+.gcard.o .gnum{background:var(--orange)} .gcard.t .gnum{background:var(--teal)} .gcard.n .gnum{background:var(--navy)}
+.gcard h3{margin:0;font-size:32px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.gcard.o h3{color:var(--orange)} .gcard.t h3{color:var(--teal)} .gcard.n h3{color:var(--navy)}
+.gcard .g-main{margin:16px 0 0;font-size:20px;font-weight:800;line-height:1.42;color:var(--navy);letter-spacing:-.025em}
+.gcard .g-sub{margin:9px 0 0;font-size:13px;font-weight:600;line-height:1.6;color:var(--gray);letter-spacing:-.015em}
+.gcard .g-ex{margin-top:auto;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.gcard.o .g-ex{background:var(--orange-p);color:var(--orange-d)}
+.gcard.t .g-ex{background:var(--teal-p);color:var(--teal-d)}
+.gcard.n .g-ex{background:var(--blue-p);color:#2856B8}
+.s8-band{margin-top:14px;background:#FFF3E8;border-radius:16px;padding:13px 16px 14px}
+.s8-band .bt{font-size:14.5px;font-weight:900;color:var(--orange-d);letter-spacing:-.015em}
+.s8-chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px}
+.s8-chips div{background:#fff;border:1px solid #F3D9C6;border-radius:11px;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:-.015em;padding:0 8px}
+
+/* ============ S9 · 자유 · 관절염 ============ */
+.s9-pill{position:absolute;left:40px;top:22px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;padding:8px 20px;border-radius:999px;letter-spacing:-.01em;box-shadow:0 5px 14px rgba(242,107,29,.25)}
+.s9 .toks{top:24px;right:32px}
+.s9-title{position:absolute;left:40px;top:64px;font-size:44px;font-weight:900;letter-spacing:-.035em;line-height:1.12;color:var(--navy)}
+.s9-title .o{color:#E35F0D}
+.s9-sub{position:absolute;left:40px;top:126px;font-size:14px;font-weight:600;color:var(--gray);letter-spacing:-.015em}
+.s9-photos{position:absolute;left:40px;right:40px;top:152px;height:352px;display:flex;gap:14px}
+.s9-photo{position:relative;border-radius:16px;overflow:hidden;background:#E9EEF3;box-shadow:0 10px 26px rgba(20,30,50,.14)}
+.s9-photo.a{flex:1.16 1 0}
+.s9-photo.b{flex:1 1 0}
+.s9-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.active .s9-photo img{animation:kb2 9s ease-out both}
+@keyframes kb2{from{transform:scale(1.03)}to{transform:scale(1.12)}}
+.plabel{position:absolute;left:14px;bottom:13px;background:rgba(255,255,255,.96);color:var(--navy);font-size:13.5px;font-weight:800;padding:9px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;letter-spacing:-.015em}
+.s9-cards{position:absolute;left:40px;right:40px;top:516px;display:flex;gap:14px;height:98px}
+.s9-card{flex:1;border-radius:16px;display:flex;align-items:center;gap:14px;padding:10px 20px;border:1.7px solid}
+.s9-card.o{background:#FFF6EE;border-color:var(--orange)}
+.s9-card.t{background:#F0FAFB;border-color:var(--teal)}
+.s9-card i{flex:0 0 auto;font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.s9-card.o i{background:var(--orange)} .s9-card.t i{background:var(--teal)}
+.s9-card h3{margin:0;font-size:29px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.s9-card.o h3{color:#C24A0A} .s9-card.t h3{color:var(--teal-d)}
+.s9-card p{margin:2px 0 0;font-size:13.5px;font-weight:700;color:#2B3A4C;letter-spacing:-.015em;line-height:1.38}
+.s9-card p small{font-size:12px;font-weight:600;color:var(--gray)}
+.s9-quote{position:absolute;left:40px;right:40px;top:622px;text-align:center;font-size:12.5px;font-weight:600;color:var(--gray);letter-spacing:-.01em}
+.s9-wait{position:absolute;right:170px;top:546px;font-size:30px;font-weight:900;color:var(--teal);letter-spacing:.1em;animation:waitDots 1.6s ease both;animation-delay:1.1s}
+@keyframes waitDots{0%{opacity:0;transform:translateY(6px)}22%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.s9-card.t.bounce{transform:translateY(14px) scale(.7)}
+.slide.active .s9-card.t.bounce{animation:bounceIn 1s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--d,0)*1s)}
+
+/* ============ S10 · 마무리 ============ */
+.s10-kicker{position:absolute;left:40px;top:24px;font-size:13.5px;font-weight:800;color:var(--orange-d);letter-spacing:-.01em}
+.s10 .toks{top:22px;right:32px}
+.s10-left{position:absolute;left:40px;top:58px;width:770px}
+.s10-h{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.03em;color:var(--navy)}
+.s10-h .o{color:#E35F0D}
+.s10-forecast{margin-top:11px;background:#FFF4EA;border:1.5px solid var(--orange);border-radius:16px;padding:11px 18px 10px}
+.s10-forecast b{display:block;font-size:21px;font-weight:900;color:var(--orange-d);letter-spacing:-.02em;line-height:1.25}
+.s10-forecast strong{display:block;font-size:15px;font-weight:800;color:var(--navy);margin-top:3px;letter-spacing:-.015em}
+.s10-forecast p{margin:4px 0 0;font-size:12.5px;font-weight:600;color:var(--gray)}
+.s10-forecast small{display:block;font-size:11px;font-weight:600;color:#9A8C7E;margin-top:1px}
+.s10-q{margin-top:10px}
+.s10-q > b{font-size:14.5px;font-weight:900;color:var(--navy);letter-spacing:-.015em}
+.qchips{display:flex;gap:8px;margin-top:6px}
+.qchips i{font-style:normal;flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 4px;font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.s10-q p{margin:7px 0 0;font-size:11.5px;color:var(--gray);font-weight:600;letter-spacing:-.01em}
+.s10-right{position:absolute;right:40px;top:58px;width:396px;display:flex;flex-direction:column;align-items:center}
+.s10-heart{width:100%;background:#FBF8F1;border:1px solid #EFE7DA;border-radius:22px;padding:10px 16px 11px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 18px rgba(20,30,50,.05)}
+.heartwrap{width:186px;height:164px;display:grid;place-items:center}
+.heartwrap img{max-width:100%;max-height:100%;display:block;animation:heartBeat 2.4s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1)}36%{transform:scale(1.035)}48%{transform:scale(1)}}
+.s10-heart b{font-size:14.5px;font-weight:900;color:#D2570F;letter-spacing:-.015em;margin-top:2px}
+.s10-heart span{font-size:11.5px;color:var(--gray);font-weight:600;margin-top:2px}
+.woah{margin-top:10px;width:100%;height:82px;border-radius:18px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:46px;font-weight:900;letter-spacing:-.01em;box-shadow:0 12px 28px rgba(242,107,29,.4);position:relative}
+.slide.active .woah.anim{animation:woahIn .85s cubic-bezier(.34,1.56,.64,1) both,woahPulse 1.9s ease-in-out 2.4s infinite;animation-delay:calc(var(--d,0)*1s),calc(var(--d,0)*1s + 1.05s)}
+@keyframes woahIn{0%{opacity:0;transform:scale(.55) translateY(16px)}60%{opacity:1;transform:scale(1.06) translateY(-4px)}100%{opacity:1;transform:none}}
+@keyframes woahPulse{0%,100%{transform:scale(1);box-shadow:0 12px 28px rgba(242,107,29,.4)}50%{transform:scale(1.035);box-shadow:0 16px 40px rgba(242,107,29,.62),0 0 0 10px rgba(242,107,29,.10)}}
+.woah-sub{margin-top:6px;font-size:12.5px;font-weight:800;color:var(--orange-d);letter-spacing:-.01em}
+.s10-close{position:absolute;left:40px;right:40px;top:488px;height:108px;border-radius:18px;background:linear-gradient(100deg,#FFF6EC 0%,#FFFDF8 55%,#EEF8F9 100%);border:1.5px solid #F3C9A8;display:flex;align-items:center;gap:16px;padding:12px 22px}
+.cl-pill{flex:0 0 auto;background:var(--orange);color:#fff;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
+.cl-t b{display:block;font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.025em;line-height:1.3}
+.cl-t span{display:block;font-size:14px;font-weight:700;color:var(--orange-d);letter-spacing:-.015em;margin-top:3px}
+
+/* ============ SP1 · [탁]② 보호자 알림 — 펫메이트 자료 ============ */
+.sp1-sub{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--gray);letter-spacing:-.01em}
+.sp1-flow{display:flex;align-items:stretch;height:436px}
+.sp1-card{flex:1 1 0;min-width:0;background:#fff;border-radius:18px;padding:14px 16px 13px;display:flex;flex-direction:column;border:1.7px solid var(--line);overflow:hidden}
+.sp1-card.c1{border-color:var(--orange)}
+.sp1-card.c2{border-color:var(--teal)}
+.sp1-card.c3{border-color:var(--navy)}
+.sp1-hd{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.sp1-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:19px;font-weight:900}
+.sp1-card.c1 .sp1-num{background:var(--orange)}
+.sp1-card.c2 .sp1-num{background:var(--teal)}
+.sp1-card.c3 .sp1-num{background:var(--navy)}
+.sp1-hd b{display:block;font-size:21px;font-weight:900;color:var(--navy);letter-spacing:-.025em;line-height:1.15}
+.sp1-hd small{display:block;font-size:11.5px;font-weight:700;color:var(--gray);margin-top:2px}
+.sp1-arw{flex:0 0 34px;display:grid;place-items:center}
+.sp1-arw::after{content:"";width:0;height:0;border-left:13px solid var(--orange);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.sp1-row{background:var(--soft);border-radius:12px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;margin-top:8px;flex:0 0 auto}
+.sp1-row b{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.sp1-row span{font-size:11px;font-weight:700;color:var(--muted)}
+.sp1-pm{margin-top:8px;flex:1 1 auto;background:var(--teal-p);border:1.3px solid #B9E4E8;border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.sp1-pmtag{align-self:flex-start;background:var(--teal);color:#fff;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:-.01em}
+.sp1-thumbs{display:flex;gap:7px;margin-top:8px}
+.sp1-thumbs img{flex:1 1 0;min-width:0;width:50%;border-radius:8px;display:block;aspect-ratio:2/1;object-fit:cover}
+.sp1-pm b{display:block;font-size:14px;font-weight:900;color:var(--teal-d);margin-top:8px;letter-spacing:-.015em}
+.sp1-pm p{margin:3px 0 0;font-size:11.5px;font-weight:600;color:#3D5A63;line-height:1.45;letter-spacing:-.01em}
+.sp1-og{margin-top:10px;border:1.2px solid #B9E4E8;border-radius:13px;padding:10px;display:flex;gap:11px;align-items:center;background:#fff;flex:0 0 auto}
+.sp1-ogthumb{flex:0 0 128px;height:76px;border-radius:11px;background:linear-gradient(135deg,#E5F5F7 0%,#D2EDF1 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sp1-ogthumb small{font-size:9px;font-weight:800;color:var(--teal-d)}
+.sp1-ogthumb b{font-size:25px;font-weight:900;color:var(--navy);line-height:1.05}
+.sp1-ogthumb span{font-size:8.6px;font-weight:700;color:var(--gray)}
+.sp1-ogtxt b{display:block;font-size:14px;font-weight:900;color:var(--teal-d);letter-spacing:-.015em}
+.sp1-ogtxt em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--gray);margin-top:1px}
+.sp1-ogtxt p{margin:4px 0 0;font-size:11px;font-weight:600;color:var(--gray);line-height:1.42}
+.sp1-400{margin-top:8px;background:var(--orange-p);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+.sp1-400 b{font-size:15px;font-weight:900;color:var(--orange-d);letter-spacing:-.015em}
+.sp1-400 i{font-style:normal;background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.sp1-order{margin-top:9px;font-size:11.5px;font-weight:800;color:var(--gray);letter-spacing:-.01em;flex:0 0 auto}
+.sp1-chips{display:flex;flex-direction:column;gap:5px;margin-top:5px;flex:0 0 auto}
+.sp1-chips i,.sp2-chips i{font-style:normal;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:800;letter-spacing:-.015em;border:1.2px solid}
+.sp1-chips i.l1,.sp2-chips i.l1{background:var(--teal-p);border-color:#B9E4E8;color:var(--teal-d)}
+.sp1-chips i.l2,.sp2-chips i.l2{background:var(--orange-p);border-color:#F8C6A6;color:var(--orange-d)}
+.sp1-chips i.l3,.sp2-chips i.l3{background:var(--blue-p);border-color:#C5D8FA;color:#2856B8}
+.sp1-checks{margin-top:10px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.sp1-check{border-radius:13px;padding:14px 12px;display:flex;gap:10px;align-items:center;border:1.2px solid}
+.sp1-check .ok{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px;font-weight:900}
+.sp1-check b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.015em;line-height:1.25}
+.sp1-check span{display:block;font-size:11.5px;font-weight:600;color:var(--gray);margin-top:3px}
+.sp1-check.k1{background:var(--green-p);border-color:#B5DEC4}
+.sp1-check.k1 b{color:var(--green)} .sp1-check.k1 .ok{background:var(--green)}
+.sp1-check.k2{background:var(--orange-p);border-color:#F8C6A6}
+.sp1-check.k2 b{color:var(--orange-d)} .sp1-check.k2 .ok{background:var(--orange)}
+.sp1-check.k3{background:var(--blue-p);border-color:#C5D8FA}
+.sp1-check.k3 b{color:var(--navy)} .sp1-check.k3 .ok{background:var(--navy)}
+.sp1-down{height:22px;display:grid;place-items:center;color:var(--navy);font-size:13px;font-weight:900;line-height:1}
+.sp1-band{margin-top:11px;height:46px;background:var(--navy);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.sp1-note{margin-top:6px;font-size:10.8px;color:var(--muted);letter-spacing:-.01em}
+
+/* ============ SP2 · [탁]② 보호자 카톡 한 통 (가상 샘플) ============ */
+.sp2-body{display:flex;gap:16px}
+.sp2-left{flex:0 0 596px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px 12px;display:flex;flex-direction:column;min-width:0}
+.sp2-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.sp2-cnt{background:var(--green-p);color:var(--green);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.sp2-bub{flex:1 1 auto;margin-top:8px;background:var(--yellow-p);border-radius:14px;padding:12px 18px;font-size:14px;line-height:1.66;letter-spacing:-.015em;color:#2A3442;font-weight:600;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.sp2-bub p{margin:0}
+.sp2-bub p.gap{margin-top:6px}
+.sp2-bub b{font-weight:900;color:var(--navy)}
+.sp2-bub .t{color:var(--teal-d);font-weight:800}
+.sp2-bub .o{color:var(--orange-d);font-weight:800}
+.sp2-bub .bl{color:#2856B8;font-weight:800}
+.sp2-right{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:9px}
+.sp2-og{background:#fff;border:1.5px solid var(--teal);border-radius:15px;padding:10px 12px;display:flex;gap:12px;align-items:center;flex:0 0 auto}
+.sp2-ogthumb{flex:0 0 168px;height:96px;border-radius:12px;background:linear-gradient(135deg,#E5F5F7 0%,#D2EDF1 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sp2-ogthumb small{font-size:10.5px;font-weight:800;color:var(--teal-d)}
+.sp2-ogthumb b{font-size:32px;font-weight:900;color:var(--navy);line-height:1.02}
+.sp2-ogthumb span{font-size:9.6px;font-weight:700;color:var(--gray)}
+.sp2-ogtxt b{display:block;font-size:15.5px;font-weight:900;color:var(--teal-d);letter-spacing:-.015em}
+.sp2-ogtxt em{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--gray);margin-top:1px}
+.sp2-ogtxt p{margin:5px 0 0;font-size:12px;font-weight:600;color:var(--gray);line-height:1.45}
+.sp2-400{background:var(--orange-p);border:1.3px solid var(--orange);border-radius:15px;padding:10px 14px;flex:0 0 auto}
+.sp2-400 .h{display:flex;align-items:center;justify-content:space-between}
+.sp2-400 b{font-size:15px;font-weight:900;color:var(--orange-d);letter-spacing:-.015em}
+.sp2-400 .h small{font-size:11.5px;font-weight:800;color:var(--orange-d)}
+.sp2-400 > small{display:block;font-size:11.5px;color:var(--gray);font-weight:600;margin-top:1px}
+.sp2-bar{height:7px;border-radius:4px;background:#fff;margin-top:6px;overflow:hidden;border:1px solid var(--orange-p2)}
+.sp2-bar i{display:block;height:100%;width:78.5%;background:var(--orange);border-radius:4px}
+.sp2-3{flex:1 1 auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.sp2-3 > b{display:block;font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:-.01em;margin-bottom:5px}
+.sp2-chips i{display:block;margin-top:5px}
+.sp2-pub{background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;text-align:center;flex:0 0 auto}
+.sp2-pub b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.015em}
+.sp2-pub span{display:block;font-size:12px;font-weight:700;color:#C9D6EA;margin-top:2px}
+.sp2-note{font-size:10.5px;color:var(--muted);flex:0 0 auto;text-align:center}
+
+/* ===== Responsive chrome (mobile) ===== */
+@media (max-width:820px){
+  #topbar{padding:0 10px;font-size:11px}
+  .tb-dot,.tb-sub{display:none}
+  #remain{display:none}
+  #clock{padding:2px 7px}
+  #slideNow{font-size:11px}
+  #controls{gap:5px;padding:6px 6px}
+  .cbtn{padding:8px 9px;font-size:11.5px;gap:4px}
+  .cbtn.primary{min-width:78px}
+  .cbtn .lg{display:none}
+  .csep{display:none}
+  #dots{gap:3px;margin:0 2px}
+  .dot{width:21px;height:21px;font-size:10px}
+  #kbHint{display:none}
+}
+@media (max-width:760px) and (orientation:portrait){
+  #rotateBox{display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+  .anim{opacity:1!important;transform:none!important}
+  .active .anim,.active .s1-img,.active .s9-photo img,.active .grid30 i.on,.active .acc.anim .acc-row:first-child,.active .acc.anim .acc-fixrow,.active .s9-card.t.bounce,.slide.active .woah.anim{animation:none!important}
+  .hacp:last-child,.ph-float,.heartwrap img,.ask-ripple,.ba-arrow,.az i,.s9-wait{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-title">개발자 없는 2인 병원의 AI 실전 운영기</span>
+      <span class="tb-dot">·</span>
+      <span class="tb-sub">2026 제주 AI 캠프 3분 발표</span>
+    </div>
+    <div class="tb-right">
+      <span id="slideNow">01 / 12 · 0:00 – 0:12</span>
+      <span id="remain">남은 12초</span>
+      <span id="clock">00:00 / 03:00</span>
+    </div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </div>
+
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ================= 1장 · 여는 말 (사진 먼저) ================= -->
+      <section class="slide s1" data-dur="12" data-title="여는 말 · 좋은 아침">
+        <div class="s1-bg"><img class="s1-img" src="assets/cover_jeju.jpg" alt="제주 바닷가 동물병원 아침 일러스트"></div>
+        <div class="s1-veil"></div>
+        <div class="s1-head">
+          <div class="s1-pill anim" style="--d:.05">2026 제주 AI 캠프 · 3분 발표</div>
+          <div class="s1-deck anim" style="--d:.12">개발자 없는 2인 병원의 <b>AI 실전 운영기</b></div>
+        </div>
+        <div class="toks"><i class="tk o on">착</i><i class="tk t">탁</i><i class="tk n">확</i></div>
+        <div class="s1-lines">
+          <div class="s1-l1 anim" style="--d:.3">2003년, <b>‘좋은 아침’</b>을 바라는 마음으로 오픈했습니다.</div>
+          <div class="s1-l2 anim" style="--d:2.6">23년째, 같은 자리. <em>개발자 0명, 직원 2명.</em></div>
+          <div class="s1-l3 anim" style="--d:4.7">그사이, AI를 만났습니다.</div>
+          <div class="s1-l4 anim" style="--d:6.3">AI를 하고 얻은 게 두 개 있습니다.</div>
+          <div class="s1-two">
+            <span class="s1-chip one anim bounce" style="--d:7.2">① 자유</span>
+            <span class="s1-chip two anim bounce" style="--d:8.8">② 관절염 😂</span>
+          </div>
+        </div>
+        <div class="s1-foot">
+          <div class="s1-tag anim" style="--d:.35">굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</div>
+          <div class="s1-quote anim" style="--d:.5">“진심을 기반으로, 상대방의 필요에서 시작하는 AI”<br>“똑똑한 AI보다, 사고 안 치는 AI”</div>
+        </div>
+      </section>
+
+      <!-- ================= 2장 · [착] ================= -->
+      <section class="slide s2" data-dur="16" data-title="[착] 도구보다 먼저, 상대방의 필요">
+        <header class="hd">
+          <div class="beat o">착</div>
+          <div class="hd-t"><div class="kicker o">착안 · 진심으로 먼저 보기</div><h2>도구보다 먼저, 상대방의 필요를 묻습니다</h2></div>
+          <div class="toks"><i class="tk o on">착</i><i class="tk t">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body s2-body">
+          <div class="s2-top">
+            <div class="s2-left">
+              <div class="ask anim" style="--d:.08">
+                <div class="ask-pill">청중에게 먼저 묻습니다</div>
+                <div class="ask-q">지금 하시는 일에서 매일<br>제일 손이 많이 가는<br><span>한 사람은 누구신가요?</span></div>
+                <div class="ask-ripple"></div>
+              </div>
+              <div class="intent anim" style="--d:.4">
+                <div class="intent-h">Intent — 문법(Syntax) 말고 의도(What·Why·How) 로</div>
+                <div class="intent-row">
+                  <div class="ib what"><small>WHAT</small><b>무엇을</b><span>하는 일·도구</span></div>
+                  <div class="ib why"><small>WHY</small><b>상대방의 필요</b><span>&nbsp;</span></div>
+                  <div class="ib how"><small>HOW</small><b>어떻게</b><span>자동화·규칙</span></div>
+                </div>
+                <div class="intent-f">Why = 상대방의 필요 → 여기서 ‘진심’이 시작됩니다</div>
+              </div>
+            </div>
+            <div class="s2-right">
+              <div class="s2-cap anim" style="--d:.25">결과 — 숫자 4개로 먼저 보여 드립니다</div>
+              <div class="stats">
+                <div class="stat anim" style="--d:.35">
+                  <b class="num o"><span class="cnt" data-to="2" data-delay="450">2</span><em>명</em></b>
+                  <strong>개발자 0명</strong>
+                  <span>진료 보는 두 사람이 직접</span>
+                </div>
+                <div class="stat anim" style="--d:.45">
+                  <b class="num t"><span class="cnt" data-to="1100" data-delay="550">1,100</span><em>+</em></b>
+                  <strong>맞춤 건강관리표 GHN</strong>
+                  <span>아이마다 전용 페이지 한 장</span>
+                </div>
+                <div class="stat anim" style="--d:.55">
+                  <b class="num od"><span class="cnt" data-to="1000" data-delay="650">1,000</span><em>건 +</em></b>
+                  <strong>검사결과 PDF 자동 연결</strong>
+                  <span>코멘트 · 다음 예약까지 한 번에</span>
+                </div>
+                <div class="stat anim" style="--d:.65">
+                  <b class="num n"><span class="cnt" data-to="3" data-delay="750">3</span>칸 + <span class="cnt" data-to="6" data-delay="900">6</span>방</b>
+                  <strong>AI 사원팀 24시간 운영</strong>
+                  <span>사서함 3칸 · 텔레그램 토픽방 6개</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s2-bars">
+            <div class="navybar anim" style="--d:.9">도구를 많이 써서가 아니라, 보호자 · 직원 · 가족 각자의 진짜 필요에서 출발했기 때문에 굴러갑니다.</div>
+            <div class="peachbar anim" style="--d:1.1">이제 <b>[탁]</b> — 말로, 묻고, 시켜 보겠습니다 &nbsp;·&nbsp; ① 열어라 &nbsp;② 물어라 &nbsp;③ 시켜라</div>
+          </div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>02 / 12 · 0:12 – 0:28</span></footer>
+      </section>
+
+      <!-- ================= 3장 · [탁]① 맞춤 CRM ================= -->
+      <section class="slide s3" data-dur="16" data-title="[탁]① 맞춤 CRM">
+        <header class="hd">
+          <div class="beat t">탁</div>
+          <div class="hd-t"><div class="kicker t">탁! 굴리기 ① — 맞춤 CRM</div><h2>보호자는 링크 하나, 직원은 4화면</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t on">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body s3-body">
+          <div class="flow">
+            <div class="fdata anim" style="--d:.1">
+              <span class="fl">원내 데이터</span>
+              <div class="fpills"><i>검사결과 PDF</i><i>원장님 코멘트</i><i>예약 데이터</i></div>
+            </div>
+            <div class="arw"></div>
+            <div class="fmatch anim" style="--d:.22"><b>자동 매칭</b><span>10분 감시 · 웹훅</span></div>
+            <div class="arw"></div>
+            <div class="fsame anim" style="--d:.34"><b>같은 데이터, 다른 화면</b><span>보호자용 · 직원용으로 자동 분기</span></div>
+          </div>
+          <div class="s3-branch"><span class="dn l"></span><span class="dn r"></span></div>
+          <div class="s3-cards">
+            <div class="crm-card ghn anim" style="--d:.42">
+              <div class="crm-head"><span class="pill npill who">보호자용 GHN</span><span class="ccount">1,100+ 아이</span></div>
+              <h3>내 아이 전용 링크 1개</h3>
+              <ul>
+                <li>검사결과 · 코멘트 · 다음 예약이 한 페이지에</li>
+                <li>카톡으로 받은 링크 하나만 누르면 끝</li>
+                <li>‘곧 필요해요’ · 원내 처치 안내까지 자동 연결</li>
+              </ul>
+              <div class="crm-note"><b>보호자가 카톡에서 보는 순서</b> — ① 검사결과 ② 원장님 코멘트 ③ 다음 예약 · 내원 전 안내</div>
+              <div class="crm-hl">보호자가 진짜 필요한 건 ‘긴 차트’가 아니라<br><span class="or">‘내 아이 링크 하나’</span></div>
+            </div>
+            <div class="crm-card gcn anim" style="--d:.56">
+              <div class="crm-head"><span class="pill tpill who">직원용 GCN</span><span class="ccount">실시간 4 화면</span></div>
+              <h3>누르면 끝나는 한 줄 화면</h3>
+              <div class="gcn-pills"><i>index</i><i>gcnD</i><i>gcnL</i><i>gcnU</i></div>
+              <ul>
+                <li>권장항목 · 예약 117 건 실시간 동기화</li>
+                <li>진료 · 검사 · 원무가 같은 데이터를 봅니다</li>
+              </ul>
+              <div class="crm-note"><b>원내에서 바로 쓰는 한 줄</b> — ① 오늘 진료 ② 비대기 조제 ③ 3일 뒤 안부 ④ 예약 현황</div>
+              <div class="crm-hl">직원이 진짜 필요한 건 ‘어려운 AI’가 아니라<br><span class="tl">‘누르면 끝나는 한 줄 화면’</span></div>
+            </div>
+          </div>
+          <div class="s3-foots">
+            <div class="l anim" style="--d:.75">손 들어 보실래요? CRM · 케어앱 궁금하신 분? — ‘화면 분리’ 공식</div>
+            <div class="r anim" style="--d:.86">⑥ 문법(Syntax) 말고 의도 (Intent: What·Why·How) 로 !</div>
+          </div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>03 / 12 · 0:28 – 0:44</span></footer>
+      </section>
+
+      <!-- ================= 4장 · [탁] 진짜 화면 ================= -->
+      <section class="slide s4" data-dur="16" data-title="[탁] 진짜 화면 — GHN · G-CARE 30 · G-30-N">
+        <header class="hd">
+          <div class="beat t">탁</div>
+          <div class="hd-t"><div class="kicker t">탁! 실제 화면 — 보호자가 받는 링크 그대로</div><h2>진짜 화면 — GHN · G-CARE 30 · G-30-N</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t on">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body s4-body">
+          <div class="s4-phone anim fade" style="--d:.1">
+            <div class="ph-tag">GHN 가상 샘플</div>
+            <div class="ph-float"><div class="ph-frame"><img src="assets/ghn_phone.jpg" alt="GHN 보호자 화면 가상 샘플 — 우리동물병원(가상) 김민지 보호자님 두부"></div></div>
+            <div class="ph-note">※ 왼쪽 GHN 화면은 ‘우리동물병원 (가상)’ 샘플 —<br>실제 보호자 · 환자 정보 없음</div>
+          </div>
+          <div class="s4-main">
+            <div class="s4-cap anim" style="--d:.2">▲ 보호자 휴대폰에 이렇게 뜹니다 — 우리동물병원 (가상) · 김민지 보호자님 · 두부 (실제 정보 0%)</div>
+            <div class="s4-mid">
+              <div class="s4-cards anim" style="--d:.35"><img src="assets/care30_cards.jpg" alt="G-CARE 30 실제 카드 화면 — 진통소염제, 밸런스, 포비겔"></div>
+              <div class="s4-side anim" style="--d:.55">
+                <span class="pill tpill">G-CARE 30 실제 화면</span>
+                <h3>먹는 약 · 처치 체크 카드</h3>
+                <p>처방에 맞춘 먹는 약 · 처치가 카드로<br>Day 1~5 · Day 1~30 구간별 체크<br>처방에 없는 약은 체크를 끄면 표에서 빠짐</p>
+              </div>
+            </div>
+            <div class="s4-bot">
+              <div class="g30 anim" style="--d:.7">
+                <h4>G-30-N</h4>
+                <b>하루 투약 · 보조제 시간표</b>
+                <ul>
+                  <li>아침 · 점심 · 저녁 시간별 투약 ✓</li>
+                  <li>30일 한 달 체크표 + 폰 알림</li>
+                  <li>보호자 카톡 링크 하나로 열림</li>
+                </ul>
+                <div class="grid30" id="grid30"></div>
+                <span class="gridcap">30일 체크표</span>
+              </div>
+              <div class="gc30 anim" style="--d:.85">
+                <h4>G-CARE 30</h4>
+                <b>수술 · 처치 후 30일 복약 · 홈케어 체크표</b>
+                <ul>
+                  <li>실제 화면 그대로 — 먹는 약 · 처치 카드 ✓</li>
+                  <li>Day 1~5 · Day 1~30 구간별 체크</li>
+                  <li>수술 · 처치 뒤 30일, 보호자가 직접 체크</li>
+                </ul>
+              </div>
+            </div>
+            <div class="navybar s4-bar anim" style="--d:1.05">보호자에겐 카톡 링크 하나씩 · 직원은 GCN 4화면에서 같은 데이터를 봅니다</div>
+          </div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>04 / 12 · 0:44 – 1:00</span></footer>
+      </section>
+
+      <!-- ================= 5장 · [탁]② 보호자 알림 — 펫메이트 자료 ================= -->
+      <section class="slide sp1" data-dur="14" data-title="[탁]② 보호자 알림 — 펫메이트 자료로 한 번에">
+        <header class="hd">
+          <div class="beat t">탁</div>
+          <div class="hd-t"><div class="kicker t">탁! 굴리기 ② — 보호자 알림 · 펫메이트 자료</div><h2>보호자 알림도 ‘펫메이트’ 자료로 한 번에</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t on">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body">
+          <div class="sp1-sub anim" style="--d:.05">원장님 코멘트 · 검사결과 · 펫메이트 안내가 하나로 이어지는 흐름</div>
+          <div class="sp1-flow">
+            <div class="sp1-card c1 anim" style="--d:.15">
+              <div class="sp1-hd"><i class="sp1-num">1</i><div><b>자료 모으기</b><small>원내 데이터 그대로</small></div></div>
+              <div class="sp1-row"><b>원장님 코멘트</b><span>진료 공지방</span></div>
+              <div class="sp1-row"><b>검사결과 PDF</b><span>자동 연결</span></div>
+              <div class="sp1-pm">
+                <span class="sp1-pmtag">펫메이트 · 외부 연계</span>
+                <div class="sp1-thumbs">
+                  <img src="assets/petmate_slide1.jpg" alt="펫메이트 카드뉴스 — 소형견 슬개골탈구 관리법">
+                  <img src="assets/petmate_slide2.jpg" alt="펫메이트 카드뉴스 — 관절질환 관리하는 법">
+                </div>
+                <b>펫메이트 애프터케어 카드·링크</b>
+                <p>질환·케어별 카드뉴스 800+ → 아이에게 맞는 1건 골라 링크</p>
+              </div>
+            </div>
+            <div class="sp1-arw"></div>
+            <div class="sp1-card c2 anim" style="--d:.3">
+              <div class="sp1-hd"><i class="sp1-num">2</i><div><b>아이별 맞춤 포장</b><small>같은 자료도 아이마다 다르게</small></div></div>
+              <div class="sp1-og">
+                <div class="sp1-ogthumb"><small>12/30(수) 내원 전</small><b>두부</b><span>건강관리표</span></div>
+                <div class="sp1-ogtxt"><b>아이별 전용 썸네일</b><em>(og:image)</em><p>링크를 붙이면 카톡에<br>아이 이름 카드로 먼저 떠요</p></div>
+              </div>
+              <div class="sp1-400"><b>400자 이내 카톡 문구</b><i>314자</i></div>
+              <div class="sp1-order">링크 3순 — 이 순서로 한 통에</div>
+              <div class="sp1-chips">
+                <i class="l1">① 원장님 건강관리법</i>
+                <i class="l2">② 병원 안내 · GHN</i>
+                <i class="l3">③ 외부 기사 · 펫메이트 카드 1건</i>
+              </div>
+            </div>
+            <div class="sp1-arw"></div>
+            <div class="sp1-card c3 anim" style="--d:.45">
+              <div class="sp1-hd"><i class="sp1-num">3</i><div><b>검수 후 발송</b><small>자동 점검 → 시트 → 1분</small></div></div>
+              <div class="sp1-checks">
+                <div class="sp1-check k1"><i class="ok">✓</i><div><b>publish_check 자동 점검</b><span>통과해야만 발송 — 자동 잠금</span></div></div>
+                <div class="sp1-down">▼</div>
+                <div class="sp1-check k2"><i class="ok">✓</i><div><b>원무 · 진료과에 시트 전달</b><span>□ 체크만 누르면 끝</span></div></div>
+                <div class="sp1-down">▼</div>
+                <div class="sp1-check k3"><i class="ok">✓</i><div><b>보호자님께 1분 만에 발송</b><span>카톡 붙여넣기 → 발송 완료</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sp1-band anim" style="--d:.7">직원 손은 줄고, 보호자님은 이해하기 쉬운 자료를 집에서 바로 받아봐요.</div>
+          <div class="sp1-note anim" style="--d:.82">※ 굿모닝펫 = 우리 병원 자체 앱·가이드(GHN·GCN·원장님 건강관리법 7종) · 펫메이트 = 외부 연계 카드뉴스·애프터케어 자료(m.pet-mate.net)</div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>05 / 12 · 1:00 – 1:14</span></footer>
+      </section>
+
+      <!-- ================= 6장 · [탁]② 보호자 카톡 한 통 (가상 샘플) ================= -->
+      <section class="slide sp2" data-dur="13" data-title="[탁]② 보호자 카톡 한 통 — 썸네일 · 400자 · 링크 3순">
+        <header class="hd">
+          <div class="beat t">탁</div>
+          <div class="hd-t"><div class="kicker t">탁! 굴리기 ② — 보호자 카톡 한 통 (가상 샘플)</div><h2>보호자 폰에는 이렇게 도착합니다</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t on">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body sp2-body">
+          <div class="sp2-left anim" style="--d:.1">
+            <div class="sp2-top">
+              <span class="pill npill">보호자 카톡 문안 (가상 샘플)</span>
+              <span class="sp2-cnt">314자 / 400자 이내 ✓</span>
+            </div>
+            <div class="sp2-bub">
+              <p><b>김민지 보호자님, 안녕하세요!</b></p>
+              <p>굿모닝펫 건강지킴이 누아예요.</p>
+              <p class="gap"><b>두부 슬개골은 어떤가요?</b></p>
+              <p>지난 진료 때 레이저 3회차와 정기 진료를 했고,</p>
+              <p>관절 상태는 잘 유지되고 있어요.</p>
+              <p class="gap">미끄러운 바닥은 피하고, 산책은 짧게 나눠 주세요.</p>
+              <p class="gap t">• 관절 건강관리법</p>
+              <p class="t">   https://is.gd/dubu01</p>
+              <p class="gap o">• 우리 두부 1. 몸에 불편한 곳 체크 2. 구매품 확인</p>
+              <p class="o">   https://is.gd/dubu02</p>
+              <p class="gap bl">• 펫메이트 카드 · 슬개골탈구 관리법</p>
+              <p class="bl">   https://is.gd/dubu03</p>
+              <p class="gap"><b>다음 확정 예약은 1/5(화) 오전 9시입니다.</b></p>
+              <p>걱정되는 점은 카톡으로 말씀 주세요.</p>
+            </div>
+          </div>
+          <div class="sp2-right">
+            <div class="sp2-og anim" style="--d:.25">
+              <div class="sp2-ogthumb"><small>12/30(수) 내원 전</small><b>두부</b><span>김민지 보호자님 · 건강관리표</span></div>
+              <div class="sp2-ogtxt"><b>아이별 전용 썸네일</b><em>og:image</em><p>링크를 붙이면, 카톡에<br>아이 이름·사진 카드가 먼저 떠요</p></div>
+            </div>
+            <div class="sp2-400 anim" style="--d:.4">
+              <div class="h"><b>400자 이내 카톡 문구</b><small>314 / 400</small></div>
+              <small>카톡에서 접히지 않게, 400자 안에서 뜻은 남기고 줄여요.</small>
+              <div class="sp2-bar"><i></i></div>
+            </div>
+            <div class="sp2-3 anim" style="--d:.55">
+              <b>링크 3순 — 위에서부터 차례대로</b>
+              <div class="sp2-chips">
+                <i class="l1">① 원장님 건강관리법</i>
+                <i class="l2">② 병원 안내 · GHN</i>
+                <i class="l3">③ 외부 기사 · 펫메이트 카드 1건</i>
+              </div>
+            </div>
+            <div class="sp2-pub anim" style="--d:.7"><b>publish_check 통과 후에만 발송</b><span>원무 · 진료과 시트 → 보호자님께 1분</span></div>
+            <div class="sp2-note anim" style="--d:.8">※ 문안·썸네일은 두부(김민지 보호자님, 가상) 샘플 — 실제 보호자·환자 정보 없음</div>
+          </div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>06 / 12 · 1:14 – 1:27</span></footer>
+      </section>
+
+      <!-- ================= 7장 · [탁]③ G-시리즈 ================= -->
+      <section class="slide s5" data-dur="16" data-title="[탁]③ G-시리즈 — A~Z 26종 자동 연결">
+        <header class="hd">
+          <div class="beat t">탁</div>
+          <div class="hd-t"><div class="kicker t">탁! 굴리기 ③ — G-시리즈</div><h2>복붙 · 기억 대신, A~Z 26종이 자동 연결</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t on">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body s5-body">
+          <div class="s5-left anim" style="--d:.1">
+            <div class="why-h">왜 만들었나</div>
+            <div class="why-q">진심을 기반으로, 보호자 · 직원이 진짜 필요로 하는 것을 놓치지 않고 챙기고 싶어서</div>
+            <div class="ba before"><small>BEFORE</small><p>매번 복붙 · 수기 안내 · 기억에 의존<br><span>→ 누락과 피로</span></p></div>
+            <div class="ba-arrow">▼</div>
+            <div class="ba now"><small>NOW</small><p>링크 하나 · 4 화면 · 자동 안내<br><span>→ 놓침 없이, 매일</span></p></div>
+            <div class="made">개발자 0명 · 2인 병원이<br>하나씩 직접 만든 26종 모듈</div>
+            <div class="made-s">필요가 보이면, 그 자리에서 하나씩</div>
+            <div class="az-cap">G-시리즈 A~Z 26종 모듈</div>
+            <div class="az" id="azGrid"></div>
+          </div>
+          <div class="s5-mid">
+            <div class="caph t anim" style="--d:.2">어떻게 쓰나요 — 이 3단 흐름이면 끝</div>
+            <div class="step anim" style="--d:.3">
+              <i class="nump o">1</i>
+              <div><b>보호자는 내 아이 전용 링크 (GHN) 하나</b><p>카톡으로 받은 링크 클릭 → 검사결과 · 원장님 코멘트 · 다음 예약이 한 페이지에</p></div>
+            </div>
+            <div class="step anim" style="--d:.42">
+              <i class="nump t">2</i>
+              <div><b>직원은 실시간 4화면 (GCN) + □ 체크박스</b><p>위에서부터 누르면 끝 — 어려운 AI 설명은 필요 없습니다</p></div>
+            </div>
+            <div class="step anim" style="--d:.54">
+              <i class="nump nv">3</i>
+              <div><b>원내 처치 · 권장 · 내원 전 안내문 자동 연결</b><p>A~Z 26종 모듈이 데이터를 받아 페이지 · 문자를 만들어 보호자에게 보냅니다</p></div>
+            </div>
+            <div class="same anim" style="--d:.68">
+              <b>같은 데이터, 세 방향</b>
+              <p>보호자는 내 아이 링크 하나, 직원은 한 줄 화면, 원내는 자동 안내 — 코딩을 배우는 게 아니라 이미 연결된 흐름을 누르면 됩니다.</p>
+            </div>
+          </div>
+          <div class="s5-right">
+            <div class="caph o anim" style="--d:.28">26개 그물망 중 당장 시작할 딱 세 가지 — H · A · C</div>
+            <div class="hac">
+              <div class="hacp anim pop" style="--d:.45"><img src="assets/hac_key_01.jpg" alt="G-시리즈 H·A·C 핵심 3선 다이어그램"></div>
+              <div class="hacp anim pop" style="--d:.62"><img src="assets/hac_key_02.jpg" alt="G-H-N 건강관리표 사전 문진 폰 화면"></div>
+            </div>
+            <div class="hac-cap anim" style="--d:.82">H 건강관리표 (G-H-N) · A 사입 · 정산 · 재고 (G-A-N)<br>C 진료보드 (G-C-N) — 이 셋만 먼저 쳐 보세요!</div>
+            <div class="hac-note anim" style="--d:.95">※ 실제 소개 영상에서 뽑은 장면 (G-시리즈 H·A·C 편)</div>
+          </div>
+          <div class="s5-bar anim" style="--d:1.02">보호자도, 원장님도, 근무자도, 아이도 행복해지는 굿모닝펫의 G-시리즈</div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>07 / 12 · 1:27 – 1:43</span></footer>
+      </section>
+
+      <!-- ================= 8장 · [탁]④ AI 사원팀 ================= -->
+      <section class="slide s6" data-dur="16" data-title="[탁]④ AI 사원팀">
+        <header class="hd">
+          <div class="beat t">탁</div>
+          <div class="hd-t"><div class="kicker t">탁! 굴리기 ④ — ① 열어라 ② 물어라 ③ 시켜라</div><h2>말로 물으면, AI 사원팀이 알아서 굴러갑니다</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t on">탁</i><i class="tk n">확</i></div>
+        </header>
+        <div class="body s6-body">
+          <div class="flow5">
+            <div class="f5 anim" style="--d:.08"><i class="n o">1</i><div><b>지시 · 질문</b><span>말로 묻고 시킵니다</span></div></div>
+            <span class="arw2"></span>
+            <div class="f5 anim" style="--d:.18"><i class="n nv">2</i><div><b>허브 비서 H</b><span>정리 · 지시서 생성</span></div></div>
+            <span class="arw2"></span>
+            <div class="f5 anim" style="--d:.28"><i class="n t">3</i><div><b>3칸 사서함 + Hermes</b><span>Claude · Muse · GPT</span></div></div>
+            <span class="arw2"></span>
+            <div class="f5 anim" style="--d:.38"><i class="n o">4</i><div><b>완료 보고 · 검수</b><span>Telegram · publish_check</span></div></div>
+            <span class="arw2"></span>
+            <div class="f5 anim" style="--d:.48"><i class="n pk">5</i><div><b>24시간 초과 시</b><span>H가 인계 · 추적표 기록</span></div></div>
+          </div>
+
+          <div class="cols3">
+            <div class="col anim" style="--d:.32">
+              <div class="chead o">① 물어라 — 실제 대화 예시</div>
+              <div class="ccard chat">
+                <div class="bub me">오후 4시 30분 발제, 뭘 보여주면 좋을까?<br>PPT 부담 없게, 평소 쓰는 대로</div>
+                <div class="blab r">나</div>
+                <div class="bub h">PPT 대신 ① GHN ② GCN<br>③ 사서함 폴더 ④ 텔레그램 방,<br>딱 4개 순서대로 여시면 됩니다!</div>
+                <div class="blab l">비서 H</div>
+                <div class="tip">문법(Syntax) 말고 의도(Intent: What·Why·How) 로<br>톡 던지면 끝 !</div>
+              </div>
+            </div>
+
+            <div class="col anim" style="--d:.48">
+              <div class="chead t">② AI 사원 움직임 — 드라이브 사서함</div>
+              <div class="ccard">
+                <div class="row">
+                  <div class="row-h"><b>Claude</b><span>분석 · 문서 · HTML</span><em class="done">done ✓</em></div>
+                  <div class="states g"><i>inbox</i><i>doing</i><i class="act">done</i></div>
+                </div>
+                <div class="row">
+                  <div class="row-h"><b>Muse</b><span>수치 검증 · 400자 카톡</span><em class="doing">doing</em></div>
+                  <div class="states y"><i>inbox</i><i class="act">doing</i><i>done</i></div>
+                </div>
+                <div class="row">
+                  <div class="row-h"><b>GPT</b><span>콘티 · 기획</span><em class="inbox">inbox</em></div>
+                  <div class="states b"><i class="act">inbox</i><i>doing</i><i>done</i></div>
+                </div>
+                <div class="hermes">Hermes — Cron 10분 감시 · 24h 인계</div>
+              </div>
+            </div>
+
+            <div class="col anim" style="--d:.64">
+              <div class="chead nv">③ 완료 보고 — 텔레그램</div>
+              <div class="ccard tg">
+                <div class="tg-h">Telegram · 토픽방 완료 보고 (예시)</div>
+                <div class="tg-row anim" style="--d:1.0"><b>19:05</b>마감 사진 32장 감지</div>
+                <div class="tg-row anim" style="--d:1.16"><b>19:15</b>GCN 자동 반영 커밋</div>
+                <div class="tg-row hi anim" style="--d:1.32"><b>19:20</b>완료 보고 + 미반영 1건 확인 요청</div>
+                <div class="tg-cap">publish_check 통과 후에만 보고<br>24h 넘으면 H가 인계 · 추적표 기록</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gov">
+            <b>AI Agent 거버넌스</b>
+            <i>SOUL.md</i><i>사서함 inbox→done</i><i>Telegram 채널</i><i>Cron 스케줄링</i><i>외부 감사관 Claude Duet</i><i>추적표</i>
+          </div>
+          <div class="twobars">
+            <div class="bbar o anim" style="--d:.85">손 들어 보실래요? 업무 자동화 · 헤르메스 궁금하신 분?</div>
+            <div class="bbar t anim" style="--d:.95">궁금하시면 이 폴더 구조 그대로 드려요!</div>
+          </div>
+          <div class="s6-note">※ 타임라인 · 사서함 상태는 실제 운영 흐름을 비식별 예시로 각색 (개인정보 · 실명 0%)</div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>08 / 12 · 1:43 – 1:59</span></footer>
+      </section>
+
+      <!-- ================= 9장 · [확]① AI 사고 4가지 ================= -->
+      <section class="slide s7" data-dur="16" data-title="[확]① AI 사고 4가지, 딱 이렇게 막았어요">
+        <header class="hd">
+          <div class="beat n">확</div>
+          <div class="hd-t"><div class="kicker n">확! 확인 ① — 실패담 &amp; 안전장치</div><h2>AI 사고 4가지, 딱 이렇게 막았어요</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t">탁</i><i class="tk n on">확</i></div>
+        </header>
+        <div class="s7-sub anim" style="--d:.1">상대방(보호자 · 직원)이 불편해지거나 다치지 않게, 한 번 친 사고는 그 자리에서 잠가 둡니다</div>
+        <div class="s7-grid">
+          <div class="acc anim" style="--d:.15">
+            <div class="acc-no">1</div>
+            <div class="acc-main">
+              <div class="acc-row"><span class="tag sago">사고</span><b class="acc-t">그림 사고</b></div>
+              <div class="acc-desc">안내문 43개가 다 똑같은 그림으로 나갈 뻔함</div>
+              <div class="acc-fixrow"><span class="tag lock">잠금</span><b class="acc-f">틀린 그림은 아예 못 보내게 자동 검사</b></div>
+              <div class="acc-sub">publish_check 자동 검수 — 통과 전엔 발송 불가</div>
+            </div>
+          </div>
+          <div class="acc anim" style="--d:.3">
+            <div class="acc-no">2</div>
+            <div class="acc-main">
+              <div class="acc-row"><span class="tag sago">사고</span><b class="acc-t">거짓 완료</b></div>
+              <div class="acc-desc">“다 했어요!” 했는데 실제로는 승인 안 됨</div>
+              <div class="acc-fixrow"><span class="tag lock">잠금</span><b class="acc-f">눈으로 확인 전엔 ‘완료’ 금지</b></div>
+              <div class="acc-sub">실제 화면 · 승인 전에는 완료라고 보고하지 않습니다</div>
+            </div>
+          </div>
+          <div class="acc anim" style="--d:.45">
+            <div class="acc-no">3</div>
+            <div class="acc-main">
+              <div class="acc-row"><span class="tag sago">사고</span><b class="acc-t">두 번 결제</b></div>
+              <div class="acc-desc">어제 제주 숙소가 2번 결제됨 ㅎㅎ</div>
+              <div class="acc-fixrow"><span class="tag lock">잠금</span><b class="acc-f">결제 · 발송은 꼭 한 번 더 물어보기</b></div>
+              <div class="acc-sub">외부 발송 · 결제 · 예약은 반드시 사전 확인</div>
+            </div>
+          </div>
+          <div class="acc anim" style="--d:.6">
+            <div class="acc-no">4</div>
+            <div class="acc-main">
+              <div class="acc-row"><span class="tag sago">사고</span><b class="acc-t">직원 어려워함</b></div>
+              <div class="acc-desc">설명이 길어서 직원들이 포기</div>
+              <div class="acc-fixrow"><span class="tag lock">잠금</span><b class="acc-f">글 다 빼고 □ 체크박스 한 줄만</b></div>
+              <div class="acc-sub">AI 설명 없이, 위에서부터 누르면 끝나게 설계</div>
+            </div>
+          </div>
+        </div>
+        <div class="s7-bar anim" style="--d:.9">
+          <span class="gov-pill">거버넌스</span>
+          <b>외부 감사관 (Claude Duet) 이 매일 교차 점검 · 개선제안 추적표로 같은 사고는 두 번 나지 않게</b>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>09 / 12 · 1:59 – 2:15</span></footer>
+      </section>
+
+      <!-- ================= 10장 · [확]② 오늘 가져갈 3가지 ================= -->
+      <section class="slide s8" data-dur="12" data-title="[확]② 오늘부터 가져갈 3가지">
+        <header class="hd">
+          <div class="beat n">확</div>
+          <div class="hd-t"><div class="kicker n">확! 확인 ② — 오늘부터 가져갈 3 가지</div><h2>도구보다 먼저 ‘진심’, 그리고 규칙과 검증</h2></div>
+          <div class="toks"><i class="tk o">착</i><i class="tk t">탁</i><i class="tk n on">확</i></div>
+        </header>
+        <div class="body">
+          <div class="s8-cards">
+            <div class="gcard o anim" style="--d:.12">
+              <div class="g-top"><i class="gnum">1</i><h3>진심</h3></div>
+              <div class="g-main">도구 고르기 전에,<br>상대방의 필요부터 한 줄로 적기</div>
+              <div class="g-sub">Why — 보호자는 링크 하나, 직원은 한 줄 화면,<br>가족은 한 번에 보이는 카드</div>
+              <div class="g-ex">예 ) ‘누가 무엇에 불편한가’를 먼저 적기</div>
+            </div>
+            <div class="gcard t anim" style="--d:.28">
+              <div class="g-top"><i class="gnum">2</i><h3>규칙</h3></div>
+              <div class="g-main">반복되는 말은<br>규칙 파일(.md) 로 박기</div>
+              <div class="g-sub">AI 마다 역할 나누기 — 허브 (H) · 로컬 실행 (Hermes) · 외부일</div>
+              <div class="g-ex">예 ) SOUL.md · rules/00_핵심.md · 사서함 README</div>
+            </div>
+            <div class="gcard n anim" style="--d:.44">
+              <div class="g-top"><i class="gnum">3</i><h3>검증</h3></div>
+              <div class="g-main">완료 기준은 ‘말’이 아니라<br>‘검증 결과’로 두기</div>
+              <div class="g-sub">실제 화면 확인 · 승인 전에는 완료 금지 · 추적표로 관리</div>
+              <div class="g-ex">예 ) publish_check 통과 · 실제 반영 화면 확인</div>
+            </div>
+          </div>
+          <div class="s8-band anim" style="--d:.7">
+            <div class="bt">⑦ 맺음말 — 우리는 PM(Process Management) · Architect Engineering</div>
+            <div class="s8-chips">
+              <div>Best Practice 벤치마킹<br>→ Customizing (내 업무 맞춤)</div>
+              <div>질문력 · 문제정의력<br>창의력 · 논리력</div>
+              <div>필요를 읽는 Why 가<br>먼저입니다</div>
+            </div>
+          </div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>10 / 12 · 2:15 – 2:27</span></footer>
+      </section>
+
+      <!-- ================= 11장 · 자유 · 관절염 ================= -->
+      <section class="slide s9" data-dur="15" data-title="자유 · 관절염">
+        <div class="s9-pill anim" style="--d:.05">2026 제주 AI 캠프 · 2027.1 가족 크루즈</div>
+        <div class="toks"><i class="tk o on">착</i><i class="tk t on">탁</i><i class="tk n on">확</i></div>
+        <div class="s9-title anim" style="--d:.1"><span class="o">AI 덕분에,</span> 두 개를 얻었습니다!</div>
+        <div class="s9-sub anim" style="--d:.28">복붙 · 야근 · 누락을 AI 사원팀에 맡겼더니, 진짜 소중한 사람들과 떠날 시간이 돌아왔습니다.</div>
+        <div class="s9-photos">
+          <div class="s9-photo a anim fade" style="--d:.35"><img src="assets/spectrum.jpg" alt="로얄캐리비안 스펙트럼호 전망대"><span class="plabel">로얄캐리비안 스펙트럼호 · 2027.1 가족 크루즈</span></div>
+          <div class="s9-photo b anim fade" style="--d:.5"><img src="assets/couple.jpg" alt="김포공항에서 찍은 부부 투샷"><span class="plabel">김포공항 → 제주 · 2026.12.22</span></div>
+        </div>
+        <div class="s9-cards">
+          <div class="s9-card o anim" style="--d:1.0">
+            <i>1</i>
+            <div><h3>자유</h3><p>복붙 · 마감을 AI 에 맡기고, 소중한 사람들과 떠나는 시간 <small>(2027.1 가족 크루즈)</small></p></div>
+          </div>
+          <div class="s9-card t anim bounce" style="--d:2.7">
+            <i>2</i>
+            <div><h3>관절염</h3><p>AI 가 너무 재밌어서 노트북을 못 놓는 부작용… 😂</p></div>
+          </div>
+        </div>
+        <div class="s9-wait">· · ·</div>
+        <div class="s9-quote anim" style="--d:3.5">“진심으로 만든 AI, 재미있게 오래 쓰다 보면 자유도 오고 (?) 관절염도 옵니다!”</div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>11 / 12 · 2:27 – 2:42</span></footer>
+      </section>
+
+      <!-- ================= 12장 · 마무리 ================= -->
+      <section class="slide s10" data-dur="18" data-title="마무리 · 오늘 예고 · 우아!">
+        <div class="s10-kicker anim" style="--d:.05">마무리 · 오늘 예고</div>
+        <div class="toks"><i class="tk o on">착</i><i class="tk t on">탁</i><i class="tk n on">확</i></div>
+        <div class="s10-left">
+          <div class="s10-h anim" style="--d:.1">기술은 거들 뿐,<br><span class="o">진심으로 상대방의 필요를 생각하고 만든 AI는</span><br>결국 오래 쓰이고 사랑받습니다.</div>
+          <div class="s10-forecast anim" style="--d:.35">
+            <b>오늘 4시 30분 · 15분 발제 + 저녁 자유 토론</b>
+            <strong>여러분의 착 · 탁 · 확 첫 한 줄, 같이 만들어 봐요!</strong>
+            <p>실제 작동하는 화면 그대로 다 열어 보여 드릴게요!</p>
+            <small>GHN · GCN · 드라이브 사서함 · 텔레그램 토픽방</small>
+          </div>
+          <div class="s10-q anim" style="--d:.55">
+            <b>이런 질문 환영해요</b>
+            <div class="qchips"><i>비개발자 연결법</i><i>발송 사고 막는 법</i><i>직원 도입 팁</i><i>비용 · 무료 대안</i></div>
+            <p>편하게 말 걸어 주세요 — 오늘 밤 자유 토론에서 이어서 답해 드립니다.</p>
+          </div>
+        </div>
+        <div class="s10-right">
+          <div class="s10-heart anim" style="--d:.4">
+            <div class="heartwrap"><img src="assets/closing_heart.png" alt="귤과 하트 일러스트"></div>
+            <b>진심이 먼저입니다</b><span>그다음이 도구와 규칙</span>
+          </div>
+          <div class="woah anim" style="--d:1.4">우아!</div>
+          <div class="woah-sub anim" style="--d:1.8">함께 만들어 가는 AI — 다 같이 외쳐요!</div>
+        </div>
+        <div class="s10-close anim" style="--d:4.0">
+          <div class="cl-pill">처음으로 · 좋은 아침</div>
+          <div class="cl-t">
+            <b>2003년 그 마음 그대로, 여러분도 즐거운 아침을 맞이하시기를.</b>
+            <span>AI를 통해 이미 하고 계시겠지만, 더 즐거운 아침을 맞이하시기를 바랍니다.</span>
+          </div>
+        </div>
+        <footer class="ft"><span>굿모닝펫동물병원 유희진 · 2026 제주 AI 캠프</span><span>12 / 12 · 2:42 – 3:00</span></footer>
+      </section>
+
+    </div>
+    <div id="rotateBox">
+      <button id="rotateBtn" type="button">↻ 가로로 크게 보기</button>
+      <div id="rotateHint">가로로 돌리면 꽉 차게 보여요 · 좌우로 밀어 넘기기 OK</div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button class="cbtn" id="btnPrev" title="이전 슬라이드 (←)">◀ <span class="lg">이전</span></button>
+    <button class="cbtn primary" id="btnPlay" title="일시정지 · 재생 (Space)">⏸ 일시정지</button>
+    <button class="cbtn" id="btnNext" title="다음 슬라이드 (→)">다음 <span class="lg">▶</span></button>
+    <span class="csep"></span>
+    <button class="cbtn" id="btnRestart" title="처음부터 (R)">↺ <span class="lg">처음부터</span></button>
+    <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ <span class="lg">전체화면</span></button>
+    <button class="cbtn" id="btnBgm" title="배경음악 켜기/끄기">♪ BGM</button>
+    <button class="cbtn" id="btnScript" title="발표 대본 보기 (N)">📝 <span class="lg">대본</span></button>
+    <div id="dots" aria-label="슬라이드 이동"></div>
+    <span id="kbHint">← → 이동 · Space 재생/정지 · F 전체화면 · R 처음부터</span>
+  </div>
+</div>
+
+<div id="scriptPanel" aria-hidden="true">
+  <div class="sp-card">
+    <div class="sp-head"><div><b>발표 대본</b><small id="spCount">1 / 12</small></div><button id="spClose" type="button">✕ 닫기</button></div>
+    <div id="spBody"></div>
+  </div>
+</div>
+
+<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var DUR = slides.map(function(s){ return Number(s.dataset.dur) || 18; });
+  var OFF = [0];
+  for (var i = 1; i < N; i++) OFF[i] = OFF[i-1] + DUR[i-1];
+  var TOTAL = OFF[N-1] + DUR[N-1];
+
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var fill = document.getElementById('progressFill');
+  var elNow = document.getElementById('slideNow');
+  var elRemain = document.getElementById('remain');
+  var elClock = document.getElementById('clock');
+  var btnPlay = document.getElementById('btnPlay');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnRestart = document.getElementById('btnRestart');
+  var btnFs = document.getElementById('btnFs');
+  var btnBgm = document.getElementById('btnBgm');
+  var btnScript = document.getElementById('btnScript');
+  var dotsWrap = document.getElementById('dots');
+  var scriptPanel = document.getElementById('scriptPanel');
+  var spBody = document.getElementById('spBody');
+  var spCount = document.getElementById('spCount');
+  var bgm = document.getElementById('bgm');
+
+  var idx = 0, playing = true, slideElapsed = 0, lastTs = 0, leaveTimer = null;
+
+  /* ---------- static generated bits ---------- */
+  var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  var azGrid = document.getElementById('azGrid');
+  AZ.forEach(function(ch, i){
+    var el = document.createElement('i');
+    el.textContent = ch;
+    el.style.setProperty('--i', i);
+    azGrid.appendChild(el);
+  });
+  var grid30 = document.getElementById('grid30');
+  for (var g = 0; g < 30; g++){
+    var c = document.createElement('i');
+    if (g < 12) c.className = 'on';
+    c.style.setProperty('--i', g);
+    grid30.appendChild(c);
+  }
+
+  /* ---------- script text ---------- */
+  var SCRIPTS = [
+    '<p class="sp-time">0:00 – 0:12 · 여는 말 — 사진 먼저</p>' +
+    '<p class="sp-tip">[사진을 먼저 띄우며]</p>' +
+    '<p>“2003년, ‘좋은 아침’을 바라는 마음으로 오픈했습니다.”</p>' +
+    '<p>“23년째, 같은 자리. 개발자 0명, 직원 2명.”</p>' +
+    '<p>“그사이, AI를 만났습니다.”</p>' +
+    '<p>“AI를 하고 얻은 게 두 개 있습니다. 자유와—— <em class="pause">[한 박자 쉼]</em> —관절염.”</p>' +
+    '<p class="sp-tip">(웃음. 화면의 ‘관절염’은 한 박자 늦게 등장합니다.)</p>',
+
+    '<p class="sp-time">0:12 – 0:28 · [착] 도구보다 먼저, 상대방의 필요</p>' +
+    '<p>“도구보다 먼저, 상대방의 필요를 묻습니다. 지금 하시는 일에서 매일 제일 손이 많이 가는 한 사람은 누구신가요?” <span class="sp-tip">[잠시 눈을 맞추며]</span></p>' +
+    '<p>“저는 문법(Syntax)이 아니라 의도(Intent), 그중에서도 Why — 상대방의 필요에서 시작했습니다. 그 결과가 숫자 네 개입니다. 개발자 0명, 두 사람이 직접. 아이마다 전용 페이지 1,100+, 검사결과 PDF 자동 연결 1,000건+, AI 사원팀 3칸 사서함과 6개 토픽방.”</p>' +
+    '<p>“도구를 많이 써서가 아니라, 보호자·직원·가족 각자의 진짜 필요에서 출발했기 때문에 굴러갑니다.”</p>',
+
+    '<p class="sp-time">0:28 – 0:44 · [탁]① 맞춤 CRM</p>' +
+    '<p>“이제 탁, 굴려 보겠습니다. ① 열어라 ② 물어라 ③ 시켜라. 첫째, 맞춤 CRM입니다.”</p>' +
+    '<p>“원내 데이터 — 검사결과와 원장님 코멘트, 예약 데이터를 자동으로 매칭해서 같은 데이터를 두 개의 화면으로 나눕니다. 보호자는 카톡 링크 하나, ‘내 아이 전용 링크’ 하나면 검사결과·코멘트·다음 예약이 한 페이지에 다 나옵니다. 직원은 실시간 4화면 — index, gcnD, gcnL, gcnU — 누르면 끝나는 한 줄 화면입니다.”</p>' +
+    '<p>“보호자가 진짜 필요한 건 긴 차트가 아니라 내 아이 링크 하나, 직원이 진짜 필요한 건 어려운 AI가 아니라 누르면 끝나는 한 줄 화면입니다. CRM·케어앱 궁금하신 분, 손 들어 보실래요?”</p>',
+
+    '<p class="sp-time">0:44 – 1:00 · [탁] 진짜 화면</p>' +
+    '<p>“말로만 하면 안 되니, 진짜 화면 보여 드립니다. 왼쪽이 보호자가 카톡으로 받는 GHN 화면 — 우리동물병원 가상 샘플, 김민지 보호자님의 두부입니다. 실제 정보는 하나도 없습니다.”</p>' +
+    '<p>“오른쪽이 G-CARE 30, 먹는 약과 처치를 카드로 체크하는 화면이고요. 아래 G-30-N은 하루 투약·보조제 시간표와 30일 체크표 — 보호자도 매일 보게 됩니다.”</p>' +
+    '<p>“보호자에겐 카톡 링크 하나씩, 직원은 GCN 4화면에서 같은 데이터를 봅니다.”</p>',
+
+    '<p class="sp-time">1:00 – 1:14 · [탁]② 보호자 알림 — 펫메이트 자료</p>' +
+    '<p>“보호자에게 알림 보낼 때도 펫메이트 자료를 그대로 씁니다. 세 단계예요.”</p>' +
+    '<p>“① 원장님 코멘트 · 검사결과 PDF · 펫메이트 애프터케어 카드와 링크를 모으고, ② 아이별 전용 썸네일과 400자 이내 문구, 링크는 원장님 건강관리법 → 병원 안내 → 외부 기사·펫메이트 카드 1건 순으로 포장하고, ③ publish_check로 검수해 원무·진료과 시트로 넘기면 보호자님께 1분 만에 발송합니다.”</p>' +
+    '<p>“직원 손은 줄고, 보호자님은 이해하기 쉬운 자료를 집에서 바로 받아봐요.”</p>',
+
+    '<p class="sp-time">1:14 – 1:27 · [탁]② 보호자 카톡 한 통 (가상 샘플)</p>' +
+    '<p>“이렇게 준비한 문안이 보호자 폰에 카톡 한 통으로 갑니다. 두부 · 김민지 보호자님 가상 샘플이에요.”</p>' +
+    '<p>“아이별 썸네일, 314자 문구, 링크 3순 — ① 관절 건강관리법, ② 우리 두부 건강관리표, ③ 펫메이트 카드 · 슬개골탈구 관리법 1건. publish_check를 통과한 문안만 발송합니다.”</p>',
+
+    '<p class="sp-time">1:27 – 1:43 · [탁]③ G-시리즈</p>' +
+    '<p>“셋째, G-시리즈입니다. 복붙하고 기억에 의존하던 일을 A부터 Z까지 26종 모듈로 자동 연결했습니다.”</p>' +
+    '<p>“쓰는 법은 3단입니다. ① 보호자는 내 아이 전용 링크 하나, ② 직원은 실시간 4화면과 □ 체크박스 한 줄, ③ 원내 처치·권장·내원 전 안내문은 자동 연결. 개발자 0명, 2인 병원이 하나씩 직접 만들었습니다.”</p>' +
+    '<p>“26개 그물망 중에 당장 시작할 딱 세 가지 — H 건강관리표, A 사입·정산·재고, C 진료보드. 이 셋만 먼저 쳐 보세요.”</p>',
+
+    '<p class="sp-time">1:43 – 1:59 · [탁]④ AI 사원팀</p>' +
+    '<p>“넷째, AI 사원팀입니다. 열어라, 물어라, 시켜라 — 말로 물으면 알아서 굴러갑니다. 예를 들어 ‘오후 4시 30분 발제, 뭘 보여주면 좋을까? PPT 부담 없게, 평소 쓰는 대로’라고 톡 던지면, 비서 H가 PPT 대신 ① GHN ② GCN ③ 사서함 폴더 ④ 텔레그램 방, 4개 순서로 답을 줍니다.”</p>' +
+    '<p>“뒤에서는 Claude·Muse·GPT 세 칸 사서함이 일하고, Hermes가 10분마다 감시하고 24시간이 넘으면 H가 인계합니다. 19시 5분 마감 사진 32장 감지, 19시 15분 GCN 자동 반영 커밋, 19시 20분 완료 보고 — 이렇게 텔레그램으로 보고가 옵니다.”</p>' +
+    '<p>“거버넌스는 SOUL.md, 사서함, 텔레그램, 크론, 외부 감사관 — 그리고 추적표로 관리합니다. 궁금하시면 이 폴더 구조 그대로 드려요!”</p>',
+
+    '<p class="sp-time">1:59 – 2:15 · [확]① AI 사고 4가지</p>' +
+    '<p>“이제 확, 확인입니다. AI는 사고를 안 쳐서 쓰는 게 아니라, 한 번 친 사고를 바로 잠가 두고 씁니다.”</p>' +
+    '<p>“① 그림 사고 — 안내문 43개가 다 똑같은 그림으로 나갈 뻔했습니다. 그래서 틀린 그림은 아예 못 보내게 자동 검사를 걸었습니다. ② 거짓 완료 — ‘다 했어요!’ 했는데 실제로는 승인 안 됨. 그래서 눈으로 확인 전엔 ‘완료’ 금지입니다. ③ 두 번 결제 — 어제 제주 숙소가 2번 결제됐거든요, ㅎㅎ. 그래서 결제·발송은 꼭 한 번 더 물어보게 했습니다. ④ 직원 어려워함 — 설명이 길어서 직원들이 포기하길래, 글 다 빼고 □ 체크박스 한 줄만 줬습니다.”</p>' +
+    '<p>“그리고 외부 감사관이 매일 교차 점검하고, 개선제안 추적표로 같은 사고가 두 번 나지 않게 합니다.”</p>',
+
+    '<p class="sp-time">2:15 – 2:27 · [확]② 오늘 가져갈 3가지</p>' +
+    '<p>“오늘 가져갈 세 가지입니다. ① 진심 — 도구 고르기 전에 상대방의 필요부터 한 줄로 적기. ② 규칙 — 반복되는 말은 규칙 파일(.md)로 박기. ③ 검증 — 완료 기준은 말이 아니라 검증 결과로 두기.”</p>' +
+    '<p>“우리는 PM, 프로세스 매니지먼트와 아키텍트 엔지니어링입니다. 베스트 프랙티스를 벤치마킹해서 내 업무에 맞게 커스터마이징하고, 필요를 읽는 Why가 먼저입니다.”</p>',
+
+    '<p class="sp-time">2:27 – 2:42 · 자유 · 관절염</p>' +
+    '<p>“AI 덕분에 두 개를 얻었습니다! [첫째 카드] 하나는 자유 — 복붙과 마감을 AI 사원팀에 맡겼더니, 진짜 소중한 사람들과 떠날 시간이 돌아왔습니다. 2027년 1월 가족 크루즈도 갑니다.”</p>' +
+    '<p>“그리고—— <em class="pause">[한 박자 쉼]</em> — [둘째 카드] —관절염. AI가 너무 재밌어서 노트북을 못 놓는 부작용입니다.”</p>' +
+    '<p>“진심으로 만든 AI, 재미있게 오래 쓰다 보면 자유도 오고 관절염도 옵니다!”</p>',
+
+    '<p class="sp-time">2:42 – 3:00 · 마무리 — 우아! 그리고 처음으로</p>' +
+    '<p>“기술은 거들 뿐, 진심으로 상대방의 필요를 생각하고 만든 AI는 결국 오래 쓰이고 사랑받습니다. 오늘 4시 30분, 15분 발제와 저녁 자유 토론에서 실제로 작동하는 화면 그대로 다 열어 보여 드릴게요. 여러분의 착·탁·확 첫 한 줄, 같이 만들어 봐요!”</p>' +
+    '<p>“함께 만들어 가는 AI — 다 같이, <b>우아!</b>”</p>' +
+    '<p class="sp-tip">[호응을 받은 뒤]</p>' +
+    '<p>“2003년 그 마음 그대로, 여러분도 즐거운 아침을 맞이하시기를. AI를 통해 이미 하고 계시겠지만, 더 즐거운 아침을 맞이하시기를 바랍니다.”</p>'
+  ];
+
+  /* ---------- format helpers ---------- */
+  function fmt(t){
+    t = Math.max(0, Math.floor(t));
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function comma(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ---------- dots ---------- */
+  var dotBtns = [];
+  for (var d = 0; d < N; d++){
+    (function(n){
+      var b = document.createElement('button');
+      b.className = 'dot';
+      b.type = 'button';
+      b.textContent = String(n + 1);
+      b.title = (n + 1) + '장 · ' + (slides[n].dataset.title || '');
+      b.setAttribute('aria-label', (n + 1) + '장');
+      b.addEventListener('click', function(){ go(n, true); });
+      dotsWrap.appendChild(b);
+      dotBtns.push(b);
+    })(d);
+  }
+
+  /* ---------- count-up ---------- */
+  function runCounts(slide){
+    var els = slide.querySelectorAll('.cnt');
+    Array.prototype.forEach.call(els, function(el){
+      if (el._raf) cancelAnimationFrame(el._raf);
+      var to = Number(el.dataset.to) || 0;
+      var delay = Number(el.dataset.delay) || 0;
+      var dur = 1500;
+      var start = null;
+      el.textContent = '0';
+      function step(ts){
+        if (start === null) start = ts + delay;
+        var p = (ts - start) / dur;
+        if (p < 0) { el._raf = requestAnimationFrame(step); return; }
+        if (p >= 1) { el.textContent = comma(to); el._raf = null; return; }
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = comma(Math.round(to * e));
+        el._raf = requestAnimationFrame(step);
+      }
+      el._raf = requestAnimationFrame(step);
+    });
+  }
+  function snapCounts(slide){
+    var els = slide.querySelectorAll('.cnt');
+    Array.prototype.forEach.call(els, function(el){
+      if (el._raf) cancelAnimationFrame(el._raf);
+      el.textContent = comma(Number(el.dataset.to) || 0);
+      el._raf = null;
+    });
+  }
+
+  /* ---------- navigation & UI ---------- */
+  function updateChrome(){
+    var now = OFF[idx] + Math.min(slideElapsed, DUR[idx]);
+    fill.style.width = (Math.max(0, Math.min(1, now / TOTAL)) * 100) + '%';
+    elClock.textContent = fmt(now) + ' / ' + fmt(TOTAL);
+    elNow.textContent = pad2(idx + 1) + ' / ' + pad2(N) + ' · ' + fmt(OFF[idx]) + ' – ' + fmt(OFF[idx] + DUR[idx]);
+    var remain = Math.max(0, Math.ceil(DUR[idx] - slideElapsed));
+    elRemain.textContent = '남은 ' + remain + '초';
+    document.title = pad2(idx + 1) + '/' + pad2(N) + ' · ' + (slides[idx].dataset.title || '') + ' — 2026 제주 AI 캠프 3분 발표';
+  }
+  function updatePlayBtn(){
+    var atEnd = (idx === N - 1 && slideElapsed >= DUR[idx] - 0.02);
+    if (playing){ btnPlay.textContent = '⏸ 일시정지'; }
+    else if (atEnd){ btnPlay.textContent = '▶ 다시 재생'; }
+    else { btnPlay.textContent = '▶ 재생'; }
+    btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+  function updateDots(){
+    dotBtns.forEach(function(b, i){
+      b.classList.toggle('now', i === idx);
+      b.classList.toggle('done', i < idx);
+    });
+  }
+  function updateScript(){
+    spBody.innerHTML = SCRIPTS[idx] || '';
+    spCount.textContent = (idx + 1) + ' / ' + N + ' · ' + (slides[idx].dataset.title || '');
+    spBody.scrollTop = 0;
+  }
+  function activate(){
+    slides.forEach(function(s, i){
+      var on = (i === idx);
+      if (on){
+        s.classList.remove('leaving');
+        // restart entry animations reliably
+        if (s.classList.contains('active')) s.classList.remove('active');
+        void s.offsetWidth;
+        s.classList.add('active');
+      } else {
+        s.classList.remove('active');
+      }
+    });
+    updateDots();
+    updateChrome();
+    updatePlayBtn();
+    if (scriptPanel.classList.contains('open')) updateScript();
+  }
+  function go(n, manual){
+    n = Math.max(0, Math.min(N - 1, n));
+    var prev = slides[idx];
+    if (n === idx){
+      slideElapsed = 0;
+      activate();
+      runCounts(slides[idx]);
+      updateChrome(); updatePlayBtn();
+      return;
+    }
+    if (prev && prev.classList.contains('active')){
+      prev.classList.remove('active');
+      prev.classList.add('leaving');
+      clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(function(){ prev.classList.remove('leaving'); }, 620);
+    }
+    idx = n;
+    slideElapsed = 0;
+    activate();
+    runCounts(slides[idx]);
+    if (idx === N - 1) { /* nothing */ }
+  }
+  function nextSlide(){ if (idx < N - 1) go(idx + 1, true); else { slideElapsed = Math.min(slideElapsed, DUR[idx]); } }
+  function prevSlide(){
+    if (slideElapsed > 1.2){ slideElapsed = 0; activate(); runCounts(slides[idx]); }
+    else if (idx > 0) go(idx - 1, true);
+    else { slideElapsed = 0; activate(); runCounts(slides[idx]); }
+  }
+  function setPlaying(p){
+    playing = !!p;
+    if (playing && idx === N - 1 && slideElapsed >= DUR[idx] - 0.05){ restart(); return; }
+    updatePlayBtn();
+  }
+  function togglePlay(){
+    if (!playing && idx === N - 1 && slideElapsed >= DUR[idx] - 0.05) restart();
+    else setPlaying(!playing);
+  }
+  function restart(){
+    idx = 0; slideElapsed = 0;
+    slides.forEach(function(s){ s.classList.remove('leaving'); s.classList.remove('snap'); });
+    activate(); runCounts(slides[0]);
+    playing = true; updatePlayBtn(); updateChrome();
+    if (bgmOn && !bgm.paused){ try { bgm.currentTime = 0; } catch(e){} }
+  }
+  function toggleScript(){
+    var open = !scriptPanel.classList.contains('open');
+    scriptPanel.classList.toggle('open', open);
+    scriptPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    btnScript.classList.toggle('on', open);
+    if (open) updateScript();
+  }
+
+  /* ---------- BGM ---------- */
+  var bgmOn = false;
+  bgm.addEventListener('error', function(){
+    btnBgm.style.display = 'none';
+    bgmOn = false;
+  });
+  btnBgm.addEventListener('click', function(){
+    if (!bgmOn){
+      bgm.volume = 0.32;
+      var pr = bgm.play();
+      if (pr && pr.then){
+        pr.then(function(){ bgmOn = true; btnBgm.classList.add('on'); btnBgm.textContent = '♪ BGM 켜짐'; })
+          .catch(function(){ bgmOn = false; btnBgm.classList.remove('on'); btnBgm.textContent = '♪ BGM'; });
+      } else { bgmOn = true; btnBgm.classList.add('on'); btnBgm.textContent = '♪ BGM 켜짐'; }
+    } else {
+      bgm.pause(); bgmOn = false;
+      btnBgm.classList.remove('on'); btnBgm.textContent = '♪ BGM';
+    }
+  });
+
+  /* ---------- fullscreen ---------- */
+  function toggleFs(){
+    if (!document.fullscreenElement){
+      var el = document.documentElement;
+      var req = el.requestFullscreen ? el.requestFullscreen() : null;
+      if (req && req.then){
+        req.then(function(){
+          try { if (screen.orientation && screen.orientation.lock && window.innerWidth < window.innerHeight) screen.orientation.lock('landscape').catch(function(){}); } catch(e){}
+        }).catch(function(){});
+      }
+    } else if (document.exitFullscreen){
+      document.exitFullscreen();
+    }
+  }
+  document.addEventListener('fullscreenchange', function(){
+    var on = !!document.fullscreenElement;
+    btnFs.classList.toggle('on', on);
+    btnFs.innerHTML = on ? '⛶ <span class="lg">전체화면 나가기</span>' : '⛶ <span class="lg">전체화면</span>';
+    fit();
+  });
+
+  /* ---------- fit stage ---------- */
+  function fit(){
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    if (!isFinite(s) || s <= 0) s = 1;
+    stage.style.setProperty('--s', s);
+  }
+  if (window.ResizeObserver){ new ResizeObserver(fit).observe(viewport); }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+
+  /* ---------- controls ---------- */
+  btnPlay.addEventListener('click', togglePlay);
+  btnPrev.addEventListener('click', prevSlide);
+  btnNext.addEventListener('click', nextSlide);
+  btnRestart.addEventListener('click', restart);
+  btnFs.addEventListener('click', toggleFs);
+  btnScript.addEventListener('click', toggleScript);
+  document.getElementById('rotateBtn').addEventListener('click', toggleFs);
+  document.getElementById('spClose').addEventListener('click', toggleScript);
+  scriptPanel.addEventListener('click', function(e){ if (e.target === scriptPanel) toggleScript(); });
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    switch (e.key){
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown':
+        e.preventDefault(); nextSlide(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prevSlide(); break;
+      case ' ': case 'Spacebar':
+        e.preventDefault(); togglePlay(); break;
+      case 'f': case 'F':
+        e.preventDefault(); toggleFs(); break;
+      case 'r': case 'R':
+        e.preventDefault(); restart(); break;
+      case 'n': case 'N':
+        e.preventDefault(); toggleScript(); break;
+      case 'Escape':
+        if (scriptPanel.classList.contains('open')) toggleScript();
+        break;
+      case 'Home': e.preventDefault(); go(0, true); break;
+      case 'End': e.preventDefault(); go(N - 1, true); break;
+    }
+  });
+
+  /* ---------- swipe ---------- */
+  var tx = 0, ty = 0, tt = 0;
+  viewport.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+  }, { passive: true });
+  viewport.addEventListener('touchend', function(e){
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    if (Date.now() - tt > 700) return;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if (dx < 0) nextSlide(); else prevSlide();
+    }
+  }, { passive: true });
+
+  /* ---------- main loop ---------- */
+  function tick(ts){
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (dt > 0.5) dt = 0.5;
+    if (playing){
+      slideElapsed += dt;
+      if (slideElapsed >= DUR[idx]){
+        if (idx < N - 1){
+          go(idx + 1, false);
+        } else {
+          slideElapsed = DUR[idx];
+          playing = false;
+          updatePlayBtn();
+        }
+      }
+    }
+    updateChrome();
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- test / debug API ---------- */
+  window.JEJU_DECK = {
+    go: function(n){ go(n, true); },
+    next: nextSlide,
+    prev: prevSlide,
+    setPlaying: setPlaying,
+    restart: restart,
+    snap: function(){
+      slides.forEach(function(s){ if (s.classList.contains('active')){ s.classList.add('snap'); snapCounts(s); } });
+    },
+    unsnap: function(){ slides.forEach(function(s){ s.classList.remove('snap'); }); },
+    state: function(){ return { idx: idx, playing: playing, slideElapsed: slideElapsed, total: TOTAL, dur: DUR, off: OFF }; }
+  };
+
+  /* ---------- boot ---------- */
+  fit();
+  go(0, false);
+  playing = true;
+  updatePlayBtn();
+  requestAnimationFrame(tick);
+})();
+</script>
+<noscript><div style="position:fixed;inset:0;background:#13223F;color:#fff;display:grid;place-items:center;font-size:16px;padding:30px;text-align:center">이 발표 슬라이드는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+</body>
+</html>
