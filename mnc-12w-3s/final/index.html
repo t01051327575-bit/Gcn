@@ -610,21 +610,26 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 /* ======================================================================
    FINAL 12장 전용 (2026-12-27)
    ====================================================================== */
-/* 03~06 · 3장 가로 타일 */
-.tbody{justify-content:center;gap:11px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* 03~06 · 3장 가로 타일 (6차 피드백: 카드 글씨 1.25~1.3배 · 위쪽 빈 여백 제거 · 이미지가 남는 높이를 채움) */
+.tbody{justify-content:flex-start;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1 1 auto;min-height:0}
 .tile{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(6,18,30,.08);min-width:0}
-.tile figure{margin:0;background:#06121E;height:232px;overflow:hidden;position:relative;flex:0 0 auto}
+.tile figure{margin:0;background:#06121E;height:auto;overflow:hidden;position:relative;flex:1 1 auto;min-height:0}
 .tile figure > img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.tile figure.live3{padding:8px;background:#0B2136}
-.live3 .l3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:100%}
-.live3 .l3 > div{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(125,233,247,.35);background:#fff}
-.live3 .l3 img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.live3 .l3 span{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;font-weight:900;color:#fff;background:rgba(6,18,30,.82);text-align:center;padding:2px 0;letter-spacing:-.01em}
-.tile .tb{padding:10px 14px 12px;display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
-.tile .tb b{font-size:17.5px;font-weight:900;color:var(--n0);letter-spacing:-.025em;line-height:1.28}
-.tile .tb p{margin:0;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.42}
-.tile .tb p i{font-style:normal;color:#0E7C98;font-weight:800}
+.tile figure.live3{padding:8px;background:#EAF3F8;display:flex}
+.live3 .l3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.62fr 1fr;gap:6px;width:100%;height:100%}
+.live3 .l3 > div:first-child{grid-column:1 / -1}
+.live3 .l3 > div{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(52,143,173,.35);background:#fff}
+.live3 .l3 img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.live3 .l3 span{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:900;color:#fff;background:rgba(6,18,30,.82);text-align:center;padding:2px 0;letter-spacing:-.01em}
+.tile .tb{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.tile .tb b{font-size:22.5px;font-weight:900;color:var(--n0);letter-spacing:-.025em;line-height:1.24}
+.tile .tb p{margin:0;font-size:16.5px;font-weight:700;color:var(--ink2);line-height:1.4}
+.tile .tb p i{font-style:normal;color:#0E7C98;font-weight:800;font-size:15.5px;white-space:nowrap}
+.tbody .sub{font-size:18px;line-height:1.35}
+.tbody .tlbar{font-size:15.5px;gap:9px}
+.tbody .tlbar span{padding:5px 14px}
+.tbody .tlbar i{font-size:15px}
 .tile .badge{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(246,196,83,.96);color:#3A2600;font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 11px;letter-spacing:-.01em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .tile .mini{position:absolute;right:8px;bottom:8px;z-index:2;width:118px;border-radius:8px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.35);background:#fff}
 .tile .mini img{display:block;width:100%;height:64px;object-fit:cover;object-position:top center}
@@ -744,7 +749,57 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 #f12 .tk-foot{padding-top:6px;margin-top:0}
 #f12 .tk-line{font-size:31px}
 
+/* 01 · 표지 하단 여백 (하단 줄 잘림 방지) */
+#s1 .cover-in{padding:22px 48px 34px}
+#s1 .cv-time{margin-top:8px}
+#s1 .cover-foot{margin-top:7px}
+
+/* 10 · 실제 현장 화면 (매출 그래프 → GCN · GHN · G-시리즈) */
+#f10 .body{justify-content:center;gap:12px}
+#f10 .tiles{flex:0 0 auto}
+#f10 .tile figure{flex:0 0 auto;height:336px;background:linear-gradient(160deg,#F7FAFC,#E6F1F7);display:grid;place-items:center;padding:10px}
+#f10 .tile figure > img{width:100%;height:100%;object-fit:contain;object-position:center}
+
+/* 11 · 책 표지 여백 + 영상 칸 확대 (8차 피드백) */
+.bk-imgs{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;background:linear-gradient(160deg,#EFE7D8,#E3D6BF)}
+.bk-imgs img{display:block;width:auto;height:auto;max-width:47%;max-height:100%;object-fit:contain;object-position:center;border-radius:8px;border:1px solid rgba(120,90,40,.28);box-shadow:0 8px 20px rgba(60,40,10,.25);min-height:0}
+#f11 .aw3{grid-template-columns:0.82fr 0.95fr 1.55fr}
+#f11 .v11{background:#000}
+#f11 .v11 video{object-fit:contain;object-position:center}
+
+/* 12 · 감사 편지 (미색 편지지 + 두 분 사인) */
+#f12{display:block;text-align:left;padding:0;color:#3B3128;background:linear-gradient(140deg,#EFE4D0 0%,#F6EEDF 52%,#E8DBC3 100%)}
+.ltr-wrap{position:absolute;inset:0;padding:22px 40px 20px;display:flex}
+.ltr{position:relative;flex:1;min-width:0;background:#FAF5EC;border:1.5px solid #DFD0B6;border-radius:14px;box-shadow:0 20px 54px rgba(70,45,10,.22);padding:22px 56px 20px;display:flex;flex-direction:column;overflow:hidden}
+.ltr:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,rgba(150,120,70,.10) 37px,rgba(150,120,70,.10) 38px);pointer-events:none}
+.ltr:after{content:'';position:absolute;left:0;top:0;bottom:0;width:64px;background:linear-gradient(90deg,rgba(190,150,90,.13),rgba(190,150,90,0));pointer-events:none}
+.ltr > *{position:relative;z-index:1}
+.ltr-top{display:flex;align-items:center;gap:12px}
+.ltr-pill{background:#0B2136;color:#7DE9F7;font-size:12.5px;font-weight:900;border-radius:999px;padding:5px 14px;letter-spacing:-.01em}
+.ltr-date{font-family:'Gowun Batang',serif;font-size:14px;font-weight:700;color:#8A7559}
+.ltr-top .pg{margin-left:auto;font-size:12.5px;color:#9A866A;font-weight:800}
+.ltr-head{margin-top:12px}
+.ltr-kick{display:block;font-family:'Gowun Batang',serif;font-size:14.5px;font-weight:700;color:#A0752F;letter-spacing:.02em}
+.ltr-title{margin:4px 0 0;font-family:'Nanum Pen Script',cursive;font-size:60px;line-height:1.1;font-weight:400;color:#2E2418;letter-spacing:-.01em}
+.ltr-title em{font-style:normal;color:#B4532A}
+.ltr-body{margin-top:12px;font-family:'Gowun Batang',serif;font-size:17.5px;line-height:1.9;color:#3D3327}
+.ltr-body p{margin:0 0 8px}
+.ltr-to{display:inline-block;font-family:'Gowun Batang',serif;font-size:19px;font-weight:700;color:#2E2418;border-bottom:2px solid #D9C49A;padding-bottom:1px;margin-bottom:5px}
+.ltr-body b{color:#8A4B15;font-weight:700}
+.ltr-h{margin-top:4px!important;font-size:18px}
+.ltr-close{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ltr-line{font-family:'Nanum Pen Script',cursive;font-size:44px;line-height:1.1;color:#2E2418;padding-bottom:4px;white-space:nowrap}
+.ltr-sign{text-align:right;line-height:1.25}
+.ltr-co{display:block;font-family:'Gowun Batang',serif;font-size:14.5px;font-weight:700;color:#8A7559;margin-bottom:2px}
+.ltr-people{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-family:'Gowun Batang',serif;font-size:16.5px;font-weight:700;color:#2E2418}
+.ltr-people img{height:46px;width:auto;display:inline-block;vertical-align:middle;margin-left:5px;mix-blend-mode:multiply}
+.ltr-people .dot{color:#B49B76}
+.ltr-ps{margin-top:8px;font-family:'Gowun Batang',serif;font-size:12.5px;font-weight:700;color:#8A7559}
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="app">
@@ -774,7 +829,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
       <div class="cv-mid">
         <div class="cv-kick anim" style="--d:.05">굿모닝펫동물병원이 12주 동안 만든 것 — 최종 12장</div>
         <h1 class="cv-title anim" style="--d:.12">열어라·물어라·시켜라,<br>진심으로 짠 <em>A~Z 그물망(NET)</em><br>12주 기록</h1>
-        <p class="cv-sub anim" style="--d:.2"><b>“기술자도 없는 0부터 시작하여, A부터 하나하나씩 Z까지 네트(NET)가 생성되었다.”</b><br>G-시리즈 A부터 Z까지 26종이 한 줄로 이어져,<br>보호자 접수부터 평생 건강관리까지 <b>스스로 도는 병원</b>이 되었습니다.</p>
+        <p class="cv-sub anim" style="--d:.2"><b>“개발자 한 명 없이 0에서 시작해, A부터 Z까지 하나하나 이어 낸 그물망(NET).”</b><br>G-시리즈 A부터 Z까지 26종이 한 줄로 이어져,<br>보호자 접수부터 평생 건강관리까지 <b>스스로 도는 병원</b>이 되었습니다.</p>
         <div class="cv-chips anim" style="--d:.28">
           <span><b>① Summary</b> 12주 핵심 요약</span>
           <span><b>② 굿모닝펫 적용</b> 지침 그대로 + α</span>
@@ -1025,7 +1080,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
     </div>
     <div class="netwrap anim" style="--d:.1">
       <canvas id="netCanvas" aria-label="1에서 시작해 G-A-Z-N 26개 노드가 연결되고 지구본 그물망(NET)으로 닫히는 모션"></canvas>
-      <div class="netquote">“기술자도 없는 0부터 시작하여, A부터 하나하나씩 Z까지 <b>네트(NET)</b>가 생성되었다.”</div>
+      <div class="netquote">“개발자 한 명 없이 0에서 시작해, A부터 Z까지 하나하나 <b>이어 낸 그물망(NET)</b>.”</div>
       <div class="netcap" id="netCap">하나의 질문에서, 단단한 그물망(NET)으로<small>1 → 연결 → 26칸 → 지구본 그물망 · 천천히 자전합니다</small></div>
       <div class="netui">
         <span class="stepline" id="netStep"><b>1</b> · 진심 — 한 점에서 시작</span>
@@ -1086,35 +1141,27 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 </section>
 
 <!-- 10 -->
-<section class="slide" id="f10" data-title="10 · 매출 그래프 — 11개월에 이미 작년 전체 매출을 넘었다 (성장률·지수만 표기)">
-  <header class="hd"><span class="tag">2025 vs 2026</span><div class="ht"><div class="kick">성장률 · 지수로만 (금액 없음)</div><h2>11개월에 이미 작년 전체 매출을 넘었다</h2></div><span class="pg">10 / 12</span></header>
-  <div class="body">
-    <div class="kpi3 anim" style="--d:.04">
-      <div class="kpi"><div class="kl">2025 연간 기준</div><div class="kv">100</div><div class="kd">기준 연도 · 1~12월</div></div>
-      <div class="kpi up"><div class="kl">2026 1~11월 누적</div><div class="kv">+24.2<small>%</small></div><div class="kd">11개월 만에 작년 연간 초과 · 204영업일</div></div>
-      <div class="kpi up"><div class="kl">2026 월평균 성장</div><div class="kv">+35.5<small>%</small></div><div class="kd">2025 월평균 = 100 대비 135.5</div></div>
-    </div>
-    <div class="chart anim" style="--d:.1">
-      <div class="ct">2026년 월별 매출 지수 — 2025 월평균 = 100 (12월은 집계 중)</div>
-      <div class="bars">
-        <div class="avgline" style="bottom:calc(26px + (100% - 40px) * 0.625)"><span>2025 월평균 = 100</span></div>
-        <div class="bar"><span class="bv">156</span><div class="bb" style="height:97.3%"></div><span class="bl">1월</span></div>
-        <div class="bar"><span class="bv">104</span><div class="bb" style="height:64.7%"></div><span class="bl">2월</span></div>
-        <div class="bar"><span class="bv">134</span><div class="bb" style="height:84%"></div><span class="bl">3월</span></div>
-        <div class="bar"><span class="bv">137</span><div class="bb" style="height:85.5%"></div><span class="bl">4월</span></div>
-        <div class="bar"><span class="bv">124</span><div class="bb" style="height:77.6%"></div><span class="bl">5월</span></div>
-        <div class="bar"><span class="bv">143</span><div class="bb" style="height:89.6%"></div><span class="bl">6월</span></div>
-        <div class="bar"><span class="bv">112</span><div class="bb" style="height:69.8%"></div><span class="bl">7월</span></div>
-        <div class="bar"><span class="bv">153</span><div class="bb" style="height:95.6%"></div><span class="bl">8월</span></div>
-        <div class="bar"><span class="bv">150</span><div class="bb" style="height:93.4%"></div><span class="bl">9월</span></div>
-        <div class="bar oct"><span class="bdb">+41.7%</span><span class="bv">142</span><div class="bb" style="height:88.6%"></div><span class="bl">10월</span></div>
-        <div class="bar nov"><span class="bdb">+36.8%</span><span class="bv">137</span><div class="bb" style="height:85.5%"></div><span class="bl">11월</span></div>
-        <div class="bar now"><span class="bv">집계 중</span><div class="bb" style="height:30%"></div><span class="bl">12월</span></div>
+<section class="slide" id="f10" data-title="10 · 실제 현장에서 쓰는 GCN · GHN · G-시리즈 — 진료 그물망 보드 · 내원 전 건강관리표 · A~Z 26종">
+  <header class="hd"><span class="tag">매일 쓰는 화면</span><div class="ht"><div class="kick">보호자 접수 · 혹 체크 · 평생 건강관리까지</div><h2>실제 현장에서 쓰는 GCN · GHN · G-시리즈</h2></div><span class="pg">10 / 12</span></header>
+  <div class="body tbody">
+    <div class="sub anim" style="--d:.02">원장님·근무자·보호자가 매일 쓰는 화면 — 진료실에서 켜 두고, 보호자는 카톡으로 받습니다</div>
+    <div class="tiles">
+      <div class="tile anim" style="--d:.06">
+        <figure><img src="img/gcn_board.jpg" alt="GCN 진료 그물망 보드 — 미리 준비하고, 빈틈없이 잇는 우리 병원 그물망 케어 솔루션"></figure>
+        <div class="tb"><b>GCN · 진료 그물망 보드</b><p>원장님·원무·검사·조제·보호자 통합 보드 — 미리 준비하고, 빈틈없이 잇는 그물망 케어 <i>매일</i></p></div>
+      </div>
+      <div class="tile anim" style="--d:.12">
+        <figure><img src="img/ghn_body.jpg" alt="GHN 내원 전 건강관리표 부위 그림 — 강아지 앞·뒤 동화풍 그림"></figure>
+        <div class="tb"><b>GHN · 내원 전 건강관리표</b><p>혹 위치·부위 그림을 같은 그림으로 — 보호자가 집에서 보낸 사진이 진료보드까지 이어집니다 <i>혹 체크</i></p></div>
+      </div>
+      <div class="tile anim" style="--d:.18">
+        <figure><img src="img/gseries_fullset.jpg" alt="굿모닝펫 G-시리즈 A~Z 풀세트 26종 한눈에 보기"></figure>
+        <div class="tb"><b>G-시리즈 A~Z 26종 풀세트</b><p>개원·채용·진료·검사·미용·정산·마감·AI 자동화까지 — 병원 전체를 덮는 그물망 <i>26종</i></p></div>
       </div>
     </div>
-    <div class="refnote anim" style="--d:.16">※ 2025년 월별 원자료 없음 — <b>2025 월평균(지수 100) 기준 비교</b> · 진료시간 단축 기간(10·11월)에도 2025 월평균 대비 <b>+41.7% / +36.8%</b> · 12월은 집계 중</div>
+    <div class="tlbar anim" style="--d:.22;justify-content:center"><span class="on">GCN · 진료보드</span><i>→</i><span>GHN · 건강관리표</span><i>→</i><span>G-시리즈 26종</span></div>
   </div>
-  <footer class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>2025 vs 2026 · 성장률 · 지수만 표기 · 기준일 2026-12-01</span></footer>
+  <footer class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>GCN · GHN · G-시리즈 — 실제 현장 화면</span></footer>
 </section>
 
 <!-- 11 -->
@@ -1161,28 +1208,29 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 </section>
 
 <!-- 12 -->
-<section class="slide" id="f12" data-title="12 · 90일 계획 + 감사 인사 — 교수님 · 동기분들 · 직원분들 · 보호자와 아이들">
-  <div class="tk-top"><span class="tk-pill">민앤초이스 AI공부방 13기 · 12주 종강</span><span class="cv-no">2026. 12. 26</span></div>
-  <div class="tk-plan anim" style="--d:.03">📅 90일 계획 · 내일 첫 일 — <b>공용규칙 24차 초안 · 보호자 알림 점검표(publish_check) 승인 반영</b></div>
-  <h2 class="tk-h anim" style="--d:.07">12주, 함께해 주셔서<br><em>진심으로 감사합니다.</em></h2>
-  <div class="tk-hero anim" style="--d:.12">
-    <b>민앤초이스 교수님께</b>
-    <span>12주 내내 "따져 묻고, 순서표를 고치고, 프로그램으로 바꾸는" 법을 손에 쥐여 주셔서 감사합니다. 열어라·물어라·시켜라 — 이 세 동사로 12주가 열렸습니다.</span>
-  </div>
-  <div class="tk-list3">
-    <div class="tk anim" style="--d:.16"><b>함께 12주를 완주하신 동기분들께</b><span>같은 순서표를 각자의 자리에서 — 서로의 사례가 큰 힘이 되었습니다. 좋은 아침을 맞이하시기를.</span></div>
-    <div class="tk anim" style="--d:.2"><b>늘 굿모닝펫을 위해 애써 주시는 직원분들께</b><span>이 기록은 여러분의 일이 조금이라도 가벼워지라고 만든 것입니다. 딱지 없는 파일, 한 줄 체크박스, 불일치 0 — 모두 여러분 덕분입니다.</span></div>
-    <div class="tk anim" style="--d:.24"><b>기다려 주시는 보호자와 아이들에게</b><span>보호자도, 원장님도, 근무자도, 아이도 행복해지는 굿모닝펫의 G-시리즈 — 평생 주치의와 함께 스무 살까지.</span></div>
-  </div>
-  <div class="tk-mid anim" style="--d:.27">열어라 · 물어라 · 시켜라 — <b>그리고 진심으로.</b></div>
-  <div class="tk-hline anim" style="--d:.3">늘 곁에서 함께 달려 준 <b>AI 비서 H</b> — 고맙습니다.</div>
-  <div class="tk-foot">
-    <div class="tk-close anim" style="--d:.33">
-      <div class="tk-pre">2003년 ‘좋은 아침’을 바라는 마음으로 시작해, 열두 주를 함께 완주했습니다.</div>
-      <div class="tk-line">좋은 아침 맞이하시기 바랍니다.</div>
+<section class="slide" id="f12" data-title="12 · 감사 편지 — 민앤초이스 교수님 · 동기 · 직원 · 보호자 · 장봉환 원장·유희진 부원장 사인">
+  <div class="ltr-wrap"><div class="ltr">
+    <div class="ltr-top"><span class="ltr-pill">민앤초이스 AI공부방 13기 · 12주 종강</span><span class="ltr-date">2026. 12. 26</span><span class="pg">12 / 12</span></div>
+    <div class="ltr-head anim" style="--d:.05">
+      <span class="ltr-kick">12주를 함께해 주신 분들께 드리는 편지</span>
+      <h2 class="ltr-title">12주, 함께해 주셔서 <em>진심으로 감사합니다.</em></h2>
     </div>
-    <div class="tk-who">굿모닝펫동물병원 유희진<br>경영부원장 · 진심경영멘토</div>
-  </div>
+    <div class="ltr-body anim" style="--d:.12">
+      <div class="ltr-to">민앤초이스 교수님께</div>
+      <p>12주 내내 “따져 묻고, 순서표를 고치고, 프로그램으로 바꾸는” 법을 손에 쥐여 주셔서 감사합니다. 열어라·물어라·시켜라 — 이 세 동사로 12주가 열렸고, 오늘 이 12장이 닫힙니다.</p>
+      <p>같은 순서표를 각자의 자리에서 완주하신 <b>동기분들</b>께도 감사드립니다. 늘 굿모닝펫을 위해 애써 주시는 <b>직원분들</b>께 — 이 기록은 여러분의 일이 조금이라도 가벼워지라고 만든 것입니다. 기다려 주시는 <b>보호자와 아이들</b>에게는, 평생 주치의와 함께 스무 살까지.</p>
+      <p>2003년 ‘좋은 아침’을 바라는 마음으로 시작해, 열두 주를 함께 완주했습니다. 3S — Summary · 굿모닝펫 적용 · Share로 정리한 이 12장이 내일부터의 첫 줄이 되겠습니다.</p>
+      <p class="ltr-h">늘 곁에서 함께 달려 준 <b>AI 비서 H</b> — 고맙습니다.</p>
+    </div>
+    <div class="ltr-close anim" style="--d:.2">
+      <div class="ltr-line">“좋은 아침 맞이하시기 바랍니다.”</div>
+      <div class="ltr-sign">
+        <span class="ltr-co">굿모닝펫동물병원</span>
+        <div class="ltr-people"><span><b>원장 장봉환</b><img src="img/sig_director.png" alt="장봉환 원장님 사인"></span><span class="dot">·</span><span><b>부원장 유희진</b><img src="img/sig_heejin.png" alt="유희진 부원장님 사인"></span></div>
+        <div class="ltr-ps">P.S. 90일 계획 — 내일 첫 일: 공용규칙 24차 초안 · 보호자 알림 점검표(publish_check) 승인 반영</div>
+      </div>
+    </div>
+  </div></div>
 </section>
 
 
