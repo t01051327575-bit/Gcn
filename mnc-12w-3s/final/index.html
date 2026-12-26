@@ -614,8 +614,9 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 .tbody{justify-content:flex-start;gap:12px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1 1 auto;min-height:0}
 .tile{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(6,18,30,.08);min-width:0}
-.tile figure{margin:0;background:#06121E;height:auto;overflow:hidden;position:relative;flex:1 1 auto;min-height:0}
-.tile figure > img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.tile figure{margin:0;background:#0C1B2A;height:auto;overflow:hidden;position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.tile figure > img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.tile figure.doc{background:#F4F7FA}
 .tile figure.live3{padding:8px;background:#EAF3F8;display:flex}
 .live3 .l3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.62fr 1fr;gap:6px;width:100%;height:100%}
 .live3 .l3 > div:first-child{grid-column:1 / -1}
@@ -921,7 +922,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
     <div class="sub anim" style="--d:.02">내 업무를 나누고, 일터를 만들고, 첫 순서표를 썼다</div>
     <div class="tiles">
       <div class="tile anim" style="--d:.05">
-        <figure><img src="img/d01.jpg" alt="내 업무 분해표 · AI 직원 채용 공고 화면"></figure>
+        <figure class="doc"><img src="img/d01.jpg" alt="내 업무 분해표 · AI 직원 채용 공고 화면"></figure>
         <div class="tb"><b>① 내 업무 분해표 · AI 직원 채용 공고</b><p>하는 일을 12개로 쪼개고 — 무엇을 AI에게 맡길지 정리 <i>1주 · 10.10</i></p></div>
       </div>
       <div class="tile anim" style="--d:.11">
@@ -981,7 +982,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
         <div class="tb"><b>⑧ apply.html · g-series-guide · mentor.html</b><p>진료 신청 · G-시리즈 가이드 · 진심경영멘토 — 실제 페이지 <i>8주 · 11.28</i></p></div>
       </div>
       <div class="tile anim" style="--d:.17">
-        <figure><img src="img/d09.jpg" alt="09 AI 사원팀 프로필 카드 — 사서함 사원증 5장"></figure>
+        <figure class="doc"><img src="img/d09.jpg" alt="09 AI 사원팀 프로필 카드 — 사서함 사원증 5장"></figure>
         <div class="tb"><b>⑨ AI 사원팀 프로필 카드 — 사원증 14명</b><p>사서함 5 + 현장 봇 8 + 총괄 H — 이름 · 자리 · 담당 · 권한 <i>9주 · 12.05</i></p></div>
       </div>
     </div>
@@ -1001,7 +1002,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
         <div class="tb"><b>⑩ 5개 사서함 · 7개 토픽방</b><p>Claude · Muse · GPT · Hermes · Gemini — inbox → doing → done <i>10주 · 12.12</i></p></div>
       </div>
       <div class="tile anim" style="--d:.11">
-        <figure>
+        <figure class="doc">
           <img src="../assets/dreamteam_console.jpg" alt="굿모닝펫 AI 드림팀 관제실 화면 — 완료 35/98건 36% · 승인 게이트 63건">
           <span class="badge">예약 38개</span>
           <span class="mini"><img src="img/d11.jpg" alt="11_AI팀_비용관리표"><span>11_AI팀_비용관리표</span></span>
@@ -1009,7 +1010,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
         <div class="tb"><b>⑪ 굿모닝펫 AI 드림팀 관제실</b><p>오늘의 드림팀 · 승인 게이트 63건 — 예약 38개 · 11_AI팀_비용관리표 <i>11주 · 12.19</i></p></div>
       </div>
       <div class="tile anim" style="--d:.17">
-        <figure><img src="img/dmanual.jpg" alt="운영매뉴얼_굿모닝펫_v1.0 문서 화면"></figure>
+        <figure class="doc"><img src="img/dmanual.jpg" alt="운영매뉴얼_굿모닝펫_v1.0 문서 화면"></figure>
         <div class="tb"><b>⑫ 운영매뉴얼 굿모닝펫 v1.0</b><p>팀과 역할 · 예약 목록 · 검수 기준 · 비용과 멈춤 <i>12주 · 12.26</i></p></div>
       </div>
     </div>
@@ -1539,10 +1540,12 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
       ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(cf[0],cf[1],52,0,6.283); ctx.fill();
       if(t<P1){ var rp=(t*1.1)%1; ctx.beginPath(); ctx.arc(cf[0],cf[1], 10+rp*48, 0, 6.283); ctx.strokeStyle='rgba(246,196,83,'+((1-rp)*0.5*ca).toFixed(3)+')'; ctx.lineWidth=1.6; ctx.stroke(); }
       ctx.beginPath(); ctx.arc(cf[0],cf[1],rad,0,6.283); ctx.fillStyle='rgba(255,229,155,'+ca.toFixed(3)+')'; ctx.fill();
+      /* 지구본 모핑(P2) 진입 전 문구·'1'을 부드럽게 페이드아웃 — 노드(GJN 등)와 겹침 0% */
+      var txtA = Math.max(0, Math.min(1, (P2 - 0.3 - t) / 0.8));
       ctx.textAlign='center';
-      ctx.font='900 30px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(246,196,83,'+ca.toFixed(3)+')';
+      ctx.font='900 30px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(246,196,83,'+(ca*txtA).toFixed(3)+')';
       ctx.fillText('1', cf[0], cf[1]-18);
-      ctx.font='800 12.5px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(190,226,242,'+ca.toFixed(3)+')';
+      ctx.font='800 12.5px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(190,226,242,'+(ca*txtA).toFixed(3)+')';
       ctx.fillText('진심 · 열어라 / 물어라 / 시켜라', cf[0], cf[1]+30);
     }
 
