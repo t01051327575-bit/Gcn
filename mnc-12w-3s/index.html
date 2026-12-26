@@ -88,6 +88,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 .shot figcaption{padding:7px 12px 8px;font-size:11px;color:#9FBACB;font-weight:700;background:#0B2136;line-height:1.35}
 
 .two{display:grid;grid-template-columns:1.02fr 1fr;gap:20px;align-items:stretch;flex:1;min-height:0}
+.two > .shot, .two > .vidbox{align-self:flex-start}
 .two.wideL{grid-template-columns:1.1fr 1fr}
 .stack{display:flex;flex-direction:column;gap:9px;min-height:0}
 .grow{flex:1 1 auto;min-height:0}
@@ -319,6 +320,13 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
 .netlnk:hover{color:#F6C453}
 
 /* ===== S14 scale ===== */
+#s14 .two{align-items:center}
+#s14 .sc{padding:12px 15px}
+#s14 .sc .k b{font-size:18px}
+#s14 .sc .k span{font-size:12.8px}
+#s14 .sc .v{font-size:14.8px;line-height:1.45}
+#s14 .sc .ar2{font-size:22px}
+#s14 .stack{gap:11px}
 .sc{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:9px 13px}
 .sc .k{flex:0 0 168px}
 .sc .k b{display:block;font-size:15.5px;color:var(--n0);letter-spacing:-.02em}
@@ -945,10 +953,10 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
         <div class="sc anim" style="--d:.08"><div class="k"><b>일의 양</b><span>예전의 2~3배</span></div><span class="ar2">↔</span><div class="v">혼자 하던 일을 <b>AI 사원팀(H · Claude · Muse · GPT)</b>과 나눠, 결과물은 링크·한 장·20초 영상 3종으로</div></div>
         <div class="sc anim" style="--d:.14"><div class="k"><b>관리 일</b><span>드디어 줄기 시작</span></div><span class="ar2">↔</span><div class="v">파일명 대괄호 딱지 폐지 — <b>이름만 올리면 H가 자동 분류</b>, 반복 관리는 추적표가 갱신</div></div>
         <div class="sc anim" style="--d:.2"><div class="k"><b>일 스트레스</b><span>크게 줄어듦</span></div><span class="ar2">↔</span><div class="v">반복 일은 <b>순서표와 시계(예약)</b>에 넘기고, 사람은 <b>판단과 확인</b>만</div></div>
-        <div class="sc anim" style="--d:.26"><div class="k"><b>마감에 쫓김</b><span>6월 이후 거의 없음</span></div><span class="ar2">↔</span><div class="v"><b>12월 사입정산 61장 판독 — 금액 불일치 0</b>, 마감은 말이 아니라 화면으로 확인</div></div>
+        <div class="sc anim" style="--d:.26"><div class="k"><b>마감에 쫓김</b><span>6월 이후 거의 없음</span></div><span class="ar2">↔</span><div class="v"><b>월말 사입정산 — 3~4일 걸리던 일이 이제 약 10분</b> · 11월 262행 1원 마감 · 12월 61장 불일치 0</div></div>
       </div>
     </div>
-    <div class="tiny anim" style="--d:.3">왼쪽 네 줄은 교수님 슬라이드에 적힌 강사님 지표 그대로이고, 오른쪽은 굿모닝펫에서 이 12주 동안 실제로 바뀐 모습입니다.</div>
+    <div class="tiny anim" style="--d:.3">왼쪽 네 줄은 교수님 슬라이드에 적힌 강사님 지표 그대로이고, 오른쪽은 굿모닝펫에서 이 12주 동안 실제로 바뀐 모습입니다. 월말 사입정산 시간은 부원장님 증언 기준입니다.</div>
     <div class="freeband anim" style="--d:.34">🏝️ 이번 겨울 가족 여행 &amp; <b>자유!</b> — AI로 시간이 생겨, 함께 웃는 날이 늘었습니다<span>가족 여행 &amp; 자유</span></div>
   </div>
   <footer class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>달라진 점 ① · 변화 4지표</span></footer>
@@ -1010,7 +1018,7 @@ h1,h2,h3,h4,b,strong,small,p,div,span,i,em{word-break:keep-all}
       <div class="scard anim" style="--d:.08"><div class="si">☑️</div><h3>체크박스 한 줄 매뉴얼</h3><p><b>원무과 매뉴얼 v2</b> — 위에서부터 <b>□ 한 줄만 따라가면</b> 끝나게 바꿨습니다. 읽지 않고 체크만 하면 됩니다.</p><div class="sf">□ 한 줄 체크리스트</div></div>
       <div class="scard anim" style="--d:.12"><div class="si">📄</div><h3>검사결과 PDF 자동 연결</h3><p>드라이브에 올라온 검사결과 PDF가 <b>GHN·GCN에 알아서 붙습니다</b>. 누가 어디에 붙일지 찾지 않습니다.</p><div class="sf">sync_pdf.py · 매일 자동</div></div>
       <div class="scard anim" style="--d:.16"><div class="si">📋</div><h3>내원전 안내문·시트 자동 작성</h3><p>예약 아이의 <b>내원 전 안내문과 시트</b>가 자동으로 만들어집니다. 사람은 확인하고 보내기만.</p><div class="sf">예약 → 안내문 → 시트</div></div>
-      <div class="scard anim" style="--d:.2"><div class="si">🧾</div><h3>12월 사입정산 61장 판독</h3><p>거래명세서 사진 <b>61장을 전수 판독</b>해 대조 — <b>금액 불일치 0</b>. 1원 단위까지 맞았습니다.</p><div class="sf">61장 전수 판독 · 불일치 0</div></div>
+      <div class="scard anim" style="--d:.2"><div class="si">🧾</div><h3>월말 사입정산 — 3~4일 → 약 10분</h3><p>원무과에서 <b>3~4일 해도 완료 못 하던 월말 사입정산</b>이 이제 <b>약 10분</b> 수준. 11월 262행 1원 단위 마감 · 12월 61장 판독 <b>금액 불일치 0</b>.</p><div class="sf">11월 262행 1원 마감 · 12월 61장 불일치 0</div></div>
       <div class="scard anim" style="--d:.24"><div class="si">⏰</div><h3>야간·아침 반복 알림 자동화</h3><p>밤에 돌던 반복 체크와 아침 알림이 <b>예약으로 스스로</b> 돕니다. 일일이 누가 챙기지 않아도 됩니다.</p><div class="sf">예약 · 감시 · 아침 브리핑</div></div>
     </div>
   </div>
