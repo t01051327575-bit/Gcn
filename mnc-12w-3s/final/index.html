@@ -1750,7 +1750,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
       ctx.fillStyle=(core?'rgba(253,214,120,':'rgba(140,236,248,')+na.toFixed(3)+')'; ctx.fill();
       var la = morph<0.5 ? na : (p.z>0.12 ? Math.min(1,p.z*1.6)*appear[idx] : 0);
       if(la>0.06){
-        var _stepW=(W-2*Math.min(96,W*0.085))/12, _lf=Math.min(10.5, Math.max(6.4, _stepW*0.34));
+        var _stepW=(W-2*Math.min(96,W*0.085))/12, _lf=Math.min(10.5, Math.max(6.4, _stepW*0.30));
         ctx.font='900 '+(morph<0.5?_lf:Math.min(8.6,_lf)).toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif';
         ctx.fillStyle=(core?'rgba(246,196,83,':'rgba(196,236,249,')+(la*(morph<0.5?0.98:0.9)).toFixed(3)+')';
         ctx.fillText(AZ[idx][0], p.x, p.y - r - 6);
