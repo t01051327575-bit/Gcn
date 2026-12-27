@@ -717,7 +717,8 @@ ul.dots li b{color:var(--n1)}
 #otToggle button[aria-pressed="true"]{background:#22D3EE;color:#06212E;box-shadow:0 1px 4px rgba(0,0,0,.28)}
 #otToggle button:focus-visible{outline:2px solid #F6C453;outline-offset:1px}
 
-body.view-portrait{height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important;background:#04101A!important;-webkit-overflow-scrolling:touch}
+body.view-portrait{height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important;background:#04101A!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain!important;overscroll-behavior-x:none!important;touch-action:pan-y pinch-zoom}
+body.view-portrait #viewport{overscroll-behavior-y:contain!important;overscroll-behavior-x:none!important}
 body.view-portrait #app{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}
 body.view-portrait #topbar{position:sticky!important;top:0;z-index:80;height:46px!important;min-height:46px!important;padding:0 10px!important;gap:6px!important}
 body.view-portrait #topbar .tb-sub,body.view-portrait #topbar .tb-dot,body.view-portrait #topbar #slideTitle{display:none!important}
@@ -834,6 +835,7 @@ body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3
 
     body.classList.remove('view-landscape');
     body.classList.add('view-portrait');
+    try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch(e){}
 
     fonts.forEach(function(f){
       var el = f[0];
@@ -850,7 +852,13 @@ body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3
     window.scrollTo(0, 0);
     var onIdx = 0;
     for (var i=0;i<slides.length;i++) if (slides[i].classList.contains('on')) { onIdx = i; break; }
-    setTimeout(function(){ updateCurrent(onIdx, false); }, 30);
+    var hm = (location.hash || '').match(/^#slide-(\d+)$/i);
+    if (hm){ var hi = parseInt(hm[1], 10) - 1; if (hi >= 0 && hi < slides.length) onIdx = hi; }
+    setTimeout(function(){ updateCurrent(onIdx, false); if (hm){
+      restoring = Date.now() + 900;
+      updateCurrent(onIdx, false); scrollToSlide(onIdx, false);
+      setTimeout(function(){ scrollToSlide(onIdx, false); }, 350);
+    } }, 30);
   }
 
   var wraps = [];
@@ -973,7 +981,12 @@ body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3
     });
     body.classList.remove('view-portrait');
     body.classList.add('view-landscape');
+    try { document.documentElement.style.overscrollBehaviorY = ''; } catch(e){}
     window.scrollTo(0, 0);
+    try {
+      var dts = document.querySelectorAll('#dots .dot');
+      if (dts.length === slides.length && dts[cur] && !dts[cur].classList.contains('on')) dts[cur].click();
+    } catch(e){}
     window.dispatchEvent(new Event('resize'));
   }
 
@@ -998,20 +1011,24 @@ body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3
     setCounter(cur);
     var fill = document.getElementById('progressFill');
     if (fill) fill.style.width = (slides.length > 1 ? cur / (slides.length - 1) * 100 : 100) + '%';
+    try { if (('#slide-' + (cur + 1)) !== location.hash) history.replaceState(null, '', '#slide-' + (cur + 1)); } catch(e){}
+  }
+  function scrollToSlide(i, smooth){
+    var top = slides[i].getBoundingClientRect().top + window.pageYOffset - 56;
+    if (smooth) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    else window.scrollTo(0, Math.max(0, top));
   }
   function updateCurrent(i, scroll){
     paint(i);
-    if (scroll){
-      var top = slides[cur].getBoundingClientRect().top + window.pageYOffset - 56;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }
+    if (scroll) scrollToSlide(cur, true);
   }
   function nav(delta){ updateCurrent(cur + delta, true); }
   function hook(){}
   // 스크롤하면 현재 카드 표시를 갱신
   var ticking = false;
+  var restoring = 0;
   window.addEventListener('scroll', function(){
-    if (!active || ticking) return;
+    if (!active || ticking || Date.now() < restoring) return;
     ticking = true;
     requestAnimationFrame(function(){
       ticking = false;
@@ -1047,12 +1064,29 @@ body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3
     if (t.closest('a,button,input,select,textarea,label,video,audio,summary,details')) return;
     if (t.closest('#viewport')){ e.stopImmediatePropagation(); }
   }, true);
+  // 세로 보기: 세로 스크롤 중에는 좌우 스와이프로 장이 넘어가지 않는다 (가로 우세 제스처만 전환으로 인정)
+  var otTx = null, otTy = null;
   document.addEventListener('touchstart', function(e){
+    if (!active || !e.touches || !e.touches.length) return;
+    otTx = e.touches[0].clientX; otTy = e.touches[0].clientY;
+    if (e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function(e){
     if (active && e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
-  }, true);
+  }, { capture: true, passive: true });
   document.addEventListener('touchend', function(e){
-    if (active && e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
-  }, true);
+    if (!active) return;
+    var inView = e.target && e.target.closest && e.target.closest('#viewport');
+    if (inView){
+      var t = e.changedTouches && e.changedTouches[0];
+      var dx = t ? t.clientX - otTx : 0, dy = t ? t.clientY - otTy : 0;
+      var horizontalSwipe = Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 60;
+      e.stopImmediatePropagation();
+      otTx = otTy = null;
+      if (horizontalSwipe && !(e.target.closest('a,button,input,select,textarea,label,video,audio'))){ nav(dx < 0 ? 1 : -1); }
+    }
+    otTx = otTy = null;
+  }, { capture: true, passive: true });
   document.addEventListener('keydown', function(e){
     if (!active) return;
     var tag = (e.target && e.target.tagName) || '';
@@ -1090,6 +1124,14 @@ body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3
   } else {
     body.classList.add('view-landscape');
     render('landscape');
+    var hm0 = (location.hash || '').match(/^#slide-(\d+)$/i);
+    if (hm0){
+      var hi0 = parseInt(hm0[1], 10) - 1;
+      if (hi0 >= 0 && hi0 < slides.length) setTimeout(function(){
+        var dts0 = document.querySelectorAll('#dots .dot');
+        if (dts0.length === slides.length && dts0[hi0]) dts0[hi0].click();
+      }, 60);
+    }
   }
 })();
 </script>
