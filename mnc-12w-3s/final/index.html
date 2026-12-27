@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06121E">
 <!-- MAIN_TITLE : 표지·title·og:title 공통 제목 (변경 시 이 파일 전체에서 3곳) -->
-<title>A~Z 그물망(NET) 12주 기록 · 굿모닝펫</title>
+<title>민앤초이스 12주의 시간 · A~Z 그물망(NET) · 굿모닝펫</title>
 <meta name="description" content="열어라 · 물어라 · 시켜라 — 개발자 0명으로 만든 AI 사원팀 12주 요약">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://t01051327575-bit.github.io/Gcn/mnc-12w-3s/final/">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫 · 민앤초이스 12주 종강">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="A~Z 그물망(NET) 12주 기록 · 굿모닝펫">
+<meta property="og:title" content="민앤초이스 12주의 시간 · A~Z 그물망(NET) · 굿모닝펫">
 <meta property="og:description" content="열어라 · 물어라 · 시켜라 — 개발자 0명으로 만든 AI 사원팀 12주 요약">
 <meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/mnc-12w-3s/final/">
 <meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/mnc-12w-3s/final/assets/og_final_clean.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="A~Z 그물망(NET) 12주 기록 · 굿모닝펫">
+<meta property="og:image:alt" content="민앤초이스 12주의 시간 · A~Z 그물망(NET) · 굿모닝펫">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A~Z 그물망(NET) 12주 기록 · 굿모닝펫">
+<meta name="twitter:title" content="민앤초이스 12주의 시간 · A~Z 그물망(NET) · 굿모닝펫">
 <meta name="twitter:description" content="열어라 · 물어라 · 시켜라 — 개발자 0명으로 만든 AI 사원팀 12주 요약">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/mnc-12w-3s/final/assets/og_final_clean.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -34,7 +34,7 @@
   --c1:#22D3EE; --c2:#5EEAD4; --c3:#F6C453; --c4:#FF8A65;
   --paper:#F7FAFC; --ink:#0E2233; --ink2:#48606F; --line:#D8E4EE; --soft:#EAF4F9;
 }
-html,body{height:100%;margin:0;background:#04101A}
+html,body{height:100%;margin:0;background:#04101A;overscroll-behavior-y:contain}
 body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
 button{font-family:inherit}
@@ -1484,6 +1484,17 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     fill.style.width = (N > 1 ? (idx / (N-1) * 100) : 100) + '%';
     if(idxIdxItems) idxIdxItems.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
     if(document.body.classList.contains('view-portrait')){ viewport.scrollTop = 0; }
+    try{ history.replaceState(null, '', '#s' + (idx + 1)); sessionStorage.setItem('gmp_final_slide', String(idx + 1)); }catch(e){}
+  }
+  function initIdx(){
+    var n0 = 0;
+    try{
+      var m = (location.hash || '').match(/^#s(\d+)$/);
+      if(m){ n0 = parseInt(m[1], 10) - 1; }
+      else { var ss = sessionStorage.getItem('gmp_final_slide'); if(ss){ n0 = parseInt(ss, 10) - 1; } }
+    }catch(e){}
+    if(!(n0 >= 0 && n0 < N)) n0 = 0;
+    return n0;
   }
   document.querySelectorAll('[data-goto]').forEach(function(el){
     el.addEventListener('click', function(e){ e.stopPropagation(); go(parseInt(el.getAttribute('data-goto'), 10) || 0); });
@@ -1526,12 +1537,14 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     else if(e.key === 'o' || e.key === 'O'){ toggleIdx(); }
     else if(e.key === 'Escape' && idxPanel.classList.contains('open')){ toggleIdx(); }
   });
-  var sx = null;
-  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  var sx = null, sy = null;
+  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
   viewport.addEventListener('touchend', function(e){
     if(sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx; sx = null;
-    if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; sy = null;
+    if(document.body.classList.contains('view-portrait')){
+      if(Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 60){ if(dx < 0) next(); else prev(); }
+    } else if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
   }, {passive:true});
   viewport.addEventListener('click', function(e){
     if(document.body.classList.contains('view-portrait')) return;
@@ -1540,7 +1553,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     else if(e.clientX - r.left > r.width * 0.72) next();
   });
   fit();
-  go(0);
+  go(initIdx());
   setTimeout(fit, 50);
 })();
 </script>
