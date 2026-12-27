@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>클로드 코드 창시자 보리스 체르니의 2026 연말 실전 12원칙 · 원문 번역 정리</title>
+<meta name="description" content="클로드 코드를 만든 보리스 체르니(Boris Cherny)가 2026년 12월 23일 X에 공개한 '클로드 코드 실전 12원칙' 원문 전체 번역·정리와 굿모닝펫 적용 포인트, NotebookLM 복붙 프롬프트 4종.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="보리스 체르니의 클로드 코드 실전 12원칙 (2026 연말) · 원문 번역 정리">
+<meta property="og:description" content="클로드 코드를 만든 보리스 체르니가 1년 만에 뒤집은 12가지 방식 — Projects·클라우드·오토 모드·verify·루틴·MCP·원칙 문서·리뷰 자동화. 원문 번역 + 한 줄 핵심 + 굿모닝펫 적용 포인트 + NotebookLM 복붙 프롬프트.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/boris-12-principles/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/boris-12-principles/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="보리스 체르니의 클로드 코드 실전 12원칙 (2026 연말)">
+<meta name="twitter:description" content="원문 번역 + 한 줄 핵심 + 굿모닝펫 적용 포인트 + NotebookLM 복붙 프롬프트 4종">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/boris-12-principles/og.png">
+<style>
+  :root{
+    --navy:#0d2238; --navy-2:#15344f; --ink:#1a2433; --muted:#5b6b7d;
+    --mint:#0e8f7e; --mint-soft:#e6f5f2; --gold:#b8862b; --gold-soft:#fbf3e2;
+    --bg:#f3f5f8; --card:#ffffff; --line:#dfe5ec; --code:#0e1b2a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.72; word-break:keep-all; overflow-wrap:anywhere;}
+  a{color:var(--mint); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px; margin:0 auto; padding:0 18px}
+
+  /* 상단 바 */
+  .topbar{position:sticky; top:0; z-index:50; background:rgba(13,34,56,.94); backdrop-filter:blur(8px);
+    color:#fff; border-bottom:1px solid rgba(255,255,255,.12)}
+  .topbar .wrap{display:flex; align-items:center; gap:8px; padding:10px 18px; flex-wrap:wrap}
+  .topbar .brand{font-weight:800; font-size:14px; letter-spacing:.01em; margin-right:auto; color:#e9f3ff}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:13.5px; font-weight:700; line-height:1.2;
+    padding:8px 12px; border-radius:999px; cursor:pointer; text-decoration:none; white-space:nowrap}
+  .btn:hover{background:rgba(255,255,255,.18); text-decoration:none}
+  .btn.primary{background:#17a391; border-color:#17a391}
+  .btn.primary:hover{background:#15917f}
+
+  /* 히어로 */
+  .hero{background:linear-gradient(160deg,#0b1e33 0%, #123453 58%, #0e4a54 100%); color:#fff; padding:38px 0 34px}
+  .eyebrow{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.08em; color:#9fe3d6;
+    border:1px solid rgba(159,227,214,.45); border-radius:999px; padding:4px 11px; margin-bottom:14px}
+  h1{font-size:30px; line-height:1.32; margin:0 0 12px; letter-spacing:-.02em; font-weight:900}
+  h1 .sub{display:block; font-size:19px; font-weight:700; color:#bfe9e0; margin-top:6px}
+  .hero .meta{font-size:14px; color:#c8d8e8; margin:0 0 14px; line-height:1.7}
+  .hero .meta b{color:#fff}
+  .hero .summary{font-size:16.5px; color:#e8f1fa; background:rgba(255,255,255,.07); border-left:4px solid #2cc0aa;
+    padding:12px 14px; border-radius:8px; margin:0 0 18px}
+  .hero .actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+  .hero .src{font-size:13px; color:#b7c9dc; line-height:1.8}
+  .hero .src a{color:#8fe0d2; text-decoration:underline; text-underline-offset:2px}
+
+  /* 목차 */
+  .toc{background:#fff; border-bottom:1px solid var(--line); padding:16px 0}
+  .toc h2{font-size:13px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; font-weight:800}
+  .toc .chips{display:grid; grid-template-columns:repeat(6,1fr); gap:7px}
+  .toc a{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--navy);
+    background:#f1f5f9; border:1px solid var(--line); border-radius:9px; padding:6px 7px; line-height:1.3; min-width:0}
+  .toc a:hover{background:var(--mint-soft); border-color:#b7e3da; text-decoration:none}
+  .toc a span{flex:0 0 auto; font-size:11px; font-weight:900; color:#fff; background:var(--navy-2); border-radius:5px; padding:1px 5px}
+  .toc a i{font-style:normal; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  main{padding:26px 0 10px}
+  section{margin-bottom:34px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; margin:0 0 14px; font-size:22px; font-weight:900; letter-spacing:-.02em}
+  .sec-title small{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:0}
+
+  /* 원칙 카드 */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 20px 18px;
+    margin-bottom:14px; box-shadow:0 1px 2px rgba(15,35,60,.04); scroll-margin-top:68px}
+  .card-head{display:flex; align-items:flex-start; gap:12px; margin-bottom:8px}
+  .num{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+    border-radius:11px; background:var(--navy); color:#fff; font-weight:900; font-size:16px; letter-spacing:.02em}
+  .card h3{font-size:20px; line-height:1.4; margin:2px 0 0; letter-spacing:-.01em}
+  .core{display:flex; gap:8px; font-size:15.5px; font-weight:800; color:#0b5e53; background:var(--mint-soft);
+    border-radius:10px; padding:9px 12px; margin:8px 0 12px}
+  .core b{flex:0 0 auto; color:var(--mint)}
+  .kr{margin:0 0 10px; font-size:16.5px; color:#22303f}
+  details{border-top:1px dashed var(--line); padding-top:8px; margin:4px 0 10px}
+  details summary{cursor:pointer; font-size:13px; font-weight:800; color:var(--muted); list-style:none}
+  details summary::before{content:"▸ "; color:var(--mint)}
+  details[open] summary::before{content:"▾ "}
+  .orig{margin:8px 0 0; font-size:14px; line-height:1.65; color:#46566a; background:#f5f7fa; border-radius:8px; padding:10px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .note{font-size:15px; background:var(--gold-soft); border-left:4px solid var(--gold); border-radius:0 10px 10px 0; padding:10px 12px; color:#4a3a1c}
+  .note b{color:#8a6116; margin-right:6px}
+
+  /* 인사이트 */
+  .insight{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:10px}
+  .insight h4{margin:0 0 6px; font-size:17px; line-height:1.45}
+  .insight p, .insight li{font-size:15.5px; margin:4px 0}
+  .insight ul{margin:6px 0 0; padding-left:20px}
+  .tag{display:inline-block; font-size:11.5px; font-weight:800; color:#fff; background:var(--gold); border-radius:5px; padding:1px 6px; margin-right:6px; vertical-align:2px}
+
+  /* 다이어트 박스 */
+  .diet{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+  .diet p{margin:6px 0; font-size:15.5px}
+
+  /* 7단계 */
+  ol.steps{list-style:none; counter-reset:step; padding:0; margin:0}
+  ol.steps li{position:relative; background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 15px 13px 56px; margin-bottom:8px; font-size:15.5px}
+  ol.steps li::before{counter-increment:step; content:counter(step); position:absolute; left:14px; top:13px; width:30px; height:30px;
+    border-radius:50%; background:var(--navy); color:#fff; font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center}
+  ol.steps li b{display:block; font-size:15.5px; margin-bottom:1px}
+
+  /* 프롬프트 */
+  .prompt{background:#fff; border:1px solid var(--line); border-radius:14px; margin-bottom:14px; overflow:hidden; scroll-margin-top:68px}
+  .prompt .ph{display:flex; align-items:center; gap:8px; padding:12px 16px; background:#f1f5f9; border-bottom:1px solid var(--line)}
+  .prompt .ph h4{margin:0; font-size:16.5px; flex:1; line-height:1.4}
+  .copy{flex:0 0 auto; border:1px solid #b7e3da; background:var(--mint-soft); color:#0b5e53; font:inherit; font-size:12.5px; font-weight:800;
+    padding:5px 10px; border-radius:999px; cursor:pointer}
+  .copy:hover{background:#d3efe9}
+  .copy.done{background:#0b5e53; color:#fff; border-color:#0b5e53}
+  .prompt .how{padding:10px 16px 0; font-size:14px; color:var(--muted); margin:0}
+  .prompt pre{margin:10px 16px 16px; background:var(--code); color:#e8f3ff; border-radius:10px; padding:13px 13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Apple SD Gothic Neo",monospace; font-size:13.5px; line-height:1.65;
+    white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; max-width:100%}
+
+  footer{border-top:1px solid var(--line); padding:22px 0 44px; color:var(--muted); font-size:13.5px; line-height:1.75}
+  footer b{color:var(--ink)}
+  footer ol{padding-left:18px; margin:6px 0}
+
+  /* 태블릿 */
+  @media (max-width:760px){
+    .toc .chips{grid-template-columns:repeat(4,1fr)}
+  }
+  /* 모바일 390px */
+  @media (max-width:480px){
+    body{font-size:16px}
+    .wrap{padding:0 14px}
+    .topbar .wrap{padding:8px 14px; gap:6px}
+    .topbar .brand{font-size:12.5px; flex:1 0 100%;}
+    .btn{font-size:12.5px; padding:7px 11px}
+    .hero{padding:26px 0 24px}
+    h1{font-size:24px}
+    h1 .sub{font-size:16px}
+    .hero .summary{font-size:15px}
+    .toc .chips{grid-template-columns:repeat(3,1fr); gap:6px}
+    .toc a{font-size:11.5px; padding:6px 6px}
+    .sec-title{font-size:19px}
+    .card{padding:16px 14px 14px; border-radius:14px}
+    .num{width:36px; height:36px; font-size:15px}
+    .card h3{font-size:17.5px}
+    .kr{font-size:15.5px}
+    .prompt pre{margin:10px 10px 14px; font-size:12.5px; padding:11px}
+    .prompt .ph{padding:10px 12px; flex-wrap:wrap}
+    .prompt .how{padding:10px 12px 0}
+    .insight{padding:14px}
+  }
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6}
+    .topbar,.toc,.copy,.hero .actions{display:none !important}
+    .hero{background:#0b1e33 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; padding:18px 0}
+    .wrap{max-width:100%; padding:0 4mm}
+    main{padding:10px 0}
+    .card,.insight,.prompt,.diet,ol.steps li{box-shadow:none; break-inside:avoid; page-break-inside:avoid}
+    .card{border:1px solid #c9d2dc}
+    details{border-top:1px dashed #c9d2dc}
+    .prompt pre{background:#f1f3f5 !important; color:#111 !important; border:1px solid #c9d2dc}
+    .prompt{break-inside:avoid}
+    a{color:inherit}
+    footer{padding-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">📰 보리스 체르니 · 클로드 코드 실전 12원칙</div>
+    <a class="btn" href="https://docs.google.com/document/d/1vff2bTDrvG-xKUgxJjTRH73p5FBeQxgOA1nJGYa58C4/edit" target="_blank" rel="noopener">📄 구글문서 열기</a>
+    <button class="btn primary" type="button" onclick="window.print()">🖨 인쇄 / PDF 저장</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">2026 연말 · 원문 번역 &amp; 정리</span>
+    <h1>클로드 코드 창시자 보리스 체르니의<br>2026 연말 실전 12원칙
+      <span class="sub">"오늘 제가 클로드 코드를 쓰는 방식"</span>
+    </h1>
+    <p class="meta">
+      <b>저자</b> Boris Cherny (보리스 체르니, @bcherny) — 클로드 코드를 2024년에 만든 개발자<br>
+      <b>공개</b> 2026년 12월 23일 · X(트위터) 스레드 14개 글 &nbsp;|&nbsp; <b>번역·정리</b> 2026년 12월 27일 · 굿모닝펫 AI 작업
+    </p>
+    <p class="summary">
+      1년 만에 방식을 완전히 뒤집은 12가지 — <b>터미널 탭 대신 Projects</b>, <b>노트북 대신 클라우드</b>,
+      <b>매번 승인 대신 오토 모드</b>, <b>직접 확인 대신 스스로 검증(verify)·루틴·리뷰 자동화</b>,
+      그리고 <b>규칙은 줄이고 큰 일을 한 번에 맡긴다.</b>
+    </p>
+    <div class="actions">
+      <a class="btn" href="#p1">12원칙 읽기 ↓</a>
+      <a class="btn" href="#prompts">NotebookLM 프롬프트 ↓</a>
+      <a class="btn" href="https://docs.google.com/document/d/1vff2bTDrvG-xKUgxJjTRH73p5FBeQxgOA1nJGYa58C4/edit" target="_blank" rel="noopener">📄 구글문서 열기</a>
+      <button class="btn primary" type="button" onclick="window.print()">🖨 인쇄 / PDF 저장</button>
+    </div>
+    <p class="src">
+      원문: <a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener">x.com/bcherny/status/2135821781680509089</a>
+      &nbsp;·&nbsp; 전문 보기: <a href="https://threadreaderapp.com/thread/2135821781680509089.html" target="_blank" rel="noopener">Thread Reader</a>
+      &nbsp;·&nbsp; 참고 해설: <a href="https://vanja.io/boris-cherny-claude-code-setup/" target="_blank" rel="noopener">"what he stopped doing" (vanja.io, 2026-12-25)</a>
+    </p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <h2>12원칙 빠른 이동</h2>
+    <div class="chips">
+      <a href="#p1"><span>01</span><i>Projects 95%</i></a>
+      <a href="#p2"><span>02</span><i>클라우드</i></a>
+      <a href="#p3"><span>03</span><i>오토 모드</i></a>
+      <a href="#p4"><span>04</span><i>스스로 검증</i></a>
+      <a href="#p5"><span>05</span><i>루틴</i></a>
+      <a href="#p6"><span>06</span><i>크게 말하기</i></a>
+      <a href="#p7"><span>07</span><i>도구·MCP</i></a>
+      <a href="#p8"><span>08</span><i>원칙 문서</i></a>
+      <a href="#p9"><span>09</span><i>리뷰 자동화</i></a>
+      <a href="#p10"><span>10</span><i>최적화</i></a>
+      <a href="#p11"><span>11</span><i>설명 영상</i></a>
+      <a href="#p12"><span>12</span><i>어려운 요청</i></a>
+      <a href="#insights"><span>＋</span><i>버린 것·댓글</i></a>
+      <a href="#diet"><span>＋</span><i>규칙 다이어트</i></a>
+      <a href="#pipeline"><span>＋</span><i>7단계 공정</i></a>
+      <a href="#prompts"><span>＋</span><i>복붙 프롬프트</i></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="principles">
+    <h2 class="sec-title">실전 12원칙 <small>원문 요지 · 한국어 번역 · 한 줄 핵심 · 굿모닝펫 메모</small></h2>
+
+    <article class="card" id="p1">
+      <div class="card-head"><span class="num">01</span><h3>일의 95%는 Projects에서, 5%는 Tag에서 한다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>탭 수십 개를 오가며 지시하지 말고, 프로젝트에 큰 작업을 맡겨 결과만 받는다.</span></p>
+      <p class="kr">과거에는 같은 저장소의 체크아웃을 여러 개 띄운 터미널 탭을 잔뜩 열어 두고, 클로드들이 막히지 않게 탭을 옮겨 다니며 돌렸습니다. 그렇게 일해 본 분들은 알겠지만 이건 꽤 번거로워집니다. 주의가 조각나고, 실제로 일하는 대신 탭을 오가는 데 시간을 다 씁니다. Projects는 이 문제를 해결해 주고, 요즘 제가 코드를 짜는 가장 좋아하는 방법입니다. Projects를 몇 개 동시에 돌리면서 큰 작업(스크린샷처럼 "로컬 이그레스 프록시를 만들어라")을 맡깁니다. 그러면 클로드가 서브에이전트들을 지휘해서 일을 하고, 도움이 필요할 때만 저에게 올라옵니다. 단일 세션보다 한 번에 더 많은 일을 하기 때문에, 제가 계속 가서 막힌 곳을 풀어 줄 필요가 없습니다. Projects를 안 쓸 때는 슬랙의 Tag를 씁니다. 저는 이제 CLI를 거의 안 쓰지만 많은 동료는 여전히 CLI를 선호합니다. 만능 해법은 없고 사람마다 다릅니다. 해 보려면 Claude 데스크톱 앱의 Code 탭에서 프로젝트를 만드세요.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">In the past, I used a bunch of terminal tabs with many checkouts of the same repo, cycling between them to keep my Claudes unblocked. But those of us used to working like that know it can become tedious: it fragments your attention, and you spend all your time switching between tabs rather than doing the work. Projects help with this, and are my favorite way to write code these days. I work on a few Projects at a time, and I give them big tasks (like "build a local egress proxy" in the screenshot). Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help. It does more work at a time than a single session would have, so I don't need to constantly unblock it. When I'm not using Projects, I use Tag in Slack. I don't use CLI much anymore, though many colleagues still prefer it. There's no one size fits all approach -- everyone is different. To try it, create a project from the Code tab in the Claude desktop app.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리는 이미 예약·자동화 루틴과 백그라운드 작업으로 큰 일을 맡기는 방식으로 가고 있습니다. 한 번에 한 파일씩 지시하지 말고 "이 작업 끝까지" 큰 단위로 맡기고, 중간 과정은 맡은 쪽이 알아서 풀게 두고 결과만 확인합니다.</div>
+    </article>
+
+    <article class="card" id="p2">
+      <div class="card-head"><span class="num">02</span><h3>모든 것을 클라우드에서 돌린다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>노트북을 켜 둬야 하는 작업은 클라우드로 옮겨, 지켜보지 않아도 오래 돌게 한다.</span></p>
+      <p class="kr">2년 전 클로드 코드의 묘미는 로컬에서 돌아간다는 점이었습니다. 하지만 시간이 지나면서 여러 불편을 겪었습니다. 노트북을 계속 열어 둬야 하고, 로컬 체크아웃 여러 개를 유지하고 오래된 git worktree를 지우는 일을 기억해야 하고, 병렬 tsc를 너무 많이 돌려 노트북이 죽는 일도 겪어야 했습니다. 약 6개월 전에 모든 작업을 클라우드에서 돌리는 것으로 바꿨고, 돌아보지 않았습니다. 설정을 좀 하고 나니 불편이 사라졌고, 클로드는 제가 지켜보지 않아도 몇 시간, 며칠, 몇 주씩 무인으로 돌 수 있었습니다. 로컬 세션은 로컬에서만 되는 일(예: 느린 와이파이 디버깅, 하드디스크 정리)에 여전히 쓰지만, 나머지는 모두 클라우드에서 일어납니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">Two years ago, the magic of Claude Code was that it ran locally. But over time, I hit a bunch of pain points: I had to keep my laptop open, I had to maintain multiple local checkouts and remember to clean up old git worktrees, I had to deal with my laptop crashing from too many parallel tsc's. About six months ago I switched all my work to running in the cloud and haven't looked back. After a bit of setup, the pain was gone, and Claude could run for hours, days, and weeks unattended without me having to babysit it. I still use local sessions for local-only tasks (eg. debugging slow wifi, cleaning up my hard drive), but everything else happens in the cloud.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리 자동화(아침 7시 브리핑, 저녁 9시 피클할일, 주간 점검, 예약표·영상 갱신)는 이미 서버에서 돌아 PC가 꺼져 있어도 됩니다. PC에서만 되는 일(한글 .hwp 편집, 프린터, 로컬 파일)만 로컬로 남기고, 나머지는 서버·예약 작업으로 옮기는 흐름을 유지합니다.</div>
+    </article>
+
+    <article class="card" id="p3">
+      <div class="card-head"><span class="num">03</span><h3>모든 것에 오토 모드를 쓴다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>매번 승인을 묻지 않게 오토 모드를 켜되, 막힌 것은 /permissions로 가르쳐 준다.</span></p>
+      <p class="kr">클로드가 명령을 실행해도 되는지 물을 때마다 "예, 예, 예"를 누르는 게 지겹다면 오토 모드가 답입니다. 두 번째 클로드가 이 도구 호출을 허용할지 판단합니다. 덕분에 클로드가 훨씬 오래, 지켜보지 않아도 돌 수 있습니다. 오토 모드는 무료이고 모든 요금제에 기본 포함입니다. 요즘은 당신이라면 허용했을 명령을 허용하면서, 불필요하게 거부하는 일도 거의 없을 만큼 꽤 좋습니다. 쓸수록 더 똑똑해집니다. 오토 모드가 막지 말았어야 할 것을 막았다면 /permissions를 실행해 이번 한 번만 허용하거나, 앞으로 항상 허용하도록 알려 주세요.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">If you get tired of clicking yes, yes, yes when Claude asks you whether it can run a command, auto mode is the answer. It uses a second Claude to decide whether or not a tool call should be allowed. It lets Claude run for much longer without needing you to babysit it. Auto mode is free, and included by default with all plans. These days, it is quite good at allowing the commands you would have allowed without rejecting commands unnecessarily. It also gets smarter the more you use it. When auto mode does block something it shouldn't have, run /permissions to tell auto mode to allow it this time, or every time going forward.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>무료로 기본 제공되는 기능이니 켜 두어도 좋습니다. 다만 우리의 절대 선(보호자 개인정보, 결제·발송·삭제 승인, 원장님 코멘트 원문 출처)은 자동 허용으로 풀지 말고 규칙·권한으로 분리해서 남깁니다. 되돌리기 쉬운 일(읽기, 초안, 파일 정리)은 멈추지 않게 둡니다.</div>
+    </article>
+
+    <article class="card" id="p4">
+      <div class="card-head"><span class="num">04</span><h3>클로드가 자기 일을 검증할 방법을 준다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>검증할 수단을 주면 클로드가 스스로 버그·경계값·화면 어긋남을 잡고 고친다.</span></p>
+      <p class="kr">1년 전이나 지금이나 똑같이 중요한, 어쩌면 유일하게 남은 팁일 수 있습니다. 클로드가 자기 작업을 끝에서 끝까지 테스트할 방법이 있는 게 정말 중요합니다. Claude 데스크톱 앱에 내장된 iOS 시뮬레이터든, 웹사이트를 클릭해 볼 수 있는 Claude 크롬 확장이든, 서비스를 실행한 도커 컨테이너를 띄우는 방법이든 말입니다. 클로드가 스스로 검증할 수 있으면 결과가 훨씬 좋아집니다. 버그를 잡고, 엣지 케이스를 테스트하고, 시각적 불일치를 고칠 수 있으니까요. 가장 좋은 방법은 지침을 담은 "verify" 스킬을 만드는 것입니다. 해당 .claude/skills/ 폴더에 두세요. 코드베이스에 얼마든지 만들 수 있고, 중첩도 됩니다. 클로드가 알맞은 것을 알아서 찾아 씁니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">This might be the one tip that is still as relevant today as it was a year ago. It's super important that Claude has a way to test its work end-to-end, whether that's the iOS simulator built into the Claude Desktop app, or the Claude Chrome extension so it can click around your website, or a way to start a Docker container with your service running. Your results will be way better if Claude can verify its work. That way it can spot bugs, test edge cases, and fix visual inconsistencies. The best way to do this is to create a skill called "verify" with instructions. Put the skill in the relevant .claude/skills/ folder. You can have as many of these as you want in your codebase, and they can even nest. Claude will know to reach for the right one.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리의 publish_check(라이브 주소 HTTP 200 확인, 헤드리스 브라우저 캡처, 잘림·넘침 0건 점검)가 바로 그 verify 스킬입니다. 새 웹앱·문서·시트를 만들면 끝까지 눌러 보고 원본과 대조합니다. 단, 어젯밤 정한 대로 단순 작업에는 과한 검증을 붙이지 않아 시간을 아낍니다.</div>
+    </article>
+
+    <article class="card" id="p5">
+      <div class="card-head"><span class="num">05</span><h3>루틴을 아주 많이 쓴다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>반복되는 유지보수는 사람이 챙기지 말고, 일정에 맞춰 자동으로 돌게 한다.</span></p>
+      <p class="kr">루틴은 클로드가 정해진 일정에 맞춰, 제가 확인하지 않아도 일하게 하는 방법입니다. 저는 매주 온갖 유지보수 작업에 루틴을 씁니다. 죽은 코드 삭제, 크래시를 찾는 퍼징, 출시된 실험 인라인 정리, 불안정한(flaky) 테스트 수정, CI 속도 최적화, 번들 크기 줄이기, 문서 최신화 유지 등입니다. 루틴을 시작하려면 클로드나 Tag에게 말만 하면 됩니다. 완벽한 프롬프트를 만드는 데 오래 고민할 필요 없습니다. 클로드가 무슨 뜻인지 알아듣습니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">Routines are a way for Claude to do work on a schedule, without you having to check in. I use routines for a whole bunch of maintenance-style tasks every week: - Deleting dead code - Fuzzing the app to find crashes - Inlining shipped experiments - Fixing flaky tests - Optimizing CI speed - Reducing bundle size - Keeping docs up to date - etc. To start a routine, just ask Claude or Tag. You don't have to spend a long time crafting the perfect prompt -- Claude will get what you mean.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리의 아침 7시 브리핑, 저녁 9시 피클할일, 주간 공용규칙 점검, 매주 예약표·영상 갱신이 그대로 루틴입니다. "매주 이거 해 줘"라는 반복 요청이 나오면 그 자리에서 예약 작업으로 만들어 둡니다.</div>
+    </article>
+
+    <article class="card" id="p6">
+      <div class="card-head"><span class="num">06</span><h3>원하는 걸 말하되, 너무 세세하게 지시하지 않는다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>"1단계는 이렇게, 2단계는 저렇게" 대신 원하는 결과와 반복 기준을 크게 한 번에 준다.</span></p>
+      <p class="kr">옛 모델을 쓸 때는 원하는 것을 단계별로 정확히 말하고 진행 상황을 꼼꼼히 지켜봐야 했습니다. 안 그러면 원하는 대로 하지 않았습니다. 요즘은 직장 동료에게 말하듯이 높은 수준의 프롬프트만 주면 됩니다. 예를 들어 불안정한 테스트를 고쳐 달라고 할 때입니다.<br><b>나쁜 프롬프트:</b> "tests/unit/의 모든 단위 테스트를 점검하고 5번씩 돌려서 불안정한 테스트를 찾아라. 결과를 results.txt에 기록하라. 그다음 새 에이전트를 띄워 각 결과를 확인하라. 그리고 내가 확인해서 어떤 테스트를 고칠지 말해 줄 수 있게 목록을 줘라."<br><b>좋은 프롬프트:</b> "우리 불안정한 테스트 전부의 근본 원인을 고쳐라. CI 데이터로 불안정한 것을 찾아라. 빠짐없이. 매주 해라."</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">With older models you had to tell Claude exactly what you want, step by step, and to monitor progress carefully. If you didn't, it would not do what you want it to. Nowadays, just give Claude a high level prompt the way you would a coworker. For example, say you want Claude to fix your flaky tests. Bad prompt: "audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix." Good prompt: "fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly."</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>"이 표 매주 월요일 아침에 다시 확인해서 빠진 게 있으면 알려 줘"처럼 결과와 주기로 말합니다. 95% 이해될 때까지 객관식으로 먼저 묻고, 맡은 일은 중간에 되묻지 않고 끝까지 진행하는 방식과 같은 철학입니다.</div>
+    </article>
+
+    <article class="card" id="p7">
+      <div class="card-head"><span class="num">07</span><h3>클로드에게 제 도구와 MCP를 준다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>클로드가 실수하면 "무엇을 몰랐나"를 묻고, 그 맥락을 볼 도구를 연결해 준다.</span></p>
+      <p class="kr">클로드가 잘못된 판단을 하거나 큰 그림을 못 볼 때는 대개 맥락이 충분하지 않기 때문입니다. 그럴 때마다 묻습니다. "더 잘하려면 클로드에게 어떤 맥락이 있었어야 했나?" 시간이 지나며 클로드 코드가 모든 세션에서 쓸 수 있는 MCP 몇 개를 갖게 됐습니다. GitHub, Datadog, Slack, BigQuery, Google Docs 등입니다. 우리가 회사에서 쓰는 도구들이고, 이걸 클로드에게 주면 저와 같은 맥락을 봅니다. MCP는 claude.ai/code 설정에서 구성하세요.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">Often when Claude makes the wrong call or isn't looking at the big picture, it's because it doesn't have enough context. In each case, I ask: what is the context Claude would have needed to do this better? Over time, I've ended up with a few MCPs that Claude Code has access to in every session: Github, Datadog, Slack, BigQuery, Google Docs, and a few others. These are the tools we use at work, and by giving them to Claude, it sees the same context I do. Configure your MCPs here: claude.ai/code#settings/…</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리는 구글(메일·캘린더·드라이브·문서), 네이버 메일, 슬랙, 노션, GitHub, 날씨·지도가 연결돼 있습니다. "없다"고 말하기 전에 연결된 도구부터 끝까지 찾아보고, 모르는 부분은 먼저 채워서 판단합니다.</div>
+    </article>
+
+    <article class="card" id="p8">
+      <div class="card-head"><span class="num">08</span><h3>제품 원칙, 디자인 원칙, 위협 모델을 코드에 문서로 남긴다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>"우리 방식"과 "지켜야 할 선"을 문서로 적어 두면 AI가 추측 대신 원칙대로 판단한다.</span></p>
+      <p class="kr">점점 더 중요해지고 있는 맥락은 각 제품을 만들 때 쓰는 원칙들입니다. 요즘 저장소에 이런 문서를 넣는 실험을 하고 있습니다. docs/PRODUCT.md(제품 원칙), docs/DESIGN.md(디자인 원칙), docs/SECURITY.md(보안 원칙). 이 문서들은 팀원들과 클로드 사이에 원칙을 공유해서, 모델이 "제품은 이렇게 동작할 것"이라는 자기 추측대로 하는 대신 우리 방식대로 하게 하는 유용한 방법입니다. 위협 모델은 특히 유용합니다. 이게 없으면 클로드가 최악을 가정하고 지나치게 보수적으로 판단할 수 있습니다. 보안 관점에서 무엇을 중요하게 여기는지 분명히 적어 두면 클로드가 훨씬 더 나은 결정을 내리는 경향이 있습니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">Another piece of context that I have been finding increasingly important are the set of principles we use to build each product. I have started experimenting with putting these in my repos: - docs/PRODUCT.md - docs/DESIGN.md - docs/SECURITY.md. These are a useful way to share principles between team members and Claude, so that the model does things our way rather than the way it assumes a product should work. Threat models are especially useful, since without them, Claude can assume the worst and be overly conservative. By clearly documenting what you care about from a security point of view, Claude tends to make much better decisions.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>굿모닝펫_AI_공용규칙과 rules/00_핵심.md가 바로 이 문서입니다. 보호자 개인정보, 결제·발송·삭제 승인, 원장님 코멘트 원문 출처(공지방만), 비대기만 다음 일정 기재, 결과물 3종 세트, 한글 응답 같은 절대 선을 평문 한 줄로 남겨 두면 AI가 쓸데없이 겁먹지 않고 정확하게 판단합니다.</div>
+    </article>
+
+    <article class="card" id="p9">
+      <div class="card-head"><span class="num">09</span><h3>코드 리뷰, 스튜어딩, 승인을 자동화한다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>반복되는 검토와 확인도 사람이 다 하지 말고 AI에게 맡기되, 공을 들일 정도를 정한다.</span></p>
+      <p class="kr">앤트로픽에서는 코드 리뷰, 스튜어딩(테스트·빌드를 고치고 리뷰 코멘트를 해결해 PR이 머지될 수 있게 만드는 일), PR 승인의 대부분을 클로드가 합니다. 사람의 리뷰 부담이 줄 뿐 아니라, 좀 의외로, 신뢰성과 품질도 좋아집니다. 클로드의 리뷰가 사람보다 더 꼼꼼하기 때문입니다. 얼마나 공을 들일지(effort level) 정할 수 있고, 세션 안에서 /code-review medium처럼 실행할 수도 있습니다. 값싸고 빠른 리뷰는 low effort로 합니다. 저는 모든 리뷰를 CI에서 돌리지만, Code 세션의 일부로 하는 사람도 있습니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">At Anthropic, most of our code reviews, stewarding (fixing tests and builds and resolving review comments so that a PR can land), and PR approvals are done by Claude. This not only reduces the review burden for people, but somewhat surprisingly, it also improves reliability and quality, since Claude's reviews are more thorough than a person's would have been. You can decide what effort level to use, or run review in your session with "/code-review medium" (or whatever effort). For a cheap and fast review use low effort. Personally I run all my reviews in CI, but some people prefer doing it as part of their Code session. More about how we do it here: claude.dev/blog/solving-c… More about Code Review: claude.com/product/code-r…</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리는 문안·시트·웹앱을 내보내기 전에 원본과 대조하고, 링크·이미지의 내부용 문구·띄어쓰기·오타를 먼저 검수하게 합니다. 보호자 문구 1통 통합, 원장님 코멘트 원문 출처 확인도 이 검토 자동화의 일부입니다.</div>
+    </article>
+
+    <article class="card" id="p10">
+      <div class="card-head"><span class="num">10</span><h3>모든 것을 최적화하는 데 클로드를 쓴다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>"얼마나 빨리"를 숫자로 정해 주고, 목표에 닿을 때까지 반복·측정하게 한다.</span></p>
+      <p class="kr">Opus 4.8 이후로 클로드가 최적화를 아주 잘한다는 것을 알았습니다. CI 시간을 줄이는 데서 번들 크기 축소, 제품 성능 개선까지 곳곳에 씁니다. 특히 4번(검증)과 합치는 것이 중요합니다. 클로드가 프로파일링하고 끝에서 끝까지 테스트할 수 있어야 하니까요. 예를 들면 "CI 시간의 90퍼센타일을 5분 미만으로 최적화하고, 매주 계속 튜닝해라", "파란 버튼을 클릭하면 페이지가 500ms 안에 로드되게 해라. 목표를 달성할 때까지 계속 반복하고 테스트해라"입니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">Since Opus 4.8, I've found Claude to be excellent at optimization. I use this all over the place, from speeding up CI time, to reducing bundle sizes, to improving product performance. It's especially important to combine this with #4, so Claude can profile and test its work end to end. Examples: - "optimize 90th percentile ci time to be &lt;5 mins, and keep tuning it weekly" - "make it so when I click the blue button the page loads in &lt;500ms. keep iterating and testing till you hit that"</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>"카톡 문구 400자 이내", "표 열면 5초 안에 뜨게", "모바일 390px에서 가로 넘침 0px"처럼 수치 목표를 함께 줍니다. 목표 숫자가 있으면 검증도 자동으로 붙습니다.</div>
+    </article>
+
+    <article class="card" id="p11">
+      <div class="card-head"><span class="num">11</span><h3>설명용 영상과 아티팩트를 클로드에게 요청하는 걸 좋아한다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>어려운 내용은 대화형 아티팩트·영상으로 만들어 질문하며 이해한다.</span></p>
+      <p class="kr">새 코드베이스에서 일하거나 클로드에게 복잡한 시스템을 만들게 할 때, 저는 높은 수준에서 코드를 이해하려고 인터랙티브 아티팩트와 영상을 쓰는 것을 좋아합니다. 클로드는 이런 것을 아주 잘 만듭니다! 화이트보드 앞에서 누군가와 짝을 이뤄 작업하는 느낌입니다. 후속 질문을 하면 클로드가 트레이드오프, 핵심 결정, 핵심 시스템 등을 설명해 줍니다. 이런 아티팩트를 코드 리뷰에 넣고 동료들과 공유해 기술 설계를 논의하기도 합니다. 제 오픈소스 저장소 중 하나의 예시가 여기 있습니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">When I work in new codebases or have Claude build complex systems, I like using interactive artifacts and videos to get a high level understanding of the code. Claude is really good at generating these! It feels like pairing with someone on a whiteboard. I can ask follow-up questions so Claude can explain tradeoffs, key decisions, core systems, etc. I often include these artifacts in code reviews and share them with coworkers to discuss technical designs, too. Here's an example from one of my open source repos: claude.ai/code/cshk_01VZ…</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>우리 기본값인 결과물 3종 세트(① 링크 ② 한 장 정리 ③ 20초 영상)와 같은 방향입니다. 복잡한 설명은 개념도·인포그래픽·짧은 영상으로 만들어 직원·보호자·수강생이 각자 편한 방식으로 보게 합니다.</div>
+    </article>
+
+    <article class="card" id="p12">
+      <div class="card-head"><span class="num">12</span><h3>너무 어렵다고 생각하는 것도 클로드에게 요청한다</h3></div>
+      <p class="core"><b>한 줄 핵심</b><span>작은 일 하나 대신 "이것도 전부, 계속"으로 키워서 맡기고, 안 되면 다음 모델에 다시 시도한다.</span></p>
+      <p class="kr">마지막 팁이고, 사람들이 가장 많이 잘못 이해하는 부분입니다. 많은 사람이 처음 LLM을 쓰던 방식 그대로 씁니다. 그런데 클로드는 몇 달마다, 새 모델이 나올 때마다 더 똑똑해집니다! Opus 5.6에게 요청할 수 있는 일의 종류는 Opus 4가 할 수 있던 작은 작업과 전혀 다릅니다. 다음에 클로드에게 프롬프트를 넣을 때, 원하는 것보다 더 큰 버전을 요청해 보세요. 테스트 하나를 고치는 대신 모든 테스트를 고치고 계속 고쳐지게 하세요. 버그 하나를 고치는 대신 피드백 큐를 모니터링하며 각 버그를 고치고 검증하게 하세요. 시스템의 작은 부분 하나를 만드는 대신 전체를 설계하고 만들게 하되, 핵심 아키텍처 결정은 당신이 방향을 잡을 수 있게 루프 안에 두세요. 그리고 클로드가 아직 못 하면 한두 달 뒤에 다시 시도해 보세요. 기분 좋게 놀랄 수 있습니다.</p>
+      <details><summary>원문 보기 (English)</summary><p class="orig">Ok, final tip, and this is one I think people get wrong the most. Many of us use LLMs the same way we did when we started. But the thing is, Claude is getting smarter every couple of months, each time a new model comes out! The kind of work you can ask Opus 5.6 for looks nothing like the small tasks that Opus 4 could do. The next time you prompt Claude, try to ask it for an even bigger version of what you want it to do. Instead of fixing a test, have it fix all the tests and keep them fixed. Instead of fixing a bug, have it monitor your feedback queue and fix and verify each bug. Instead of building a small part of a system, have it design and build the whole thing, keeping you in the loop on key architectural decisions so you can guide it. And if Claude can't do it yet, just try again in a month or two. You might be pleasantly surprised.</p></details>
+      <div class="note"><b>굿모닝펫 메모</b>"내가 할 수 있는 일은 시키지 말고 끝까지 한다"는 우리 규칙과 같습니다. 막히면 "안 된다"로 끝내지 말고 다른 경로까지 찾아 보고, 모르는 부분은 먼저 채워 끝까지 진행합니다.</div>
+    </article>
+  </section>
+
+  <section id="insights">
+    <h2 class="sec-title">추가 인사이트 <small>보리스가 "버린 것"과 댓글 답변 (vanja.io 정리)</small></h2>
+
+    <div class="insight">
+      <h4><span class="tag">댓글</span>"아직 모든 변경(diff)을 직접 읽나요?" — "요즘은 안 읽습니다(Not in a while)"</h4>
+      <p>6개월 전부터 <b>/focus</b>를 써서 중간 출력도 다 읽지 않았습니다. 다만 그 뒤에는 앤트로픽의 자동 체계가 있습니다 — 모든 변경의 AI 리뷰, 차단 검사, 사람이 볼지 정하는 분류기, 위험한 코드 2인 검토, 빠른 되돌리기. 규칙에는 "에이전트의 승인은 사람의 승인이 아니다"라고 적혀 있습니다.</p>
+      <p><b>해설자 권고</b>: 내 검사가 내가 잡던 실수를 충분히 잡을 때까지는 직접 읽으세요.</p>
+    </div>
+
+    <div class="insight">
+      <h4><span class="tag">댓글</span>"만드는 에이전트와 검증하는 에이전트를 분리하나요?" — "더 이상 별도 에이전트를 쓰지 않는다"</h4>
+      <p>대신 "단축 없이 끝에서 끝까지 테스트하는 방법을 찾아 verify.md 스킬로 간결하게 문서화하라"고 지시합니다(effort는 medium~high).</p>
+      <p><b>해설자 주의</b>: 에이전트가 스스로 "됐다"고 판정하는 것은 약한 검증입니다. verify 스킬이 변경을 일부러 공격해 보게 만들고(빠진 필드, 거대한 입력, 같은 요청 두 번, 오래된 세션), 사람은 실행 결과를 읽어야 합니다.</p>
+    </div>
+
+    <div class="insight">
+      <h4><span class="tag">댓글</span>"CLAUDE.md는 어떻게 해야 하나?" — "고민 말고 CLAUDE.md와 다른 발판부터 지워라"</h4>
+      <p>"고민하지 마세요. CLAUDE.md와 다른 발판부터 지우고 그래프 MCP도 끄세요. 그러고 나서 최신 모델이 어떻게 하는지 보세요. 같은 실수를 반복하는 게 보이면 하나씩 다시 넣으세요. 최신 모델은 이런 것이 훨씬 덜 필요합니다."</p>
+      <p><b>단</b>: 한 번 실패하면 끝인 규칙(예: 운영 데이터 절대 건드리지 않기)은 모델 기억에 맡기지 말고 권한 규칙·훅·CI 검사·자격증명 차단으로 강제하고, 규칙 파일에는 평문 한 줄만 남깁니다.</p>
+    </div>
+
+    <div class="insight">
+      <h4><span class="tag">주의</span>클라우드 Projects에서 무엇이 따라오나</h4>
+      <ul>
+        <li><b>로드됨</b>: CLAUDE.md</li>
+        <li><b>대부분 로드됨</b>: 스킬, 에이전트, 명령</li>
+        <li><b>무시됨</b>: settings.json의 권한 규칙(거부 규칙 포함), 훅, env</li>
+        <li><b>대체됨</b>: .mcp.json 서버 → 계정에 연결된 커넥터 사용</li>
+      </ul>
+      <p>그래서 "절대 선"은 CLAUDE.md에 평문 한 줄로 남기고, 프로덕션 자격증명은 프로젝트 환경에 넣지 말고, 브랜치 보호·CI로 막습니다.</p>
+    </div>
+
+    <div class="insight">
+      <h4><span class="tag">비용</span>개인 요금제에서는 프로젝트가 더 빨리 한도에 닿는다</h4>
+      <p>공식 문서도 "프로젝트는 단일 세션보다 사용 한도에 더 빨리 닿는다"고 안내합니다. 짧은 CLAUDE.md는 매 메시지 비용을 줄이고, 좋은 verify 스킬은 두 번째·세 번째 시도를 줄입니다. 병렬 프로젝트는 한 세션이 만드는 일보다 빨리 확인할 수 있게 된 뒤에 켜는 것이 좋습니다. 댓글에서 여럿이 비용을 물었지만 보리스의 답은 없었습니다.</p>
+    </div>
+
+    <div class="insight">
+      <h4><span class="tag">기타</span>프로젝트 크기 · iOS 시뮬레이터 · 독자 팁</h4>
+      <ul>
+        <li>프로젝트 크기: "제품당 하나"가 기본, 단발 작업용 임시 프로젝트도 씁니다(아직 실험 중).</li>
+        <li>iOS 시뮬레이터: 클라우드 세션은 Ubuntu에서 돌고, Xcode 빌드는 자기 Mac을 연결해야 합니다.</li>
+        <li>독자의 좋은 팁: 원본 버그 리포트와 라벨 없는 빌드 두 개를 다른 클로드에게 주고 어느 쪽이 고쳤는지 묻기. 가끔은 깨진 빌드 두 개를 주어 테스터를 테스트하기.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="diet">
+    <h2 class="sec-title">굿모닝펫 공용규칙 다이어트 포인트 <small>2026-12-27 정리</small></h2>
+    <div class="diet">
+      <p>🔒 <b>절대 남길 선 (다이어트 제외)</b> — 보호자 개인정보 / 결제·발송·삭제 승인 / 원장님 코멘트 원문 출처(공지방만) / 비대기만 다음 일정 기재 / 결과물 3종 세트 / 한글 응답</p>
+      <p>✂️ <b>덜어낼 것</b> — 같은 말의 반복, 옛 모델용 세세한 단계 지시, 서로 충돌하는 옛 조항</p>
+      <p>➕ <b>다시 넣는 기준</b> — 같은 실수가 반복될 때만 한 줄씩 다시 넣습니다. "최신 모델은 이런 것이 훨씬 덜 필요합니다."</p>
+      <p>💰 <b>비용</b> — 규칙 파일이 짧을수록 매 메시지의 부담이 줄어듭니다.</p>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <h2 class="sec-title">7단계 제작 공정 <small>#AI투두리스트 No.40 · 2026-12-27, 30분 공정</small></h2>
+    <ol class="steps">
+      <li><b>뉴스레터 소개 글 읽고 요약</b>뉴스레터로 들어온 소개 추천 글을 대략 읽고 요약한다. (나 = 지메일)</li>
+      <li><b>X 원문 찾기 · 한국어 번역</b>언급한 내용의 원문을 X에서 찾아 한국어로 번역한다.</li>
+      <li><b>구글문서 저장 + HTML 웹 배포</b>X 원문 전체를 빠뜨리지 말고 가감 없이 구글문서로 저장하고, 그 문서를 HTML로 배포해 웹 URL 링크로 볼 수 있게 한다.</li>
+      <li><b>스킬 저장 · 배포</b>필요하면 위 작업을 자동으로 수행하는 스킬을 만들어 저장·배포한다.</li>
+      <li><b>NotebookLM: 인포그래픽 · 슬라이드/사이트</b>3에서 저장한 구글 문서를 구글 제미나이 노트북(NotebookLM)의 새 소스로 업로드하고 인포그래픽 이미지와 슬라이드 자료·사이트 도구로 덱 또는 웹사이트를 생성한다.</li>
+      <li><b>문답식 오디오 오버뷰</b>오디오 오버뷰의 문답식 옵션을 선택해 해설용 팟캐스트 파일을 만든다.</li>
+      <li><b>개념도 + 125% 배속 영상</b>오디오 팟캐스트 .mp4 파일을 영상 제작 도구(오퍼스 5.6)에 넣고 개념도를 그려 넣은 영상을 뽑는다.</li>
+    </ol>
+  </section>
+
+  <section id="prompts">
+    <h2 class="sec-title">NotebookLM 복붙 프롬프트 4종 <small>구글문서를 소스로 올린 뒤 그대로 붙여넣기</small></h2>
+
+    <div class="prompt" id="prompt1">
+      <div class="ph"><h4>B-1. 인포그래픽 요약 이미지</h4><button class="copy" type="button" data-copy="cp1">복사</button></div>
+      <p class="how">NotebookLM에서 이 문서를 소스로 체크 → <b>인포그래픽</b> 생성 → 아래 문구를 붙여넣기.</p>
+      <pre id="cp1">이 소스(보리스 체르니의 클로드 코드 실전 12원칙)를 한국어 인포그래픽 한 장으로 요약해줘.
+- 제목: 「클로드 코드 창시자가 지금 쓰는 법 — 12원칙」
+- 상단에 3줄 핵심: ① 클라우드 프로젝트 중심 ② 스스로 검증(verify)·루틴·리뷰 자동화 ③ 규칙은 줄이고 큰 단위로 위임
+- 가운데에 1~12번 원칙을 번호·아이콘·짧은 한국어 제목(10자 내외)·핵심 한 줄(25자 내외)로 격자 배치
+- 색은 딥 네이비 배경에 민트·골드 포인트, 깔끔한 플랫 아이콘, 글씨는 크고 또렷하게
+- 글자 겹침·잘림 없이, 한국어만 사용(기능 이름 Projects, Tag, Routine, MCP, verify만 괄호로 허용)
+- 맨 아래 출처: 원문 Boris Cherny(@bcherny), X, 2026-12-23</pre>
+    </div>
+
+    <div class="prompt" id="prompt2">
+      <div class="ph"><h4>B-2. 슬라이드 자료 · 웹사이트(덱)</h4><button class="copy" type="button" data-copy="cp2">복사</button></div>
+      <p class="how">NotebookLM에서 <b>슬라이드</b> 또는 <b>웹사이트</b> 생성 → 아래 문구를 붙여넣기.</p>
+      <pre id="cp2">이 소스를 한국어 발표용 슬라이드 덱(또는 웹사이트)으로 만들어줘. 모두 15장.
+1장 표지: 「클로드 코드 창시자 보리스 체르니의 2026 연말 실전 12원칙」
+2장 한눈에: 12원칙을 4묶음으로 나눈 지도 — 일하는 방식(1~3) / 검증과 자동화(4~5) / 맥락과 원칙(6~9) / 큰 요청과 최적화(10~12)
+3~14장: 원칙 1~12를 하나씩. 각 장 구성은 제목 + 원문 요지 2줄 + 한 줄 핵심 + 굿모닝펫 적용 포인트 1줄
+15장 마무리: 오늘 바로 할 3가지 — ① CLAUDE.md·규칙 다이어트 ② verify 스킬 만들기 ③ 큰 결과를 한 번에 요청하기
+디자인: 흰 배경에 네이비·민트 포인트, 한 장에 글은 7줄 이내, 모든 장 하단에 출처(Boris Cherny @bcherny, X, 2026-12-23) 표기.</pre>
+    </div>
+
+    <div class="prompt" id="prompt3">
+      <div class="ph"><h4>B-3. 문답식 오디오 오버뷰 (해설 팟캐스트)</h4><button class="copy" type="button" data-copy="cp3">복사</button></div>
+      <p class="how">NotebookLM에서 이 문서를 소스로 체크 → <b>오디오 오버뷰</b> → 형식(스타일)에서 문답식/문답형(Q&amp;A·토론형) 선택, 언어 한국어, 길이 기본(또는 짧게) → 맞춤설정에 아래 문구를 붙여넣고 생성. (화면에 보이는 메뉴 이름은 버전에 따라 조금 다를 수 있습니다.)</p>
+      <pre id="cp3">한국어 문답식 해설 팟캐스트로 만들어줘. 진행자 두 명이 묻고 해설자가 답하는 형식으로:
+- 도입(15초): 클로드 코드를 만든 보리스 체르니가 2026년 12월 23일 공개한 실전 12원칙이라는 소개
+- 12원칙을 4묶음(일하는 방식 / 검증·자동화 / 맥락·원칙 / 큰 요청·최적화)으로 나눠 차례로 질문과 답변
+- 중간에 "왜 1년 전과 정반대로 바뀌었나?", "CLAUDE.md는 왜 지우라고 했나?", "1인 사업·동물병원 같은 곳에 어떻게 적용하나?" 같은 질문을 넣어줘
+- Projects, Tag, Routine, MCP, verify 스킬, 위협 모델 같은 용어는 처음 나올 때 한 문장으로 풀어서 설명
+- 마무리(20초): 오늘 바로 해볼 3가지
+- 고유명사는 또박또박, 과장 없이 차분한 어조, 8~10분 분량.</pre>
+    </div>
+
+    <div class="prompt" id="prompt4">
+      <div class="ph"><h4>B-4. 개념도 + 125% 배속 영상 변환 프롬프트</h4><button class="copy" type="button" data-copy="cp4">복사</button></div>
+      <p class="how">B-3에서 만든 오디오 팟캐스트 mp4를 영상 제작 도구(오퍼스 5.6)에 넣고 아래 문장을 그대로 붙여넣기. <b>원문 그대로입니다.</b></p>
+      <pre id="cp4">이 영상의 스크립트에 적절한 형태의 개념도를 구성하는 방식으로 이미지를 추가하여 자막과 오디오 스크립트는 그대로 유지하고 화자들이 소리 빠르기만 지금보다 125% 정도 빠르게 조치하여 새 mp4 파일을 생성해줘. 비율은 그대로 유지하고.</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>출처</b> · 원문: Boris Cherny(@bcherny), "This is how I use Claude Code today", X 스레드, 2026-12-23 &nbsp;·&nbsp;
+      <a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener">원문 링크</a> /
+      <a href="https://threadreaderapp.com/thread/2135821781680509089.html" target="_blank" rel="noopener">Thread Reader</a><br>
+      참고 해설: <a href="https://vanja.io/boris-cherny-claude-code-setup/" target="_blank" rel="noopener">"Boris Cherny on Claude Code: what he stopped doing" (vanja.io, 2026-12-25)</a>
+    </p>
+    <p><b>저작권 메모</b> — 원문 저작권은 Boris Cherny(@bcherny)에게 있습니다. 이 페이지는 원문을 비영리 학습·업무 참고 목적으로 한국어로 번역하고 요약·재해석한 것입니다. 외부 공유 시 원문 링크와 저자를 함께 표기합니다. 개인정보·API 키·병원 내부 민감 수치·계좌번호는 포함하지 않았습니다.</p>
+    <p>번역·정리: 2026년 12월 27일 · 굿모닝펫 AI 작업 &nbsp;·&nbsp; 구글문서: <a href="https://docs.google.com/document/d/1vff2bTDrvG-xKUgxJjTRH73p5FBeQxgOA1nJGYa58C4/edit" target="_blank" rel="noopener">보리스_체르니_클로드코드_12원칙_번역정리_20261227</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 복사 버튼
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el?el.innerText:'';
+      function done(ok){
+        btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
+        btn.classList.toggle('done', ok);
+        setTimeout(function(){ btn.textContent='복사'; btn.classList.remove('done'); }, 1600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(fallbackCopy(text));});
+      }else{ done(fallbackCopy(text)); }
+    });
+  });
+  // 인쇄할 때 접힌 원문도 펼치기
+  var opened=[];
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details').forEach(function(d){ if(!d.open){ d.open=true; opened.push(d);} });
+  });
+  window.addEventListener('afterprint', function(){
+    opened.forEach(function(d){ d.open=false; }); opened=[];
+  });
+})();
+</script>
+</body>
+</html>
