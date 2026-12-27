@@ -666,5 +666,391 @@ h1,h2,h3,h4,b,strong,small,p,div,span{word-break:keep-all}
 })();
 </script>
 <script src="/Gcn/jeju-camp-2026/tracker_snippet.js" data-endpoint="https://script.google.com/macros/s/AKfycbylbY87VOUatzknWNWYghMY5X58wtP6fdDAFmEsReseBXjt7AQls4u4pvPfKwEDXAqI/exec"></script>
+
+<!-- orientation-toggle:begin -->
+<style id="ot-style">
+/* ===== 가로 보기 / 세로 보기 공통 토글 (모든 웹슬라이드 공통 블록) ===== */
+#otToggle{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:2px;flex:0 0 auto;font-family:inherit}
+#otToggle button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#CFE3EF;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+#otToggle button[aria-pressed="true"]{background:#22D3EE;color:#06212E;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+#otToggle button:focus-visible{outline:2px solid #F6C453;outline-offset:1px}
+
+body.view-portrait{height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important;background:#04101A!important;-webkit-overflow-scrolling:touch}
+body.view-portrait #app{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}
+body.view-portrait #topbar{position:sticky!important;top:0;z-index:80;height:46px!important;min-height:46px!important;padding:0 10px!important;gap:6px!important}
+body.view-portrait #topbar .tb-sub,body.view-portrait #topbar .tb-dot,body.view-portrait #topbar #slideTitle{display:none!important}
+body.view-portrait #topbar .tb-title{font-size:12px!important;overflow:hidden;text-overflow:ellipsis}
+body.view-portrait #topbar #slideNow{font-size:12px!important}
+body.view-portrait #progress{display:none!important}
+body.view-portrait #viewport{position:static!important;overflow:visible!important;flex:none!important;height:auto!important;min-height:0!important;background:transparent!important;padding:10px 10px 108px!important;touch-action:auto!important}
+body.view-portrait #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:560px!important;height:auto!important;margin:0 auto!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:block!important}
+body.view-portrait #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;overflow:visible!important;border-radius:16px!important;margin:0 0 14px!important;padding:18px 15px 14px!important;box-shadow:0 8px 26px rgba(0,0,0,.32);animation:none!important;page-break-inside:auto!important}
+body.view-portrait #stage .slide.leaving{opacity:1!important;transform:none!important;visibility:visible!important}
+body.view-portrait #stage .anim,body.view-portrait #stage .slide.on .anim{animation:none!important;opacity:1!important;transform:none!important;visibility:visible!important}
+body.view-portrait #stage .slide *{box-sizing:border-box!important;overflow-wrap:anywhere!important}
+body.view-portrait #stage img,body.view-portrait #stage video,body.view-portrait #stage canvas,body.view-portrait #stage svg,body.view-portrait #stage iframe{max-width:100%!important}
+body.view-portrait #stage img,body.view-portrait #stage video{height:auto!important;object-fit:contain!important}
+body.view-portrait #stage .ft{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;margin-top:14px!important;padding-top:8px!important;border-top:1px solid rgba(127,151,166,.28);font-size:10.5px!important;line-height:1.4!important;flex-wrap:wrap!important;gap:4px 10px!important}
+body.view-portrait #stage .slide > .hd{height:auto!important;min-height:0!important;padding:0!important;margin-bottom:10px!important;flex-wrap:wrap!important}
+body.view-portrait #stage .ot-fs{font-size:var(--ot-fs)!important;line-height:var(--ot-lh,1.35)!important}
+body.view-portrait #stage .ot-col{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;gap:10px!important;flex:0 0 auto!important;min-height:0!important;height:auto!important}
+body.view-portrait #stage .ot-col > *{grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important}
+body.view-portrait #stage .ot-wrap{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;grid-template-rows:none!important;gap:8px!important;flex:0 0 auto!important;height:auto!important}
+body.view-portrait #stage .ot-wrap > *{grid-column:auto!important;grid-row:auto!important;min-width:0!important}
+body.view-portrait #stage .ot-stack{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:10px!important;flex:0 0 auto!important;height:auto!important;min-height:0!important}
+body.view-portrait #stage .ot-stack > *{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;align-self:stretch!important}
+body.view-portrait #stage .ot-static{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important}
+body.view-portrait #stage .ot-decor{display:none!important}
+body.view-portrait #stage .ot-fitw{width:100%!important;min-width:0!important;max-width:100%!important}
+body.view-portrait #stage .ot-break{white-space:normal!important;word-break:break-word!important;overflow-wrap:anywhere!important}
+body.view-portrait #stage .ot-shrink{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+body.view-portrait #stage .ot-flexwrap{flex-wrap:wrap!important;white-space:normal!important;flex:0 0 auto!important;height:auto!important}
+body.view-portrait #stage .ot-scroll{overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch}
+body.view-portrait #stage .ot-scrollwrap{overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch;border-radius:10px}
+body.view-portrait #stage .ot-scrollwrap > table{margin:0!important}
+body.view-portrait #stage .slide table th,body.view-portrait #stage .slide table td{overflow-wrap:normal!important;word-break:keep-all!important}
+body.view-portrait #stage .cv-net{width:200px!important;height:200px!important;align-self:center!important;margin:0 auto 4px!important}
+body.view-portrait #stage .ot-hide{display:none!important}
+body.view-portrait #rotateBox{display:none!important}
+body.view-portrait #stage .toks{display:none!important}
+body.view-portrait #stage .slide{scroll-margin-top:56px}
+body.view-portrait #controls{position:fixed!important;left:0;right:0;bottom:0;z-index:90;background:rgba(8,22,34,.94);border-top:1px solid rgba(255,255,255,.16);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;justify-content:center;gap:5px!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.view-portrait #controls #dots,body.view-portrait #controls #kbHint,body.view-portrait #controls .csep,body.view-portrait #controls #btnFs,body.view-portrait #controls #btnPrint,body.view-portrait #controls #btnPlay,body.view-portrait #controls #btnRestart{display:none!important}
+body.view-portrait #controls .cbtn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24);color:#E8F4FA;font-size:12px;padding:9px 10px}
+body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3EE;color:#06212E}
+@media print{body.view-portrait #controls{display:none!important}}
+</style>
+<script id="ot-script">
+(function(){
+  'use strict';
+  if (window.__otInit) return; window.__otInit = true;
+  var KEY = 'slide_view_mode_v1';
+  var body = document.body;
+  var topbar = document.getElementById('topbar');
+  var tbRight = topbar && topbar.querySelector('.tb-right');
+  if (!tbRight) { tbRight = topbar; }
+  if (!tbRight) return;
+
+  /* ---- 토글 버튼 ---- */
+  var wrap = document.createElement('div');
+  wrap.id = 'otToggle';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', '보기 방향');
+  var btnL = document.createElement('button');
+  var btnP = document.createElement('button');
+  btnL.type = btnP.type = 'button';
+  btnL.textContent = '가로 보기'; btnP.textContent = '세로 보기';
+  btnL.title = '가로 보기 (원래 슬라이드 화면)';
+  btnP.title = '세로 보기 (폰 세로 1열 카드형)';
+  wrap.appendChild(btnL); wrap.appendChild(btnP);
+  tbRight.insertBefore(wrap, tbRight.firstChild);
+
+  function lsGet(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function lsSet(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+
+  var active = false;
+  var added = [];
+  function mark(el, cls){ if(!el.classList.contains(cls)){ el.classList.add(cls); added.push([el, cls]); } }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#stage .slide'));
+  if (!slides.length) return;
+
+  function eachInSlides(fn){
+    slides.forEach(function(s){
+      fn(s, s);
+      var all = s.querySelectorAll('*');
+      for (var i=0;i<all.length;i++) fn(all[i], s);
+    });
+  }
+  function directText(el){
+    var t = '';
+    for (var n=el.firstChild; n; n=n.nextSibling) if (n.nodeType===3) t += n.nodeValue;
+    return t.trim().length > 0;
+  }
+
+  /* ---- 세로 보기 진입 ---- */
+  function enter(){
+    if (active) return;
+    active = true;
+
+    // 1) 글자 크기 스냅샷 (가로 배치 상태의 계산값 기준)
+    var fonts = [];
+    eachInSlides(function(el){
+      if (el === document.body) return;
+      if (!directText(el)) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none') return;
+      var fs = parseFloat(cs.fontSize);
+      if (!fs) return;
+      var lh = parseFloat(cs.lineHeight);
+      if (isNaN(lh)) lh = fs * 1.35;
+      var nfs = fs;
+      if (fs > 18) nfs = Math.min(34, 18 + (fs - 18) * 0.30);
+      else if (fs < 11) nfs = 11;
+      if (Math.abs(nfs - fs) > 0.25) fonts.push([el, nfs, Math.max(lh / fs, 1.12)]);
+    });
+
+    body.classList.remove('view-landscape');
+    body.classList.add('view-portrait');
+
+    fonts.forEach(function(f){
+      var el = f[0];
+      el.style.setProperty('--ot-fs', f[1].toFixed(1) + 'px');
+      el.style.setProperty('--ot-lh', f[2].toFixed(2));
+      mark(el, 'ot-fs');
+    });
+
+    reflow();
+    hook();
+    // 자동 재생 덱은 세로 보기에서 멈춘다 (쌓인 카드를 읽는 동안 슬라이드가 넘어가지 않게)
+    var bp = document.getElementById('btnPlay');
+    if (bp && /일시정지|⏸/.test(bp.textContent || '')) { try { bp.click(); } catch(e){} }
+    window.scrollTo(0, 0);
+    var onIdx = 0;
+    for (var i=0;i<slides.length;i++) if (slides[i].classList.contains('on')) { onIdx = i; break; }
+    setTimeout(function(){ updateCurrent(onIdx, false); }, 30);
+  }
+
+  var wraps = [];
+  function wrapTable(t){
+    if (t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('ot-scrollwrap')) return;
+    var w = document.createElement('div');
+    w.className = 'ot-scrollwrap';
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+    t.style.width = 'max-content';
+    var nw = Math.max(t.scrollWidth, t.offsetWidth) + 2;
+    t.style.width = '';
+    t.style.minWidth = nw + 'px';
+    wraps.push([w, t]);
+  }
+  function reflow(){
+    var sw = (slides[0].clientWidth || 360);
+    // 푸터는 흐름 안으로
+    eachInSlides(function(el){
+      if (el.classList.contains('ft')) mark(el, 'ot-static');
+    });
+    // 절대 위치 요소: 글자·미디어 없으면 장식(숨김), 있으면 흐름 안으로
+    eachInSlides(function(el){
+      if (el === slides[0] || el.classList.contains('slide')) return;
+      var cs = getComputedStyle(el);
+      if (cs.position !== 'absolute' && cs.position !== 'fixed') return;
+      if (el.classList.contains('ft')) return;
+      var txt = (el.textContent || '').trim();
+      var hasMedia = !!el.querySelector('img,video,canvas,svg,iframe') || /^(IMG|VIDEO|CANVAS|SVG|IFRAME)$/.test(el.tagName);
+      if (!txt && !hasMedia) mark(el, 'ot-decor');
+      else mark(el, 'ot-static');
+    });
+    // 다단 그리드 1열화 · 가로 flex 묶음 세로 쌓기
+    eachInSlides(function(el){
+      if (el.classList.contains('slide')) return;
+      if (isHidden(el)) return;
+      var cs = getComputedStyle(el);
+      var d = cs.display;
+      if (d === 'grid' || d === 'inline-grid'){
+        var tracks = cs.gridTemplateColumns.split(' ').filter(function(t){ return t && t !== 'none'; });
+        if (tracks.length >= 2){
+          mark(el, (el.children.length >= 8 ? 'ot-wrap' : 'ot-col'));
+        }
+        return;
+      }
+      if (d === 'flex' || d === 'inline-flex'){
+        if (cs.flexDirection.indexOf('row') !== 0) return;
+        if (cs.flexWrap === 'wrap' || cs.flexWrap === 'wrap-reverse') return;
+        var kids = Array.prototype.filter.call(el.children, function(k){ return !isHidden(k); });
+        if (kids.length < 2) return;
+        var cw = el.clientWidth || 1;
+        var wide = [], tiny = [];
+        kids.forEach(function(k){ var w = k.getBoundingClientRect().width; if (w >= cw * 0.22) wide.push(k); else tiny.push(k); });
+        var squeeze = false;
+        if (wide.length < 2 && kids.length >= 2 && kids.length <= 6){
+          var rich = 0;
+          kids.forEach(function(k){
+            if ((k.textContent || '').replace(/\s+/g, '').length >= 12 || k.querySelector('img,picture,video,svg')) rich++;
+          });
+          var maxkw = 0;
+          kids.forEach(function(k){ var w = k.getBoundingClientRect().width; if (w > maxkw) maxkw = w; });
+          squeeze = (rich >= Math.ceil(kids.length * 0.8) && maxkw < cw * 0.5);
+        }
+        if (wide.length < 2 && !squeeze) return;
+        mark(el, 'ot-stack');
+        tiny.forEach(function(k){
+          var t = (k.textContent || '').trim();
+          if (!t || /^[→↓↔⇄⇒›»>·•—\-\|]+$/.test(t)) mark(k, 'ot-hide');
+        });
+      }
+    });
+    // 넘침·고정 높이 보정 (몇 번 반복)
+    for (var pass = 0; pass < 3; pass++){
+      eachInSlides(function(el, slide){
+        if (el === slide || isHidden(el)) return;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none') return;
+        var r = el.getBoundingClientRect();
+        var sr = slide.getBoundingClientRect();
+        if (r.width > slide.clientWidth + 1 || r.right > sr.right - 6){
+          if (el.tagName === 'TABLE' && r.width > slide.clientWidth + 1){ wrapTable(el); return; }
+          if (cs.display === 'inline') return;
+          mark(el, 'ot-fitw');
+        }
+        var ownText = directText(el) || el.children.length === 0;
+        if (ownText && cs.whiteSpace !== 'normal' && el.scrollWidth > el.clientWidth + 2){
+          mark(el, 'ot-break');
+        }
+        if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 3 && (cs.overflowY !== 'visible' || (el.children.length > 0 && cs.display !== 'inline'))){
+          mark(el, 'ot-shrink');
+        }
+        if ((cs.display === 'flex' || cs.display === 'inline-flex') && cs.flexDirection.indexOf('row') === 0 && el.scrollWidth > el.clientWidth + 2){
+          mark(el, 'ot-flexwrap');
+        }
+      });
+    }
+  }
+  function isHidden(el){
+    if (!el || el.nodeType !== 1) return true;
+    if (el.classList.contains('ot-decor') || el.classList.contains('ot-hide')) return true;
+    var cs = getComputedStyle(el);
+    return cs.display === 'none' || cs.visibility === 'hidden';
+  }
+
+  /* ---- 가로 보기 복귀 ---- */
+  function exit(){
+    if (!active) return;
+    active = false;
+    added.forEach(function(p){ p[0].classList.remove(p[1]); });
+    added = [];
+    wraps.forEach(function(p){
+      var w = p[0], t = p[1];
+      t.style.minWidth = '';
+      if (w.parentNode){ w.parentNode.insertBefore(t, w); w.parentNode.removeChild(w); }
+    });
+    wraps = [];
+    eachInSlides(function(el){
+      if (el.style.getPropertyValue('--ot-fs')) el.style.removeProperty('--ot-fs');
+      if (el.style.getPropertyValue('--ot-lh')) el.style.removeProperty('--ot-lh');
+    });
+    body.classList.remove('view-portrait');
+    body.classList.add('view-landscape');
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  /* ---- 세로 보기 내비게이션 (카드 스크롤) ---- */
+  var cur = 0;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function setCounter(i){
+    var elNow = document.getElementById('slideNow');
+    if (!elNow) return;
+    var txt = elNow.textContent || '';
+    var m = txt.match(/^\s*(\d+)/);
+    if (m && parseInt(m[1], 10) === i + 1) return;
+    elNow.textContent = pad(i + 1) + ' / ' + pad(slides.length) + txt.replace(/^\s*\d+\s*\/\s*\d+/, '');
+  }
+  function paint(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(sl, j){ sl.classList.toggle('on', j === cur); });
+    var dots = document.querySelectorAll('#dots .dot');
+    if (dots.length === slides.length && dots[cur] && !dots[cur].classList.contains('on')){
+      try { dots[cur].click(); } catch(e){}
+    }
+    setCounter(cur);
+    var fill = document.getElementById('progressFill');
+    if (fill) fill.style.width = (slides.length > 1 ? cur / (slides.length - 1) * 100 : 100) + '%';
+  }
+  function updateCurrent(i, scroll){
+    paint(i);
+    if (scroll){
+      var top = slides[cur].getBoundingClientRect().top + window.pageYOffset - 56;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+  function nav(delta){ updateCurrent(cur + delta, true); }
+  function hook(){}
+  // 스크롤하면 현재 카드 표시를 갱신
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!active || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var best = 0, bestD = Infinity;
+      slides.forEach(function(sl, i){
+        var d = Math.abs(sl.getBoundingClientRect().top - 60);
+        if (d < bestD){ bestD = d; best = i; }
+      });
+      if (best !== cur) paint(best);
+    });
+  }, { passive: true });
+
+  // 캡처 단계에서 기존 슬라이드 내비게이션을 세로 스크롤로 돌린다
+  document.addEventListener('click', function(e){
+    if (!active) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var ctl = t.closest('#btnPrev,#btnNext,#btnFirst,#btnRestart');
+    if (ctl){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (ctl.id === 'btnPrev') nav(-1);
+      else if (ctl.id === 'btnNext') nav(1);
+      else updateCurrent(0, true);
+      return;
+    }
+    var idxItem = t.closest('.idx-item');
+    if (idxItem && idxItem.parentNode){
+      var i = Array.prototype.indexOf.call(idxItem.parentNode.children, idxItem);
+      if (i >= 0) setTimeout(function(){ updateCurrent(i, true); }, 20);
+      return;
+    }
+    if (t.closest('#topbar,#controls,#otToggle,#idxPanel,#rotateBox')) return;
+    if (t.closest('a,button,input,select,textarea,label,video,audio,summary,details')) return;
+    if (t.closest('#viewport')){ e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('touchstart', function(e){
+    if (active && e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('touchend', function(e){
+    if (active && e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (!active) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown'){ e.stopImmediatePropagation(); e.preventDefault(); nav(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp'){ e.stopImmediatePropagation(); e.preventDefault(); nav(-1); }
+    else if (k === 'Home'){ e.stopImmediatePropagation(); e.preventDefault(); updateCurrent(0, true); }
+    else if (k === 'End'){ e.stopImmediatePropagation(); e.preventDefault(); updateCurrent(slides.length - 1, true); }
+  }, true);
+
+  function render(mode){
+    var p = mode === 'portrait';
+    btnL.setAttribute('aria-pressed', p ? 'false' : 'true');
+    btnP.setAttribute('aria-pressed', p ? 'true' : 'false');
+  }
+  function setMode(mode, save){
+    if (mode === 'portrait'){
+      render('portrait');
+      enter();
+      if (save) lsSet('portrait');
+    } else {
+      exit();
+      render('landscape');
+      if (save) lsSet('landscape');
+    }
+  }
+  btnL.addEventListener('click', function(){ setMode('landscape', true); });
+  btnP.addEventListener('click', function(){ setMode('portrait', true); });
+
+  // 초기 상태: 저장값이 세로 보기일 때만 세로, 기본은 가로 유지
+  var saved = lsGet();
+  if (saved === 'portrait'){
+    setMode('portrait', false);
+  } else {
+    body.classList.add('view-landscape');
+    render('landscape');
+  }
+})();
+</script>
+<!-- orientation-toggle:end -->
 </body>
 </html>
