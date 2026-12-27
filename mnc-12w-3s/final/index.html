@@ -1073,6 +1073,10 @@ body.view-portrait #s1 .cv-center{flex:1 1 auto;display:flex;flex-direction:colu
 #s13 .nethint{flex:0 0 auto;font-size:13px;font-weight:800;color:#2E7A9C;letter-spacing:-.01em;line-height:1.35;text-align:center}
 #s13 .nethint b{color:#0E7C98;font-weight:900}
 #s13 .netcap{bottom:50px}
+/* 2026-12-27 : 02/12 진입 순간 즉시 선명 — 슬라이드 페이드·rise 지연 없음(0.0s부터 '1'이 보이고 바로 시작) · 캡션 페이드는 짧게 */
+#s13.on{transition:none}
+#s13.on .anim{animation:none}
+#s13 .netcap{transition-duration:.45s}
 body.view-portrait #s13 .body.net2{gap:8px;padding-bottom:0}
 body.view-portrait #s13 .netwrap{flex:none;height:496px;border-radius:14px}
 body.view-portrait #s13 .nethint{font-size:11.5px;line-height:1.42;text-align:left;padding:0 2px}
@@ -1716,7 +1720,10 @@ body.view-portrait #f12t .tlcap{font-size:13.5px;line-height:1.45}
     var clickable = cfg.click !== false;
     var CAPTXT = cap ? cap.innerHTML : '';
   var W=800, H=420, CX=400, CY=210, R=170;
-  var P1=1.15, P2=3.5, P3=5.9, MORPH_END=5.5;
+  /* 2026-12-27 : 02/12 경쾌 튜닝 — 진입 0.0s에 '1' 즉시 → 0.60s부터 26노드 → 2.15s 모핑 → 3.75s 지구본 NET 완성 (기존 5.50s → 1.47배) */
+  var P1=0.60, P2=2.15, MORPH_DUR=1.60, MORPH_END=3.75, FINAL_T=4.10, P3=MORPH_END;
+  var NODE_SPREAD=1.05, NODE_RAMP=0.20, BEAM_RAMP=0.26, ROT_SPEED=0.55, ROT_RAMP=0.90;
+  function rotAt(t){ if(t<=P2) return 0; var d=t-P2; return d<ROT_RAMP ? ROT_SPEED*d*d/(2*ROT_RAMP) : ROT_SPEED*(d-ROT_RAMP/2); }
   var pos = new Array(N), appear = new Array(N);
   var playing=false, raf=0, startTs=0, lastPhase=-1, active=false, noteTimer=0;
   var rq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -1769,15 +1776,15 @@ body.view-portrait #f12t .tlcap{font-size:13.5px;line-height:1.45}
   function drawFrame(t){
     ctx.clearRect(0,0,W,H);
     CX = W/2; CY = H*(document.body.classList.contains('view-portrait')?0.445:0.45); R = Math.min(H*((document.body.classList.contains('view-portrait')&&rf.hp)?rf.hp:rf.h), W*((document.body.classList.contains('view-portrait')&&rf.wp)?rf.wp:rf.w));
-    var morph = ease((t - P2)/2.0);
-    var rot = (t>P2 ? (t-P2)*0.55 : 0);
+    var morph = ease((t - P2)/MORPH_DUR);
+    var rot = rotAt(t);
     var cf = centerFlat();
     var ca = 1 - morph;
 
     var idx;
     for(idx=0; idx<N; idx++){
-      var nt = P1 + idx*(1.5/N);
-      var ap = Math.max(0, Math.min(1, (t - nt)/0.26));
+      var nt = P1 + idx*(NODE_SPREAD/N);
+      var ap = Math.max(0, Math.min(1, (t - nt)/NODE_RAMP));
       appear[idx]=ap;
       var fp=flatPos(idx), sp=projSphere(sph[idx], rot);
       pos[idx] = { x: fp[0] + (sp[0]-fp[0])*morph, y: fp[1] + (sp[1]-fp[1])*morph, z: sp[2]*morph, s: 1+(sp[3]-1)*morph };
@@ -1818,7 +1825,7 @@ body.view-portrait #f12t .tlcap{font-size:13.5px;line-height:1.45}
     if(ca>0.01){
       for(idx=0; idx<N; idx++){
         if(appear[idx]<=0.01) continue;
-        var pp=Math.min(1,(t-(P1+idx*1.5/N))/0.30);
+        var pp=Math.min(1,(t-(P1+idx*NODE_SPREAD/N))/BEAM_RAMP);
         var ex=cf[0]+(pos[idx].x-cf[0])*pp, ey=cf[1]+(pos[idx].y-cf[1])*pp;
         var grad=ctx.createLinearGradient(cf[0],cf[1],pos[idx].x,pos[idx].y);
         grad.addColorStop(0,'rgba(246,196,83,'+(0.5*ca*appear[idx]).toFixed(3)+')');
@@ -1830,10 +1837,10 @@ body.view-portrait #f12t .tlcap{font-size:13.5px;line-height:1.45}
       var grd=ctx.createRadialGradient(cf[0],cf[1],0,cf[0],cf[1],52);
       grd.addColorStop(0,'rgba(246,196,83,'+(0.55*ca).toFixed(3)+')'); grd.addColorStop(1,'rgba(246,196,83,0)');
       ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(cf[0],cf[1],52,0,6.283); ctx.fill();
-      if(t<P1){ var rp=(t*1.1)%1; ctx.beginPath(); ctx.arc(cf[0],cf[1], 10+rp*48, 0, 6.283); ctx.strokeStyle='rgba(246,196,83,'+((1-rp)*0.5*ca).toFixed(3)+')'; ctx.lineWidth=1.6; ctx.stroke(); }
+      if(t<P1){ var rp=(t*1.6)%1; ctx.beginPath(); ctx.arc(cf[0],cf[1], 10+rp*48, 0, 6.283); ctx.strokeStyle='rgba(246,196,83,'+((1-rp)*0.5*ca).toFixed(3)+')'; ctx.lineWidth=1.6; ctx.stroke(); }
       ctx.beginPath(); ctx.arc(cf[0],cf[1],rad,0,6.283); ctx.fillStyle='rgba(255,229,155,'+ca.toFixed(3)+')'; ctx.fill();
       /* 지구본 모핑(P2) 진입 전 문구·'1'을 부드럽게 페이드아웃 — 노드(GJN 등)와 겹침 0% */
-      var txtA = Math.max(0, Math.min(1, (P2 - 0.3 - t) / 0.8));
+      var txtA = Math.max(0, Math.min(1, (P2 - 0.15 - t) / 0.45));
       var _t1=Math.max(19, Math.min(30, W*0.026)), _t2=Math.max(12.5, Math.min(19, W*0.0175));
       ctx.textAlign='center';
       ctx.font='900 '+(_t1*0.95).toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(246,196,83,'+(ca*txtA).toFixed(3)+')';
@@ -1903,11 +1910,14 @@ body.view-portrait #f12t .tlcap{font-size:13.5px;line-height:1.45}
   }
   function play(){
     cancelAnimationFrame(raf);
-    if(cap){ cap.classList.remove('show'); cap.innerHTML=CAPTXT; }
+    /* 캡션은 페이드 없이 즉시 숨김 — 이전 상태(지구본 캡션) 잔상이 겹쳐 '깜빡'이지 않게 */
+    if(cap){ cap.style.transition='none'; cap.classList.remove('show'); cap.innerHTML=CAPTXT; void cap.offsetWidth; cap.style.transition=''; }
     noteTimer=0;
     lastPhase=-1;
     startTs=0;
-    if(prefersReduced){ setPhase(6.5); drawFrame(6.5); playing=false; return; }
+    if(prefersReduced){ setPhase(FINAL_T); drawFrame(FINAL_T); playing=false; return; }
+    /* 진입 0프레임에 바로 '1'부터 — 첫 프레임 전 이전 지구본 잔상 0 */
+    setPhase(0); drawFrame(0);
     playing=true; raf=requestAnimationFrame(frame);
   }
   function stop(){ playing=false; cancelAnimationFrame(raf); }
@@ -1944,10 +1954,10 @@ body.view-portrait #f12t .tlcap{font-size:13.5px;line-height:1.45}
     });
     mo.observe(sec, {attributes:true, attributeFilter:['class']});
   }
-  window.addEventListener('resize', function(){ layoutSize(); if(!playing) drawFrame(6.5); });
+  window.addEventListener('resize', function(){ layoutSize(); if(!playing) drawFrame(FINAL_T); });
   layoutSize();
   if(sec && sec.classList.contains('on')){ active=true; play(); }
-  else { drawFrame(6.5); setPhase(6.5); }
+  else { drawFrame(FINAL_T); setPhase(FINAL_T); }
   }
 
   /* 08 / 15 상세 — 노드 클릭 · ▶ 평면 → 그물망 재생 그대로 */
