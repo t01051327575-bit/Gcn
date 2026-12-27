@@ -1028,6 +1028,82 @@ body.view-portrait #f12 .ltr-people .sig-name{font-size:26px}
 body.view-portrait #f12 .ltr-people img{height:36px}
 body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45}
 
+/* ======================================================================
+   2026-12-27 최종(2차) — 01 미니멀 와이드 표지 · 02 전체 화면 모션 · 03~06 A안 · 11 편지 폴라로이드
+   ====================================================================== */
+/* ---------- 01 · 미니멀 와이드 타이틀 표지 (모션 캔버스 제거) ---------- */
+#s1{background:radial-gradient(1100px 620px at 50% 4%,#16466A 0%,#0B2136 50%,#06121E 100%);padding:0;color:#fff}
+#s1 .cover-grid{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(820px 520px at 50% 44%,rgba(0,0,0,.9),rgba(0,0,0,.06))}
+#s1 .cover-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 50% 44%,rgba(246,196,83,.13),rgba(0,0,0,0) 72%),radial-gradient(760px 420px at 50% 52%,rgba(34,211,238,.11),rgba(0,0,0,0) 74%)}
+#s1 .cover-in{padding:28px 64px 26px;justify-content:space-between}
+#s1 .cover-top{width:100%}
+#s1 .cv-center{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s1 .cv-kicker{font-size:17px;font-weight:800;color:#8FD8EC;letter-spacing:.02em;display:inline-flex;align-items:center;gap:12px}
+#s1 .cv-kicker:before,#s1 .cv-kicker:after{content:'';display:block;width:38px;height:1.5px;background:linear-gradient(90deg,rgba(34,211,238,0),rgba(34,211,238,.8))}
+#s1 .cv-kicker:after{transform:scaleX(-1)}
+#s1 .cv-title{margin:16px 0 0;font-size:54px;line-height:1.16;letter-spacing:-.045em;font-weight:900;color:#fff;text-shadow:0 6px 34px rgba(0,0,0,.35);white-space:nowrap}
+#s1 .cv-title em{font-style:normal;color:#F6C453}
+#s1 .cv-quote{margin:20px 0 0;font-size:20px;font-weight:800;color:#D3E6F1;letter-spacing:-.015em;line-height:1.45;white-space:nowrap}
+#s1 .cv-time{width:100%;gap:8px;margin-top:0}
+#s1 .ct{padding:9px 12px;gap:8px;border-radius:13px}
+#s1 .ct .n{flex:0 0 22px;height:22px;font-size:12px}
+#s1 .ct .ctx i{font-size:11.5px}
+#s1 .ct .ctx span{font-size:13.5px}
+#s1 .cover-foot{width:100%;margin-top:14px}
+body.view-portrait #s1 .cover-foot{margin-top:2px}
+body.view-portrait #s1 .cover-in{padding:14px 14px 14px;height:auto;gap:8px;justify-content:flex-start}
+body.view-portrait #s1 .cover-top{gap:6px;flex-wrap:wrap}
+body.view-portrait #s1 .cv-center{padding:6px 0}
+body.view-portrait #s1 .cv-kicker{font-size:11.5px;gap:6px;flex-wrap:wrap;justify-content:center}
+body.view-portrait #s1 .cv-kicker:before,body.view-portrait #s1 .cv-kicker:after{width:16px}
+body.view-portrait #s1 .cv-title{font-size:27px;line-height:1.2;letter-spacing:-.04em;white-space:normal;margin-top:10px}
+body.view-portrait #s1 .cv-quote{font-size:12.8px;margin-top:12px;line-height:1.5;white-space:normal}
+body.view-portrait #s1 .cv-time{margin-top:4px}
+body.view-portrait #s1 .cover-foot{margin-top:2px}
+
+/* ---------- 02 · 전체 화면 모션 — 상단 제목 1줄 + 캔버스 가득 + 하단 재생·안내 1줄 ---------- */
+#s13 .hd{margin-bottom:8px}
+#s13 .hd h2 .nw{white-space:nowrap}
+#s13 .body.net2{gap:8px;padding-bottom:12px;justify-content:stretch}
+#s13 .body.net2 .netwrap{flex:1 1 auto;min-height:0;border-radius:16px}
+#s13 .nethint{flex:0 0 auto;font-size:13px;font-weight:800;color:#2E7A9C;letter-spacing:-.01em;line-height:1.35;text-align:center}
+#s13 .nethint b{color:#0E7C98;font-weight:900}
+#s13 .netcap{bottom:50px}
+body.view-portrait #s13 .body.net2{gap:8px;padding-bottom:0}
+body.view-portrait #s13 .netwrap{flex:none;height:496px;border-radius:14px}
+body.view-portrait #s13 .nethint{font-size:11.5px;line-height:1.42;text-align:left;padding:0 2px}
+body.view-portrait #s13 .netcap{bottom:72px}
+
+/* ---------- 03~06 · A안 — 주차 배지 + 큰 제목 31px + 핵심 1줄 20px + 글상자 150px 고정(하양 바 칼정렬) ---------- */
+.tbA{flex:0 0 auto;height:150px;padding:12px 16px 12px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;overflow:hidden}
+.tbA .wkA{font-size:13px;font-weight:900;color:#0E8C9E;letter-spacing:.01em;line-height:1.2}
+.tbA b{font-size:31px;font-weight:900;color:var(--n0);letter-spacing:-.03em;line-height:1.2}
+.tbA p{margin:0;font-size:20px;font-weight:800;color:var(--ink2);line-height:1.35;letter-spacing:-.01em}
+body.view-portrait .tbA{height:auto;padding:10px 14px 12px;gap:3px}
+body.view-portrait .tbA .wkA{font-size:11.5px}
+body.view-portrait .tbA b{font-size:23px}
+body.view-portrait .tbA p{font-size:15.5px}
+
+/* ---------- 11 · 감사 편지 — 2026 요이땅 폴라로이드 (PC = 오른쪽 기울임 / 세로 = 서명 바로 위 중앙) ---------- */
+#f12 .ltr{display:grid;grid-template-columns:minmax(0,1fr) 264px;grid-template-rows:auto auto 1fr auto;column-gap:22px}
+#f12 .ltr-top{grid-column:1;grid-row:1}
+#f12 .ltr-head{grid-column:1;grid-row:2}
+#f12 .ltr-body{grid-column:1;grid-row:3}
+#f12 .ltr-close{grid-column:1;grid-row:4}
+#f12 .ltr-photo{grid-column:2;grid-row:1 / 5;align-self:center;justify-self:center;display:flex;align-items:center;justify-content:center;min-width:0}
+#f12 .polaroid{margin:0;width:242px;background:#FFFDF8;padding:10px 10px 0;border-radius:3px;transform:rotate(2deg);box-shadow:0 16px 34px rgba(70,45,10,.30),0 2px 6px rgba(70,45,10,.22);border:1px solid rgba(120,90,50,.18)}
+#f12 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:2px;background:#DAD2C4}
+#f12 .polaroid figcaption{font-family:'Nanum Pen Script',cursive;font-size:17.5px;line-height:1.25;color:#3B3128;text-align:center;padding:8px 0 11px;white-space:nowrap}
+#f12 .polaroid figcaption .nw2{white-space:nowrap}
+#f12 .ltr-body .nw2{white-space:nowrap}
+#f12 .ltr-line{font-size:42px}
+#f12 .ltr-people{flex-wrap:nowrap;white-space:nowrap;gap:6px;font-size:15.5px}
+#f12 .ltr-people .sig-name{font-size:30px}
+body.view-portrait #f12 .ltr{display:flex;flex-direction:column}
+body.view-portrait #f12 .ltr-photo{margin:12px auto 2px;align-self:center}
+body.view-portrait #f12 .polaroid{width:188px;transform:rotate(-1.6deg);padding:8px 8px 0}
+body.view-portrait #f12 .polaroid figcaption{font-size:15.5px;padding:6px 0 8px;white-space:normal}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1052,31 +1128,20 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
 <!-- 1. 표지 -->
 <!-- 01. s1 -->
 <!-- 01 -->
-<section class="slide" id="s1" data-title="오프닝 모션 표지 — 1(진심) → 황금빛 줄기 → 26노드 → 지구본 그물망(NET)">
+<section class="slide" id="s1" data-title="표지 — 열어라·물어라·시켜라, 진심으로 짠 A~Z 그물망(NET) 12주 기록">
   <div class="cover-grid"></div>
+  <div class="cover-glow" aria-hidden="true"></div>
   <div class="cover-in">
     <div class="cover-top">
       <span class="cv-pill">민앤초이스 AI공부방 13기 · 12주 종강 발표</span>
       <span class="cv-no">2026. 12. 26(토) · 11장 최종본</span>
     </div>
-    <div class="cv-main">
-      <div class="cv-mid">
-        <div class="cv-kick anim" style="--d:.05">굿모닝펫동물병원이 12주 동안 만든 것 — 최종 11장</div>
-        <h1 class="cv-title anim" style="--d:.12">열어라·물어라·시켜라,<br>진심으로 짠 <em>A~Z 그물망(NET)</em><br>12주 기록</h1>
-        <p class="cv-sub anim" style="--d:.2"><b>“개발자 한 명 없이 0에서 시작해, A부터 Z까지 하나하나 이어 낸 그물망(NET).”</b><br>G-시리즈 A부터 Z까지 26종이 한 줄로 이어져,<br>보호자 접수부터 평생 건강관리까지 <b>스스로 도는 병원</b>이 되었습니다.</p>
-        <div class="cv-chips anim" style="--d:.28">
-          <span><b>① Summary</b> 12주 핵심 요약</span>
-          <span><b>② 굿모닝펫 적용</b> 지침 그대로 + α</span>
-          <span><b>③ Share</b> 다른 분들도 함께 쓰는 법</span>
-        </div>
-      </div>
-      <div class="cv-hero anim" style="--d:.2">
-        <canvas id="netHeroCanvas" aria-label="1에서 시작해 G-A-Z-N 26개 노드가 차례로 펼쳐지고 지구본 그물망(NET)으로 닫히는 모션"></canvas>
-        <button type="button" class="cv-replay" id="netHeroReplay">▶ 처음부터 재생</button>
-        <div class="cv-hero-cap"><b>1</b> → 황금빛 줄기 → 26노드 → <b>지구본 그물망(NET)</b></div>
-      </div>
+    <div class="cv-center">
+      <div class="cv-kicker anim" style="--d:.05">굿모닝펫 · 민앤초이스 12주의 시간</div>
+      <h1 class="cv-title anim" style="--d:.12">열어라·물어라·시켜라,<br>진심으로 짠 <em>A~Z 그물망(NET)</em> 12주 기록</h1>
+      <p class="cv-quote anim" style="--d:.2">“개발자 한 명 없이 0에서 시작해, A부터 Z까지 하나하나 이어 낸 그물망(NET).”</p>
     </div>
-    <div class="cv-time anim" style="--d:.34">
+    <div class="cv-time anim" style="--d:.28">
       <div class="ct"><span class="n">1</span><div class="ctx"><i>10월</i><span>첫 질문 (1)</span></div></div>
       <span class="cv-ar">→</span>
       <div class="ct"><span class="n">2</span><div class="ctx"><i>11/26</i><span>뉴스1 교육 부문 대상</span></div></div>
@@ -1096,20 +1161,11 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
 </section>
 
 <!-- 02 -->
-<section class="slide" id="s13" data-title="G-A-Z-N → 진정한 NET — A~Z 26종이 단단하게 연결된 그물망">
-  <header class="hd"><span class="tag">G-A-Z-N</span><div class="ht"><div class="kick">G-시리즈 A부터 Z까지 26종</div><h2>G-A-Z-N → 진정한 NET(네트워크)이 되었다</h2></div><span class="pg">13 / 20</span></header>
-  <div class="body">
-    <div class="flow5 anim" style="--d:.04">
-      <span class="fp"><b>보호자 접수</b><small>GVN 진료 신청</small></span><span class="fa">→</span>
-      <span class="fp"><b>진료 보드</b><small>GCN 4화면</small></span><span class="fa">→</span>
-      <span class="fp"><b>평생 건강관리</b><small>GHN 약 1,100마리</small></span><span class="fa">→</span>
-      <span class="fp"><b>자동 코멘트·안내</b><small>GTN 카톡 · 원장님 코멘트</small></span><span class="fa">→</span>
-      <span class="fp"><b>G-A-Z-N 26종</b><small>구멍 없이 맞물림</small></span><span class="fa">→</span>
-      <span class="fp net"><b>NET</b><small>다시 접수로 — 순환</small></span>
-    </div>
-    <div class="netwrap anim" style="--d:.1">
-      <canvas id="netCanvas" aria-label="1에서 시작해 G-A-Z-N 26개 노드가 연결되고 지구본 그물망(NET)으로 닫히는 모션"></canvas>
-      <div class="netquote">“개발자 한 명 없이 0에서 시작해, A부터 Z까지 하나하나 <b>이어 낸 그물망(NET)</b>.”</div>
+<section class="slide" id="s13" data-title="전체 화면 모션 — 1(진심) → 열어라·물어라·시켜라 → A~Z 26노드 → 지구본 그물망(NET)">
+  <header class="hd"><span class="tag">G-A-Z-N</span><div class="ht"><h2>G-A-Z-N → <span class="nw">진정한</span> <span class="nw">NET(네트워크)이</span> <span class="nw">되었다</span></h2></div><span class="pg">02 / 11</span></header>
+  <div class="body net2">
+    <div class="netwrap anim" style="--d:.06">
+      <canvas id="netCanvas" aria-label="1에서 시작해 진심 → 열어라·물어라·시켜라 → G-A-Z-N 26개 노드가 연결되고 지구본 그물망(NET)으로 닫히는 모션"></canvas>
       <div class="netcap" id="netCap">하나의 질문에서, 단단한 그물망(NET)으로<small>1 → 연결 → 26칸 → 지구본 그물망 · 천천히 자전합니다</small></div>
       <div class="netui">
         <span class="stepline" id="netStep"><b>1</b> · 진심 — 한 점에서 시작</span>
@@ -1118,11 +1174,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
         <button class="netbtn" id="netReplay" type="button">▶ 평면 → 그물망 재생</button>
       </div>
     </div>
-    <div class="strip anim" style="--d:.16;margin-top:2px">
-      <span class="pill">핵(H-A-C)</span><b>GHN · GAN · GCN</b> 세 칸을 앞세우고 나머지는 펼쳐 보기
-      <span class="ar">·</span><span class="pill">비용</span><b>서버·DB 0원 · GitHub Pages</b>
-      <span class="ar">·</span><span class="pill">노드 클릭</span><b>26종 이름·역할 보기</b>
-    </div>
+    <div class="nethint anim" style="--d:.14"><b>보호자 접수</b> → 진료 보드 → 평생 건강관리 → 자동 코멘트·안내 → <b>G-A-Z-N 26종</b> → 다시 접수로 — 하나의 순환 · 노드를 누르면 26종 이름·역할</div>
   </div>
   <footer class="ft"><span>굿모닝펫동물병원 유희진 진심경영멘토 · 평생 주치의와 함께 스무 살까지</span><span>G-시리즈 A~Z 26종 · G-A-Z-N → NET</span></footer>
 </section>
@@ -1135,15 +1187,15 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     <div class="tiles">
       <div class="tile anim" style="--d:.05">
         <figure class="doc"><img src="img/d01.jpg" alt="내 업무 분해표 · AI 직원 채용 공고 화면"></figure>
-        <div class="tb"><b>① 내 업무 분해표 · AI 직원 채용 공고</b><p>하는 일을 12개로 쪼개고 — 무엇을 AI에게 맡길지 정리 <i>1주 · 10.10</i></p></div>
+        <div class="tbA"><span class="wkA">1주 · 10.10</span><b>① 업무 분해표 · AI 직원 채용</b><p>하는 일 12개로 쪼개 AI에 맡기기</p></div>
       </div>
       <div class="tile anim" style="--d:.11">
         <figure><img src="img/sc_knowledge.jpg" alt="굿모닝펫_AI작업 드라이브 지식 창고 구조"></figure>
-        <div class="tb"><b>② 굿모닝펫_AI작업 · 드라이브 지식 창고</b><p>규칙 · 사서함 · 스킬 · 위키를 한곳에 — AI가 읽는 일터 <i>2주 · 10.17</i></p></div>
+        <div class="tbA"><span class="wkA">2주 · 10.17</span><b>② 굿모닝펫_AI작업 지식 창고</b><p>규칙·사서함·스킬·위키를 한곳에</p></div>
       </div>
       <div class="tile anim" style="--d:.17">
         <figure><img src="img/sc_skill.jpg" alt="첫 스킬 gmp-monthly-settlement · publish_check"></figure>
-        <div class="tb"><b>③ 첫 스킬 — 일하는 순서표</b><p>gmp-monthly-settlement · publish_check <i>3주 · 10.24</i></p></div>
+        <div class="tbA"><span class="wkA">3주 · 10.24</span><b>③ 첫 스킬 — 일하는 순서표</b><p>일하는 순서를 글로 박은 첫 스킬</p></div>
       </div>
     </div>
     <div class="tlbar anim" style="--d:.22;justify-content:center"><span class="on">1주 · 업무 분해표</span><i>→</i><span>2주 · 지식 창고</span><i>→</i><span>3주 · 첫 스킬</span></div>
@@ -1159,15 +1211,15 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     <div class="tiles">
       <div class="tile anim" style="--d:.05">
         <figure><img src="img/sc_bots.jpg" alt="PC 8봇 텔레그램 — 삼메·그램·실장·원무·원서·진료·원장·치과"></figure>
-        <div class="tb"><b>④ PC 8봇 · 텔레그램</b><p>삼메 · 그램 · 실장 · 원무 · 원서 · 진료 · 원장 · 치과 — PC마다 한 봇 <i>4주 · 10.31</i></p></div>
+        <div class="tbA"><span class="wkA">4주 · 10.31</span><b>④ PC 8봇 · 텔레그램</b><p>PC 8봇이 텔레그램에서 대기</p></div>
       </div>
       <div class="tile anim" style="--d:.11">
         <figure><img src="img/sc_link.jpg" alt="메일·캘린더·드라이브 연동 — apply.html · 대시보드"></figure>
-        <div class="tb"><b>⑤ 메일 · 캘린더 · 드라이브 연동</b><p>구글 2계정 + 네이버 메일 · 캘린더 · 드라이브 읽기 권한 <i>5주 · 11.07</i></p></div>
+        <div class="tbA"><span class="wkA">5주 · 11.07</span><b>⑤ 메일 · 캘린더 · 드라이브</b><p>메일·일정·드라이브 읽기 권한</p></div>
       </div>
       <div class="tile anim" style="--d:.17">
         <figure><img src="img/sc_brief.jpg" alt="아침 브리핑 · 지원사업 자동 리서치"></figure>
-        <div class="tb"><b>⑥ 아침 브리핑 · 지원사업 자동 리서치</b><p>07시 브리핑 · 마감 있는 혜택은 먼저 알림 <i>6주 · 11.14</i></p></div>
+        <div class="tbA"><span class="wkA">6주 · 11.14</span><b>⑥ 아침 브리핑 · 자동 리서치</b><p>07시 브리핑 · 혜택 먼저 알림</p></div>
       </div>
     </div>
     <div class="tlbar anim" style="--d:.22;justify-content:center"><span class="on">4주 · PC 8봇 입사</span><i>→</i><span>5주 · 메일·일정·드라이브 권한</span><i>→</i><span>6주 · 자동 리서치</span></div>
@@ -1183,7 +1235,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     <div class="tiles">
       <div class="tile anim" style="--d:.05">
         <figure><img src="img/sc_browser.jpg" alt="AI 브라우저 실무 — 항공 · 구독 · 접수함"></figure>
-        <div class="tb"><b>⑦ AI 브라우저 실무</b><p>항공 예약·체크인, 구독 해지·환불, 접수함 정리 <i>7주 · 11.21</i></p></div>
+        <div class="tbA"><span class="wkA">7주 · 11.21</span><b>⑦ AI 브라우저 실무</b><p>항공·구독·접수함을 브라우저로</p></div>
       </div>
       <div class="tile anim" style="--d:.11">
         <figure class="live3"><div class="l3">
@@ -1191,11 +1243,11 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
           <div><img src="img/live_gsg.jpg" alt="G-시리즈 가이드 페이지 화면"><span>g-series-guide</span></div>
           <div><img src="img/live_mentor.jpg" alt="진심경영멘토 mentor.html 화면"><span>mentor.html</span></div>
         </div></figure>
-        <div class="tb"><b>⑧ apply.html · g-series-guide · mentor.html</b><p>진료 신청 · G-시리즈 가이드 · 진심경영멘토 — 실제 페이지 <i>8주 · 11.28</i></p></div>
+        <div class="tbA"><span class="wkA">8주 · 11.28</span><b>⑧ 적용 페이지 3종</b><p>진료 신청 · 가이드 · 멘토 페이지</p></div>
       </div>
       <div class="tile anim" style="--d:.17">
         <figure class="doc"><img src="img/d09.jpg" alt="09 AI 사원팀 프로필 카드 — 사서함 사원증 5장"></figure>
-        <div class="tb"><b>⑨ AI 사원팀 프로필 카드 — 사원증 14명</b><p>사서함 5 + 현장 봇 8 + 총괄 H — 이름 · 자리 · 담당 · 권한 <i>9주 · 12.05</i></p></div>
+        <div class="tbA"><span class="wkA">9주 · 12.05</span><b>⑨ AI 사원팀 사원증 14명</b><p>사원증 14명 — 이름·자리·권한</p></div>
       </div>
     </div>
     <div class="tlbar anim" style="--d:.22;justify-content:center"><span class="on">7주 · AI 브라우저</span><i>→</i><span>8주 · 클로드·코덱스 협업</span><i>→</i><span>9주 · 스킬 패키지</span></div>
@@ -1211,7 +1263,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     <div class="tiles">
       <div class="tile anim" style="--d:.05">
         <figure><img src="img/sc_mailbox.jpg" alt="5개 사서함 · 7개 토픽방 구조"></figure>
-        <div class="tb"><b>⑩ 5개 사서함 · 7개 토픽방</b><p>Claude · Muse · GPT · Hermes · Gemini — inbox → doing → done <i>10주 · 12.12</i></p></div>
+        <div class="tbA"><span class="wkA">10주 · 12.12</span><b>⑩ 5개 사서함 · 7개 토픽방</b><p>사서함 5 · 토픽방 7 — 팀의 자리</p></div>
       </div>
       <div class="tile anim" style="--d:.11">
         <figure class="doc">
@@ -1219,11 +1271,11 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
           <span class="badge">예약 38개</span>
           <span class="mini"><img src="img/d11.jpg" alt="11_AI팀_비용관리표"><span>11_AI팀_비용관리표</span></span>
         </figure>
-        <div class="tb"><b>⑪ 굿모닝펫 AI 드림팀 관제실</b><p>오늘의 드림팀 · 승인 게이트 63건 — 예약 38개 · 11_AI팀_비용관리표 <i>11주 · 12.19</i></p></div>
+        <div class="tbA"><span class="wkA">11주 · 12.19</span><b>⑪ AI 드림팀 관제실</b><p>예약 38개 · 승인 게이트 63건</p></div>
       </div>
       <div class="tile anim" style="--d:.17">
         <figure class="doc"><img src="img/dmanual.jpg" alt="운영매뉴얼_굿모닝펫_v1.0 문서 화면"></figure>
-        <div class="tb"><b>⑫ 운영매뉴얼 굿모닝펫 v1.0</b><p>팀과 역할 · 예약 목록 · 검수 기준 · 비용과 멈춤 <i>12주 · 12.26</i></p></div>
+        <div class="tbA"><span class="wkA">12주 · 12.26</span><b>⑫ 운영매뉴얼 v1.0</b><p>팀·역할·검수·비용을 한 권에</p></div>
       </div>
     </div>
     <div class="tlbar anim" style="--d:.22;justify-content:center"><span class="on">10주 · 팀 설계·토픽방·사서함</span><i>→</i><span>11주 · 예약·검수·비용</span><i>→</i><span>12주 · 운영매뉴얼 v1.0</span></div>
@@ -1407,10 +1459,16 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     </div>
     <div class="ltr-body anim" style="--d:.12">
       <div class="ltr-to">민앤초이스 교수님께</div>
-      <p>12주 내내 “따져 묻고, 순서표를 고치고, 프로그램으로 바꾸는” 법을 손에 쥐여 주셔서 감사합니다. 열어라·물어라·시켜라 — 이 세 동사로 12주가 열렸고, 오늘 이 기록이 닫힙니다.</p>
+      <p>12주 내내 “따져 묻고, 순서표를 고치고, 프로그램으로 바꾸는” 법을 손에 쥐여 주셔서 감사합니다. <span class="nw2">열어라·물어라·시켜라</span> — 이 세 동사로 12주가 열렸고, 오늘 이 기록이 닫힙니다.</p>
       <p>같은 순서표를 각자의 자리에서 완주하신 <b>동기분들</b>께도 감사드립니다. 늘 굿모닝펫을 위해 애써 주시는 <b>직원분들</b>께 — 이 기록은 여러분의 일이 조금이라도 가벼워지라고 만든 것입니다. 믿고 맡겨 주시는 <b>보호자님과 아이들</b>과는, 스무 살까지 함께하는 평생 주치의로 보답하겠습니다.</p>
-      <p>2003년 ‘좋은 아침’을 바라는 마음으로 시작해, 열두 주를 함께 완주했습니다. 3S — Summary · 굿모닝펫 적용 · Share로 정리한 이 기록이 내일부터의 첫 줄이 되겠습니다.</p>
+      <p>2003년 ‘좋은 아침’을 바라는 마음으로 시작해, 열두 주를 함께 완주했습니다. 3S — <span class="nw2">Summary · 굿모닝펫 적용 · Share</span>로 정리한 이 기록이 내일부터의 첫 줄이 되겠습니다.</p>
       <p class="ltr-h">늘 곁에서 함께 달려 준 <b>AI 비서 H</b> — 고맙습니다.</p>
+    </div>
+    <div class="ltr-photo anim" style="--d:.18">
+      <figure class="polaroid">
+        <img src="assets/yoi_2026_couple.jpg" alt="2026 요이땅 — 손잡고 숲길을 달리는 두 사람 (2025.12.27)">
+        <figcaption><span class="nw2">2025.12.27 → 2026.12.27</span> <span class="nw2">· 딱 1년의 기록</span></figcaption>
+      </figure>
     </div>
     <div class="ltr-close anim" style="--d:.2">
       <div class="ltr-line">“좋은 아침 맞이하시기 바랍니다.”</div>
@@ -1627,7 +1685,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     var clickable = cfg.click !== false;
     var CAPTXT = cap ? cap.innerHTML : '';
   var W=800, H=420, CX=400, CY=210, R=170;
-  var P1=1.2, P2=3.0, P3=5.5, MORPH_END=5.2;
+  var P1=1.15, P2=3.5, P3=5.9, MORPH_END=5.5;
   var pos = new Array(N), appear = new Array(N);
   var playing=false, raf=0, startTs=0, lastPhase=-1, active=false, noteTimer=0;
   var rq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -1640,16 +1698,22 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     var dpr = Math.min(window.devicePixelRatio||1, 2);
     cvs.width = Math.round(W*dpr); cvs.height = Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    CX = W/2; CY = H*(document.body.classList.contains('view-portrait')?0.445:0.50); R = Math.min(H*((document.body.classList.contains('view-portrait')&&rf.hp)?rf.hp:rf.h), W*((document.body.classList.contains('view-portrait')&&rf.wp)?rf.wp:rf.w));
+    CX = W/2; CY = H*(document.body.classList.contains('view-portrait')?0.445:0.45); R = Math.min(H*((document.body.classList.contains('view-portrait')&&rf.hp)?rf.hp:rf.h), W*((document.body.classList.contains('view-portrait')&&rf.wp)?rf.wp:rf.w));
   }
   function flatPos(i){
-    var col=i%13, row=(i/13)|0;
-    var margin=Math.min(96, W*0.085);
-    var step=(W-2*margin)/12;
-    var _vp=document.body.classList.contains('view-portrait');
-    return [margin + col*step, row===0 ? H*(_vp?0.62:0.50) : H*(_vp?0.82:0.73)];
+    var vp=document.body.classList.contains('view-portrait');
+    var counts=vp?[7,7,6,6]:[13,13];
+    var row=0, col=i, acc=0;
+    for(var r=0;r<counts.length;r++){ if(i<acc+counts[r]){ row=r; col=i-acc; break; } acc+=counts[r]; }
+    var nRow=counts[row];
+    var maxCols=vp?7:13;
+    var margin=vp?16:Math.min(110, W*0.085);
+    var step=(W-2*margin)/(maxCols-1);
+    var x0=(W-(nRow-1)*step)/2;
+    var ys=vp?[0.44,0.565,0.69,0.815]:[0.56,0.82];
+    return [x0 + col*step, H*ys[row]];
   }
-  function centerFlat(){ return [W/2, H*(document.body.classList.contains('view-portrait')?0.20:0.17)]; }
+  function centerFlat(){ return [W/2, H*0.17]; }
   function projSphere(p, rot){
     var cy=Math.cos(rot), sy=Math.sin(rot);
     var x1=p[0]*cy + p[2]*sy;
@@ -1673,7 +1737,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
 
   function drawFrame(t){
     ctx.clearRect(0,0,W,H);
-    CX = W/2; CY = H*(document.body.classList.contains('view-portrait')?0.445:0.50); R = Math.min(H*((document.body.classList.contains('view-portrait')&&rf.hp)?rf.hp:rf.h), W*((document.body.classList.contains('view-portrait')&&rf.wp)?rf.wp:rf.w));
+    CX = W/2; CY = H*(document.body.classList.contains('view-portrait')?0.445:0.45); R = Math.min(H*((document.body.classList.contains('view-portrait')&&rf.hp)?rf.hp:rf.h), W*((document.body.classList.contains('view-portrait')&&rf.wp)?rf.wp:rf.w));
     var morph = ease((t - P2)/2.0);
     var rot = (t>P2 ? (t-P2)*0.55 : 0);
     var cf = centerFlat();
@@ -1681,7 +1745,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
 
     var idx;
     for(idx=0; idx<N; idx++){
-      var nt = P1 + idx*(1.8/N);
+      var nt = P1 + idx*(1.5/N);
       var ap = Math.max(0, Math.min(1, (t - nt)/0.26));
       appear[idx]=ap;
       var fp=flatPos(idx), sp=projSphere(sph[idx], rot);
@@ -1723,7 +1787,7 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
     if(ca>0.01){
       for(idx=0; idx<N; idx++){
         if(appear[idx]<=0.01) continue;
-        var pp=Math.min(1,(t-(P1+idx*1.8/N))/0.30);
+        var pp=Math.min(1,(t-(P1+idx*1.5/N))/0.30);
         var ex=cf[0]+(pos[idx].x-cf[0])*pp, ey=cf[1]+(pos[idx].y-cf[1])*pp;
         var grad=ctx.createLinearGradient(cf[0],cf[1],pos[idx].x,pos[idx].y);
         grad.addColorStop(0,'rgba(246,196,83,'+(0.5*ca*appear[idx]).toFixed(3)+')');
@@ -1739,14 +1803,15 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
       ctx.beginPath(); ctx.arc(cf[0],cf[1],rad,0,6.283); ctx.fillStyle='rgba(255,229,155,'+ca.toFixed(3)+')'; ctx.fill();
       /* 지구본 모핑(P2) 진입 전 문구·'1'을 부드럽게 페이드아웃 — 노드(GJN 등)와 겹침 0% */
       var txtA = Math.max(0, Math.min(1, (P2 - 0.3 - t) / 0.8));
+      var _t1=Math.max(19, Math.min(30, W*0.026)), _t2=Math.max(12.5, Math.min(19, W*0.0175));
       ctx.textAlign='center';
-      ctx.font='900 30px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(246,196,83,'+(ca*txtA).toFixed(3)+')';
-      ctx.fillText('1', cf[0], cf[1]-18);
+      ctx.font='900 '+(_t1*0.95).toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(246,196,83,'+(ca*txtA).toFixed(3)+')';
+      ctx.fillText('1', cf[0], cf[1]-22);
       /* 2026-12-27 : '진심'(바탕·위) / '열어라 · 물어라 · 시켜라'(펼쳐짐·아래) 2단 분리 — 노드와 겹침 0 */
-      ctx.font='900 21px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(255,233,184,'+(ca*txtA).toFixed(3)+')';
-      ctx.fillText('진심', cf[0], cf[1]+46);
-      ctx.font='800 14.5px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(190,226,242,'+(ca*txtA).toFixed(3)+')';
-      ctx.fillText('열어라  ·  물어라  ·  시켜라', cf[0], cf[1]+70);
+      ctx.font='900 '+_t1.toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(255,233,184,'+(ca*txtA).toFixed(3)+')';
+      ctx.fillText('진심', cf[0], cf[1]+_t1*1.95);
+      ctx.font='800 '+_t2.toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillStyle='rgba(190,226,242,'+(ca*txtA).toFixed(3)+')';
+      ctx.fillText('열어라  ·  물어라  ·  시켜라', cf[0], cf[1]+_t1*1.95+_t2*1.6);
     }
 
     /* 4) 노드 점 + 이름표 */
@@ -1763,7 +1828,9 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
       ctx.fillStyle=(core?'rgba(253,214,120,':'rgba(140,236,248,')+na.toFixed(3)+')'; ctx.fill();
       var la = morph<0.5 ? na : (p.z>0.12 ? Math.min(1,p.z*1.6)*appear[idx] : 0);
       if(la>0.06){
-        var _stepW=(W-2*Math.min(96,W*0.085))/12, _lf=Math.min(10.5, Math.max(6.4, _stepW*0.30));
+        var _vpL=document.body.classList.contains('view-portrait');
+        var _gcols=_vpL?7:13, _gmar=_vpL?16:Math.min(110,W*0.085), _gstep=(W-2*_gmar)/(_gcols-1);
+        var _lf=Math.min(10.5, Math.max(6.4, _gstep*0.30));
         ctx.font='900 '+(morph<0.5?_lf:Math.min(8.6,_lf)).toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif';
         ctx.fillStyle=(core?'rgba(246,196,83,':'rgba(196,236,249,')+(la*(morph<0.5?0.98:0.9)).toFixed(3)+')';
         ctx.fillText(AZ[idx][0], p.x, p.y - r - 6);
@@ -1853,9 +1920,8 @@ body.view-portrait #f12 .ltr-ps{margin-top:7px;font-size:10.5px;line-height:1.45
   }
 
   /* 08 / 15 상세 — 노드 클릭 · ▶ 평면 → 그물망 재생 그대로 */
-  createNet({cvs:'netCanvas', sec:'s13', cap:'netCap', step:'netStep', btn:'netReplay', radius:{h:0.41, w:0.24, wp:0.335}});
+  createNet({cvs:'netCanvas', sec:'s13', cap:'netCap', step:'netStep', btn:'netReplay', radius:{h:0.37, w:0.24, wp:0.39}});
   /* 01 / 15 표지 — 우측 히어로, 열자마자 1 → 26칸 → 지구본 NET 처음부터 자동 재생 + ▶ 처음부터 재생 버튼 */
-  createNet({cvs:'netHeroCanvas', sec:'s1', btn:'netHeroReplay', radius:{h:0.40, w:0.36, wp:0.46, hp:0.42}, click:false});
 })();
 </script>
 
