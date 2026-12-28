@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B33">
+<title>제미나이 노트북을 활용한 책쓰기 소스 요리법 · 달공학당 3차 4주차 정장식 소장님 웹 슬라이드</title>
+<meta name="description" content="달공학당 3차 4주차(2026-12-28) 1교시 · 정장식 소장님 「제미나이 노트북을 활용한 책쓰기 소스 요리법」 — 목차가 먼저다, 소스 3분류, MD 20페이지 룰, 마인드맵으로 소스 발라내기, 초고→5교. 강사님 특징과 복붙 프롬프트, 나에게 적용(굿모닝펫·유희진)과 같이 들으신 분 적용, 복습 퀴즈를 담은 웹 슬라이드 13장.">
+<meta name="robots" content="noindex, nofollow">
+<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="달공학당 웹 슬라이드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="제미나이 노트북을 활용한 책쓰기 소스 요리법 — 정장식 소장님 (13장)">
+<meta property="og:description" content="목차가 먼저다 · 소스 3분류 · MD 20페이지 룰 · 마인드맵으로 소스 발라내기 · 초고→5교 — 달공학당 3차 4주차 1교시">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/dalgong-2026-1228/part1-jeong/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/dalgong-2026-1228/part1-jeong/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="제미나이 노트북을 활용한 책쓰기 소스 요리법 — 정장식 소장님 강의 웹 슬라이드 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제미나이 노트북을 활용한 책쓰기 소스 요리법 — 정장식 소장님 (13장)">
+<meta name="twitter:description" content="목차가 먼저다 · 소스 3분류 · MD 20페이지 룰 · 마인드맵으로 소스 발라내기 · 초고→5교 — 달공학당 3차 4주차 1교시">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/dalgong-2026-1228/part1-jeong/og.png?v=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+*{box-sizing:border-box}
+:root{
+  --in0:#0F1B33; --in1:#1B3566; --in2:#2C5CA8; --in3:#5C87D6;
+  --lav:#E7EEF8; --lav2:#D2DEF2; --paper:#F6F9FD; --ink:#14203A; --ink2:#44536B;
+  --gold:#B9820F; --gold2:#E9B949; --gold-bg:#FBF3DC; --line:#CBD8EA;
+  --vio:#5B4FE0; --vio-bg:#EEEDFD;
+  --red:#B44444; --red-bg:#FBEDED;
+}
+html,body{height:100%;margin:0;background:#091325}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
+button{font-family:inherit}
+h1,h2,h3,h4,b,strong,small,p,div,span,li{word-break:keep-all}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{position:relative;flex:0 0 auto;height:40px;background:linear-gradient(90deg,#0F1B33,#1B3566 55%,#2C5CA8);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-size:12px;letter-spacing:-.01em;z-index:5}
+.tb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+.tb-title{font-weight:800;color:#fff}
+.tb-dot{color:#8FA9D8}
+.tb-sub{color:#B9CBEA}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#slideNow{color:#F2CE7A;font-weight:800}
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#2C5CA8,#5B4FE0 60%,#E9B949);transition:width .25s ease;border-radius:0 3px 3px 0}
+
+#viewport{position:relative;flex:1 1 auto;min-height:0;background:radial-gradient(1200px 680px at 50% 44%,#122346 0%,#091325 74%);overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
+  background:var(--paper);overflow:hidden;border-radius:10px;box-shadow:0 26px 80px rgba(0,0,0,.55);font-size:15px;color:var(--ink)}
+
+.slide{position:absolute;inset:0;padding:34px 44px 30px 44px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;
+  display:flex;flex-direction:column;background:var(--paper)}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide.on .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex:0 0 auto}
+.hd .tag{flex:0 0 auto;background:var(--in1);color:#fff;font-weight:900;font-size:15px;padding:8px 14px;border-radius:12px;letter-spacing:.01em}
+.hd .tag.gold{background:var(--gold)}
+.hd .tag.vio{background:var(--vio)}
+.hd .ht{min-width:0}
+.hd .kick{font-size:12.5px;font-weight:800;color:var(--in2);letter-spacing:.02em}
+.hd h2{margin:2px 0 0;font-size:30px;line-height:1.2;letter-spacing:-.02em;color:var(--in0)}
+.hd .pg{margin-left:auto;font-size:12.5px;color:#7C8DA8;font-weight:800;white-space:nowrap}
+.ft{position:absolute;left:44px;right:44px;bottom:12px;display:flex;justify-content:space-between;font-size:11.5px;color:#7C8DA8;font-weight:700}
+
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+
+/* ===== cover ===== */
+#s1{background:radial-gradient(1000px 620px at 80% 14%,#2C5CA8 0%,#1B3566 44%,#0B1730 100%);padding:0;color:#fff}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.cover-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:52px 64px 44px}
+.cover-top{display:flex;justify-content:space-between;align-items:center}
+.cv-pill{display:inline-block;background:rgba(233,185,73,.16);border:1.5px solid rgba(233,185,73,.7);color:#F2CE7A;font-size:15px;font-weight:800;padding:9px 18px;border-radius:999px}
+.cv-no{font-size:14px;font-weight:800;color:#A8C0E8;letter-spacing:.14em}
+.cv-mid{margin-top:auto;margin-bottom:auto;max-width:790px}
+.cv-kick{font-size:19px;font-weight:800;color:#B6CBEC;letter-spacing:.01em;margin-bottom:12px}
+.cv-title{font-size:84px;line-height:1.07;letter-spacing:-.035em;font-weight:900;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.cv-title em{font-style:normal;color:#F2CE7A}
+.cv-sub{margin-top:20px;font-size:23px;font-weight:700;color:#D2E0F7;letter-spacing:-.01em}
+.cv-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cv-chips span{font-size:15.5px;font-weight:800;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}
+.cv-chips span b{color:#F2CE7A}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cover-foot .who{font-size:20px;font-weight:900;color:#EAF1FC}
+.cover-foot .when{font-size:13.5px;color:#9DB4D8;margin-top:6px}
+.cv-bars{position:absolute;right:44px;bottom:108px;width:330px;height:200px;z-index:1;opacity:.9}
+
+/* ===== generic ===== */
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center;flex:1;min-height:0}
+.big-quote{font-size:26px;line-height:1.42;font-weight:900;color:var(--in0);letter-spacing:-.02em}
+.big-quote .hl{background:linear-gradient(transparent 55%,#F2D68A 55%);padding:0 3px}
+ul.dots{margin:0;padding-left:20px}
+ul.dots li{margin:7px 0;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+ul.dots li b{color:var(--in1)}
+.small{font-size:12.5px;color:#6F829B;font-weight:600}
+.quote{font-size:19px;line-height:1.48;font-weight:800;color:var(--in0);background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--in2);border-radius:12px;padding:14px 18px}
+.quote .hl{background:linear-gradient(transparent 55%,#F2D68A 55%);padding:0 2px}
+.note{font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* 3 function cards */
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(16,35,70,.06)}
+.fc .top{display:flex;align-items:center;gap:10px}
+.fc .fn{width:46px;height:46px;border-radius:14px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fc h3{margin:0;font-size:24px;letter-spacing:-.02em;color:var(--in0)}
+.fc .eq{margin-top:14px;font-size:26px;font-weight:900;color:var(--in1);letter-spacing:-.02em;line-height:1.25}
+.fc .eq em{font-style:normal;color:var(--gold)}
+.fc p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.fc .foot{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--in2)}
+.fc.gold{border-color:#E0C077;background:linear-gradient(180deg,#FFFDF4,#FBF4DC)}
+.fc.gold .fn{background:#fff;color:var(--gold)}
+.fc.vio{border-color:#C5BFF5;background:linear-gradient(180deg,#FBFAFF,#EFEDFD)}
+.fc.vio .fn{background:#fff;color:var(--vio)}
+
+/* grid2 cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 18px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 16px rgba(16,35,70,.05)}
+.gc .gno{flex:0 0 40px;height:40px;border-radius:12px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
+.gc h3{margin:0;font-size:19px;color:var(--in0);letter-spacing:-.02em}
+.gc p{margin:4px 0 0;font-size:14px;line-height:1.48;color:var(--ink2)}
+.gc.gold{background:var(--gold-bg);border-color:#E0C077}
+
+/* two cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px}
+.dcard.gold{background:var(--gold-bg);border-color:#E0C077}
+.dcard.vio{background:var(--vio-bg);border-color:#C5BFF5}
+.dcard h3{margin:0 0 6px;font-size:19px;color:var(--in0);letter-spacing:-.02em}
+.dcard p{margin:4px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.dcard p b{color:var(--in1)}
+
+/* apply / share cards */
+.ap4{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;align-content:center}
+.ap{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:13px;align-items:center}
+.ap .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--lav);color:var(--in1);display:flex;align-items:center;justify-content:center;font-size:23px}
+.ap b.t{font-size:18.5px;color:var(--in0);display:block;letter-spacing:-.01em}
+.ap .tx{font-size:15px;color:var(--ink2);line-height:1.5;display:block;margin-top:4px}
+.ap .line{display:block;font-size:13.8px;color:#7A5410;font-weight:700;margin-top:5px}
+.ap .eg{display:block;font-size:13.6px;color:var(--in2);font-weight:700;margin-top:5px;background:var(--lav);border-radius:8px;padding:4px 9px}
+.warnbar{margin-top:10px;background:var(--red-bg);border:1.5px solid #E2B6B6;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#7A2B2B;text-align:center}
+.goldbar{margin-top:10px;background:var(--gold-bg);border:1.5px solid #E0C077;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#6A4F0A;text-align:center}
+.viobar{margin-top:10px;background:var(--vio-bg);border:1.5px solid #C5BFF5;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#3A2F8F;text-align:center}
+
+/* closing */
+.slide.closing{background:radial-gradient(900px 560px at 20% 15%,#2C5CA8 0%,#172F5C 50%,#0B1730 100%);color:#fff;padding:0}
+.cover-grid2{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.12))}
+.cl-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:46px 64px 36px}
+.cl-kick{font-size:16px;font-weight:800;color:#B6CBEC;letter-spacing:.02em}
+.cl-title{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:14px 0 0}
+.cl-title em{font-style:normal;color:#F2CE7A}
+.cl-box{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cl-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 13px 14px}
+.cl-item b{display:block;font-size:13px;color:#F2CE7A;font-weight:800}
+.cl-item span{display:block;font-size:15.5px;font-weight:800;margin-top:4px}
+.cl-cheer{margin-top:auto;font-size:20px;line-height:1.55;font-weight:700;color:#DDE0FB;border-left:5px solid #E9B949;padding-left:22px}
+.cl-cheer b{color:#F2CE7A}
+.cl-foot{display:flex;justify-content:space-between;margin-top:20px;font-size:12.5px;color:#A5ABDF}
+
+/* ===== controls ===== */
+#controls{flex:0 0 auto;background:var(--paper);border-top:1px solid #D2DEF2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:8px 10px;z-index:6}
+.cbtn{appearance:none;-webkit-appearance:none;border:1px solid #B5C6E0;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.cbtn:hover{border-color:var(--in2);color:var(--in1)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn:focus-visible,.dot:focus-visible{outline:2px solid var(--in2);outline-offset:2px}
+.cbtn.primary{background:var(--in1);border-color:var(--in1);color:#fff}
+.cbtn.primary:hover{background:#122A54;color:#fff}
+#dots{display:flex;gap:5px;align-items:center;margin:0 6px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:#BFD0E6;cursor:pointer;padding:0;transition:all .2s}
+.dot.on{background:var(--in2);width:26px;border-radius:6px}
+#kbHint{font-size:11.5px;color:#6F829B;white-space:nowrap}
+.csep{width:1px;height:20px;background:#D2DEF2;margin:0 2px}
+@media(max-width:700px){#kbHint{display:none} #topbar .tb-sub{display:none} #topbar .tb-dot{display:none}}
+
+#idxPanel{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(9,19,37,.76);padding:18px}
+#idxPanel.open{display:flex}
+.idx-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.idx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.idx-head b{font-size:20px;color:var(--in0)}
+.idx-head button{border:1px solid #B5C6E0;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idx-item{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.idx-item:hover{border-color:var(--in2)}
+.idx-item .no{flex:0 0 26px;height:26px;border-radius:8px;background:var(--lav);color:var(--in1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.idx-item.on{border-color:var(--in2);background:var(--lav)}
+@media(max-width:700px){.idx-grid{grid-template-columns:1fr}}
+
+/* ===== ai-structure additions ===== */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800;color:var(--in1)}
+.pills span.off{background:var(--lav);border-color:#B5C6E0}
+.eyebrow{font-size:12.5px;font-weight:800;color:var(--in2);letter-spacing:.02em;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.step .sn{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--lav);color:var(--in1);font-weight:900;align-items:center;justify-content:center;font-size:15px}
+.step b{display:block;margin-top:8px;font-size:16.5px;color:var(--in0);letter-spacing:-.01em}
+.step span{display:block;margin-top:4px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.step.gold{background:linear-gradient(180deg,#FFFDF4,#FBF4DC);border-color:#E0C077}
+
+table.pr{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.42}
+table.pr th{background:var(--in1);color:#fff;font-weight:800;padding:8px 12px;text-align:left;font-size:14px;letter-spacing:.01em}
+table.pr td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle;background:#fff}
+table.pr td:first-child{font-weight:900;color:var(--in0);white-space:nowrap}
+table.pr td.td2{color:var(--ink2)}
+table.pr td.td3{color:#5A4712;font-weight:700;background:#FFFCF2}
+table.pr tr.goldrow td{background:#FFFCF2}
+table.pr tr:nth-child(odd) td{background:#FAFCFF}
+table.pr tr:nth-child(odd) td.td3{background:#FFFDF5}
+table.pr.big{font-size:16.5px}
+table.pr.big th{font-size:15px;padding:11px 14px}
+table.pr.big td{padding:13px 14px}
+.tw{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(16,35,70,.06)}
+
+.flow3{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:0;align-items:stretch}
+.fbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fbox .fh{display:inline-flex;align-items:center;gap:6px;background:var(--in1);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;align-self:flex-start}
+.fbox .q{font-size:15px;font-weight:800;color:var(--in0);background:var(--lav);border-radius:10px;padding:8px 10px;line-height:1.4}
+.fbox .cap{font-size:12.5px;color:var(--ink2);font-weight:700}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--in2);font-weight:900;padding:0 4px}
+.pb{display:flex;flex-direction:column;gap:5px}
+.pb .row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink2)}
+.pb .lab{width:38px;color:var(--in0)}
+.pb .bar{height:18px;border-radius:6px;background:linear-gradient(90deg,#C3D0E4,#A8BBD9)}
+.pb .row.sel .bar{background:linear-gradient(90deg,#2C5CA8,#5B4FE0)}
+.pb .pct{width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.pb .selchip{font-size:11.5px;background:var(--vio);color:#fff;border-radius:999px;padding:2px 8px;font-weight:800}
+.loopbar{margin-top:8px;background:var(--in1);color:#EAF1FC;border-radius:999px;text-align:center;font-size:13.5px;font-weight:800;padding:7px 12px}
+
+.mem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;flex:1;min-height:0}
+.mcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 11px;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(16,35,70,.05)}
+.mchip{display:inline-block;align-self:flex-start;background:var(--vio-bg);border:1px solid #C5BFF5;color:#3A2F8F;font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.mcard b.mt{display:block;margin-top:8px;font-size:18px;color:var(--in0);letter-spacing:-.02em;line-height:1.3}
+.mcard span.mx{display:block;margin-top:5px;font-size:14.5px;color:var(--ink2);line-height:1.5;font-weight:600}
+.mcard code{display:block;margin-top:auto;padding-top:6px;font-family:inherit;font-size:13.8px;color:var(--in2);font-weight:800;background:var(--lav);border-radius:8px;padding:6px 9px;line-height:1.35}
+.mcard.gold{border-color:#E0C077;background:linear-gradient(180deg,#FFFEFA,#FBF4DC)}
+.mcard.gold .mchip{background:#fff;border-color:#E0C077;color:#7A5410}
+
+/* ===== 🖨️ 인쇄 / PDF 저장 — A4 가로 1장 = 슬라이드 1장 (화면 표시는 그대로) ===== */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  html{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #topbar,#controls,#progress,#dots,#kbHint,#idxPanel{display:none!important}
+  #app{display:block!important;height:auto!important;overflow:visible!important}
+  #viewport{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;flex:none!important}
+  #viewport>*:not(#stage){display:none!important}
+  #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+  #stage,#stage *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+  #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:1280px!important;height:720px!important;zoom:.84!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
+  #stage .slide:last-of-type{break-after:auto!important;page-break-after:auto!important}
+}
+
+
+/* ===== dalgong part1 — 이 페이지 전용 추가 ===== */
+.tw table.pr.md{font-size:15px}
+.tw table.pr.md th{font-size:13.8px;padding:9px 12px}
+.tw table.pr.md td{padding:8px 12px}
+.tw table.pr.md td.hk{font-weight:900;color:var(--in0)}
+.tw table.pr.md td.grp{white-space:nowrap;color:var(--in2);font-weight:800}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.steps5 .step{padding:12px 12px 12px}
+.steps5 .step b{font-size:15.8px;margin-top:7px}
+.steps5 .step span{font-size:12.8px;line-height:1.45}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps4 .step{padding:13px 14px}
+.steps4 .step b{font-size:16px}
+.steps4 .step span{font-size:13.2px;line-height:1.46}
+.numrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:10px}
+.numrow .lab{font-size:12.8px;font-weight:900;color:var(--in2);white-space:nowrap;margin-right:2px}
+.numrow span.chip{font-size:13.6px;font-weight:800;color:var(--in1);background:var(--lav);border-radius:9px;padding:5px 10px;white-space:nowrap}
+.numrow span.chip b{color:var(--gold);margin-right:4px}
+.numrow .arrowx{color:var(--in3);font-weight:900}
+.prompts{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.prompt{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--in2);border-radius:12px;padding:11px 16px}
+.prompt .pno{flex:0 0 34px;height:34px;border-radius:10px;background:var(--in1);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.prompt .ptext{font-size:17px;line-height:1.42;font-weight:700;color:var(--in0);letter-spacing:-.01em}
+.prompt.gold{border-left-color:var(--gold);background:#FFFDF5}
+.prompt.gold .pno{background:var(--gold)}
+.apply2{display:grid;grid-template-columns:1.04fr .96fr;gap:14px;min-height:0;align-items:start}
+.acol{display:flex;flex-direction:column;gap:7px;min-height:0}
+.alist{display:flex;flex-direction:column;gap:6px}
+.alist .ai{display:flex;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px 11px;align-items:flex-start}
+.alist .ai .n{flex:0 0 22px;height:22px;border-radius:7px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
+.alist .ai b{font-size:15px;color:var(--in0);display:block;line-height:1.32}
+.alist .ai span{font-size:13.2px;color:var(--ink2);line-height:1.42;display:block}
+.alist .ai.gold{background:var(--gold-bg);border-color:#E0C077}
+.con4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.con{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+.con b{font-size:14.8px;color:var(--in0);line-height:1.3}
+.con span{font-size:12.8px;color:var(--ink2);line-height:1.42;margin-top:3px}
+.con .ctag{font-size:10.5px;font-weight:900;color:var(--in2);letter-spacing:.02em;margin-bottom:2px}
+.sect-label{font-size:12.8px;font-weight:900;color:var(--in2);letter-spacing:.02em;margin:0 0 1px;display:flex;align-items:center;gap:6px}
+.sect-label::before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--gold2)}
+.duo2{display:grid;grid-template-columns:1.08fr .92fr;gap:14px;flex:1;min-height:0;align-items:start}
+.rcol{display:flex;flex-direction:column;gap:9px}
+.steps .step span em{font-style:normal;color:var(--gold);font-weight:900}
+
+/* ===== 복습 퀴즈 ===== */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;min-height:0}
+.qcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 9px;display:flex;gap:9px;align-items:flex-start}
+.qno{flex:0 0 auto;background:var(--vio);color:#fff;font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 9px;margin-top:1px}
+.qbody{flex:1;min-width:0}
+.qtext{margin:0;font-size:15.4px;font-weight:900;color:var(--in0);line-height:1.34;letter-spacing:-.01em}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.qopt{display:flex;align-items:center;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;font-size:13.4px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.3;width:100%}
+.qopt .qk{flex:0 0 19px;height:19px;border-radius:6px;background:var(--lav);color:var(--in1);font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center}
+.qopt:hover{border-color:var(--in2)}
+.qopt.correct{border-color:#2E8C5A;background:#EAF7EF;color:#1B5A38}
+.qopt.correct .qk{background:#2E8C5A;color:#fff}
+.qopt.wrong{border-color:#C86A6A;background:#FBEDED;color:#8A2B2B}
+.qopt.wrong .qk{background:#C86A6A;color:#fff}
+.qopt.dim{opacity:.5}
+.qfeed{margin-top:6px;font-size:12.4px;line-height:1.4;font-weight:700;color:var(--ink2);display:none}
+.qfeed.show{display:block}
+.qfeed.ok .qres{color:#1B5A38}
+.qfeed.no .qres{color:#8A2B2B}
+.qfeed .qres{color:var(--in1)}
+.quizbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--in1);color:#fff;border-radius:12px;padding:7px 14px;font-size:13px;font-weight:800}
+.quizbar .qscore b{color:#F2CE7A;font-size:17px}
+.quizbar .qmsg{flex:1 1 auto;text-align:center;color:#CFE0F7;font-weight:700;font-size:12.8px}
+.qreset{margin-left:auto;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.qreset:hover{background:rgba(255,255,255,.22)}
+.qkey{display:none}
+
+/* 세로 보기(폰) — 퀴즈 보기·터치 영역을 크게 */
+body.view-portrait .quiz{gap:10px}
+body.view-portrait .qcard{padding:13px 13px 12px;gap:8px}
+body.view-portrait .qno{font-size:12px;padding:4px 10px}
+body.view-portrait .qtext{font-size:16.5px !important;line-height:1.36 !important}
+body.view-portrait .qopts{gap:8px;margin-top:9px}
+body.view-portrait .qopt{font-size:15px !important;padding:11px 12px;border-radius:12px;min-height:46px;gap:9px}
+body.view-portrait .qopt .qk{flex-basis:24px;height:24px;font-size:13px;border-radius:8px}
+body.view-portrait .qfeed{font-size:14px !important;line-height:1.45 !important;margin-top:8px}
+body.view-portrait .quizbar{padding:10px 12px;gap:8px 10px;border-radius:14px}
+body.view-portrait .quizbar .qscore{font-size:14px}
+body.view-portrait .quizbar .qmsg{flex:1 1 100%;order:3;font-size:13.5px;text-align:left}
+body.view-portrait .qreset{font-size:14px;padding:9px 14px;min-height:38px}
+
+/* 인쇄 — 퀴즈를 문제지처럼 (정답 표시·채점은 숨김, 맨 아래 정답 한 줄) */
+@media print{
+  .qopt{background:#fff !important;border-color:#CBD8EA !important;color:#14203A !important}
+  .qopt .qk{background:#E7EEF8 !important;color:#1B3566 !important}
+  .qopt.dim{opacity:1 !important}
+  .qfeed{display:none !important}
+  .qreset{display:none !important}
+  .quizbar{background:#fff !important;color:#14203A !important;border:1.5px solid #CBD8EA !important}
+  .quizbar .qscore b{color:#B9820F !important}
+  .quizbar .qmsg{color:#44536B !important}
+  .qkey{display:block !important;font-size:12.5px;font-weight:800;color:#44536B;text-align:right}
+}
+
+/* ===== 이 페이지 전용 미세 조정 ===== */
+.slide .ft a{color:inherit;text-decoration:none}
+.cl-foot a{color:#F2CE7A;font-weight:800;text-decoration:none}
+.f3 .fc h3{font-size:22px}
+.f3 .fc p{font-size:15.2px;line-height:1.55}
+.f3 .fc .foot{font-size:13.2px;line-height:1.42}
+.gc h3{font-size:21px}
+.gc p{font-size:15.2px;line-height:1.5}
+.steps .step b{font-size:17.4px}
+.steps .step span{font-size:14.2px;line-height:1.46}
+.f3{flex:0 0 auto}
+.pillnote{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pillnote span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;color:var(--in1)}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-title">제미나이 노트북을 활용한 책쓰기 소스 요리법</span>
+      <span class="tb-dot">·</span>
+      <span class="tb-sub">달공학당 3차 4주차 · 1교시 · 정장식 소장님</span>
+    </div>
+    <div class="tb-right"><span id="slideNow">01 / 13</span></div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </div>
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 01 표지 -->
+      <section class="slide" id="s1" data-title="표지 — 제미나이 노트북을 활용한 책쓰기 소스 요리법">
+        <div class="cover-grid"></div>
+        <svg class="cv-bars" viewBox="0 0 360 230" aria-hidden="true">
+          <g stroke="rgba(233,185,73,.42)" stroke-width="1.8" fill="none">
+            <path d="M180 115 C 150 115 140 58 104 56"/>
+            <path d="M180 115 C 150 115 140 174 104 174"/>
+            <path d="M180 115 C 210 115 222 58 258 56"/>
+            <path d="M180 115 C 210 115 222 174 258 174"/>
+            <path d="M104 56 C 88 56 82 44 72 40"/>
+            <path d="M258 174 C 274 174 280 186 290 190"/>
+          </g>
+          <rect x="138" y="94" width="84" height="42" rx="12" fill="#E9B949"/>
+          <text x="180" y="121" text-anchor="middle" fill="#0F1B33" font-size="17" font-weight="900" font-family="sans-serif">목차</text>
+          <rect x="44" y="38" width="64" height="36" rx="10" fill="#2C5CA8" stroke="rgba(255,255,255,.35)"/>
+          <text x="76" y="61" text-anchor="middle" fill="#EAF1FC" font-size="13" font-weight="800" font-family="sans-serif">내 자료</text>
+          <rect x="44" y="156" width="64" height="36" rx="10" fill="#2C5CA8" stroke="rgba(255,255,255,.35)"/>
+          <text x="76" y="179" text-anchor="middle" fill="#EAF1FC" font-size="13" font-weight="800" font-family="sans-serif">신뢰 자료</text>
+          <rect x="252" y="38" width="70" height="36" rx="10" fill="#2C5CA8" stroke="rgba(255,255,255,.35)"/>
+          <text x="287" y="61" text-anchor="middle" fill="#EAF1FC" font-size="13" font-weight="800" font-family="sans-serif">참고 자료</text>
+          <rect x="252" y="156" width="70" height="36" rx="10" fill="#5B4FE0" opacity=".92"/>
+          <text x="287" y="179" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="sans-serif">마인드맵</text>
+          <circle cx="72" cy="40" r="5" fill="#E9B949"/><circle cx="290" cy="190" r="5" fill="#E9B949"/>
+          <text x="180" y="220" text-anchor="middle" fill="#9DB4D8" font-size="12" font-weight="700" font-family="sans-serif">소스를 목차별로 발라내는 마인드맵</text>
+        </svg>
+        <div class="cover-in">
+          <div class="cover-top">
+            <span class="cv-pill anim" style="--d:.05">달공학당 3차 4주차 · 12.28</span>
+            <span class="cv-no anim" style="--d:.1">PART 1 · 1교시 · 13</span>
+          </div>
+          <div class="cv-mid" style="max-width:880px">
+            <div class="cv-kick anim" style="--d:.14">제미나이 노트북(NotebookLM)으로 — 목차 먼저, 소스 3분류, 마인드맵으로 소스 요리</div>
+            <h1 class="cv-title anim" style="--d:.2;font-size:70px">제미나이 노트북을 활용한<br><em>책쓰기 소스 요리법</em></h1>
+            <div class="cv-sub anim" style="--d:.28">목차가 먼저다 · 소스 3분류 · MD 20페이지 룰 · 마인드맵 소스 발라내기 · 초고 → 5교</div>
+            <div class="cv-chips anim" style="--d:.36">
+              <span><b>①</b> 목차가 먼저</span>
+              <span><b>②</b> 소스 3분류</span>
+              <span><b>③</b> MD·20룰</span>
+              <span><b>④</b> 마인드맵</span>
+              <span><b>⑤</b> 초고 → 5교</span>
+            </div>
+          </div>
+          <div class="cover-foot">
+            <div><div class="who">정장식 소장님 · AI콘텐츠연구소</div><div class="when">2026-12-28 (월) · 양천공공오 2층(염창역) · 정리: 굿모닝펫_AI작업 · 유희진 부원장님</div></div>
+            <div class="when">원본 · 녹음 (19) · 약 72분</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 강사님 특징 -->
+      <section class="slide" id="s2" data-title="강사님 특징 — 정장식 소장님은 이렇게 강의하셨다">
+        <div class="hd"><div class="tag gold">강사님</div><div class="ht"><div class="kick">전체 전사에서 확인한 실제 말투·설명 방식 — 보이는 대로만</div><h2>정장식 소장님은 이렇게 강의하셨다</h2></div><div class="pg">02 / 13</div></div>
+        <div class="body" style="gap:10px;justify-content:center">
+          <div class="f3">
+            <div class="fc anim" style="--d:.05">
+              <div class="top"><div class="fn">🎬</div><h3>화면 먼저, 즉석 시연</h3></div>
+              <p>“제가 한번 보여 드리겠습니다” — 노트북을 바로 공유해 <b>마인드맵 생성 → 노드 클릭 → 장별 복사·저장</b>까지 그 자리에서 눌러 보며 설명합니다.</p>
+              <div class="foot">“이렇게 나오면 여기서 끝나시거든요.<br>여기서부터가 사실은 작업입니다.”</div>
+            </div>
+            <div class="fc anim" style="--d:.1">
+              <div class="top"><div class="fn">🗣️</div><h3>질문엔 원칙을 한 줄로</h3></div>
+              <p>Q. 목차 자료는 어디에 넣어요? → <b>“여기다 넣으면 돼요.”</b><br>Q. 기획 단계에도 노트북을 쓸까요? → <b>“기획 단계에서는 이 노트북을 이용하지 않습니다.”</b></p>
+              <div class="foot">짧고 분명하게, 예외를 잘라서 답합니다</div>
+            </div>
+            <div class="fc gold anim" style="--d:.15">
+              <div class="top"><div class="fn">🚫</div><h3>“먼저”와 “넣지 마라”</h3></div>
+              <p>목차 없이 글부터 쓰면 <b>“글이 실패”</b>. 자료는 <b>“A4 20페이지 넣지 마라, 폴더에도 20개 이상 넣지 마라.”</b></p>
+              <div class="foot">“글을 잘하는 분들은 목차를 기가 막히게 뽑아내는 능력이 뛰어나다”</div>
+            </div>
+          </div>
+          <div class="quote anim" style="--d:.2;font-size:17px">“초고는 쓰레기여도 된다” — 부족하더라도 <span class="hl">초고를 끝내 놓는 것 자체가 중요</span>하다. 그다음이 AI 편집자 분석, 사람의 경험·팁으로 1고~5교.</div>
+          <div class="goldbar anim" style="--d:.24">설명 순서 — <b>원리(비유) → 화면 시연 → 질문받아 바로 답</b> · 목차는 독자와 내 경험을 잇는 <b>아크(arc)</b></div>
+          <div class="small anim" style="--d:.27;text-align:center">근거: 녹음 (19) 전체 전사에서 실제로 나온 말과 행동만 정리</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>제미나이 노트북을 활용한 책쓰기 소스 요리법</span></div>
+      </section>
+
+      <!-- 03 한눈에 -->
+      <section class="slide" id="s3" data-title="한눈에 — 책쓰기 소스 요리법 오늘의 지도 8갈래">
+        <div class="hd"><div class="tag">한눈에</div><div class="ht"><div class="kick">녹음 (19) 한 장 지도 — 책쓰기 전체 흐름에서 오늘 다룬 것</div><h2>오늘의 지도 — 책쓰기 소스 요리법 8갈래</h2></div><div class="pg">03 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="tw anim" style="--d:.05">
+            <table class="pr md">
+              <thead><tr><th style="width:12%">구분</th><th style="width:27%">핵심</th><th>한 줄 정리</th></tr></thead>
+              <tbody>
+                <tr><td class="grp">도입</td><td class="hk">책은 목차가 먼저다</td><td class="td2">컨셉은 “나의 시선 → 독자의 시선”. 목차는 독자와 내 경험을 잇는 아크(arc)</td></tr>
+                <tr><td class="grp">도입</td><td class="hk">AI 책쓰기의 두 고비</td><td class="td2">① 소스(자료) 준비 ② 초고를 끝내는 것 — 이 둘만 잘하면 책이 된다</td></tr>
+                <tr><td class="grp">소스 준비</td><td class="hk">소스는 섞지 말고 3종류로</td><td class="td2">① 내가 만든 자료 ② 신뢰성 있는 자료 ③ 유튜브·블로그·경쟁사 자료</td></tr>
+                <tr><td class="grp">소스 준비</td><td class="hk">MD 파일·짧게 — 20페이지·20폴더 룰</td><td class="td2">AI는 길면 중간을 대충 읽는다. MD는 가볍고 구조화돼 잘 찾는다</td></tr>
+                <tr><td class="grp">소스 준비</td><td class="hk">노트북에 소스를 먼저</td><td class="td2">검색을 먼저 시키지 말고 내 자료를 먼저 넣고, 관련 자료 검색은 그다음</td></tr>
+                <tr><td class="grp">시연</td><td class="hk">마인드맵 = 소스 요리 도구</td><td class="td2">목차를 넣고 “이 목차대로 마인드맵” → 클릭할수록 파트→장→절로 좁혀지는 요약</td></tr>
+                <tr><td class="grp">시연</td><td class="hk">장별로 긁어 저장 → 폴더 분류</td><td class="td2">“목차 기준으로 폴더 만들고 파일 분류해 줘” → 1장 1절 소스만 들어가게</td></tr>
+                <tr><td class="grp">본문·편집</td><td class="hk">초고는 쓰레기여도 완성</td><td class="td2">초고 완성 후 AI 편집자 분석, 저자가 경험·팁으로 1고~5고</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="goldbar anim" style="--d:.14">구조는 단순합니다 — <b>목차 먼저 → 소스를 3종류로 → MD로 짧게 → 마인드맵으로 발라내기 → 초고를 끝낸다</b></div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>제미나이 노트북을 활용한 책쓰기 소스 요리법</span></div>
+      </section>
+
+      <!-- 04 S1 핵심 요약 -->
+      <section class="slide" id="s4" data-title="S1 핵심 요약 — 목차가 먼저, 소스는 쪼개서, 초고는 끝까지">
+        <div class="hd"><div class="tag">S1 요약</div><div class="ht"><div class="kick">3분 스피치 — 오늘 강의의 뼈대 네 가지</div><h2>목차가 먼저, 소스는 쪼개서, 초고는 끝까지</h2></div><div class="pg">04 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:12px">
+          <div class="grid2">
+            <div class="gc anim" style="--d:.05"><div class="gno">1</div><div><h3>목차가 먼저다</h3><p>컨셉은 <b>“나의 시선 → 독자의 시선”</b>으로 바꾸는 것. 목차는 독자와 내 경험을 잇는 아크(arc). 목차 없이 글부터 쓰면 실패한다.</p></div></div>
+            <div class="gc anim" style="--d:.1"><div class="gno">2</div><div><h3>AI 책쓰기의 두 고비</h3><p>① 소스(자료) 준비 ② 초고를 끝내는 것. <b>“부족하더라도 초고를 끝내놓는 것 자체가 중요하다.”</b></p></div></div>
+            <div class="gc anim" style="--d:.15"><div class="gno">3</div><div><h3>책 DNA를 심는다</h3><p>저자 스타일·목차·컨셉·출간 기획·경쟁사를 함께 주고, <b>“내가 제공하지 않는 자료 갖고 글을 쓰지 않는다.”</b></p></div></div>
+            <div class="gc gold anim" style="--d:.2"><div class="gno">4</div><div><h3>초고 뒤엔 AI 편집자 → 사람이 살을 붙인다</h3><p>컨셉·기획과 대조해 흐름·중복 분석 → 절별로 내 경험·팁을 채워 1고~5고 → 문장 다듬기</p></div></div>
+          </div>
+          <div class="goldbar anim" style="--d:.25">한 줄 — <b>목차(아크)를 먼저 확정하고, 내 자료만 근거로 쓰게 하고, 초고는 부족해도 끝낸다.</b></div>
+          <div class="small anim" style="--d:.28;text-align:center">근거: 녹음 (19) 전체 전사 · 3S 정리</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>㉑ S1 핵심 요약</span></div>
+      </section>
+
+      <!-- 05 S2 소스 요리법 5단계 -->
+      <section class="slide" id="s5" data-title="S2 구조 — 소스 요리법 5단계와 00_·01_·02_ 소스 넘버링">
+        <div class="hd"><div class="tag">S2 구조</div><div class="ht"><div class="kick">소스 요리법 — 목차에서 초고까지 다섯 칸</div><h2>소스 요리법 5단계 — 재료를 목차별로 발라낸다</h2></div><div class="pg">05 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="steps5">
+            <div class="step anim" style="--d:.05"><span class="sn">1</span><b>목차 확정</b><span>컨셉 → 출간 기획 → 목차. <b>기획 단계에서는 노트북을 쓰지 않습니다.</b></span></div>
+            <div class="step anim" style="--d:.09"><span class="sn">2</span><b>소스 3분류</b><span>내가 만든 자료 / 신뢰성 있는 자료 / 참고·경쟁 자료 — <b>섞지 않는다.</b></span></div>
+            <div class="step anim" style="--d:.13"><span class="sn">3</span><b>MD로 짧게</b><span>긴 PDF는 장·절로 쪼개 MD로. <b>A4 20페이지·폴더 20개</b>를 넘기지 않기.</span></div>
+            <div class="step gold anim" style="--d:.17"><span class="sn">4</span><b>노트북 → 마인드맵</b><span>소스를 먼저 넣고, 목차를 넣어 “이 목차대로 마인드맵”. 노드 클릭 → 파트→장→절 요약.</span></div>
+            <div class="step gold anim" style="--d:.21"><span class="sn">5</span><b>저장 → 폴더 분류 → 초고</b><span>장별 복사·텍스트 저장, 목차 기준 폴더 분류. 1장 1절 소스만으로 초고.</span></div>
+          </div>
+          <div class="numrow anim" style="--d:.26">
+            <span class="lab">우리 폴더 정리 예시 · 소스 넘버링</span>
+            <span class="chip"><b>00</b>목차.md</span><span class="arrowx">→</span>
+            <span class="chip"><b>01</b>내가_만든_자료</span>
+            <span class="chip"><b>02</b>신뢰성_있는_자료</span>
+            <span class="chip"><b>03</b>참고·경쟁_자료</span><span class="arrowx">→</span>
+            <span class="chip"><b>10</b>초고</span>
+            <span class="chip"><b>20</b>편집</span>
+          </div>
+          <div class="small anim" style="--d:.3;text-align:center">※ 번호를 붙여 두면 노트북에 넣을 때도, 초고를 쓸 때도 ‘어느 칸의 재료인지’가 바로 보입니다 (우리가 정리한 예시)</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>㉒ S2 구조 — 소스 요리법 5단계</span></div>
+      </section>
+
+      <!-- 06 S2 소스 3종류 + MD -->
+      <section class="slide" id="s6" data-title="S2 소스 — 소스는 3종류로 나누고, MD로 짧게">
+        <div class="hd"><div class="tag">S2 소스</div><div class="ht"><div class="kick">같이 섞으면 AI가 헷갈립니다 — 종류별로 담고, 가볍게 MD로</div><h2>소스는 3종류로 나누고, MD로 짧게</h2></div><div class="pg">06 / 13</div></div>
+        <div class="body" style="gap:10px;justify-content:center">
+          <div class="duo2" style="flex:0 0 auto">
+            <div class="tw anim" style="--d:.05">
+              <table class="pr md">
+                <thead><tr><th style="width:23%">분류</th><th style="width:36%">무엇</th><th>메모</th></tr></thead>
+                <tbody>
+                  <tr><td>① 내가 만든 자료</td><td class="td2">내가 쓴 글 · 내가 한 음성 · 내 블로그 · 내 유튜브</td><td class="td3">바로 소스가 된다 — 먼저 이것부터 모은다</td></tr>
+                  <tr><td>② 신뢰성 있는 자료</td><td class="td2">협회 자료 · 정부 통계 · 근거 있는 공식 자료</td><td class="td3">자료 조사로 보강한다</td></tr>
+                  <tr><td>③ 참고·경쟁 자료</td><td class="td2">유튜브 · 블로그 · 경쟁사 사이트 · PDP 자료</td><td class="td3">섞지 말고 따로 담는다</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rcol">
+              <div class="dcard anim" style="--d:.1"><h3>MD(마크다운)를 쓰는 이유</h3><p><b>① 가볍다</b> — 토큰·컨텍스트 한도 안에서 더 많은 정보를 읽고 쓴다.<br><b>② 구조화돼 있다</b> — 의미 검색으로 원하는 대목을 정확히 찾아 쓴다.</p></div>
+              <div class="dcard gold anim" style="--d:.14"><h3>A4 20페이지 · 폴더 20개 룰</h3><p>“A4 사이즈 20페이지 넣지 마라. 폴더에도 20개 이상 넣지 마라.” 길면 <b>앞뒤만 열심히 보고 중간을 대충 읽는다.</b></p></div>
+            </div>
+          </div>
+          <div class="goldbar anim" style="--d:.2">노트북에 넣을 수 있는 것 — 텍스트 · PDF · 워드 · 구글 드라이브 파일 · 웹사이트 · 유튜브 · 음성 · 사진</div>
+          <div class="viobar anim" style="--d:.24">경쟁사 글은 스타일이 살아 있어 그대로 쓰면 위험 — 노트북에 소스로 넣으면 스타일은 빠지고 <b>정보만</b> 남는 방식으로 쓴다</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>㉓ S2 소스 — 소스 3분류 · MD 20룰</span></div>
+      </section>
+
+      <!-- 07 S2 마인드맵 시연 -->
+      <section class="slide" id="s7" data-title="S2 시연 — 마인드맵으로 목차별 소스 발라내기 6단계">
+        <div class="hd"><div class="tag">S2 시연</div><div class="ht"><div class="kick">“여기서 끝나시거든요. 여기서부터가 사실은 작업입니다.”</div><h2>마인드맵으로 목차별 소스 발라내기</h2></div><div class="pg">07 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="steps">
+            <div class="step anim" style="--d:.05"><span class="sn">1</span><b>그냥 마인드맵</b><span>전체 소스를 핵심 주제로 3단계(1·2·3단계)로 묶어 준다. 여기서 끝내지 않는다.</span></div>
+            <div class="step anim" style="--d:.09"><span class="sn">2</span><b>목차를 넣고 “이 목차대로 마인드맵”</b><span>목차 순서대로 소스를 다시 묶는다.</span></div>
+            <div class="step anim" style="--d:.13"><span class="sn">3</span><b>노드 클릭 → 서머리</b><span>클릭할수록 좁혀지며 파트 → 장 → 절 → 섹션별 요약, 근거 소스 번호 표시.</span></div>
+            <div class="step anim" style="--d:.17"><span class="sn">4</span><b>장별로 복사·텍스트 저장</b><span>마음에 드는 장 요약이 나오면 복사해 텍스트 파일로 저장, 폴더에 넣는다.</span></div>
+            <div class="step gold anim" style="--d:.21"><span class="sn">5</span><b>폴더 분류</b><span>“정리된 전체를 목차 기준으로 폴더로 만들고, 자료를 해당 폴더·파일로 분류해 줘.”</span></div>
+            <div class="step gold anim" style="--d:.25"><span class="sn">6</span><b>1장 1절 소스만으로 쓰기</b><span>“전체가 아니라 1장 1절에 해당하는 본문만 딱 들어가게.”</span></div>
+          </div>
+          <div class="goldbar anim" style="--d:.3">저장하고 지우면 복사·붙여넣기가 쉬워집니다 — 장별로 저장한 뒤에는 앞 결과를 지우고 다음을 돌리세요</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>㉔ S2 시연 — 마인드맵 소스 발라내기</span></div>
+      </section>
+
+      <!-- 08 S2 초고 → 편집 → 5교 -->
+      <section class="slide" id="s8" data-title="S2 본문 — 초고 → AI 편집자 분석 → 사람의 경험으로 1고~5고">
+        <div class="hd"><div class="tag">S2 본문</div><div class="ht"><div class="kick">초고가 쓰레기여도 끝낸다 — 그다음이 편집이고 사람의 몫</div><h2>초고 → AI 편집자 분석 → 사람의 경험으로 1고~5고</h2></div><div class="pg">08 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:12px">
+          <div class="steps4">
+            <div class="step anim" style="--d:.05"><span class="sn">1</span><b>초고 완성</b><span>“부족하더라도 초고를 끝내놓는 것 자체가 중요.” 준비가 잘될수록 초고의 품질이 달라진다.</span></div>
+            <div class="step anim" style="--d:.1"><span class="sn">2</span><b>AI 편집자 분석</b><span>컨셉·출간 기획서와 대조해 도입·중반·후반 흐름이 의도에 맞는지, 중복된 내용은 없는지 전체 분석.</span></div>
+            <div class="step gold anim" style="--d:.15"><span class="sn">3</span><b>사람이 절별로 채운다</b><span>읽으면서 “나의 경험·내가 했던 팁”을 어디에 넣을지 판단 → 1고·2고·3고 … 보통 5교.</span></div>
+            <div class="step gold anim" style="--d:.2"><span class="sn">4</span><b>문장 다듬기</b><span>독자 입장에서 더 쉽고 부드럽게 문장을 다듬어 출판사에 넘긴다.</span></div>
+          </div>
+          <div class="quote anim" style="--d:.25;font-size:17px">책 DNA — 저자 스타일·목차·컨셉·출간 기획·경쟁사를 함께 주고, <span class="hl">내가 제공한 자료만</span> 갖고 글을 쓰게 한다.</div>
+          <div class="warnbar anim" style="--d:.3">기획 단계에서는 노트북을 쓰지 않습니다 — 컨셉·출간 기획·목차가 확정된 다음에야 소스 정리(노트북)로 들어갑니다</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>㉕ S2 본문 — 초고에서 5교까지</span></div>
+      </section>
+
+      <!-- 09 복붙 프롬프트 -->
+      <section class="slide" id="s9" data-title="복붙 프롬프트 — 노트북에 그대로 붙여넣는 다섯 줄">
+        <div class="hd"><div class="tag gold">복붙</div><div class="ht"><div class="kick">노트북에 그대로 복사해 붙여넣는 다섯 줄</div><h2>복붙 프롬프트 — 소스 정리부터 편집 분석까지</h2></div><div class="pg">09 / 13</div></div>
+        <div class="body" style="gap:8px">
+          <div class="prompts">
+            <div class="prompt anim" style="--d:.05"><div class="pno">1</div><div class="ptext">이 노트북의 전체 소스를 핵심 주제별로 마인드맵으로 정리해 줘.</div></div>
+            <div class="prompt anim" style="--d:.09"><div class="pno">2</div><div class="ptext">(붙여넣은 목차) 순서대로 전체 소스를 파트·장별로 다시 묶어 줘.</div></div>
+            <div class="prompt anim" style="--d:.13"><div class="pno">3</div><div class="ptext">지금 정리된 전체 소스를 위 목차를 기준으로 폴더로 만들고, 자료를 해당 폴더·파일로 분류해 줘.</div></div>
+            <div class="prompt anim" style="--d:.17"><div class="pno">4</div><div class="ptext">1장 1절에 해당하는 소스만 근거로 이 절의 초고를 써 줘. 내가 준 자료 외의 정보는 쓰지 마.</div></div>
+            <div class="prompt gold anim" style="--d:.21"><div class="pno">5</div><div class="ptext">이 초고가 컨셉·목차·출간기획 의도에 맞는지, 도입·중반·후반 흐름과 중복을 분석해 줘.</div></div>
+          </div>
+          <div class="small anim" style="--d:.26;text-align:center">②에는 직접 쓴 목차(또는 출간 기획서의 목차)를 그대로 붙여 넣고, ⑤는 초고를 다 쓴 뒤에 붙여넣습니다.</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>㉖ 복붙 프롬프트 5줄</span></div>
+      </section>
+
+      <!-- 10 나에게 적용 -->
+      <section class="slide" id="s10" data-title="나에게 적용 — 굿모닝펫·유희진 부원장님 기준">
+        <div class="hd"><div class="tag gold">나에게 적용</div><div class="ht"><div class="kick">굿모닝펫동물병원 · 유희진 부원장님 기준 — 이번 주에 바로 하는 것</div><h2>나에게 적용 — 병원 자료를 ‘한 권의 책’처럼 정리한다</h2></div><div class="pg">10 / 13</div></div>
+        <div class="body" style="gap:10px;justify-content:center">
+          <div class="apply2">
+            <div class="acol">
+              <div class="sect-label">굿모닝펫에 바로 — 5가지</div>
+              <div class="alist">
+                <div class="ai anim" style="--d:.05"><div class="n">1</div><div><b>소스 3분류로 한 노트북</b><span>① 우리가 만든 것(원장님 칼럼·병원 매뉴얼·보호자 안내문 문안·GHN 건강관리표·강의록) ② 학회 가이드라인·정부·논문 ③ 타 병원·블로그(참고)를 섞지 않고 담기</span></div></div>
+                <div class="ai anim" style="--d:.08"><div class="n">2</div><div><b>‘굿모닝펫 보호자 가이드북’ 목차 먼저</b><span>초진 안내 / 노령견 돌봄 / 구내염·신장·피부 주제별 / 진심경영 멘토링 교재. 기획 단계는 노트북 없이</span></div></div>
+                <div class="ai anim" style="--d:.11"><div class="n">3</div><div><b>MD·짧게, 20페이지·20폴더 룰</b><span>긴 PDF(매뉴얼·강의 자료)는 장·절로 쪼개 MD로. 폴더도 20개를 넘기지 않기</span></div></div>
+                <div class="ai anim" style="--d:.14"><div class="n">4</div><div><b>내 자료 먼저, 검색은 그다음</b><span>노트북에 우리 자료를 먼저 넣고, 관련 최신 자료만 노트북 안에서 검색해 보강</span></div></div>
+                <div class="ai gold anim" style="--d:.17"><div class="n">5</div><div><b>초고는 AI, 살은 우리</b><span>장별 초고는 AI가 쓰되, 경험·병원 사례·원장님 코멘트의 결은 사람이 채워 5교</span></div></div>
+              </div>
+            </div>
+            <div class="acol">
+              <div class="sect-label">우리 작업과 연결</div>
+              <div class="con4">
+                <div class="con anim" style="--d:.1"><span class="ctag">댕냥현실노트</span><b>시리즈 목차 먼저 → EP별 초고</b><span>체크보드·카드뉴스·블로그 원고를 목차·소스 3분류로. 링크·한 장·영상 3종 세트와 묶기</span></div>
+                <div class="con anim" style="--d:.13"><span class="ctag">AI 사원팀</span><b>규칙·매뉴얼도 MD로 쪼개 소스로</b><span>사서함·스킬의 소스 창고로. 규칙 문서(형식지)와 병원 경험(암묵지)을 나눠 담기</span></div>
+                <div class="con anim" style="--d:.16"><span class="ctag">원장님 코멘트 · 펫메이트</span><b>문장의 결은 병원에서만 나온다</b><span>코멘트·애프터케어 안내는 암묵지. 원문은 공지방에만, 외부 도구·공개 폴더에 넣지 않기</span></div>
+                <div class="con anim" style="--d:.19"><span class="ctag">진심경영 멘토링</span><b>참관·멘토링 자료를 한 권 교재로</b><span>목차 기준으로 재편하고, 타 병원 공유 자료도 소스 3분류로 정리</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="warnbar anim" style="--d:.24">지키는 선 — ① 보호자·환자 개인정보와 원장님 코멘트 원문(공지방 한정)은 외부 도구·공개 폴더에 넣지 않기 ② 타인 강의록·경쟁사 자료는 그대로 옮기지 말고 정보만 참고 ③ 금액·발송·확정은 승인 후</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>⑩ 나에게 적용 — 굿모닝펫 · 유희진</span></div>
+      </section>
+
+      <!-- 11 같이 들으신 분 적용 -->
+      <section class="slide" id="s11" data-title="같이 들으신 분 적용 — 오늘부터 4단계와 첫 실행 3단계">
+        <div class="hd"><div class="tag gold">함께 적용</div><div class="ht"><div class="kick">달공학당 동기분들 · 1인 사업자 · 강사 · 전문가 누구나 — 오늘 바로</div><h2>같이 들으신 분 적용 — 오늘부터 4단계</h2></div><div class="pg">11 / 13</div></div>
+        <div class="body" style="gap:8px">
+          <div class="ap4">
+            <div class="ap anim" style="--d:.05"><div class="ic">📥</div><div><b class="t">1. 노트북 하나 만들고 ‘내가 만든 자료’부터</b><span class="tx">내 글·내 음성·내 블로그·내 유튜브 — 남의 자료보다 내 것부터.</span><span class="line">먼저 이걸 모은다</span><span class="eg">내 글 3개 · 내 음성 1개 · 내 블로그 글</span></div></div>
+            <div class="ap anim" style="--d:.1"><div class="ic">🪶</div><div><b class="t">2. MD로 가볍게 준비 — 20페이지·20폴더 룰</b><span class="tx">긴 PDF는 장·절로 쪼개서. AI가 중간을 대충 읽지 않게.</span><span class="line">A4 20페이지 · 폴더 20개를 넘기지 않기</span><span class="eg">장·절별로 쪼갠 Markdown 메모</span></div></div>
+            <div class="ap anim" style="--d:.15"><div class="ic">🧭</div><div><b class="t">3. 목차를 적어 “이 목차대로 마인드맵”</b><span class="tx">파트·장별 클릭해 요약 → 장별로 복사·텍스트 저장 → 폴더 분류.</span><span class="line">전체 → 파트 → 장 → 절로 좁혀 가며</span><span class="eg">쓰고 싶은 목차 5줄부터</span></div></div>
+            <div class="ap gold anim" style="--d:.2"><div class="ic">🏁</div><div><b class="t">4. 목차별 소스로 초고를 끝낸다</b><span class="tx">초고는 부족해도 완성이 먼저. 그다음 경험·팁을 채워 5교.</span><span class="line">초고 → 편집자 분석 → 사람의 살</span><span class="eg">1장 1절 소스만 근거로</span></div></div>
+          </div>
+          <div class="goldbar anim" style="--d:.24">첫 실행 3단계 (오늘 30분) — ① 내 글·음성 3개만 모아 노트북에 넣기 &nbsp;② 쓰고 싶은 글·책 목차 5줄 적기 &nbsp;③ “이 목차대로 마인드맵” 한 번 돌려 보기</div>
+          <div class="warnbar anim" style="--d:.28">주의 세 줄 — ① 기획 단계에서는 노트북을 쓰지 않기 ② 소스는 섞지 말고 3종류로 ③ 개인정보·타인 글은 그대로 넣지 않기</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>⑪ 같이 들으신 분 적용</span></div>
+      </section>
+
+      <!-- 12 복습 퀴즈 -->
+      <section class="slide" id="s12" data-title="복습 퀴즈 — 오늘 배운 것 4문항 (탭해서 풀기)">
+        <div class="hd"><div class="tag vio">복습 퀴즈</div><div class="ht"><div class="kick">보기를 탭하면 바로 채점 — 정답·해설·점수가 나옵니다</div><h2>오늘의 복습 퀴즈 4문항</h2></div><div class="pg">12 / 13</div></div>
+        <div class="body" style="gap:8px">
+          <div class="quiz" id="quiz">
+            <div class="qcard anim" style="--d:.05" data-answer="b">
+              <div class="qno">Q1</div>
+              <div class="qbody">
+                <p class="qtext">정장식 소장님이 책을 쓸 때 가장 ‘먼저’ 하라고 한 것은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>초고를 끝까지 쓴다</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>목차를 먼저 쓴다</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>표지를 먼저 만든다</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>출판사를 먼저 정한다</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">목차는 독자와 내 경험을 잇는 아크(arc). 목차 없이 글부터 쓰면 실패한다.</span></div>
+              </div>
+            </div>
+            <div class="qcard anim" style="--d:.09" data-answer="b">
+              <div class="qno">Q2</div>
+              <div class="qbody">
+                <p class="qtext">AI에게 소스를 넣을 때 소장님이 말한 기준은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>300쪽 PDF를 통째로 넣는다</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>A4 20페이지·폴더 20개를 넘기지 않는다</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>한 폴더에 50개 이상 넣는다</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>길수록 좋다</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">AI는 길면 앞뒤만 열심히 보고 중간을 대충 읽는다 — MD로 가볍고 짧게.</span></div>
+              </div>
+            </div>
+            <div class="qcard anim" style="--d:.13" data-answer="d">
+              <div class="qno">Q3</div>
+              <div class="qbody">
+                <p class="qtext">소스 3종류에 해당하지 않는 것은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>내가 만든 자료</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>신뢰성 있는 자료</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>유튜브·블로그·경쟁사 자료</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>남의 책을 통째로 복사한 원문</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">내가 만든 자료 / 신뢰성 있는 자료 / 참고·경쟁 자료 — 세 종류를 섞지 않고 따로 담는다.</span></div>
+              </div>
+            </div>
+            <div class="qcard anim" style="--d:.17" data-answer="b">
+              <div class="qno">Q4</div>
+              <div class="qbody">
+                <p class="qtext">노트북(NotebookLM) 사용 순서로 맞는 것은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>검색 먼저 → 소스는 나중에</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>소스를 먼저 → 관련 자료 검색은 그다음</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>소스 없이 질문만 한다</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>기획 단계에서 먼저 만든다</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">자료를 먼저 주고 그다음 관련 정보를 검색하게 해야 내 자료가 빠지지 않는다. 기획 단계에서는 노트북을 쓰지 않는다.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="quizbar anim" style="--d:.22">
+            <div class="qscore" id="quizScore">점수 <b>0</b> / 4</div>
+            <div class="qmsg" id="quizMsg">보기를 탭하면 바로 채점됩니다</div>
+            <button type="button" class="qreset" id="quizReset">↺ 다시 풀기</button>
+          </div>
+          <div class="qkey">정답 · Q1 B / Q2 B / Q3 D / Q4 B</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님</span><span>⑫ 복습 퀴즈 4문항</span></div>
+      </section>
+
+      <!-- 13 정리 · 다음 단계 -->
+      <section class="slide closing" id="s13" data-title="정리 · 다음 단계 — 목차가 먼저다, 초고는 끝까지">
+        <div class="cover-grid2"></div>
+        <div class="cl-in">
+          <div class="cl-kick anim" style="--d:.05">정리 · 다음 단계 · 달공학당 3차 4주차 1교시</div>
+          <div class="cl-title anim" style="--d:.12">목차가 먼저다,<br><em>초고는 끝까지</em></div>
+          <div class="cl-box">
+            <div class="cl-item anim" style="--d:.22"><b>오늘</b><span>목차 5줄 적고<br>소스 3분류 시작</span></div>
+            <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>보호자 가이드북 목차 확정<br>노트북에 우리 자료 먼저</span></div>
+            <div class="cl-item anim" style="--d:.34"><b>늘</b><span>20페이지·20폴더 룰<br>기획 단계엔 노트북 없이</span></div>
+          </div>
+          <div class="cl-cheer anim" style="--d:.5">글을 잘하는 분들은 목차를 기가 막히게 뽑아냅니다.<br>소스를 종류별로 나누고 가볍게 담아 — <b>목차별로 발라내고, 초고는 부족해도 끝까지.</b><br>정장식 소장님 세션을 응원합니다. 📚</div>
+          <div class="cl-foot"><span>달공학당 3차 4주차 · 1교시 · 정장식 소장님 「제미나이 노트북을 활용한 책쓰기 소스 요리법」</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-28 · <a href="../">← 웹 슬라이드 모음</a></span></div>
+        </div>
+      </section>
+
+    </div><!-- /stage -->
+  </div><!-- /viewport -->
+
+  <div id="controls">
+    <button class="cbtn" id="btnPrev" title="이전 (←)">◀ 이전</button>
+    <button class="cbtn primary" id="btnNext" title="다음 (→)">다음 ▶</button>
+    <div id="dots" aria-label="슬라이드 이동"></div>
+    <span class="csep"></span>
+    <button class="cbtn" id="btnIdx" title="목차 (O)">☰ 목차</button>
+    <button class="cbtn" id="btnFirst" title="처음으로 (Home)">↺ 처음</button>
+    <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ 전체화면</button>
+    <button class="cbtn" id="btnPrint" type="button" title="인쇄 · PDF 저장 (Ctrl+P)">🖨️ 인쇄 / PDF</button>
+    <span id="kbHint">← → 이동 · F 전체화면 · O 목차</span>
+  </div>
+</div>
+
+<div id="idxPanel" aria-hidden="true">
+  <div class="idx-card">
+    <div class="idx-head"><b>제미나이 노트북을 활용한 책쓰기 소스 요리법 — 목차</b><button id="idxClose" type="button">✕ 닫기</button></div>
+    <div class="idx-grid" id="idxGrid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var fill = document.getElementById('progressFill');
+  var elNow = document.getElementById('slideNow');
+  var dotsWrap = document.getElementById('dots');
+  var idxPanel = document.getElementById('idxPanel');
+  var idxGrid = document.getElementById('idxGrid');
+  var idx = 0;
+
+  slides.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button';
+    d.setAttribute('aria-label', '슬라이드 ' + (i+1));
+    d.title = (i+1) + '. ' + (s.dataset.title || '');
+    d.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function pad(n){ return (n<10?'0':'') + n; }
+  function go(i){
+    if(i < 0) i = 0;
+    if(i > N-1) i = N-1;
+    idx = i;
+    slides.forEach(function(s, j){ s.classList.toggle('on', j === idx); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    elNow.textContent = pad(idx+1) + ' / ' + pad(N);
+    fill.style.width = ((idx) / (N-1) * 100) + '%';
+    if(idxIdxItems) idxIdxItems.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
+  }
+  var idxIdxItems = null;
+
+  function next(){ if(idx < N-1) go(idx+1); }
+  function prev(){ if(idx > 0) go(idx-1); }
+
+  function fit(){
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    stage.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  document.getElementById('btnFirst').addEventListener('click', function(){ go(0); });
+  document.getElementById('btnFs').addEventListener('click', function(){
+    var el = document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  });
+  function toggleIdx(){ idxPanel.classList.toggle('open'); idxPanel.setAttribute('aria-hidden', idxPanel.classList.contains('open') ? 'false' : 'true'); }
+  document.getElementById('btnIdx').addEventListener('click', toggleIdx);
+  document.getElementById('idxClose').addEventListener('click', toggleIdx);
+  idxPanel.addEventListener('click', function(e){ if(e.target === idxPanel) toggleIdx(); });
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'idx-item'; b.type = 'button';
+    b.innerHTML = '<span class="no">' + pad(i+1) + '</span><span>' + (s.dataset.title || ('슬라이드 ' + (i+1))) + '</span>';
+    b.addEventListener('click', function(){ go(i); toggleIdx(); });
+    idxGrid.appendChild(b);
+  });
+  idxIdxItems = Array.prototype.slice.call(idxGrid.children);
+
+  document.addEventListener('keydown', function(e){
+    var tg = e.target;
+    if(tg && tg.closest && tg.closest('button,a,input,select,textarea') && (e.key === ' ' || e.key === 'Enter')) return;
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); next(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(N-1); }
+    else if(e.key === 'f' || e.key === 'F'){ document.getElementById('btnFs').click(); }
+    else if(e.key === 'o' || e.key === 'O'){ toggleIdx(); }
+    else if(e.key === 'Escape' && idxPanel.classList.contains('open')){ toggleIdx(); }
+  });
+
+  var sx = null;
+  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
+  }, {passive:true});
+  viewport.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('button,a,input,select,textarea,label')) return;
+    var r = viewport.getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.28) prev();
+    else if(e.clientX - r.left > r.width * 0.72) next();
+  });
+
+  fit();
+  go(0);
+  setTimeout(fit, 50);
+})();
+</script>
+<!-- orientation-toggle:begin -->
+<style id="ot-style">
+/* ===== 가로 보기 / 세로 보기 공통 토글 (모든 웹슬라이드 공통 블록) ===== */
+#otToggle{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:2px;flex:0 0 auto;font-family:inherit}
+#otToggle button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#CFE3EF;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+#otToggle button[aria-pressed="true"]{background:#22D3EE;color:#06212E;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+#otToggle button:focus-visible{outline:2px solid #F6C453;outline-offset:1px}
+
+body.view-portrait{height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important;background:#04101A!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain!important;overscroll-behavior-x:none!important;touch-action:pan-y pinch-zoom}
+body.view-portrait #viewport{overscroll-behavior-y:contain!important;overscroll-behavior-x:none!important}
+body.view-portrait #app{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}
+body.view-portrait #topbar{position:sticky!important;top:0;z-index:80;height:46px!important;min-height:46px!important;padding:0 10px!important;gap:6px!important}
+body.view-portrait #topbar .tb-sub,body.view-portrait #topbar .tb-dot,body.view-portrait #topbar #slideTitle{display:none!important}
+body.view-portrait #topbar .tb-title{font-size:12px!important;overflow:hidden;text-overflow:ellipsis}
+body.view-portrait #topbar #slideNow{font-size:12px!important}
+body.view-portrait #progress{display:none!important}
+body.view-portrait #viewport{position:static!important;overflow:visible!important;flex:none!important;height:auto!important;min-height:0!important;background:transparent!important;padding:10px 10px 108px!important;touch-action:auto!important}
+body.view-portrait #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:560px!important;height:auto!important;margin:0 auto!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:block!important}
+body.view-portrait #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;overflow:visible!important;border-radius:16px!important;margin:0 0 14px!important;padding:18px 15px 14px!important;box-shadow:0 8px 26px rgba(0,0,0,.32);animation:none!important;page-break-inside:auto!important}
+body.view-portrait #stage .slide.leaving{opacity:1!important;transform:none!important;visibility:visible!important}
+body.view-portrait #stage .anim,body.view-portrait #stage .slide.on .anim{animation:none!important;opacity:1!important;transform:none!important;visibility:visible!important}
+body.view-portrait #stage .slide *{box-sizing:border-box!important;overflow-wrap:anywhere!important}
+body.view-portrait #stage img,body.view-portrait #stage video,body.view-portrait #stage canvas,body.view-portrait #stage svg,body.view-portrait #stage iframe{max-width:100%!important}
+body.view-portrait #stage img,body.view-portrait #stage video{height:auto!important;object-fit:contain!important}
+body.view-portrait #stage .ft{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;margin-top:14px!important;padding-top:8px!important;border-top:1px solid rgba(127,151,166,.28);font-size:10.5px!important;line-height:1.4!important;flex-wrap:wrap!important;gap:4px 10px!important}
+body.view-portrait #stage .slide > .hd{height:auto!important;min-height:0!important;padding:0!important;margin-bottom:10px!important;flex-wrap:wrap!important}
+body.view-portrait #stage .ot-fs{font-size:var(--ot-fs)!important;line-height:var(--ot-lh,1.35)!important}
+body.view-portrait #stage .ot-col{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;gap:10px!important;flex:0 0 auto!important;min-height:0!important;height:auto!important}
+body.view-portrait #stage .ot-col > *{grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important}
+body.view-portrait #stage .ot-wrap{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;grid-template-rows:none!important;gap:8px!important;flex:0 0 auto!important;height:auto!important}
+body.view-portrait #stage .ot-wrap > *{grid-column:auto!important;grid-row:auto!important;min-width:0!important}
+body.view-portrait #stage .ot-stack{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:10px!important;flex:0 0 auto!important;height:auto!important;min-height:0!important}
+body.view-portrait #stage .ot-stack > *{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;align-self:stretch!important}
+body.view-portrait #stage .ot-static{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important}
+body.view-portrait #stage .ot-decor{display:none!important}
+body.view-portrait #stage .ot-fitw{width:100%!important;min-width:0!important;max-width:100%!important}
+body.view-portrait #stage .ot-break{white-space:normal!important;word-break:break-word!important;overflow-wrap:anywhere!important}
+body.view-portrait #stage .ot-shrink{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+body.view-portrait #stage .ot-flexwrap{flex-wrap:wrap!important;white-space:normal!important;flex:0 0 auto!important;height:auto!important}
+body.view-portrait #stage .ot-scroll{overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch}
+body.view-portrait #stage .ot-scrollwrap{overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch;border-radius:10px}
+body.view-portrait #stage .ot-scrollwrap > table{margin:0!important}
+body.view-portrait #stage .slide table th,body.view-portrait #stage .slide table td{overflow-wrap:normal!important;word-break:keep-all!important}
+body.view-portrait #stage .cv-net{width:200px!important;height:200px!important;align-self:center!important;margin:0 auto 4px!important}
+body.view-portrait #stage .ot-hide{display:none!important}
+body.view-portrait #rotateBox{display:none!important}
+body.view-portrait #stage .toks{display:none!important}
+body.view-portrait #stage .slide{scroll-margin-top:56px}
+body.view-portrait #controls{position:fixed!important;left:0;right:0;bottom:0;z-index:90;background:rgba(8,22,34,.94);border-top:1px solid rgba(255,255,255,.16);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;justify-content:center;gap:5px!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.view-portrait #controls #dots,body.view-portrait #controls #kbHint,body.view-portrait #controls .csep,body.view-portrait #controls #btnFs,body.view-portrait #controls #btnPrint,body.view-portrait #controls #btnPlay,body.view-portrait #controls #btnRestart{display:none!important}
+body.view-portrait #controls .cbtn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24);color:#E8F4FA;font-size:12px;padding:9px 10px}
+body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3EE;color:#06212E}
+@media print{body.view-portrait #controls{display:none!important}}
+</style>
+<script id="ot-script">
+(function(){
+  'use strict';
+  if (window.__otInit) return; window.__otInit = true;
+  var KEY = 'slide_view_mode_dalgong_v1';
+  var body = document.body;
+  var topbar = document.getElementById('topbar');
+  var tbRight = topbar && topbar.querySelector('.tb-right');
+  if (!tbRight) { tbRight = topbar; }
+  if (!tbRight) return;
+
+  /* ---- 토글 버튼 ---- */
+  var wrap = document.createElement('div');
+  wrap.id = 'otToggle';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', '보기 방향');
+  var btnL = document.createElement('button');
+  var btnP = document.createElement('button');
+  btnL.type = btnP.type = 'button';
+  btnL.textContent = '가로 보기'; btnP.textContent = '세로 보기';
+  btnL.title = '가로 보기 (원래 슬라이드 화면)';
+  btnP.title = '세로 보기 (폰 세로 1열 카드형)';
+  wrap.appendChild(btnL); wrap.appendChild(btnP);
+  tbRight.insertBefore(wrap, tbRight.firstChild);
+
+  function lsGet(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function lsSet(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+
+  var active = false;
+  var added = [];
+  function mark(el, cls){ if(!el.classList.contains(cls)){ el.classList.add(cls); added.push([el, cls]); } }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#stage .slide'));
+  if (!slides.length) return;
+
+  function eachInSlides(fn){
+    slides.forEach(function(s){
+      fn(s, s);
+      var all = s.querySelectorAll('*');
+      for (var i=0;i<all.length;i++) fn(all[i], s);
+    });
+  }
+  function directText(el){
+    var t = '';
+    for (var n=el.firstChild; n; n=n.nextSibling) if (n.nodeType===3) t += n.nodeValue;
+    return t.trim().length > 0;
+  }
+
+  /* ---- 세로 보기 진입 ---- */
+  function enter(){
+    if (active) return;
+    active = true;
+
+    // 1) 글자 크기 스냅샷 (가로 배치 상태의 계산값 기준)
+    var fonts = [];
+    eachInSlides(function(el){
+      if (el === document.body) return;
+      if (!directText(el)) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none') return;
+      var fs = parseFloat(cs.fontSize);
+      if (!fs) return;
+      var lh = parseFloat(cs.lineHeight);
+      if (isNaN(lh)) lh = fs * 1.35;
+      var nfs = fs;
+      if (fs > 18) nfs = Math.min(34, 18 + (fs - 18) * 0.30);
+      else if (fs < 11) nfs = 11;
+      if (Math.abs(nfs - fs) > 0.25) fonts.push([el, nfs, Math.max(lh / fs, 1.12)]);
+    });
+
+    body.classList.remove('view-landscape');
+    body.classList.add('view-portrait');
+    try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch(e){}
+
+    fonts.forEach(function(f){
+      var el = f[0];
+      el.style.setProperty('--ot-fs', f[1].toFixed(1) + 'px');
+      el.style.setProperty('--ot-lh', f[2].toFixed(2));
+      mark(el, 'ot-fs');
+    });
+
+    reflow();
+    hook();
+    // 자동 재생 덱은 세로 보기에서 멈춘다 (쌓인 카드를 읽는 동안 슬라이드가 넘어가지 않게)
+    var bp = document.getElementById('btnPlay');
+    if (bp && /일시정지|⏸/.test(bp.textContent || '')) { try { bp.click(); } catch(e){} }
+    window.scrollTo(0, 0);
+    var onIdx = 0;
+    for (var i=0;i<slides.length;i++) if (slides[i].classList.contains('on')) { onIdx = i; break; }
+    var hm = (location.hash || '').match(/^#slide-(\d+)$/i);
+    if (hm){ var hi = parseInt(hm[1], 10) - 1; if (hi >= 0 && hi < slides.length) onIdx = hi; }
+    setTimeout(function(){ updateCurrent(onIdx, false); if (hm){
+      restoring = Date.now() + 900;
+      updateCurrent(onIdx, false); scrollToSlide(onIdx, false);
+      setTimeout(function(){ scrollToSlide(onIdx, false); }, 350);
+    } }, 30);
+  }
+
+  var wraps = [];
+  function wrapTable(t){
+    if (t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('ot-scrollwrap')) return;
+    var w = document.createElement('div');
+    w.className = 'ot-scrollwrap';
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+    t.style.width = 'max-content';
+    var nw = Math.max(t.scrollWidth, t.offsetWidth) + 2;
+    t.style.width = '';
+    t.style.minWidth = nw + 'px';
+    wraps.push([w, t]);
+  }
+  function reflow(){
+    var sw = (slides[0].clientWidth || 360);
+    // 푸터는 흐름 안으로
+    eachInSlides(function(el){
+      if (el.classList.contains('ft')) mark(el, 'ot-static');
+    });
+    // 절대 위치 요소: 글자·미디어 없으면 장식(숨김), 있으면 흐름 안으로
+    eachInSlides(function(el){
+      if (el === slides[0] || el.classList.contains('slide')) return;
+      var cs = getComputedStyle(el);
+      if (cs.position !== 'absolute' && cs.position !== 'fixed') return;
+      if (el.classList.contains('ft')) return;
+      var txt = (el.textContent || '').trim();
+      var hasMedia = !!el.querySelector('img,video,canvas,svg,iframe') || /^(IMG|VIDEO|CANVAS|SVG|IFRAME)$/.test(el.tagName);
+      if (!txt && !hasMedia) mark(el, 'ot-decor');
+      else mark(el, 'ot-static');
+    });
+    // 다단 그리드 1열화 · 가로 flex 묶음 세로 쌓기
+    eachInSlides(function(el){
+      if (el.classList.contains('slide')) return;
+      if (isHidden(el)) return;
+      var cs = getComputedStyle(el);
+      var d = cs.display;
+      if (d === 'grid' || d === 'inline-grid'){
+        var tracks = cs.gridTemplateColumns.split(' ').filter(function(t){ return t && t !== 'none'; });
+        if (tracks.length >= 2){
+          mark(el, (el.children.length >= 8 ? 'ot-wrap' : 'ot-col'));
+        }
+        return;
+      }
+      if (d === 'flex' || d === 'inline-flex'){
+        if (cs.flexDirection.indexOf('row') !== 0) return;
+        if (cs.flexWrap === 'wrap' || cs.flexWrap === 'wrap-reverse') return;
+        var kids = Array.prototype.filter.call(el.children, function(k){ return !isHidden(k); });
+        if (kids.length < 2) return;
+        var cw = el.clientWidth || 1;
+        var wide = [], tiny = [];
+        kids.forEach(function(k){ var w = k.getBoundingClientRect().width; if (w >= cw * 0.22) wide.push(k); else tiny.push(k); });
+        var squeeze = false;
+        if (wide.length < 2 && kids.length >= 2 && kids.length <= 6){
+          var rich = 0;
+          kids.forEach(function(k){
+            if ((k.textContent || '').replace(/\s+/g, '').length >= 12 || k.querySelector('img,picture,video,svg')) rich++;
+          });
+          var maxkw = 0;
+          kids.forEach(function(k){ var w = k.getBoundingClientRect().width; if (w > maxkw) maxkw = w; });
+          squeeze = (rich >= Math.ceil(kids.length * 0.8) && maxkw < cw * 0.5);
+        }
+        if (wide.length < 2 && !squeeze) return;
+        mark(el, 'ot-stack');
+        tiny.forEach(function(k){
+          var t = (k.textContent || '').trim();
+          if (!t || /^[→↓↔⇄⇒›»>·•—\-\|]+$/.test(t)) mark(k, 'ot-hide');
+        });
+      }
+    });
+    // 넘침·고정 높이 보정 (몇 번 반복)
+    for (var pass = 0; pass < 3; pass++){
+      eachInSlides(function(el, slide){
+        if (el === slide || isHidden(el)) return;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none') return;
+        var r = el.getBoundingClientRect();
+        var sr = slide.getBoundingClientRect();
+        if (r.width > slide.clientWidth + 1 || r.right > sr.right - 6){
+          if (el.tagName === 'TABLE' && r.width > slide.clientWidth + 1){ wrapTable(el); return; }
+          if (cs.display === 'inline') return;
+          mark(el, 'ot-fitw');
+        }
+        var ownText = directText(el) || el.children.length === 0;
+        if (ownText && cs.whiteSpace !== 'normal' && el.scrollWidth > el.clientWidth + 2){
+          mark(el, 'ot-break');
+        }
+        if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 3 && (cs.overflowY !== 'visible' || (el.children.length > 0 && cs.display !== 'inline'))){
+          mark(el, 'ot-shrink');
+        }
+        if ((cs.display === 'flex' || cs.display === 'inline-flex') && cs.flexDirection.indexOf('row') === 0 && el.scrollWidth > el.clientWidth + 2){
+          mark(el, 'ot-flexwrap');
+        }
+      });
+    }
+  }
+  function isHidden(el){
+    if (!el || el.nodeType !== 1) return true;
+    if (el.classList.contains('ot-decor') || el.classList.contains('ot-hide')) return true;
+    var cs = getComputedStyle(el);
+    return cs.display === 'none' || cs.visibility === 'hidden';
+  }
+
+  /* ---- 가로 보기 복귀 ---- */
+  function exit(){
+    if (!active) return;
+    active = false;
+    added.forEach(function(p){ p[0].classList.remove(p[1]); });
+    added = [];
+    wraps.forEach(function(p){
+      var w = p[0], t = p[1];
+      t.style.minWidth = '';
+      if (w.parentNode){ w.parentNode.insertBefore(t, w); w.parentNode.removeChild(w); }
+    });
+    wraps = [];
+    eachInSlides(function(el){
+      if (el.style.getPropertyValue('--ot-fs')) el.style.removeProperty('--ot-fs');
+      if (el.style.getPropertyValue('--ot-lh')) el.style.removeProperty('--ot-lh');
+    });
+    body.classList.remove('view-portrait');
+    body.classList.add('view-landscape');
+    try { document.documentElement.style.overscrollBehaviorY = ''; } catch(e){}
+    window.scrollTo(0, 0);
+    try {
+      var dts = document.querySelectorAll('#dots .dot');
+      if (dts.length === slides.length && dts[cur] && !dts[cur].classList.contains('on')) dts[cur].click();
+    } catch(e){}
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  /* ---- 세로 보기 내비게이션 (카드 스크롤) ---- */
+  var cur = 0;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function setCounter(i){
+    var elNow = document.getElementById('slideNow');
+    if (!elNow) return;
+    var txt = elNow.textContent || '';
+    var m = txt.match(/^\s*(\d+)/);
+    if (m && parseInt(m[1], 10) === i + 1) return;
+    elNow.textContent = pad(i + 1) + ' / ' + pad(slides.length) + txt.replace(/^\s*\d+\s*\/\s*\d+/, '');
+  }
+  function paint(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(sl, j){ sl.classList.toggle('on', j === cur); });
+    var dots = document.querySelectorAll('#dots .dot');
+    if (dots.length === slides.length && dots[cur] && !dots[cur].classList.contains('on')){
+      try { dots[cur].click(); } catch(e){}
+    }
+    setCounter(cur);
+    var fill = document.getElementById('progressFill');
+    if (fill) fill.style.width = (slides.length > 1 ? cur / (slides.length - 1) * 100 : 100) + '%';
+    try { if (('#slide-' + (cur + 1)) !== location.hash) history.replaceState(null, '', '#slide-' + (cur + 1)); } catch(e){}
+  }
+  function scrollToSlide(i, smooth){
+    var top = slides[i].getBoundingClientRect().top + window.pageYOffset - 56;
+    if (smooth) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    else window.scrollTo(0, Math.max(0, top));
+  }
+  function updateCurrent(i, scroll){
+    paint(i);
+    if (scroll) scrollToSlide(cur, true);
+  }
+  function nav(delta){ updateCurrent(cur + delta, true); }
+  function hook(){}
+  // 스크롤하면 현재 카드 표시를 갱신
+  var ticking = false;
+  var restoring = 0;
+  window.addEventListener('scroll', function(){
+    if (!active || ticking || Date.now() < restoring) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var best = 0, bestD = Infinity;
+      slides.forEach(function(sl, i){
+        var d = Math.abs(sl.getBoundingClientRect().top - 60);
+        if (d < bestD){ bestD = d; best = i; }
+      });
+      if (best !== cur) paint(best);
+    });
+  }, { passive: true });
+
+  // 캡처 단계에서 기존 슬라이드 내비게이션을 세로 스크롤로 돌린다
+  document.addEventListener('click', function(e){
+    if (!active) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var ctl = t.closest('#btnPrev,#btnNext,#btnFirst,#btnRestart');
+    if (ctl){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (ctl.id === 'btnPrev') nav(-1);
+      else if (ctl.id === 'btnNext') nav(1);
+      else updateCurrent(0, true);
+      return;
+    }
+    var idxItem = t.closest('.idx-item');
+    if (idxItem && idxItem.parentNode){
+      var i = Array.prototype.indexOf.call(idxItem.parentNode.children, idxItem);
+      if (i >= 0) setTimeout(function(){ updateCurrent(i, true); }, 20);
+      return;
+    }
+    if (t.closest('#topbar,#controls,#otToggle,#idxPanel,#rotateBox')) return;
+    if (t.closest('a,button,input,select,textarea,label,video,audio,summary,details')) return;
+    if (t.closest('#viewport')){ e.stopImmediatePropagation(); }
+  }, true);
+  // 세로 보기: 세로 스크롤 중에는 좌우 스와이프로 장이 넘어가지 않는다 (가로 우세 제스처만 전환으로 인정)
+  var otTx = null, otTy = null;
+  document.addEventListener('touchstart', function(e){
+    if (!active || !e.touches || !e.touches.length) return;
+    otTx = e.touches[0].clientX; otTy = e.touches[0].clientY;
+    if (e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function(e){
+    if (active && e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  document.addEventListener('touchend', function(e){
+    if (!active) return;
+    var inView = e.target && e.target.closest && e.target.closest('#viewport');
+    if (inView){
+      var t = e.changedTouches && e.changedTouches[0];
+      var dx = t ? t.clientX - otTx : 0, dy = t ? t.clientY - otTy : 0;
+      var horizontalSwipe = Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 60;
+      e.stopImmediatePropagation();
+      otTx = otTy = null;
+      if (horizontalSwipe && !(e.target.closest('a,button,input,select,textarea,label,video,audio'))){ nav(dx < 0 ? 1 : -1); }
+    }
+    otTx = otTy = null;
+  }, { capture: true, passive: true });
+  document.addEventListener('keydown', function(e){
+    if (!active) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown'){ e.stopImmediatePropagation(); e.preventDefault(); nav(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp'){ e.stopImmediatePropagation(); e.preventDefault(); nav(-1); }
+    else if (k === 'Home'){ e.stopImmediatePropagation(); e.preventDefault(); updateCurrent(0, true); }
+    else if (k === 'End'){ e.stopImmediatePropagation(); e.preventDefault(); updateCurrent(slides.length - 1, true); }
+  }, true);
+
+  function render(mode){
+    var p = mode === 'portrait';
+    btnL.setAttribute('aria-pressed', p ? 'false' : 'true');
+    btnP.setAttribute('aria-pressed', p ? 'true' : 'false');
+  }
+  function setMode(mode, save){
+    if (mode === 'portrait'){
+      render('portrait');
+      enter();
+      if (save) lsSet('portrait');
+    } else {
+      exit();
+      render('landscape');
+      if (save) lsSet('landscape');
+    }
+  }
+  btnL.addEventListener('click', function(){ setMode('landscape', true); });
+  btnP.addEventListener('click', function(){ setMode('portrait', true); });
+
+  // 초기 상태: 저장값이 있으면 그대로, 없으면 좁은 화면(폰)은 세로 보기로 시작
+  var saved = lsGet();
+  var isNarrow = (window.innerWidth || document.documentElement.clientWidth || 0) <= 760;
+  if (saved === 'portrait' || (!saved && isNarrow)){
+    setMode('portrait', false);
+  } else {
+    body.classList.add('view-landscape');
+    render('landscape');
+    var hm0 = (location.hash || '').match(/^#slide-(\d+)$/i);
+    if (hm0){
+      var hi0 = parseInt(hm0[1], 10) - 1;
+      if (hi0 >= 0 && hi0 < slides.length) setTimeout(function(){
+        var dts0 = document.querySelectorAll('#dots .dot');
+        if (dts0.length === slides.length && dts0[hi0]) dts0[hi0].click();
+      }, 60);
+    }
+  }
+})();
+</script>
+<!-- orientation-toggle:end -->
+
+<script>
+(function(){
+  'use strict';
+  /* ===== 복습 퀴즈: 탭 즉시 채점 · 해설 · 누적 점수 · 다시 풀기 ===== */
+  var quiz = document.getElementById('quiz');
+  if (quiz){
+    var cards = Array.prototype.slice.call(quiz.querySelectorAll('.qcard'));
+    var total = cards.length;
+    var score = 0, answered = 0;
+    var scoreEl = document.getElementById('quizScore');
+    var msgEl = document.getElementById('quizMsg');
+    var resetBtn = document.getElementById('quizReset');
+    var idleMsg = '보기를 탭하면 바로 채점됩니다';
+    function refresh(){
+      scoreEl.innerHTML = '점수 <b>' + score + '</b> / ' + total;
+      if (answered === total){
+        if (score === total) msgEl.textContent = '만점! 오늘 강의를 완벽하게 기억하고 계시네요 🎉';
+        else if (score >= total - 1) msgEl.textContent = '거의 다 맞혔어요! 틀린 문항의 해설을 한 번 더 보세요.';
+        else msgEl.textContent = '해설을 읽고 다시 한 번 풀어 보세요.';
+      }
+    }
+    cards.forEach(function(card){
+      var answer = card.getAttribute('data-answer');
+      var opts = Array.prototype.slice.call(card.querySelectorAll('.qopt'));
+      var feed = card.querySelector('.qfeed');
+      var res = feed.querySelector('.qres');
+      opts.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (card.getAttribute('data-done') === '1') return;
+          card.setAttribute('data-done', '1');
+          answered++;
+          var pick = btn.getAttribute('data-opt');
+          var right = (pick === answer);
+          if (right) score++;
+          opts.forEach(function(b){
+            var o = b.getAttribute('data-opt');
+            if (o === answer) b.classList.add('correct');
+            else if (b === btn) b.classList.add('wrong');
+            else b.classList.add('dim');
+          });
+          res.textContent = right ? '정답!' : ('아쉽지만 오답 — 정답은 ' + answer.toUpperCase() + '!');
+          feed.classList.add('show');
+          feed.classList.add(right ? 'ok' : 'no');
+          refresh();
+        });
+      });
+    });
+    resetBtn.addEventListener('click', function(){
+      score = 0; answered = 0;
+      cards.forEach(function(card){
+        card.removeAttribute('data-done');
+        var feed = card.querySelector('.qfeed');
+        feed.classList.remove('show'); feed.classList.remove('ok'); feed.classList.remove('no');
+        feed.querySelector('.qres').textContent = '';
+        Array.prototype.forEach.call(card.querySelectorAll('.qopt'), function(b){
+          b.classList.remove('correct'); b.classList.remove('wrong'); b.classList.remove('dim');
+        });
+      });
+      msgEl.textContent = idleMsg;
+      refresh();
+    });
+    refresh();
+  }
+})();
+</script>
+
+<!-- dalgong-tail:begin -->
+<style id="dalgong-tail">
+@media screen{
+  /* 세로 보기(폰) 하단 버튼 — 터치 영역을 키우고, 인쇄 / PDF 버튼도 보여 준다 */
+  html body.view-portrait #controls #btnFirst{display:none !important}
+  html body.view-portrait #controls #btnPrint{display:inline-flex !important}
+  html body.view-portrait #controls .cbtn{font-size:13.5px !important;padding:11px 13px !important;min-height:42px}
+}
+</style>
+<script>
+(function(){
+  'use strict';
+  // 인쇄 직전에는 세로 보기(view-portrait) 오버라이드를 잠시 벗겨, 폰에서도 A4 가로 · 1장=1쪽으로 찍히게 한다
+  function toPrintLandscape(){
+    var b = document.body;
+    if (b.classList.contains('view-portrait')){ b.classList.remove('view-portrait'); b.classList.add('dalgong-print-tmp'); }
+  }
+  function restoreAfterPrint(){
+    var b = document.body;
+    if (b.classList.contains('dalgong-print-tmp')){ b.classList.remove('dalgong-print-tmp'); b.classList.add('view-portrait'); }
+  }
+  window.addEventListener('beforeprint', toPrintLandscape);
+  window.addEventListener('afterprint', restoreAfterPrint);
+  var bp = document.getElementById('btnPrint');
+  if (bp){
+    bp.addEventListener('click', function(){
+      toPrintLandscape();
+      try { window.print(); } finally { setTimeout(restoreAfterPrint, 600); }
+    });
+  }
+})();
+</script>
+<!-- dalgong-tail:end -->
+</body>
+</html>

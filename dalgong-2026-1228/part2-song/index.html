@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F1850">
+<title>나의 경험가게 만들기 — 習而時學之 不亦說乎 · 달공학당 3차 4주차 송영우 교수님 웹 슬라이드</title>
+<meta name="description" content="달공학당 3차 4주차(2026-12-28) 2교시 · 송영우 교수님 「나의 경험가게 만들기 — 習而時學之 不亦說乎」 — 學而時習之↔習而時學之, 형식지↔암묵지, AI 5단계 실전 워크플로우(메타 프롬프트→딥리서치→교차검증→NotebookLM→PRD·MD·룰→클로드 리뷰→오버나이트), 경험가게 7대 엔진과 MVP 현황, 복붙 프롬프트 4종, 나에게 적용과 같이 들으신 분 적용, 복습 퀴즈를 담은 웹 슬라이드 13장.">
+<meta name="robots" content="noindex, nofollow">
+<!-- 카톡·SNS 공유 미리보기 (og:image 1200×630) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="달공학당 웹 슬라이드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="나의 경험가게 만들기 — 習而時學之 不亦說乎 · 송영우 교수님 (13장)">
+<meta property="og:description" content="형식지→암묵지 · 習而時學之 · 메타 프롬프트 · 교차 검증 · 경험가게 7대 엔진과 MVP 현황 — 달공학당 3차 4주차 2교시">
+<meta property="og:url" content="https://t01051327575-bit.github.io/Gcn/dalgong-2026-1228/part2-song/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/Gcn/dalgong-2026-1228/part2-song/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="나의 경험가게 만들기 — 習而時學之 不亦說乎 · 송영우 교수님 강의 웹 슬라이드 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="나의 경험가게 만들기 — 習而時學之 不亦說乎 · 송영우 교수님 (13장)">
+<meta name="twitter:description" content="형식지→암묵지 · 習而時學之 · 메타 프롬프트 · 교차 검증 · 경험가게 7대 엔진과 MVP 현황 — 달공학당 3차 4주차 2교시">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/Gcn/dalgong-2026-1228/part2-song/og.png?v=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+*{box-sizing:border-box}
+:root{
+  --in0:#0F1B33; --in1:#1B3566; --in2:#2C5CA8; --in3:#5C87D6;
+  --lav:#E7EEF8; --lav2:#D2DEF2; --paper:#F6F9FD; --ink:#14203A; --ink2:#44536B;
+  --gold:#B9820F; --gold2:#E9B949; --gold-bg:#FBF3DC; --line:#CBD8EA;
+  --vio:#5B4FE0; --vio-bg:#EEEDFD;
+  --red:#B44444; --red-bg:#FBEDED;
+}
+html,body{height:100%;margin:0;background:#091325}
+body{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#fff;overflow:hidden}
+button{font-family:inherit}
+h1,h2,h3,h4,b,strong,small,p,div,span,li{word-break:keep-all}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{position:relative;flex:0 0 auto;height:40px;background:linear-gradient(90deg,#0F1B33,#1B3566 55%,#2C5CA8);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-size:12px;letter-spacing:-.01em;z-index:5}
+.tb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+.tb-title{font-weight:800;color:#fff}
+.tb-dot{color:#8FA9D8}
+.tb-sub{color:#B9CBEA}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#slideNow{color:#F2CE7A;font-weight:800}
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#2C5CA8,#5B4FE0 60%,#E9B949);transition:width .25s ease;border-radius:0 3px 3px 0}
+
+#viewport{position:relative;flex:1 1 auto;min-height:0;background:radial-gradient(1200px 680px at 50% 44%,#122346 0%,#091325 74%);overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
+  background:var(--paper);overflow:hidden;border-radius:10px;box-shadow:0 26px 80px rgba(0,0,0,.55);font-size:15px;color:var(--ink)}
+
+.slide{position:absolute;inset:0;padding:34px 44px 30px 44px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;
+  display:flex;flex-direction:column;background:var(--paper)}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide.on .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex:0 0 auto}
+.hd .tag{flex:0 0 auto;background:var(--in1);color:#fff;font-weight:900;font-size:15px;padding:8px 14px;border-radius:12px;letter-spacing:.01em}
+.hd .tag.gold{background:var(--gold)}
+.hd .tag.vio{background:var(--vio)}
+.hd .ht{min-width:0}
+.hd .kick{font-size:12.5px;font-weight:800;color:var(--in2);letter-spacing:.02em}
+.hd h2{margin:2px 0 0;font-size:30px;line-height:1.2;letter-spacing:-.02em;color:var(--in0)}
+.hd .pg{margin-left:auto;font-size:12.5px;color:#7C8DA8;font-weight:800;white-space:nowrap}
+.ft{position:absolute;left:44px;right:44px;bottom:12px;display:flex;justify-content:space-between;font-size:11.5px;color:#7C8DA8;font-weight:700}
+
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+
+/* ===== cover ===== */
+#s1{background:radial-gradient(1000px 620px at 80% 14%,#2C5CA8 0%,#1B3566 44%,#0B1730 100%);padding:0;color:#fff}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.cover-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:52px 64px 44px}
+.cover-top{display:flex;justify-content:space-between;align-items:center}
+.cv-pill{display:inline-block;background:rgba(233,185,73,.16);border:1.5px solid rgba(233,185,73,.7);color:#F2CE7A;font-size:15px;font-weight:800;padding:9px 18px;border-radius:999px}
+.cv-no{font-size:14px;font-weight:800;color:#A8C0E8;letter-spacing:.14em}
+.cv-mid{margin-top:auto;margin-bottom:auto;max-width:790px}
+.cv-kick{font-size:19px;font-weight:800;color:#B6CBEC;letter-spacing:.01em;margin-bottom:12px}
+.cv-title{font-size:84px;line-height:1.07;letter-spacing:-.035em;font-weight:900;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.cv-title em{font-style:normal;color:#F2CE7A}
+.cv-sub{margin-top:20px;font-size:23px;font-weight:700;color:#D2E0F7;letter-spacing:-.01em}
+.cv-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cv-chips span{font-size:15.5px;font-weight:800;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}
+.cv-chips span b{color:#F2CE7A}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cover-foot .who{font-size:20px;font-weight:900;color:#EAF1FC}
+.cover-foot .when{font-size:13.5px;color:#9DB4D8;margin-top:6px}
+.cv-bars{position:absolute;right:44px;bottom:108px;width:330px;height:200px;z-index:1;opacity:.9}
+
+/* ===== generic ===== */
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center;flex:1;min-height:0}
+.big-quote{font-size:26px;line-height:1.42;font-weight:900;color:var(--in0);letter-spacing:-.02em}
+.big-quote .hl{background:linear-gradient(transparent 55%,#F2D68A 55%);padding:0 3px}
+ul.dots{margin:0;padding-left:20px}
+ul.dots li{margin:7px 0;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+ul.dots li b{color:var(--in1)}
+.small{font-size:12.5px;color:#6F829B;font-weight:600}
+.quote{font-size:19px;line-height:1.48;font-weight:800;color:var(--in0);background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--in2);border-radius:12px;padding:14px 18px}
+.quote .hl{background:linear-gradient(transparent 55%,#F2D68A 55%);padding:0 2px}
+.note{font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* 3 function cards */
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(16,35,70,.06)}
+.fc .top{display:flex;align-items:center;gap:10px}
+.fc .fn{width:46px;height:46px;border-radius:14px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fc h3{margin:0;font-size:24px;letter-spacing:-.02em;color:var(--in0)}
+.fc .eq{margin-top:14px;font-size:26px;font-weight:900;color:var(--in1);letter-spacing:-.02em;line-height:1.25}
+.fc .eq em{font-style:normal;color:var(--gold)}
+.fc p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.fc .foot{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--in2)}
+.fc.gold{border-color:#E0C077;background:linear-gradient(180deg,#FFFDF4,#FBF4DC)}
+.fc.gold .fn{background:#fff;color:var(--gold)}
+.fc.vio{border-color:#C5BFF5;background:linear-gradient(180deg,#FBFAFF,#EFEDFD)}
+.fc.vio .fn{background:#fff;color:var(--vio)}
+
+/* grid2 cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 18px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 16px rgba(16,35,70,.05)}
+.gc .gno{flex:0 0 40px;height:40px;border-radius:12px;background:var(--lav);color:var(--in1);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
+.gc h3{margin:0;font-size:19px;color:var(--in0);letter-spacing:-.02em}
+.gc p{margin:4px 0 0;font-size:14px;line-height:1.48;color:var(--ink2)}
+.gc.gold{background:var(--gold-bg);border-color:#E0C077}
+
+/* two cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px}
+.dcard.gold{background:var(--gold-bg);border-color:#E0C077}
+.dcard.vio{background:var(--vio-bg);border-color:#C5BFF5}
+.dcard h3{margin:0 0 6px;font-size:19px;color:var(--in0);letter-spacing:-.02em}
+.dcard p{margin:4px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.dcard p b{color:var(--in1)}
+
+/* apply / share cards */
+.ap4{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;align-content:center}
+.ap{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:13px;align-items:center}
+.ap .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--lav);color:var(--in1);display:flex;align-items:center;justify-content:center;font-size:23px}
+.ap b.t{font-size:18.5px;color:var(--in0);display:block;letter-spacing:-.01em}
+.ap .tx{font-size:15px;color:var(--ink2);line-height:1.5;display:block;margin-top:4px}
+.ap .line{display:block;font-size:13.8px;color:#7A5410;font-weight:700;margin-top:5px}
+.ap .eg{display:block;font-size:13.6px;color:var(--in2);font-weight:700;margin-top:5px;background:var(--lav);border-radius:8px;padding:4px 9px}
+.warnbar{margin-top:10px;background:var(--red-bg);border:1.5px solid #E2B6B6;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#7A2B2B;text-align:center}
+.goldbar{margin-top:10px;background:var(--gold-bg);border:1.5px solid #E0C077;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#6A4F0A;text-align:center}
+.viobar{margin-top:10px;background:var(--vio-bg);border:1.5px solid #C5BFF5;border-radius:12px;padding:10px 16px;font-size:13.8px;font-weight:800;color:#3A2F8F;text-align:center}
+
+/* closing */
+.slide.closing{background:radial-gradient(900px 560px at 20% 15%,#2C5CA8 0%,#172F5C 50%,#0B1730 100%);color:#fff;padding:0}
+.cover-grid2{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.12))}
+.cl-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:46px 64px 36px}
+.cl-kick{font-size:16px;font-weight:800;color:#B6CBEC;letter-spacing:.02em}
+.cl-title{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:14px 0 0}
+.cl-title em{font-style:normal;color:#F2CE7A}
+.cl-box{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cl-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:12px 13px 14px}
+.cl-item b{display:block;font-size:13px;color:#F2CE7A;font-weight:800}
+.cl-item span{display:block;font-size:15.5px;font-weight:800;margin-top:4px}
+.cl-cheer{margin-top:auto;font-size:20px;line-height:1.55;font-weight:700;color:#DDE0FB;border-left:5px solid #E9B949;padding-left:22px}
+.cl-cheer b{color:#F2CE7A}
+.cl-foot{display:flex;justify-content:space-between;margin-top:20px;font-size:12.5px;color:#A5ABDF}
+
+/* ===== controls ===== */
+#controls{flex:0 0 auto;background:var(--paper);border-top:1px solid #D2DEF2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:8px 10px;z-index:6}
+.cbtn{appearance:none;-webkit-appearance:none;border:1px solid #B5C6E0;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.cbtn:hover{border-color:var(--in2);color:var(--in1)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn:focus-visible,.dot:focus-visible{outline:2px solid var(--in2);outline-offset:2px}
+.cbtn.primary{background:var(--in1);border-color:var(--in1);color:#fff}
+.cbtn.primary:hover{background:#122A54;color:#fff}
+#dots{display:flex;gap:5px;align-items:center;margin:0 6px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:#BFD0E6;cursor:pointer;padding:0;transition:all .2s}
+.dot.on{background:var(--in2);width:26px;border-radius:6px}
+#kbHint{font-size:11.5px;color:#6F829B;white-space:nowrap}
+.csep{width:1px;height:20px;background:#D2DEF2;margin:0 2px}
+@media(max-width:700px){#kbHint{display:none} #topbar .tb-sub{display:none} #topbar .tb-dot{display:none}}
+
+#idxPanel{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(9,19,37,.76);padding:18px}
+#idxPanel.open{display:flex}
+.idx-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.idx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.idx-head b{font-size:20px;color:var(--in0)}
+.idx-head button{border:1px solid #B5C6E0;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idx-item{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.idx-item:hover{border-color:var(--in2)}
+.idx-item .no{flex:0 0 26px;height:26px;border-radius:8px;background:var(--lav);color:var(--in1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.idx-item.on{border-color:var(--in2);background:var(--lav)}
+@media(max-width:700px){.idx-grid{grid-template-columns:1fr}}
+
+/* ===== ai-structure additions ===== */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800;color:var(--in1)}
+.pills span.off{background:var(--lav);border-color:#B5C6E0}
+.eyebrow{font-size:12.5px;font-weight:800;color:var(--in2);letter-spacing:.02em;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.step .sn{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--lav);color:var(--in1);font-weight:900;align-items:center;justify-content:center;font-size:15px}
+.step b{display:block;margin-top:8px;font-size:16.5px;color:var(--in0);letter-spacing:-.01em}
+.step span{display:block;margin-top:4px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.step.gold{background:linear-gradient(180deg,#FFFDF4,#FBF4DC);border-color:#E0C077}
+
+table.pr{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.42}
+table.pr th{background:var(--in1);color:#fff;font-weight:800;padding:8px 12px;text-align:left;font-size:14px;letter-spacing:.01em}
+table.pr td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle;background:#fff}
+table.pr td:first-child{font-weight:900;color:var(--in0);white-space:nowrap}
+table.pr td.td2{color:var(--ink2)}
+table.pr td.td3{color:#5A4712;font-weight:700;background:#FFFCF2}
+table.pr tr.goldrow td{background:#FFFCF2}
+table.pr tr:nth-child(odd) td{background:#FAFCFF}
+table.pr tr:nth-child(odd) td.td3{background:#FFFDF5}
+table.pr.big{font-size:16.5px}
+table.pr.big th{font-size:15px;padding:11px 14px}
+table.pr.big td{padding:13px 14px}
+.tw{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(16,35,70,.06)}
+
+.flow3{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:0;align-items:stretch}
+.fbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fbox .fh{display:inline-flex;align-items:center;gap:6px;background:var(--in1);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;align-self:flex-start}
+.fbox .q{font-size:15px;font-weight:800;color:var(--in0);background:var(--lav);border-radius:10px;padding:8px 10px;line-height:1.4}
+.fbox .cap{font-size:12.5px;color:var(--ink2);font-weight:700}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--in2);font-weight:900;padding:0 4px}
+.pb{display:flex;flex-direction:column;gap:5px}
+.pb .row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink2)}
+.pb .lab{width:38px;color:var(--in0)}
+.pb .bar{height:18px;border-radius:6px;background:linear-gradient(90deg,#C3D0E4,#A8BBD9)}
+.pb .row.sel .bar{background:linear-gradient(90deg,#2C5CA8,#5B4FE0)}
+.pb .pct{width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.pb .selchip{font-size:11.5px;background:var(--vio);color:#fff;border-radius:999px;padding:2px 8px;font-weight:800}
+.loopbar{margin-top:8px;background:var(--in1);color:#EAF1FC;border-radius:999px;text-align:center;font-size:13.5px;font-weight:800;padding:7px 12px}
+
+.mem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;flex:1;min-height:0}
+.mcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 11px;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(16,35,70,.05)}
+.mchip{display:inline-block;align-self:flex-start;background:var(--vio-bg);border:1px solid #C5BFF5;color:#3A2F8F;font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.mcard b.mt{display:block;margin-top:8px;font-size:18px;color:var(--in0);letter-spacing:-.02em;line-height:1.3}
+.mcard span.mx{display:block;margin-top:5px;font-size:14.5px;color:var(--ink2);line-height:1.5;font-weight:600}
+.mcard code{display:block;margin-top:auto;padding-top:6px;font-family:inherit;font-size:13.8px;color:var(--in2);font-weight:800;background:var(--lav);border-radius:8px;padding:6px 9px;line-height:1.35}
+.mcard.gold{border-color:#E0C077;background:linear-gradient(180deg,#FFFEFA,#FBF4DC)}
+.mcard.gold .mchip{background:#fff;border-color:#E0C077;color:#7A5410}
+
+/* ===== 🖨️ 인쇄 / PDF 저장 — A4 가로 1장 = 슬라이드 1장 (화면 표시는 그대로) ===== */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  html{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #topbar,#controls,#progress,#dots,#kbHint,#idxPanel{display:none!important}
+  #app{display:block!important;height:auto!important;overflow:visible!important}
+  #viewport{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;flex:none!important}
+  #viewport>*:not(#stage){display:none!important}
+  #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;height:auto!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+  #stage,#stage *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+  #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:1280px!important;height:720px!important;zoom:.84!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
+  #stage .slide:last-of-type{break-after:auto!important;page-break-after:auto!important}
+}
+
+
+/* ===== dalgong part2 — 보라빛 팔레트 ===== */
+:root{
+  --in0:#1F1850; --in1:#3A2F8F; --in2:#5B4FE0; --in3:#8E85F0;
+  --lav:#ECEAFB; --lav2:#D8D3F4; --paper:#F8F7FE; --ink:#1D1A3A; --ink2:#4C4870;
+  --gold:#B9820F; --gold2:#E9B949; --gold-bg:#FBF3DC; --line:#D6D1F0;
+  --vio:#5B4FE0; --vio-bg:#EEEDFD;
+  --red:#B44444; --red-bg:#FBEDED;
+}
+html,body{background:#120F2E}
+#topbar{background:linear-gradient(90deg,#1F1850,#3A2F8F 55%,#5B4FE0)}
+#progressFill{background:linear-gradient(90deg,#3A2F8F,#8E85F0 60%,#E9B949)}
+#viewport{background:radial-gradient(1200px 680px at 50% 44%,#221B57 0%,#120F2E 74%)}
+#s1{background:radial-gradient(1000px 620px at 80% 14%,#5B4FE0 0%,#3A2F8F 44%,#1B1541 100%)}
+.slide.closing{background:radial-gradient(900px 560px at 20% 15%,#5B4FE0 0%,#34297F 50%,#1A1542 100%)}
+html body.view-portrait{background:#0D0A24 !important}
+
+/* ===== 공통 추가 ===== */
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.steps5 .step{padding:12px 12px 12px}
+.steps5 .step b{font-size:15.5px;margin-top:7px}
+.steps5 .step span{font-size:12.7px;line-height:1.45}
+.steps .step span em{font-style:normal;color:var(--gold);font-weight:900}
+.prompts{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.prompt{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--in2);border-radius:12px;padding:11px 16px}
+.prompt .pno{flex:0 0 34px;height:34px;border-radius:10px;background:var(--in1);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.prompt .ptext{font-size:15.6px;line-height:1.52;font-weight:700;color:var(--in0);letter-spacing:-.01em}
+.prompt.gold{border-left-color:var(--gold);background:#FFFDF5}
+.prompt.gold .pno{background:var(--gold)}
+.f3 .fc h3{font-size:22px}
+.f3 .fc p{font-size:15.2px;line-height:1.55}
+.f3 .fc .foot{font-size:13.2px;line-height:1.42}
+.gc h3{font-size:21px}
+.gc p{font-size:15.2px;line-height:1.5}
+.steps .step b{font-size:17.4px}
+.steps .step span{font-size:14.2px;line-height:1.46}
+.duo2{display:grid;grid-template-columns:1.04fr .96fr;gap:14px;min-height:0;align-items:start}
+.tw table.pr.md{font-size:15px}
+.tw table.pr.md th{font-size:13.8px;padding:9px 12px}
+.tw table.pr.md td{padding:8px 12px}
+
+/* AI 5단계 워크플로우 */
+.flow5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fstep{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 12px;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(20,16,60,.06)}
+.fstep .fh{display:flex;align-items:center;gap:7px}
+.fstep .fno{flex:0 0 30px;height:30px;border-radius:9px;background:var(--in1);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.fstep b.fname{font-size:15.8px;color:var(--in0);letter-spacing:-.02em;line-height:1.25}
+.fstep p{margin:8px 0 0;font-size:13.2px;line-height:1.48;color:var(--ink2)}
+.fstep .say{margin-top:8px;background:var(--lav);border-radius:9px;padding:6px 8px;font-size:12.8px;font-weight:800;color:var(--in1);line-height:1.4}
+.fstep.gold{background:linear-gradient(180deg,#FFFDF4,#FBF3DC);border-color:#E0C077}
+.fstep.gold .fno{background:var(--gold)}
+.flowline{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.flowline span.fp{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;color:var(--in1);white-space:nowrap}
+.flowline span.fp b{color:var(--gold)}
+.flowline span.fa{color:var(--in3);font-weight:900}
+
+/* 경험가게 7대 엔진 */
+.eng7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.eng{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 9px 9px;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(20,16,60,.05)}
+.eng .en{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--lav);color:var(--in1);font-weight:900;font-size:13px;align-items:center;justify-content:center}
+.eng b{display:block;margin-top:7px;font-size:14.2px;color:var(--in0);letter-spacing:-.02em;line-height:1.25}
+.eng span{display:block;margin-top:4px;font-size:11.8px;line-height:1.4;color:var(--ink2)}
+.eng.core{background:linear-gradient(180deg,#FFFDF4,#FBF3DC);border-color:#E0C077}
+.eng.core .en{background:var(--gold);color:#fff}
+.mvp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mv{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px}
+.mv b{display:block;font-size:12px;font-weight:900;color:var(--in2);letter-spacing:.01em}
+.mv span{display:block;margin-top:3px;font-size:13px;color:var(--ink2);line-height:1.4;font-weight:700}
+
+/* 같이 들으신 분 적용 — 체크리스트 */
+.checkrow{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.checkrow span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.2px;font-weight:800;color:var(--in1)}
+.checkrow span i{font-style:normal;color:var(--gold);margin-right:4px;font-weight:900}
+
+/* ===== 복습 퀴즈 ===== */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;min-height:0}
+.qcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 9px;display:flex;gap:9px;align-items:flex-start}
+.qno{flex:0 0 auto;background:var(--in1);color:#fff;font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 9px;margin-top:1px}
+.qbody{flex:1;min-width:0}
+.qtext{margin:0;font-size:15.4px;font-weight:900;color:var(--in0);line-height:1.34;letter-spacing:-.01em}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.qopt{display:flex;align-items:center;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;font-size:13.4px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.3;width:100%}
+.qopt .qk{flex:0 0 19px;height:19px;border-radius:6px;background:var(--lav);color:var(--in1);font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center}
+.qopt:hover{border-color:var(--in2)}
+.qopt.correct{border-color:#2E8C5A;background:#EAF7EF;color:#1B5A38}
+.qopt.correct .qk{background:#2E8C5A;color:#fff}
+.qopt.wrong{border-color:#C86A6A;background:#FBEDED;color:#8A2B2B}
+.qopt.wrong .qk{background:#C86A6A;color:#fff}
+.qopt.dim{opacity:.5}
+.qfeed{margin-top:6px;font-size:12.4px;line-height:1.4;font-weight:700;color:var(--ink2);display:none}
+.qfeed.show{display:block}
+.qfeed.ok .qres{color:#1B5A38}
+.qfeed.no .qres{color:#8A2B2B}
+.qfeed .qres{color:var(--in1)}
+.quizbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--in1);color:#fff;border-radius:12px;padding:7px 14px;font-size:13px;font-weight:800}
+.quizbar .qscore b{color:#F2CE7A;font-size:17px}
+.quizbar .qmsg{flex:1 1 auto;text-align:center;color:#DCD8F8;font-weight:700;font-size:12.8px}
+.qreset{margin-left:auto;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.qreset:hover{background:rgba(255,255,255,.22)}
+.qkey{display:none}
+
+body.view-portrait .quiz{gap:10px}
+body.view-portrait .qcard{padding:13px 13px 12px;gap:8px}
+body.view-portrait .qno{font-size:12px;padding:4px 10px}
+body.view-portrait .qtext{font-size:16.5px !important;line-height:1.36 !important}
+body.view-portrait .qopts{gap:8px;margin-top:9px}
+body.view-portrait .qopt{font-size:15px !important;padding:11px 12px;border-radius:12px;min-height:46px;gap:9px}
+body.view-portrait .qopt .qk{flex-basis:24px;height:24px;font-size:13px;border-radius:8px}
+body.view-portrait .qfeed{font-size:14px !important;line-height:1.45 !important;margin-top:8px}
+body.view-portrait .quizbar{padding:10px 12px;gap:8px 10px;border-radius:14px}
+body.view-portrait .quizbar .qscore{font-size:14px}
+body.view-portrait .quizbar .qmsg{flex:1 1 100%;order:3;font-size:13.5px;text-align:left}
+body.view-portrait .qreset{font-size:14px;padding:9px 14px;min-height:38px}
+
+@media print{
+  .qopt{background:#fff !important;border-color:#CBD8EA !important;color:#14203A !important}
+  .qopt .qk{background:#E7EEF8 !important;color:#1B3566 !important}
+  .qopt.dim{opacity:1 !important}
+  .qfeed{display:none !important}
+  .qreset{display:none !important}
+  .quizbar{background:#fff !important;color:#14203A !important;border:1.5px solid #CBD8EA !important}
+  .quizbar .qscore b{color:#B9820F !important}
+  .quizbar .qmsg{color:#44536B !important}
+  .qkey{display:block !important;font-size:12.5px;font-weight:800;color:#44536B;text-align:right}
+}
+ul.dots li{font-size:16.4px;line-height:1.5}
+.dcard h3{font-size:20.5px}
+.dcard p{font-size:15.6px}
+.mcard b.mt{font-size:19px}
+.mcard span.mx{font-size:15.4px}
+.f3{flex:0 0 auto}
+.slide .ft a{color:inherit;text-decoration:none}
+.cl-foot a{color:#F2CE7A;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-title">나의 경험가게 만들기 — 習而時學之 不亦說乎</span>
+      <span class="tb-dot">·</span>
+      <span class="tb-sub">달공학당 3차 4주차 · 2교시 · 송영우 교수님</span>
+    </div>
+    <div class="tb-right"><span id="slideNow">01 / 13</span></div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </div>
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 01 표지 -->
+      <section class="slide" id="s1" data-title="표지 — 나의 경험가게 만들기 · 習而時學之 不亦說乎">
+        <div class="cover-grid"></div>
+        <svg class="cv-bars" viewBox="0 0 360 230" aria-hidden="true">
+          <path d="M70 64 L96 28 H264 L290 64 Z" fill="#E9B949" opacity=".95"/>
+          <rect x="70" y="64" width="220" height="14" rx="4" fill="#E9B949"/>
+          <g fill="#3A2F8F">
+            <rect x="98" y="32" width="18" height="44"/><rect x="140" y="32" width="18" height="44"/>
+            <rect x="182" y="32" width="18" height="44"/><rect x="224" y="32" width="18" height="44"/>
+          </g>
+          <rect x="82" y="78" width="196" height="110" rx="12" fill="#221B57" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/>
+          <rect x="112" y="94" width="136" height="40" rx="10" fill="#E9B949"/>
+          <text x="180" y="121" text-anchor="middle" fill="#1F1850" font-size="20" font-weight="900" font-family="sans-serif">경험가게</text>
+          <text x="180" y="158" text-anchor="middle" fill="#D2E0F7" font-size="13" font-weight="800" font-family="sans-serif">암묵지 → 상품 → 판매대</text>
+          <text x="180" y="216" text-anchor="middle" fill="#9DB4D8" font-size="12" font-weight="700" font-family="sans-serif">경험 시장 · 상품 · 주문 · 카톡 링크</text>
+        </svg>
+        <div class="cover-in">
+          <div class="cover-top">
+            <span class="cv-pill anim" style="--d:.05">달공학당 3차 4주차 · 12.28</span>
+            <span class="cv-no anim" style="--d:.1">PART 2 · 2교시 · 13</span>
+          </div>
+          <div class="cv-mid">
+            <div class="cv-kick anim" style="--d:.14">AI 시대의 습이시학지 불역열호 — 나의 경험을 상품으로</div>
+            <h1 class="cv-title anim" style="--d:.2">나의 경험가게<br><em>만들기</em></h1>
+            <div class="cv-sub anim" style="--d:.28">習而時學之 不亦說乎 — 이미 익숙해진 것을 때때로 다시 배움의 자세로 탐구하면 또한 기쁘지 아니한가</div>
+            <div class="cv-chips anim" style="--d:.36">
+              <span><b>①</b> 형식지→암묵지</span>
+              <span><b>②</b> 習而時學之</span>
+              <span><b>③</b> 메타 프롬프트</span>
+              <span><b>④</b> 교차 검증</span>
+              <span><b>⑤</b> 경험가게</span>
+            </div>
+          </div>
+          <div class="cover-foot">
+            <div><div class="who">송영우 교수님 · 소셜전략연구소 대표</div><div class="when">2026-12-28 (월) · 양천공공오 2층(염창역) · 정리: 굿모닝펫_AI작업 · 유희진 부원장님</div></div>
+            <div class="when">원본 · 녹음 (21) · 약 57분</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 강사님 특징 -->
+      <section class="slide" id="s2" data-title="강사님 특징 — 송영우 교수님은 이렇게 강의하셨다">
+        <div class="hd"><div class="tag gold">강사님</div><div class="ht"><div class="kick">전체 전사에서 확인한 실제 진행·말투 — 보이는 대로만</div><h2>송영우 교수님은 이렇게 강의하셨다</h2></div><div class="pg">02 / 13</div></div>
+        <div class="body" style="gap:10px;justify-content:center">
+          <div class="f3">
+            <div class="fc anim" style="--d:.05">
+              <div class="top"><div class="fn">🖥️</div><h3>시연 즉석 진행</h3></div>
+              <p>노트북 화면을 공유하며 “보여 드릴게요” 하고 버튼을 하나씩. “제가 준비를 잘 안 돼 가지고…” 하고 시작해 <b>그 자리에서 고쳐 간다.</b></p>
+              <div class="foot">시장 → 상품 → 이미지 → 주문 웹폼 →<br>HTML 다운로드 → 카톡 링크까지 화면으로</div>
+            </div>
+            <div class="fc anim" style="--d:.1">
+              <div class="top"><div class="fn">🙋</div><h3>계속 되묻고, 시행착오를 그대로</h3></div>
+              <p>“혹시 아세요?”, “여러분들이 지금 공부를 하시는 것도 이것 때문이겠죠?” · “클로드 한 번도 안 써봤습니다”, “2TB 하드가 물리적 충격으로 다 날아갔어요.”</p>
+              <div class="foot">“시행착오 얘기를 해 드리려고” —<br>성공담보다 실패담을 먼저 꺼낸다</div>
+            </div>
+            <div class="fc gold anim" style="--d:.15">
+              <div class="top"><div class="fn">🔢</div><h3>숫자와 비유로 말한다</h3></div>
+              <p>“1,000~1,900개 수집”, “소스 140개(200개 넘은 적도)”, “프롬프트 40장”, “보고서 100페이지”, “2TB → 지금 40GB”, “무료 체험 다섯 개 제한”</p>
+              <div class="foot">할머니 된장찌개 · 바둑 치수 · 독수리 새끼 ·<br>액티브 vs 패시브 인컴</div>
+            </div>
+          </div>
+          <div class="quote anim" style="--d:.2;font-size:17px">“당신은 병원만 30년 했죠?” — 그런 분에게 <span class="hl">상품 두 가지를 끄집어내 주고, 판매대까지 달아 주는 것</span>이 ‘경험가게’다.</div>
+          <div class="goldbar anim" style="--d:.24">설명 순서 — <b>연대기 → 문제 → 해법 → 화면으로 증명</b></div>
+          <div class="small anim" style="--d:.27;text-align:center">근거: 녹음 (21) 전체 전사에서 실제로 나온 말과 행동만 정리</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>나의 경험가게 만들기 — 習而時學之 不亦說乎</span></div>
+      </section>
+
+      <!-- 03 習而時學之 대비표 -->
+      <section class="slide" id="s3" data-title="習而時學之 대비표 — 學而時習之 ↔ 習而時學之 · 형식지 ↔ 암묵지">
+        <div class="hd"><div class="tag">화두</div><div class="ht"><div class="kick">논어 첫 구절의 순서를 뒤집다 — 학습이 아니라 습(習)의 시대</div><h2>學而時習之 ↔ 習而時學之 · 형식지 ↔ 암묵지</h2></div><div class="pg">03 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="duo2">
+            <div class="tw anim" style="--d:.05">
+              <table class="pr md">
+                <thead><tr><th style="width:17%">배움</th><th style="width:40%">學而時習之</th><th>習而時學之</th></tr></thead>
+                <tbody>
+                  <tr><td>순서</td><td class="td2">배우고(學) → 익히고(習)</td><td class="td3">먼저 시도·연습(習) → 다시 배움(學)</td></tr>
+                  <tr><td>방법</td><td class="td2">방법을 다 공부한 뒤 해 본다</td><td class="td3">실행창을 열어 바로 해 본다</td></tr>
+                  <tr><td>결과</td><td class="td2">배운 데서 멈추기 쉽다</td><td class="td3">깨달음 → 적용 → 더 높은 단계</td></tr>
+                </tbody>
+              </table>
+              <div class="small" style="margin-top:6px;padding:0 4px">“학습 시대가 아니라 습(習)의 시대” — 먼저 해 보고, 깨닫고, 다시 배워 적용한다</div>
+            </div>
+            <div class="tw anim" style="--d:.1">
+              <table class="pr md">
+                <thead><tr><th style="width:17%">지식</th><th style="width:40%">형식지 (문서)</th><th>암묵지 (경험)</th></tr></thead>
+                <tbody>
+                  <tr><td>정체</td><td class="td2">데이터가 된 문서 지식</td><td class="td3">머릿속·몸속에 있는 노하우</td></tr>
+                  <tr><td>예</td><td class="td2">바둑 — 세계 최고 기사도 AI에 치수를 둔다</td><td class="td3">할머니의 된장찌개 노하우</td></tr>
+                  <tr><td>AI 시대</td><td class="td2">명령 한 번이면 금방 만든다 → 의미가 옅어진다</td><td class="td3">AI가 못 배운다 → 상품·자산이 된다</td></tr>
+                </tbody>
+              </table>
+              <div class="small" style="margin-top:6px;padding:0 4px">“할머니가 된장찌개를 맛있게 끓이는 노하우는 디지털 자료가 될 수 없다”</div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step anim" style="--d:.15"><span class="sn">1</span><b>시도 — 둥지에서 떨어진다</b><span>실행창을 열고 바로 해 본다. 공부·정리부터 하지 않는다.</span></div>
+            <div class="step anim" style="--d:.19"><span class="sn">2</span><b>연습·깨달음 — 날갯짓을 배운다</b><span>교차 검증·반복으로 차이를 캐치 — 이것이 습(習)이 된다.</span></div>
+            <div class="step gold anim" style="--d:.23"><span class="sn">3</span><b>적용·도약 — 바람을 탄다</b><span>룰·시스템으로 굳혀, 원래 둥지보다 높이 난다.</span></div>
+          </div>
+          <div class="goldbar anim" style="--d:.28">習而時學之 不亦說乎(습이시학지 불역열호) — 이미 익숙해진 것을 때때로 다시 배움의 자세로 탐구하면 또한 기쁘지 아니한가</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉑ 習而時學之 대비표</span></div>
+      </section>
+
+      <!-- 04 경험가게 -->
+      <section class="slide" id="s4" data-title="경험가게 — 형식지는 AI가 만들고, 사람은 암묵지로 상품이 된다">
+        <div class="hd"><div class="tag">컨셉</div><div class="ht"><div class="kick">형식지는 AI가 만들고, 사람은 암묵지로 상품이 된다</div><h2>경험가게 — “당신은 병원만 30년 했죠?”</h2></div><div class="pg">04 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:12px">
+          <div class="split" style="flex:0 0 auto">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="big-quote anim" style="--d:.05;font-size:23px">“당신은 병원만 30년 했죠? 당신이 만들어 낼 수 있는 <span class="hl">상품 두 가지</span>를 끄집어내 주고, 판매대까지 달아 줄게요.”</div>
+              <ul class="dots anim" style="--d:.12">
+                <li><b>형식지</b> — 문서로 된 지식은 AI가 명령 한 번이면 금방 만든다.</li>
+                <li><b>암묵지</b> — 머릿속·몸속의 경험은 AI가 못 배운다. 그게 상품이 된다.</li>
+                <li><b>경험가게</b> — 30년 경력자에게서 상품을 뽑아 내 상품·판매대까지 만들어 주는 곳.</li>
+              </ul>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div class="dcard anim" style="--d:.1"><h3>“내 경험은 별거 아니다”? — 아니다</h3><p>쌀밥을 맛있게 짓는 전자책, 연애·이별 고민 상담처럼 <b>사소해 보이는 것도 상품</b>이 된다.</p></div>
+              <div class="dcard gold anim" style="--d:.14"><h3>무료 리드 마그넷 → 유료 상품</h3><p>무료 전자책(리드 마그넷)으로 들어오게 하고, 뒤에서 <b>유료 상품</b>으로 잇는 퍼널.</p></div>
+              <div class="dcard vio anim" style="--d:.18"><h3>액티브 인컴 → 패시브 인컴</h3><p>시간을 파는 월급이 아니라, <b>시스템이 나 대신 버는 구조</b>를 만든다.</p></div>
+            </div>
+          </div>
+          <div class="goldbar anim" style="--d:.24">한 줄 — <b>AI는 형식지를 금방 만들고, 남는 건 몸으로 익힌 경험(암묵지)이다.</b> 그 경험을 꺼내 상품으로 만드는 것이 경험가게</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉒ 경험가게 — 컨셉</span></div>
+      </section>
+
+      <!-- 05 S1 핵심 요약 -->
+      <section class="slide" id="s5" data-title="S1 핵심 요약 — AI 연대기 · 거짓말 → 교차 검증 · 맥락 관리">
+        <div class="hd"><div class="tag">S1 요약</div><div class="ht"><div class="kick">3분 스피치 — 오늘 강의의 뼈대 네 가지</div><h2>왜 시스템인가, AI는 왜 믿으면 안 되나</h2></div><div class="pg">05 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:12px">
+          <div class="grid2">
+            <div class="gc anim" style="--d:.05"><div class="gno">1</div><div><h3>액티브 인컴 → 패시브 인컴</h3><p>일한 시간에 비례해 버는 월급·아르바이트가 아니라, <b>시스템을 만들어 놓으면 최소한의 노력으로 수익이 오르는 구조</b>(배당·유튜브 조회수).</p></div></div>
+            <div class="gc anim" style="--d:.1"><div class="gno">2</div><div><h3>AI와 해온 연대기</h3><p>ChatGPT 채팅 → <b>프로젝트(맥락)</b> → 노트북(NotebookLM) → 자동화 → <b>경험가게</b> — 순서대로 직접 부딪혀 왔다.</p></div></div>
+            <div class="gc anim" style="--d:.15"><div class="gno">3</div><div><h3>“AI는 거짓말·농땡이를 잘한다” → 교차 검증</h3><p>같은 질문을 ChatGPT와 Gemini에 똑같이 던지고 “어떻게 생각해?” — <b>다른 점·틀린 점을 캐치</b>한다.</p></div></div>
+            <div class="gc gold anim" style="--d:.2"><div class="gno">4</div><div><h3>맥락 관리 → 멀티 에이전트</h3><p>노트북은 <b>나의 맥락 관리자</b>. 프로젝트가 많아지면 맥락이 분산돼 <b>총괄 오케스트레이터</b>를 시도 중.</p></div></div>
+          </div>
+          <div class="goldbar anim" style="--d:.25">한 줄 — <b>AI는 형식지(문서 지식)를 금방 만들어 버린다. 남는 건 몸으로 익힌 경험(암묵지)</b> — 시도가 학습보다 앞서는 習而時學之</div>
+          <div class="small anim" style="--d:.28;text-align:center">근거: 녹음 (21) 전체 전사 · 3S 정리</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉓ S1 핵심 요약</span></div>
+      </section>
+
+      <!-- 06 AI 5단계 워크플로우 -->
+      <section class="slide" id="s6" data-title="S2 구조 — AI에게 일 시키는 5단계 실전 워크플로우">
+        <div class="hd"><div class="tag">S2 구조</div><div class="ht"><div class="kick">메타 프롬프트 하나로 시작해 — 리뷰와 오버나이트로 끝낸다</div><h2>AI에게 일 시키는 5단계 실전 워크플로우</h2></div><div class="pg">06 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:9px">
+          <div class="flow5">
+            <div class="fstep anim" style="--d:.05"><div class="fh"><div class="fno">1</div><b class="fname">메타 프롬프트</b></div><p>질문을 먼저 하지 말고, AI가 질문 목록을 만들게 한다 → 핵심 질문 3개로 되묻기.</p><div class="say">“내가 너에게 어떻게 질문하면 되는지 알려 줘.”</div></div>
+            <div class="fstep anim" style="--d:.09"><div class="fh"><div class="fno">2</div><b class="fname">딥 리서치</b></div><p>“이 주제로 리서치할 프롬프트를 만들어 줘” → 프롬프트(예: 40장) → 보고서(몇십~100쪽).</p><div class="say">“리서치할 프롬프트를 먼저 만들어 줘.”</div></div>
+            <div class="fstep anim" style="--d:.13"><div class="fh"><div class="fno">3</div><b class="fname">교차 검증</b></div><p>같은 질문을 ChatGPT ↔ Gemini에 → “어떻게 생각해?” → 다른 점·틀린 점 캐치.</p><div class="say">“다른 AI는 이렇게 답했어. 어떻게 생각해?”</div></div>
+            <div class="fstep anim" style="--d:.17"><div class="fh"><div class="fno">4</div><b class="fname">NotebookLM 정리·판단</b></div><p>보고서를 노트북(NotebookLM)에 넣어 정리하고, 의견을 비교한 뒤 사람이 판단한다.</p><div class="say">“노트북에 넣어 정리해 줘.”</div></div>
+            <div class="fstep gold anim" style="--d:.21"><div class="fh"><div class="fno">5</div><b class="fname">문서 3종 → 실행 → 리뷰 → 오버나이트</b></div><p>PRD·MD·룰을 만들어 실행 → 클로드 리뷰로 감사 → OAP 오버나이트 룰로 마무리.</p><div class="say">“PRD·MD·룰로 나눠 써 줘.”</div></div>
+          </div>
+          <div class="flowline anim" style="--d:.26">
+            <span class="fp"><b>PRD</b> 요구사항</span><span class="fa">→</span>
+            <span class="fp"><b>MD</b> 스펙</span><span class="fa">→</span>
+            <span class="fp"><b>룰</b> 제한·버전</span><span class="fa">→</span>
+            <span class="fp">실행 에이전트</span><span class="fa">→</span>
+            <span class="fp"><b>클로드 리뷰</b> 감사</span><span class="fa">→</span>
+            <span class="fp"><b>오버나이트(OAP)</b></span>
+          </div>
+          <div class="goldbar anim" style="--d:.3">AI가 “됐다”고 사기칠 때가 많다 → <b>클로드 리뷰 API로 감사</b> · 밤에 자야 하니까 <b>OAP 오버나이트 룰</b>로 맡겨 두고 자고 일어나면 끝나 있게</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉔ S2 구조 — AI 5단계 워크플로우</span></div>
+      </section>
+
+      <!-- 07 경험가게 시연 -->
+      <section class="slide" id="s7" data-title="S2 시연 — 경험가게: 시장 · 상품 · 상점 · 주문 · 링크">
+        <div class="hd"><div class="tag">S2 시연</div><div class="ht"><div class="kick">말로 설명한 건 바로 화면으로 — 노트북을 공유하며 버튼을 하나씩</div><h2>경험가게 시연 — 시장 · 상품 · 상점 · 주문 · 링크</h2></div><div class="pg">07 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="steps">
+            <div class="step anim" style="--d:.05"><span class="sn">1</span><b>경험 시장(골목)</b><span>일·돈, 지혜, 생활, 배움, 인생 골목 — 메인 골목 + 서브 골목, 목록·지도 보기.</span></div>
+            <div class="step anim" style="--d:.09"><span class="sn">2</span><b>상품 시장</b><span>목록·검색·정렬(최신·가격), 판매자 경력(몇 년) 표시, 경험 인증·심사.</span></div>
+            <div class="step anim" style="--d:.13"><span class="sn">3</span><b>상점 만들기</b><span>주제를 넣으면 상품명·프로필·책 표지·배너 이미지 자동 생성 → 마음에 안 들면 다시.</span></div>
+            <div class="step anim" style="--d:.17"><span class="sn">4</span><b>주문 — 웹폼 또는 HTML</b><span>구글폼 대신 웹폼(내 메일로 주문 도착) 또는 HTML 다운로드 → 내 도메인에 올리기.</span></div>
+            <div class="step anim" style="--d:.21"><span class="sn">5</span><b>카톡 링크 공유</b><span>완성된 페이지 링크를 카톡으로 보내 소개한다.</span></div>
+            <div class="step gold anim" style="--d:.25"><span class="sn">6</span><b>무료 → 유료 퍼널</b><span>무료 리드 마그넷(전자책)으로 들어오게 하고 유료 상품으로 잇는다.</span></div>
+          </div>
+          <div class="goldbar anim" style="--d:.3">API는 키 하나로 결제하면 여러 모델 API가 연결 · 무료 체험은 <b>다섯 개 제한</b>, 크레딧이 넘으면 유료</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉕ S2 시연 — 경험가게</span></div>
+      </section>
+
+      <!-- 08 경험가게 7대 엔진 & MVP -->
+      <section class="slide" id="s8" data-title="S2 구조 — 경험가게 7대 엔진과 MVP 현황">
+        <div class="hd"><div class="tag">S2 구조</div><div class="ht"><div class="kick">경험가게를 이루는 일곱 개의 엔진 — 지금은 MVP 단계</div><h2>핵심 엔진 7개 &amp; 지금의 MVP 현황</h2></div><div class="pg">08 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="eng7">
+            <div class="eng core anim" style="--d:.05"><span class="en">1</span><b>암묵지 탐지</b><span>경험에서 상품 씨앗 찾기</span></div>
+            <div class="eng anim" style="--d:.07"><span class="en">2</span><b>상품 제작</b><span>상품 기획·이름</span></div>
+            <div class="eng anim" style="--d:.09"><span class="en">3</span><b>이미지</b><span>배너·책 표지 생성</span></div>
+            <div class="eng anim" style="--d:.11"><span class="en">4</span><b>스토어 생성</b><span>상점 페이지 만들기</span></div>
+            <div class="eng core anim" style="--d:.13"><span class="en">5</span><b>심사·검수</b><span>경험 인증·확인 후 등록</span></div>
+            <div class="eng anim" style="--d:.15"><span class="en">6</span><b>커머스</b><span>주문·결제 (예정)</span></div>
+            <div class="eng anim" style="--d:.17"><span class="en">7</span><b>수요 매칭</b><span>“필요한 경험 있어요?” ↔ “있어요”</span></div>
+          </div>
+          <div class="mvp">
+            <div class="mv anim" style="--d:.2"><b>체험 시장</b><span>더미 데이터 약 50개 (테스트용)</span></div>
+            <div class="mv anim" style="--d:.22"><b>실제 판매</b><span>아직 라이브 전</span></div>
+            <div class="mv anim" style="--d:.24"><b>결제</b><span>본인 계좌로 직접</span></div>
+            <div class="mv anim" style="--d:.26"><b>수수료</b><span>“2만 원 정도” 구상</span></div>
+            <div class="mv anim" style="--d:.28"><b>무료 체험</b><span>다섯 개 제한 · 크레딧 소진 시 유료</span></div>
+          </div>
+          <div class="viobar anim" style="--d:.31">심사·검수가 제일 중요하다 — “이게 안 되면 아무리 상점을 만들어도 쓰레기가 돼 버린다”</div>
+          <div class="warnbar anim" style="--d:.34">아직 MVP입니다 — 지금 바로 돈을 걸고 입점할 단계가 아닙니다. 자료만 참고하고, 가입·결제는 신중하게.</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉖ S2 구조 — 7대 엔진 &amp; MVP 현황</span></div>
+      </section>
+
+      <!-- 09 복붙 프롬프트 4종 -->
+      <section class="slide" id="s9" data-title="복붙 프롬프트 4종 — 메타 · 교차 검증 · PRD·MD·룰 · 리뷰">
+        <div class="hd"><div class="tag gold">복붙</div><div class="ht"><div class="kick">오늘 강의에서 나온 그대로 — 복사해 붙여넣는 네 가지 프롬프트</div><h2>복붙 프롬프트 4종</h2></div><div class="pg">09 / 13</div></div>
+        <div class="body" style="gap:8px">
+          <div class="prompts">
+            <div class="prompt anim" style="--d:.05"><div class="pno">1</div><div class="ptext"><b>메타 프롬프트</b> — 지금 하려는 일: ______________ . 이 일을 해결하려면 내가 너에게 어떤 질문을 어떻게 해야 하는지 질문 목록을 먼저 만들어 줘. 그다음 내가 답할 수 있게 핵심 질문 3개만 골라 나한테 물어봐 줘.</div></div>
+            <div class="prompt anim" style="--d:.09"><div class="pno">2</div><div class="ptext"><b>교차 검증</b> — (①에서 나온 질문)에 대해 너의 답을 5줄로 정리해 줘. 그다음 “다른 AI는 이렇게 답했는데 어떻게 생각해? 다른 점과 틀린 점만 3개 짚어 줘”에 답해 줘.</div></div>
+            <div class="prompt anim" style="--d:.13"><div class="pno">3</div><div class="ptext"><b>PRD·MD·룰 3종</b> — 맡기려는 일 하나를 AI 에이전트에게 시키려 해. PRD(내 요구사항), MD(기능 스펙·예외 처리), 룰(지켜야 할 제한: 승인 없는 발송 금지, 개인정보 마스킹, 비용 상한, 버전 기록)로 나눠 써 줘.</div></div>
+            <div class="prompt gold anim" style="--d:.17"><div class="pno">4</div><div class="ptext"><b>리뷰</b> — 이 코드/이 결과물을 다시 감사해 줘. “다 됐다”고 한 근거가 실제 산출물에 있는지, 틀린 부분·빠진 부분을 항목으로 지적해 줘.</div></div>
+          </div>
+          <div class="small anim" style="--d:.22;text-align:center">③의 ‘맡기려는 일’은 가게·강의·업무·병원 일 무엇이든 그대로 바꿔 쓰면 됩니다.</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>㉗ 복붙 프롬프트 4종</span></div>
+      </section>
+
+      <!-- 10 나에게 적용 -->
+      <section class="slide" id="s10" data-title="나에게 적용 — 굿모닝펫 · 댕냥현실노트 · AI 사원팀 · 원장님 코멘트/펫메이트 · 진심경영 멘토링">
+        <div class="hd"><div class="tag gold">나에게 적용</div><div class="ht"><div class="kick">굿모닝펫 · 유희진 부원장님 기준 — 오늘 강의를 우리 일에 꽂는 곳</div><h2>나에게 적용 — 우리의 30년 노하우가 상품 씨앗</h2></div><div class="pg">10 / 13</div></div>
+        <div class="body" style="gap:8px">
+          <div class="mem">
+            <div class="mcard anim" style="--d:.05"><span class="mchip">형식지 → 암묵지</span><b class="mt">굿모닝펫 — 안내문·매뉴얼은 형식지</b><span class="mx">병원에서만 나오는 원장님의 설명·응대는 암묵지. 우리 경험을 먼저 목록으로.</span><code>암묵지 목록 10줄 적기</code></div>
+            <div class="mcard anim" style="--d:.08"><span class="mchip">경험 → 상품 → 퍼널</span><b class="mt">댕냥현실노트 — 체크보드가 상품 씨앗</b><span class="mx">체크보드·카드뉴스·블로그를 ‘경험 시장의 상품’으로 보고 무료 → 유료 구조로.</span><code>무료 체크보드 → 유료 가이드</code></div>
+            <div class="mcard anim" style="--d:.11"><span class="mchip">멀티 에이전트</span><b class="mt">AI 사원팀 — 총괄 에이전트를 시도 중</b><span class="mx">강사도 여러 에이전트를 총괄하는 구조(오케스트레이터)를 시도 중 — 우리 사원팀과 같은 방향.</span><code>총괄 에이전트 + 룰 + 리뷰</code></div>
+            <div class="mcard gold anim" style="--d:.14"><span class="mchip">암묵지 · 공지방 한정</span><b class="mt">원장님 코멘트 · 펫메이트 — 문장의 결</b><span class="mx">코멘트와 애프터케어 안내는 병원에서만 나오는 문장 결(암묵지). 원문은 공지방에만.</span><code>원문 외부 노출 금지</code></div>
+            <div class="mcard anim" style="--d:.17"><span class="mchip">상품 라인 후보</span><b class="mt">진심경영 멘토링 — 참관·교재를 다시 보기</b><span class="mx">참관 자료·멘토링 교재를 ‘경험가게’ 관점으로 정리하면 그대로 상품 라인이 된다.</span><code>멘토링 교재 → 목차·상품</code></div>
+            <div class="mcard gold anim" style="--d:.2"><span class="mchip">습이시학지</span><b class="mt">이번 주 실행 — 메타 → 교차 → 리뷰</b><span class="mx">AI 비서에게 물을 때마다 메타 프롬프트 한 줄, 중요한 판단 1건은 GPT ↔ Gemini 교차 검증.</span><code>메타 → 교차 → 리뷰</code></div>
+          </div>
+          <div class="warnbar anim" style="--d:.24">지키는 선 — 환자·보호자 개인정보, 원장님 코멘트 원문은 외부 플랫폼·유료 API에 넣지 않는다 · “AI가 다 됐다”만으로 완료 보고하지 않는다 · 강사 플랫폼은 아직 MVP — 가입·결제는 신중하게</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>⑩ 나에게 적용 — 굿모닝펫 · 유희진</span></div>
+      </section>
+
+      <!-- 11 같이 들으신 분 적용 -->
+      <section class="slide" id="s11" data-title="같이 들으신 분 적용 — 오늘 바로 3단계와 체크리스트">
+        <div class="hd"><div class="tag gold">함께 적용</div><div class="ht"><div class="kick">달공학당 동기분들 · 1인 사업자 · 강사 · 전문가 누구나 — 오늘 바로</div><h2>같이 들으신 분 적용 — 오늘 바로 3단계</h2></div><div class="pg">11 / 13</div></div>
+        <div class="body" style="justify-content:center;gap:10px">
+          <div class="steps">
+            <div class="step anim" style="--d:.05"><span class="sn">1</span><b>메타 프롬프트 한 줄</b><span>지금 하려는 일을 적고 — “내가 너에게 어떻게 질문하면 되는지 먼저 알려 줘. 핵심 질문 3개만 골라 나한테 물어봐 줘.”</span></div>
+            <div class="step anim" style="--d:.09"><span class="sn">2</span><b>교차 검증 1건</b><span>같은 질문을 ChatGPT와 Gemini에 던지고 “어떻게 생각해? 다른 점·틀린 점만 3개” — 차이를 캐치하는 것이 곧 습(習).</span></div>
+            <div class="step gold anim" style="--d:.13"><span class="sn">3</span><b>내 경험 상품 후보 1개</b><span>“나는 ○○을 몇 년 했죠?”로 시작해 내 암묵지 3줄 적기 → 무료 리드 마그넷(체크리스트·전자책) 1장 만들기.</span></div>
+          </div>
+          <div class="checkrow anim" style="--d:.18">
+            <span><i>□</i>실행창부터 연다</span>
+            <span><i>□</i>메타 프롬프트를 먼저 묻는다</span>
+            <span><i>□</i>‘됐다’를 믿지 않고 교차 검증·리뷰로 확인</span>
+            <span><i>□</i>30년 경력의 암묵지를 3줄로 적는다</span>
+            <span><i>□</i>가입·결제는 MVP 확인 후</span>
+          </div>
+          <div class="goldbar anim" style="--d:.22">오늘 30분 — ① 내 경험 3줄 적기 &nbsp;② 메타 프롬프트로 질문 목록 받기 &nbsp;③ 같은 질문을 다른 AI에 던져 다른 점 3개 찾기</div>
+          <div class="warnbar anim" style="--d:.26">주의 — 개인정보·타인 글은 넣지 않기 · 아직 MVP인 플랫폼에 돈을 걸지 않기 · AI의 완료 보고는 화면으로 확인</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>⑪ 같이 들으신 분 적용</span></div>
+      </section>
+
+      <!-- 12 복습 퀴즈 -->
+      <section class="slide" id="s12" data-title="복습 퀴즈 — 오늘 배운 것 4문항 (탭해서 풀기)">
+        <div class="hd"><div class="tag">복습 퀴즈</div><div class="ht"><div class="kick">보기를 탭하면 바로 채점 — 정답·해설·점수가 나옵니다</div><h2>오늘의 복습 퀴즈 4문항</h2></div><div class="pg">12 / 13</div></div>
+        <div class="body" style="gap:8px">
+          <div class="quiz" id="quiz">
+            <div class="qcard anim" style="--d:.05" data-answer="b">
+              <div class="qno">Q1</div>
+              <div class="qbody">
+                <p class="qtext">習而時學之(습이시학지)의 순서로 맞는 것은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>배우고(學) → 익힌다(習)</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>먼저 시도·연습(習) → 다시 배움(學)</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>읽고 → 외운다</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>가르치고 → 배운다</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">학습이 아니라 습(習)의 시대 — 먼저 해 보고, 깨닫고, 다시 배워 더 높은 단계로.</span></div>
+              </div>
+            </div>
+            <div class="qcard anim" style="--d:.09" data-answer="a">
+              <div class="qno">Q2</div>
+              <div class="qbody">
+                <p class="qtext">AI의 ‘거짓말·농땡이’를 잡는 방법으로 소개한 것은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>같은 질문을 ChatGPT ↔ Gemini에 던져 차이를 캐치</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>한 번 더 크게 물어본다</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>더 비싼 모델로 바꾼다</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>질문을 짧게 한다</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">“좋은 얘기만 하고 넘어간다” — 같은 질문을 다른 AI에도 던져 다른 점·틀린 점을 잡아낸다.</span></div>
+              </div>
+            </div>
+            <div class="qcard anim" style="--d:.13" data-answer="a">
+              <div class="qno">Q3</div>
+              <div class="qbody">
+                <p class="qtext">형식지와 암묵지에 대한 설명으로 맞는 것은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>형식지는 AI가 금방 만들고, 암묵지는 AI가 못 배운다</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>형식지는 경험, 암묵지는 문서다</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>둘 다 AI가 금방 만든다</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>암묵지는 검색으로 찾는다</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">문서 지식(형식지)은 AI가 명령 한 번에 만들고, 할머니 된장찌개 같은 경험(암묵지)은 상품이 된다.</span></div>
+              </div>
+            </div>
+            <div class="qcard anim" style="--d:.17" data-answer="a">
+              <div class="qno">Q4</div>
+              <div class="qbody">
+                <p class="qtext">AI에게 일을 시킬 때의 ‘문서 3종’은?</p>
+                <div class="qopts">
+                  <button type="button" class="qopt" data-opt="a"><span class="qk">A</span>PRD(요구사항) · MD(스펙) · 룰(제한·버전)</button>
+                  <button type="button" class="qopt" data-opt="b"><span class="qk">B</span>PPT · DOC · XLS</button>
+                  <button type="button" class="qopt" data-opt="c"><span class="qk">C</span>기획 · 디자인 · 개발</button>
+                  <button type="button" class="qopt" data-opt="d"><span class="qk">D</span>요약 · 번역 · 교정</button>
+                </div>
+                <div class="qfeed"><b class="qres"></b> <span class="qexpl">PRD는 내 요구사항, MD는 개발 스펙, 룰은 지켜야 할 제한 — 그리고 클로드 리뷰로 감사, 오버나이트로 마무리.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="quizbar anim" style="--d:.22">
+            <div class="qscore" id="quizScore">점수 <b>0</b> / 4</div>
+            <div class="qmsg" id="quizMsg">보기를 탭하면 바로 채점됩니다</div>
+            <button type="button" class="qreset" id="quizReset">↺ 다시 풀기</button>
+          </div>
+          <div class="qkey">정답 · Q1 B / Q2 A / Q3 A / Q4 A</div>
+        </div>
+        <div class="ft"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님</span><span>⑫ 복습 퀴즈 4문항</span></div>
+      </section>
+
+      <!-- 13 정리 · 다음 단계 -->
+      <section class="slide closing" id="s13" data-title="정리 · 다음 단계 — 배우기 전에, 먼저 해 본다">
+        <div class="cover-grid2"></div>
+        <div class="cl-in">
+          <div class="cl-kick anim" style="--d:.05">정리 · 다음 단계 · 달공학당 3차 4주차 2교시</div>
+          <div class="cl-title anim" style="--d:.12">배우기 전에,<br><em>먼저 해 본다</em></div>
+          <div class="cl-box">
+            <div class="cl-item anim" style="--d:.22"><b>오늘</b><span>메타 프롬프트 한 줄<br>+ 교차 검증 1건</span></div>
+            <div class="cl-item anim" style="--d:.28"><b>이번 주</b><span>암묵지 목록 10줄<br>→ 상품 후보 1개</span></div>
+            <div class="cl-item anim" style="--d:.34"><b>늘</b><span>PRD·MD·룰 → 리뷰<br>→ 오버나이트</span></div>
+          </div>
+          <div class="cl-cheer anim" style="--d:.5">형식지는 AI가 금방 만들고, 남는 건 몸으로 익힌 경험입니다.<br>시도 → 연습 → 깨달음 → 적용 — <b>습(習)이 學보다 먼저입니다.</b><br>송영우 교수님 세션을 응원합니다. 🦅</div>
+          <div class="cl-foot"><span>달공학당 3차 4주차 · 2교시 · 송영우 교수님 「나의 경험가게 만들기 — 習而時學之 不亦說乎」</span><span>굿모닝펫_AI작업 · 유희진 부원장님 · 2026-12-28 · <a href="../">← 웹 슬라이드 모음</a></span></div>
+        </div>
+      </section>
+
+    </div><!-- /stage -->
+  </div><!-- /viewport -->
+
+  <div id="controls">
+    <button class="cbtn" id="btnPrev" title="이전 (←)">◀ 이전</button>
+    <button class="cbtn primary" id="btnNext" title="다음 (→)">다음 ▶</button>
+    <div id="dots" aria-label="슬라이드 이동"></div>
+    <span class="csep"></span>
+    <button class="cbtn" id="btnIdx" title="목차 (O)">☰ 목차</button>
+    <button class="cbtn" id="btnFirst" title="처음으로 (Home)">↺ 처음</button>
+    <button class="cbtn" id="btnFs" title="전체화면 (F)">⛶ 전체화면</button>
+    <button class="cbtn" id="btnPrint" type="button" title="인쇄 · PDF 저장 (Ctrl+P)">🖨️ 인쇄 / PDF</button>
+    <span id="kbHint">← → 이동 · F 전체화면 · O 목차</span>
+  </div>
+</div>
+
+<div id="idxPanel" aria-hidden="true">
+  <div class="idx-card">
+    <div class="idx-head"><b>나의 경험가게 만들기 — 목차</b><button id="idxClose" type="button">✕ 닫기</button></div>
+    <div class="idx-grid" id="idxGrid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var fill = document.getElementById('progressFill');
+  var elNow = document.getElementById('slideNow');
+  var dotsWrap = document.getElementById('dots');
+  var idxPanel = document.getElementById('idxPanel');
+  var idxGrid = document.getElementById('idxGrid');
+  var idx = 0;
+
+  slides.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button';
+    d.setAttribute('aria-label', '슬라이드 ' + (i+1));
+    d.title = (i+1) + '. ' + (s.dataset.title || '');
+    d.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function pad(n){ return (n<10?'0':'') + n; }
+  function go(i){
+    if(i < 0) i = 0;
+    if(i > N-1) i = N-1;
+    idx = i;
+    slides.forEach(function(s, j){ s.classList.toggle('on', j === idx); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    elNow.textContent = pad(idx+1) + ' / ' + pad(N);
+    fill.style.width = ((idx) / (N-1) * 100) + '%';
+    if(idxIdxItems) idxIdxItems.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
+  }
+  var idxIdxItems = null;
+
+  function next(){ if(idx < N-1) go(idx+1); }
+  function prev(){ if(idx > 0) go(idx-1); }
+
+  function fit(){
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    stage.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  document.getElementById('btnFirst').addEventListener('click', function(){ go(0); });
+  document.getElementById('btnFs').addEventListener('click', function(){
+    var el = document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  });
+  function toggleIdx(){ idxPanel.classList.toggle('open'); idxPanel.setAttribute('aria-hidden', idxPanel.classList.contains('open') ? 'false' : 'true'); }
+  document.getElementById('btnIdx').addEventListener('click', toggleIdx);
+  document.getElementById('idxClose').addEventListener('click', toggleIdx);
+  idxPanel.addEventListener('click', function(e){ if(e.target === idxPanel) toggleIdx(); });
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'idx-item'; b.type = 'button';
+    b.innerHTML = '<span class="no">' + pad(i+1) + '</span><span>' + (s.dataset.title || ('슬라이드 ' + (i+1))) + '</span>';
+    b.addEventListener('click', function(){ go(i); toggleIdx(); });
+    idxGrid.appendChild(b);
+  });
+  idxIdxItems = Array.prototype.slice.call(idxGrid.children);
+
+  document.addEventListener('keydown', function(e){
+    var tg = e.target;
+    if(tg && tg.closest && tg.closest('button,a,input,select,textarea') && (e.key === ' ' || e.key === 'Enter')) return;
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); next(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(N-1); }
+    else if(e.key === 'f' || e.key === 'F'){ document.getElementById('btnFs').click(); }
+    else if(e.key === 'o' || e.key === 'O'){ toggleIdx(); }
+    else if(e.key === 'Escape' && idxPanel.classList.contains('open')){ toggleIdx(); }
+  });
+
+  var sx = null;
+  viewport.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  viewport.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if(Math.abs(dx) > 44){ if(dx < 0) next(); else prev(); }
+  }, {passive:true});
+  viewport.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('button,a,input,select,textarea,label')) return;
+    var r = viewport.getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.28) prev();
+    else if(e.clientX - r.left > r.width * 0.72) next();
+  });
+
+  fit();
+  go(0);
+  setTimeout(fit, 50);
+})();
+</script>
+<!-- orientation-toggle:begin -->
+<style id="ot-style">
+/* ===== 가로 보기 / 세로 보기 공통 토글 (모든 웹슬라이드 공통 블록) ===== */
+#otToggle{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:2px;flex:0 0 auto;font-family:inherit}
+#otToggle button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#CFE3EF;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+#otToggle button[aria-pressed="true"]{background:#22D3EE;color:#06212E;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+#otToggle button:focus-visible{outline:2px solid #F6C453;outline-offset:1px}
+
+body.view-portrait{height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important;background:#04101A!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain!important;overscroll-behavior-x:none!important;touch-action:pan-y pinch-zoom}
+body.view-portrait #viewport{overscroll-behavior-y:contain!important;overscroll-behavior-x:none!important}
+body.view-portrait #app{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}
+body.view-portrait #topbar{position:sticky!important;top:0;z-index:80;height:46px!important;min-height:46px!important;padding:0 10px!important;gap:6px!important}
+body.view-portrait #topbar .tb-sub,body.view-portrait #topbar .tb-dot,body.view-portrait #topbar #slideTitle{display:none!important}
+body.view-portrait #topbar .tb-title{font-size:12px!important;overflow:hidden;text-overflow:ellipsis}
+body.view-portrait #topbar #slideNow{font-size:12px!important}
+body.view-portrait #progress{display:none!important}
+body.view-portrait #viewport{position:static!important;overflow:visible!important;flex:none!important;height:auto!important;min-height:0!important;background:transparent!important;padding:10px 10px 108px!important;touch-action:auto!important}
+body.view-portrait #stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:560px!important;height:auto!important;margin:0 auto!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:block!important}
+body.view-portrait #stage .slide{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;overflow:visible!important;border-radius:16px!important;margin:0 0 14px!important;padding:18px 15px 14px!important;box-shadow:0 8px 26px rgba(0,0,0,.32);animation:none!important;page-break-inside:auto!important}
+body.view-portrait #stage .slide.leaving{opacity:1!important;transform:none!important;visibility:visible!important}
+body.view-portrait #stage .anim,body.view-portrait #stage .slide.on .anim{animation:none!important;opacity:1!important;transform:none!important;visibility:visible!important}
+body.view-portrait #stage .slide *{box-sizing:border-box!important;overflow-wrap:anywhere!important}
+body.view-portrait #stage img,body.view-portrait #stage video,body.view-portrait #stage canvas,body.view-portrait #stage svg,body.view-portrait #stage iframe{max-width:100%!important}
+body.view-portrait #stage img,body.view-portrait #stage video{height:auto!important;object-fit:contain!important}
+body.view-portrait #stage .ft{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;margin-top:14px!important;padding-top:8px!important;border-top:1px solid rgba(127,151,166,.28);font-size:10.5px!important;line-height:1.4!important;flex-wrap:wrap!important;gap:4px 10px!important}
+body.view-portrait #stage .slide > .hd{height:auto!important;min-height:0!important;padding:0!important;margin-bottom:10px!important;flex-wrap:wrap!important}
+body.view-portrait #stage .ot-fs{font-size:var(--ot-fs)!important;line-height:var(--ot-lh,1.35)!important}
+body.view-portrait #stage .ot-col{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;gap:10px!important;flex:0 0 auto!important;min-height:0!important;height:auto!important}
+body.view-portrait #stage .ot-col > *{grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important}
+body.view-portrait #stage .ot-wrap{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;grid-template-rows:none!important;gap:8px!important;flex:0 0 auto!important;height:auto!important}
+body.view-portrait #stage .ot-wrap > *{grid-column:auto!important;grid-row:auto!important;min-width:0!important}
+body.view-portrait #stage .ot-stack{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:10px!important;flex:0 0 auto!important;height:auto!important;min-height:0!important}
+body.view-portrait #stage .ot-stack > *{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;align-self:stretch!important}
+body.view-portrait #stage .ot-static{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important}
+body.view-portrait #stage .ot-decor{display:none!important}
+body.view-portrait #stage .ot-fitw{width:100%!important;min-width:0!important;max-width:100%!important}
+body.view-portrait #stage .ot-break{white-space:normal!important;word-break:break-word!important;overflow-wrap:anywhere!important}
+body.view-portrait #stage .ot-shrink{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+body.view-portrait #stage .ot-flexwrap{flex-wrap:wrap!important;white-space:normal!important;flex:0 0 auto!important;height:auto!important}
+body.view-portrait #stage .ot-scroll{overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch}
+body.view-portrait #stage .ot-scrollwrap{overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch;border-radius:10px}
+body.view-portrait #stage .ot-scrollwrap > table{margin:0!important}
+body.view-portrait #stage .slide table th,body.view-portrait #stage .slide table td{overflow-wrap:normal!important;word-break:keep-all!important}
+body.view-portrait #stage .cv-net{width:200px!important;height:200px!important;align-self:center!important;margin:0 auto 4px!important}
+body.view-portrait #stage .ot-hide{display:none!important}
+body.view-portrait #rotateBox{display:none!important}
+body.view-portrait #stage .toks{display:none!important}
+body.view-portrait #stage .slide{scroll-margin-top:56px}
+body.view-portrait #controls{position:fixed!important;left:0;right:0;bottom:0;z-index:90;background:rgba(8,22,34,.94);border-top:1px solid rgba(255,255,255,.16);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;justify-content:center;gap:5px!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.view-portrait #controls #dots,body.view-portrait #controls #kbHint,body.view-portrait #controls .csep,body.view-portrait #controls #btnFs,body.view-portrait #controls #btnPrint,body.view-portrait #controls #btnPlay,body.view-portrait #controls #btnRestart{display:none!important}
+body.view-portrait #controls .cbtn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24);color:#E8F4FA;font-size:12px;padding:9px 10px}
+body.view-portrait #controls .cbtn.primary{background:#22D3EE;border-color:#22D3EE;color:#06212E}
+@media print{body.view-portrait #controls{display:none!important}}
+</style>
+<script id="ot-script">
+(function(){
+  'use strict';
+  if (window.__otInit) return; window.__otInit = true;
+  var KEY = 'slide_view_mode_dalgong_v1';
+  var body = document.body;
+  var topbar = document.getElementById('topbar');
+  var tbRight = topbar && topbar.querySelector('.tb-right');
+  if (!tbRight) { tbRight = topbar; }
+  if (!tbRight) return;
+
+  /* ---- 토글 버튼 ---- */
+  var wrap = document.createElement('div');
+  wrap.id = 'otToggle';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', '보기 방향');
+  var btnL = document.createElement('button');
+  var btnP = document.createElement('button');
+  btnL.type = btnP.type = 'button';
+  btnL.textContent = '가로 보기'; btnP.textContent = '세로 보기';
+  btnL.title = '가로 보기 (원래 슬라이드 화면)';
+  btnP.title = '세로 보기 (폰 세로 1열 카드형)';
+  wrap.appendChild(btnL); wrap.appendChild(btnP);
+  tbRight.insertBefore(wrap, tbRight.firstChild);
+
+  function lsGet(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function lsSet(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+
+  var active = false;
+  var added = [];
+  function mark(el, cls){ if(!el.classList.contains(cls)){ el.classList.add(cls); added.push([el, cls]); } }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#stage .slide'));
+  if (!slides.length) return;
+
+  function eachInSlides(fn){
+    slides.forEach(function(s){
+      fn(s, s);
+      var all = s.querySelectorAll('*');
+      for (var i=0;i<all.length;i++) fn(all[i], s);
+    });
+  }
+  function directText(el){
+    var t = '';
+    for (var n=el.firstChild; n; n=n.nextSibling) if (n.nodeType===3) t += n.nodeValue;
+    return t.trim().length > 0;
+  }
+
+  /* ---- 세로 보기 진입 ---- */
+  function enter(){
+    if (active) return;
+    active = true;
+
+    // 1) 글자 크기 스냅샷 (가로 배치 상태의 계산값 기준)
+    var fonts = [];
+    eachInSlides(function(el){
+      if (el === document.body) return;
+      if (!directText(el)) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none') return;
+      var fs = parseFloat(cs.fontSize);
+      if (!fs) return;
+      var lh = parseFloat(cs.lineHeight);
+      if (isNaN(lh)) lh = fs * 1.35;
+      var nfs = fs;
+      if (fs > 18) nfs = Math.min(34, 18 + (fs - 18) * 0.30);
+      else if (fs < 11) nfs = 11;
+      if (Math.abs(nfs - fs) > 0.25) fonts.push([el, nfs, Math.max(lh / fs, 1.12)]);
+    });
+
+    body.classList.remove('view-landscape');
+    body.classList.add('view-portrait');
+    try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch(e){}
+
+    fonts.forEach(function(f){
+      var el = f[0];
+      el.style.setProperty('--ot-fs', f[1].toFixed(1) + 'px');
+      el.style.setProperty('--ot-lh', f[2].toFixed(2));
+      mark(el, 'ot-fs');
+    });
+
+    reflow();
+    hook();
+    // 자동 재생 덱은 세로 보기에서 멈춘다 (쌓인 카드를 읽는 동안 슬라이드가 넘어가지 않게)
+    var bp = document.getElementById('btnPlay');
+    if (bp && /일시정지|⏸/.test(bp.textContent || '')) { try { bp.click(); } catch(e){} }
+    window.scrollTo(0, 0);
+    var onIdx = 0;
+    for (var i=0;i<slides.length;i++) if (slides[i].classList.contains('on')) { onIdx = i; break; }
+    var hm = (location.hash || '').match(/^#slide-(\d+)$/i);
+    if (hm){ var hi = parseInt(hm[1], 10) - 1; if (hi >= 0 && hi < slides.length) onIdx = hi; }
+    setTimeout(function(){ updateCurrent(onIdx, false); if (hm){
+      restoring = Date.now() + 900;
+      updateCurrent(onIdx, false); scrollToSlide(onIdx, false);
+      setTimeout(function(){ scrollToSlide(onIdx, false); }, 350);
+    } }, 30);
+  }
+
+  var wraps = [];
+  function wrapTable(t){
+    if (t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('ot-scrollwrap')) return;
+    var w = document.createElement('div');
+    w.className = 'ot-scrollwrap';
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+    t.style.width = 'max-content';
+    var nw = Math.max(t.scrollWidth, t.offsetWidth) + 2;
+    t.style.width = '';
+    t.style.minWidth = nw + 'px';
+    wraps.push([w, t]);
+  }
+  function reflow(){
+    var sw = (slides[0].clientWidth || 360);
+    // 푸터는 흐름 안으로
+    eachInSlides(function(el){
+      if (el.classList.contains('ft')) mark(el, 'ot-static');
+    });
+    // 절대 위치 요소: 글자·미디어 없으면 장식(숨김), 있으면 흐름 안으로
+    eachInSlides(function(el){
+      if (el === slides[0] || el.classList.contains('slide')) return;
+      var cs = getComputedStyle(el);
+      if (cs.position !== 'absolute' && cs.position !== 'fixed') return;
+      if (el.classList.contains('ft')) return;
+      var txt = (el.textContent || '').trim();
+      var hasMedia = !!el.querySelector('img,video,canvas,svg,iframe') || /^(IMG|VIDEO|CANVAS|SVG|IFRAME)$/.test(el.tagName);
+      if (!txt && !hasMedia) mark(el, 'ot-decor');
+      else mark(el, 'ot-static');
+    });
+    // 다단 그리드 1열화 · 가로 flex 묶음 세로 쌓기
+    eachInSlides(function(el){
+      if (el.classList.contains('slide')) return;
+      if (isHidden(el)) return;
+      var cs = getComputedStyle(el);
+      var d = cs.display;
+      if (d === 'grid' || d === 'inline-grid'){
+        var tracks = cs.gridTemplateColumns.split(' ').filter(function(t){ return t && t !== 'none'; });
+        if (tracks.length >= 2){
+          mark(el, (el.children.length >= 8 ? 'ot-wrap' : 'ot-col'));
+        }
+        return;
+      }
+      if (d === 'flex' || d === 'inline-flex'){
+        if (cs.flexDirection.indexOf('row') !== 0) return;
+        if (cs.flexWrap === 'wrap' || cs.flexWrap === 'wrap-reverse') return;
+        var kids = Array.prototype.filter.call(el.children, function(k){ return !isHidden(k); });
+        if (kids.length < 2) return;
+        var cw = el.clientWidth || 1;
+        var wide = [], tiny = [];
+        kids.forEach(function(k){ var w = k.getBoundingClientRect().width; if (w >= cw * 0.22) wide.push(k); else tiny.push(k); });
+        var squeeze = false;
+        if (wide.length < 2 && kids.length >= 2 && kids.length <= 6){
+          var rich = 0;
+          kids.forEach(function(k){
+            if ((k.textContent || '').replace(/\s+/g, '').length >= 12 || k.querySelector('img,picture,video,svg')) rich++;
+          });
+          var maxkw = 0;
+          kids.forEach(function(k){ var w = k.getBoundingClientRect().width; if (w > maxkw) maxkw = w; });
+          squeeze = (rich >= Math.ceil(kids.length * 0.8) && maxkw < cw * 0.5);
+        }
+        if (wide.length < 2 && !squeeze) return;
+        mark(el, 'ot-stack');
+        tiny.forEach(function(k){
+          var t = (k.textContent || '').trim();
+          if (!t || /^[→↓↔⇄⇒›»>·•—\-\|]+$/.test(t)) mark(k, 'ot-hide');
+        });
+      }
+    });
+    // 넘침·고정 높이 보정 (몇 번 반복)
+    for (var pass = 0; pass < 3; pass++){
+      eachInSlides(function(el, slide){
+        if (el === slide || isHidden(el)) return;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none') return;
+        var r = el.getBoundingClientRect();
+        var sr = slide.getBoundingClientRect();
+        if (r.width > slide.clientWidth + 1 || r.right > sr.right - 6){
+          if (el.tagName === 'TABLE' && r.width > slide.clientWidth + 1){ wrapTable(el); return; }
+          if (cs.display === 'inline') return;
+          mark(el, 'ot-fitw');
+        }
+        var ownText = directText(el) || el.children.length === 0;
+        if (ownText && cs.whiteSpace !== 'normal' && el.scrollWidth > el.clientWidth + 2){
+          mark(el, 'ot-break');
+        }
+        if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 3 && (cs.overflowY !== 'visible' || (el.children.length > 0 && cs.display !== 'inline'))){
+          mark(el, 'ot-shrink');
+        }
+        if ((cs.display === 'flex' || cs.display === 'inline-flex') && cs.flexDirection.indexOf('row') === 0 && el.scrollWidth > el.clientWidth + 2){
+          mark(el, 'ot-flexwrap');
+        }
+      });
+    }
+  }
+  function isHidden(el){
+    if (!el || el.nodeType !== 1) return true;
+    if (el.classList.contains('ot-decor') || el.classList.contains('ot-hide')) return true;
+    var cs = getComputedStyle(el);
+    return cs.display === 'none' || cs.visibility === 'hidden';
+  }
+
+  /* ---- 가로 보기 복귀 ---- */
+  function exit(){
+    if (!active) return;
+    active = false;
+    added.forEach(function(p){ p[0].classList.remove(p[1]); });
+    added = [];
+    wraps.forEach(function(p){
+      var w = p[0], t = p[1];
+      t.style.minWidth = '';
+      if (w.parentNode){ w.parentNode.insertBefore(t, w); w.parentNode.removeChild(w); }
+    });
+    wraps = [];
+    eachInSlides(function(el){
+      if (el.style.getPropertyValue('--ot-fs')) el.style.removeProperty('--ot-fs');
+      if (el.style.getPropertyValue('--ot-lh')) el.style.removeProperty('--ot-lh');
+    });
+    body.classList.remove('view-portrait');
+    body.classList.add('view-landscape');
+    try { document.documentElement.style.overscrollBehaviorY = ''; } catch(e){}
+    window.scrollTo(0, 0);
+    try {
+      var dts = document.querySelectorAll('#dots .dot');
+      if (dts.length === slides.length && dts[cur] && !dts[cur].classList.contains('on')) dts[cur].click();
+    } catch(e){}
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  /* ---- 세로 보기 내비게이션 (카드 스크롤) ---- */
+  var cur = 0;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function setCounter(i){
+    var elNow = document.getElementById('slideNow');
+    if (!elNow) return;
+    var txt = elNow.textContent || '';
+    var m = txt.match(/^\s*(\d+)/);
+    if (m && parseInt(m[1], 10) === i + 1) return;
+    elNow.textContent = pad(i + 1) + ' / ' + pad(slides.length) + txt.replace(/^\s*\d+\s*\/\s*\d+/, '');
+  }
+  function paint(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(sl, j){ sl.classList.toggle('on', j === cur); });
+    var dots = document.querySelectorAll('#dots .dot');
+    if (dots.length === slides.length && dots[cur] && !dots[cur].classList.contains('on')){
+      try { dots[cur].click(); } catch(e){}
+    }
+    setCounter(cur);
+    var fill = document.getElementById('progressFill');
+    if (fill) fill.style.width = (slides.length > 1 ? cur / (slides.length - 1) * 100 : 100) + '%';
+    try { if (('#slide-' + (cur + 1)) !== location.hash) history.replaceState(null, '', '#slide-' + (cur + 1)); } catch(e){}
+  }
+  function scrollToSlide(i, smooth){
+    var top = slides[i].getBoundingClientRect().top + window.pageYOffset - 56;
+    if (smooth) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    else window.scrollTo(0, Math.max(0, top));
+  }
+  function updateCurrent(i, scroll){
+    paint(i);
+    if (scroll) scrollToSlide(cur, true);
+  }
+  function nav(delta){ updateCurrent(cur + delta, true); }
+  function hook(){}
+  // 스크롤하면 현재 카드 표시를 갱신
+  var ticking = false;
+  var restoring = 0;
+  window.addEventListener('scroll', function(){
+    if (!active || ticking || Date.now() < restoring) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var best = 0, bestD = Infinity;
+      slides.forEach(function(sl, i){
+        var d = Math.abs(sl.getBoundingClientRect().top - 60);
+        if (d < bestD){ bestD = d; best = i; }
+      });
+      if (best !== cur) paint(best);
+    });
+  }, { passive: true });
+
+  // 캡처 단계에서 기존 슬라이드 내비게이션을 세로 스크롤로 돌린다
+  document.addEventListener('click', function(e){
+    if (!active) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var ctl = t.closest('#btnPrev,#btnNext,#btnFirst,#btnRestart');
+    if (ctl){
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (ctl.id === 'btnPrev') nav(-1);
+      else if (ctl.id === 'btnNext') nav(1);
+      else updateCurrent(0, true);
+      return;
+    }
+    var idxItem = t.closest('.idx-item');
+    if (idxItem && idxItem.parentNode){
+      var i = Array.prototype.indexOf.call(idxItem.parentNode.children, idxItem);
+      if (i >= 0) setTimeout(function(){ updateCurrent(i, true); }, 20);
+      return;
+    }
+    if (t.closest('#topbar,#controls,#otToggle,#idxPanel,#rotateBox')) return;
+    if (t.closest('a,button,input,select,textarea,label,video,audio,summary,details')) return;
+    if (t.closest('#viewport')){ e.stopImmediatePropagation(); }
+  }, true);
+  // 세로 보기: 세로 스크롤 중에는 좌우 스와이프로 장이 넘어가지 않는다 (가로 우세 제스처만 전환으로 인정)
+  var otTx = null, otTy = null;
+  document.addEventListener('touchstart', function(e){
+    if (!active || !e.touches || !e.touches.length) return;
+    otTx = e.touches[0].clientX; otTy = e.touches[0].clientY;
+    if (e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function(e){
+    if (active && e.target && e.target.closest && e.target.closest('#viewport')) e.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  document.addEventListener('touchend', function(e){
+    if (!active) return;
+    var inView = e.target && e.target.closest && e.target.closest('#viewport');
+    if (inView){
+      var t = e.changedTouches && e.changedTouches[0];
+      var dx = t ? t.clientX - otTx : 0, dy = t ? t.clientY - otTy : 0;
+      var horizontalSwipe = Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 60;
+      e.stopImmediatePropagation();
+      otTx = otTy = null;
+      if (horizontalSwipe && !(e.target.closest('a,button,input,select,textarea,label,video,audio'))){ nav(dx < 0 ? 1 : -1); }
+    }
+    otTx = otTy = null;
+  }, { capture: true, passive: true });
+  document.addEventListener('keydown', function(e){
+    if (!active) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown'){ e.stopImmediatePropagation(); e.preventDefault(); nav(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp'){ e.stopImmediatePropagation(); e.preventDefault(); nav(-1); }
+    else if (k === 'Home'){ e.stopImmediatePropagation(); e.preventDefault(); updateCurrent(0, true); }
+    else if (k === 'End'){ e.stopImmediatePropagation(); e.preventDefault(); updateCurrent(slides.length - 1, true); }
+  }, true);
+
+  function render(mode){
+    var p = mode === 'portrait';
+    btnL.setAttribute('aria-pressed', p ? 'false' : 'true');
+    btnP.setAttribute('aria-pressed', p ? 'true' : 'false');
+  }
+  function setMode(mode, save){
+    if (mode === 'portrait'){
+      render('portrait');
+      enter();
+      if (save) lsSet('portrait');
+    } else {
+      exit();
+      render('landscape');
+      if (save) lsSet('landscape');
+    }
+  }
+  btnL.addEventListener('click', function(){ setMode('landscape', true); });
+  btnP.addEventListener('click', function(){ setMode('portrait', true); });
+
+  // 초기 상태: 저장값이 있으면 그대로, 없으면 좁은 화면(폰)은 세로 보기로 시작
+  var saved = lsGet();
+  var isNarrow = (window.innerWidth || document.documentElement.clientWidth || 0) <= 760;
+  if (saved === 'portrait' || (!saved && isNarrow)){
+    setMode('portrait', false);
+  } else {
+    body.classList.add('view-landscape');
+    render('landscape');
+    var hm0 = (location.hash || '').match(/^#slide-(\d+)$/i);
+    if (hm0){
+      var hi0 = parseInt(hm0[1], 10) - 1;
+      if (hi0 >= 0 && hi0 < slides.length) setTimeout(function(){
+        var dts0 = document.querySelectorAll('#dots .dot');
+        if (dts0.length === slides.length && dts0[hi0]) dts0[hi0].click();
+      }, 60);
+    }
+  }
+})();
+</script>
+<!-- orientation-toggle:end -->
+
+<script>
+(function(){
+  'use strict';
+  /* ===== 복습 퀴즈: 탭 즉시 채점 · 해설 · 누적 점수 · 다시 풀기 ===== */
+  var quiz = document.getElementById('quiz');
+  if (quiz){
+    var cards = Array.prototype.slice.call(quiz.querySelectorAll('.qcard'));
+    var total = cards.length;
+    var score = 0, answered = 0;
+    var scoreEl = document.getElementById('quizScore');
+    var msgEl = document.getElementById('quizMsg');
+    var resetBtn = document.getElementById('quizReset');
+    var idleMsg = '보기를 탭하면 바로 채점됩니다';
+    function refresh(){
+      scoreEl.innerHTML = '점수 <b>' + score + '</b> / ' + total;
+      if (answered === total){
+        if (score === total) msgEl.textContent = '만점! 오늘 강의를 완벽하게 기억하고 계시네요 🎉';
+        else if (score >= total - 1) msgEl.textContent = '거의 다 맞혔어요! 틀린 문항의 해설을 한 번 더 보세요.';
+        else msgEl.textContent = '해설을 읽고 다시 한 번 풀어 보세요.';
+      }
+    }
+    cards.forEach(function(card){
+      var answer = card.getAttribute('data-answer');
+      var opts = Array.prototype.slice.call(card.querySelectorAll('.qopt'));
+      var feed = card.querySelector('.qfeed');
+      var res = feed.querySelector('.qres');
+      opts.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (card.getAttribute('data-done') === '1') return;
+          card.setAttribute('data-done', '1');
+          answered++;
+          var pick = btn.getAttribute('data-opt');
+          var right = (pick === answer);
+          if (right) score++;
+          opts.forEach(function(b){
+            var o = b.getAttribute('data-opt');
+            if (o === answer) b.classList.add('correct');
+            else if (b === btn) b.classList.add('wrong');
+            else b.classList.add('dim');
+          });
+          res.textContent = right ? '정답!' : ('아쉽지만 오답 — 정답은 ' + answer.toUpperCase() + '!');
+          feed.classList.add('show');
+          feed.classList.add(right ? 'ok' : 'no');
+          refresh();
+        });
+      });
+    });
+    resetBtn.addEventListener('click', function(){
+      score = 0; answered = 0;
+      cards.forEach(function(card){
+        card.removeAttribute('data-done');
+        var feed = card.querySelector('.qfeed');
+        feed.classList.remove('show'); feed.classList.remove('ok'); feed.classList.remove('no');
+        feed.querySelector('.qres').textContent = '';
+        Array.prototype.forEach.call(card.querySelectorAll('.qopt'), function(b){
+          b.classList.remove('correct'); b.classList.remove('wrong'); b.classList.remove('dim');
+        });
+      });
+      msgEl.textContent = idleMsg;
+      refresh();
+    });
+    refresh();
+  }
+})();
+</script>
+
+<!-- dalgong-tail:begin -->
+<style id="dalgong-tail">
+@media screen{
+  /* 세로 보기(폰) 하단 버튼 — 터치 영역을 키우고, 인쇄 / PDF 버튼도 보여 준다 */
+  html body.view-portrait #controls #btnFirst{display:none !important}
+  html body.view-portrait #controls #btnPrint{display:inline-flex !important}
+  html body.view-portrait #controls .cbtn{font-size:13.5px !important;padding:11px 13px !important;min-height:42px}
+}
+</style>
+<script>
+(function(){
+  'use strict';
+  // 인쇄 직전에는 세로 보기(view-portrait) 오버라이드를 잠시 벗겨, 폰에서도 A4 가로 · 1장=1쪽으로 찍히게 한다
+  function toPrintLandscape(){
+    var b = document.body;
+    if (b.classList.contains('view-portrait')){ b.classList.remove('view-portrait'); b.classList.add('dalgong-print-tmp'); }
+  }
+  function restoreAfterPrint(){
+    var b = document.body;
+    if (b.classList.contains('dalgong-print-tmp')){ b.classList.remove('dalgong-print-tmp'); b.classList.add('view-portrait'); }
+  }
+  window.addEventListener('beforeprint', toPrintLandscape);
+  window.addEventListener('afterprint', restoreAfterPrint);
+  var bp = document.getElementById('btnPrint');
+  if (bp){
+    bp.addEventListener('click', function(){
+      toPrintLandscape();
+      try { window.print(); } finally { setTimeout(restoreAfterPrint, 600); }
+    });
+  }
+})();
+</script>
+<!-- dalgong-tail:end -->
+</body>
+</html>
