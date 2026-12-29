@@ -1,3 +1,4 @@
+<!-- GCN v1229-2036 | 💲 12/29 유희진 부원장님 승인 「전체 뷰에 반영」 · 원무과(@gusmo4) 요청 — 상단 🔗 바로가기에 「💲 비용안내」 버튼 추가 → cost-guide.html (새 탭): 굿모닝펫 비용안내 계산기 — 전체 비용안내 · 강아지 뚜아검진 · 고양이 뚜아검진 · 추가검사(DOG) 4탭 + 원본 이미지 보기(드라이브 링크 4건) · 항목 체크박스 실시간 합계(하단 고정 바)·초기화·내역 복사·항목명 검색 · 감수성(피부 정밀) 250,000~ 반영 · 기존 버튼과 같은 모양(.lnk), 색만 초록(gcost) · 기존 코드·기능 변경 없음 (4개 뷰: index·gcnD·gcnL·gcnU / gcn_desk·gcn_lab 제외) -->
 <!-- GCN v1229-1900 | 🖼 12/29 원장님 지시 「이렇게 클릭 클릭 해야 들어옴 · 첨에 한번 클릭하면 다 같이 펼쳐지면 사진이 있는 줄 알겠음」 반영 — ① 보호자 문의 칩을 한 번 누르면 그 안의 「🗂 오늘 이전 사진·영상 (지난 기록)」 접기까지 함께 펼쳐지고(영상도 그 순간 로드) ② 「💬 답변용」 카드의 「📩 문의 내용 보기」·「모두 보기」로 열 때도 안쪽 사진·영상 접기를 함께 펼침 ③ 접힌 요약 줄에 사진·영상 개수(🖼 사진 N · 🎥 영상 M) — 태그에 이미 사진·영상 표기가 있으면 그대로 두고 없을 때만 표시 ④ 펼친 접기의 개수 라벨은 「펼치기」→「펼침」 ⑤ 검색 상세 버그 수정 — 예약·일정 0건인 검색어(예: 이현정)에서 상세 기록(코멘트·검사지·조제·결제이력)이 통째로 사라지던 것(topKeys 미정의) 고침 · 4개 뷰(index·gcnD·gcnL·gcnU) 공통 -->
 <!-- GCN v1228-1915 | 💡 12/28 원무과(@gusmo4) 보호자 카톡방 권장항목 신규 12건(꼬미·나루·택이·밤·송이·두부·밤비·호두·밍키·박대박·어쭈·살구) 반영 — ① lumps/recommendations.json v1228-1915: 장내 미생물 검사 중심 — 꼬미(최재원·락토바실러스 위주 유산균 또는 FMT) · 나루(박지혜·FMT 급여 관리 · 실장님 ①FMT 제품 2달 ②FMT 유산균 매달) · 택이(송준·장내 점수 39점, FMT 캡슐 1년 2달 1일1회) · 밤(김화령·락토바실러스 유산균·지방 낮은 사료) · 송이(김미나·FMT 또는 락토바실러스 유산균 제제) · 두부(양수정·FMT 마이크로바이옴 캡슐 2달·FMT 유래 유산균 매달) · 밤비(유보임·FMT 마이크로바이옴 또는 FMT 유래 균제제) · 호두(차수현·항체 6개월 이내 5종 보강, 뇨 칼슘 옥살레이트 결정 — 원문 기준 칼슘, 실제 카톡 17:23 칼륨 오기→19:01 원무과 수정 통보) · 밍키(장형선·FMT 급여관리) · 박대박(김형신·FMT 유래 유산균 또는 FMT 1회 추가 처치) · 어쭈(이진구·췌장염 526→402, 간약·소화효소·유산균) · 살구(박진영·2달 뒤 생화학·면역 재검, 새밀린 간보조제·FMT·광견병 백신) — 1번 로이(이다정)는 61행 기 반영이라 제외(중복 0) ② 스샷 lumps/rec_1228_02_kkomi.jpg ~ rec_1228_13_salgu.jpg 12장 ③ 6개 뷰 + recommend.html 캐시 rec v1228-1915, 배지 54→60(60명·72건) ④ 시트 권장항목 탭 A62:N73에 같은 12행 누적 -->
 <!-- GCN v1228-1758 | 🩺📄 12/28 윤지영(백설이) 심낭수 검사자료 반영 — 12/27 폴·리더스 두 병원 검사자료(메일 17:26, 스팸→받은편지함): ① lumps/index.json `백설|윤지영`에 docs/docMore 신설 — 폴 혈액검사 3p(docSummary·docFile baekseol_pol_blood_1227.pdf) · 리더스 혈액검사 2p(docMore·baekseol_leaders_blood_1227.pdf), docNow ② extra 맨 앞 12/27 5묶음 — 폴 방사선 4장·복부초음파 37장·심초 9장 / 리더스 엑스레이 8장·심초 18장 ③ chat `261228_백설_윤지영_카톡문의_심낭수천자.jpg`(12/28) ④ 문의 시트 51행(답변만·답변 대기) ⑤ 01_환자_검사·진료사진 79건 업로드 ⑥ LUMPV v1228-1758 (5개 화면: 원장님 뷰 lumps.html 포함) -->
@@ -203,6 +204,7 @@ a{color:var(--green)}
 .lnk.gbn{border-color:#FDBA8C;background:#FFF6EF;color:#9A3412}
 .lnk.gai{border-color:#7DD3C0;background:#E6FFFA;color:#0F766E}
 .lnk.gc30{border-color:#A5B4FC;background:#EEF2FF;color:#3730A3}
+.lnk.gcost{border-color:#86EFAC;background:#F0FDF4;color:#166534}
 .lnk.gfnr{border-color:#86C9A3;background:#ECF8F1;color:#1F6B45}
 .ctlnote{font-size:.78em;font-weight:700;color:var(--mut);margin-left:2px}
 @media(max-width:560px){
@@ -1103,6 +1105,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
       <a class="lnk gcare" id="lnkCare" href="care-items.html" target="_blank" rel="noopener noreferrer" title="🧴 코멘트 → 제품·재고 추천 — 코멘트에 약용샴푸·외이염·유산균·오메가3·처방식 키워드가 들어오면 환자 이력·병원 재고와 대조해 추천 제품·보호자 안내 문구·전달 링크를 한 화면에 (원내 대외비)">🧴 제품·재고 추천 <span class="tag">NEW</span></a>
       <a class="lnk gbn" id="lnkGbn" href="https://t01051327575-bit.github.io/petmate-guide/gbn.html" target="_blank" rel="noopener noreferrer" title="GBN · 미용·피부 이상 진료 연결 — 미용사 체크·사진·영상">✂️ GBN 미용 <span class="tag">NEW</span></a>
       <a class="lnk gc30" id="lnkCare30" href="https://t01051327575-bit.github.io/petmate-guide/care30.html" target="_blank" rel="noopener noreferrer" title="조제care 30 · 투약·처치 30일 체크표 + A4 인쇄 + 카톡 문구">💊 조제care 30 <span class="tag">NEW</span></a>
+      <a class="lnk gcost" id="lnkCost" href="cost-guide.html" target="_blank" rel="noopener noreferrer" title="💲 비용안내 계산기 — 수술·검진·검사·진료 통합표 · 강아지/고양이 뚜아검진 · 추가검사(DOG) · 항목을 체크하면 실시간 합계 · 원본 이미지 보기 (원내 대외비)">💲 비용안내 <span class="tag">NEW</span></a>
       <span class="ctlnote">🪟 창으로 바로 열려요 (필요하면 ↗ 새 창)</span>
     </div>
     <div class="row">

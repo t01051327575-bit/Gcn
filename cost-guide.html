@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!-- GCN v1229-2036 | 💲 12/29 원무과(@gusmo4) 요청 — 「비용안내」 계산기 페이지 신설: 전체 비용안내 · 강아지 뚜아검진 · 고양이 뚜아검진 · 추가검사(DOG) 4탭 + 원본 이미지 보기(드라이브 링크 4건) · 항목 체크박스 실시간 합계(하단 고정 바) · 초기화 · 내역 복사 · 항목명 검색 · 감수성(피부 정밀) 250,000~ 전체 비용안내·추가검사(DOG) 양쪽 반영 · 상단 🔗 바로가기 「비용안내」 버튼(4개 뷰: index·gcnD·gcnL·gcnU)에서 새 탭으로 열림 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>굿모닝펫 비용안내 계산기 · GCN</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2563eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --border: #dfe5ef;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #0f766e;
+    --warn: #b45309;
+    --row-check: #fefce8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 112px;
+  }
+  header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  header .sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn:hover { background: #f1f5f9; }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .search-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-wrap input {
+    flex: 1;
+    max-width: 420px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-wrap input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .container {
+    max-width: 960px;
+    margin: 16px auto;
+    padding: 0 14px;
+  }
+  .group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .group-title {
+    background: #eef4ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  label.item-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background .12s;
+  }
+  label.item-row:last-child { border-bottom: none; }
+  label.item-row:hover { background: #f8fafc; }
+  label.item-row.checked { background: var(--row-check); }
+  label.item-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .item-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .item-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .item-price {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .img-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .img-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+  }
+  .img-card a {
+    display: inline-block;
+    padding: 7px 12px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 18px;
+    box-shadow: 0 -4px 20px rgba(15,23,42,.22);
+    z-index: 30;
+  }
+  .bottom-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .total-box .count {
+    font-size: 12.5px;
+    color: #93c5fd;
+    font-weight: 600;
+  }
+  .total-box .sum {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .total-box .tilde {
+    font-size: 12px;
+    color: #fde68a;
+    margin-left: 6px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+  }
+  .action-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-clear {
+    background: #334155;
+    color: #fff;
+  }
+  .btn-copy {
+    background: #3b82f6;
+    color: #fff;
+  }
+  .btn-clear:hover { background: #475569; }
+  .btn-copy:hover { background: #2563eb; }
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f766e;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+    z-index: 40;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>굿모닝펫동물병원 비용안내 계산기</h1>
+  <div class="sub">2026-12-29 기준 (5kg 기준) · 항목을 체크하면 하단에 실시간 합계가 계산됩니다.</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="항목명 검색 (예: 심장, 알러지, 감수성, 접종, 중성화)">
+  </div>
+</header>
+
+<div class="container" id="content"></div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="total-box">
+      <div class="count" id="selCount">선택 0건</div>
+      <div><span class="sum" id="selTotal">0원</span><span class="tilde" id="tildeNote"></span></div>
+    </div>
+    <div class="btn-group">
+      <button class="action-btn btn-clear" onclick="clearAll()">초기화</button>
+      <button class="action-btn btn-copy" onclick="copySelected()">내역 복사</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">복사되었습니다!</div>
+
+<script>
+const DATA = {"all": {"title": "전체 비용안내", "subtitle": "수술 · 검진 · 검사 · 진료 통합표 (5kg 기준)", "groups": [{"name": "뚜아건강검진 (DOG · 5kg 기준)", "items": [["뚜아검진 5세미만", "정가 1,903,000 / 특별선물 1,053,000", 850000, false], ["뚜아검진 5세이상", "정가 2,156,000 / 특별선물 1,206,000", 950000, false], ["체중추가 (5kg기준)", "", 22000, true]]}, {"name": "예방의학 추천검사", "items": [["항체검사 (접종 관련)", "종합/코로나/켄넬코프/인플루엔자/광견병", 120000, false], ["AFP (간정밀·혈액)", "", 110000, false], ["VDI GI-Lymphoma (소화정밀)", "", 450000, false], ["VDI Advanced GI (소화정밀)", "", 500000, false], ["캡슐내시경 (S) · 비수면", "", 550000, false], ["캡슐내시경 (M) · 비수면", "", 660000, false], ["헬리코박터 (분변·일반)", "", 100000, false], ["장내미생물-프로(상세) (분변·정밀)", "", 350000, false], ["AI조기치매 (인지기능·외래)", "", 200000, false], ["알러지GA (120종+지연57종)", "식이/환경", 750000, false], ["알러지GB (120종)", "식이/환경", 550000, false], ["건강상태체크 (식이)", "", 300000, false], ["감수성 (피부 정밀)", "", 250000, true], ["곰팡이 (피부 정밀)", "", 40000, false], ["세포검사 (혹/종양·원내)", "", 88000, false], ["조직/성분검사 (혹/종양·외래·개당)", "", 350000, false], ["VDI 혈액 - 종양+관절+비타민3종", "", 550000, false], ["VDI 혈액 - 종양정밀 (Cancer)", "", 400000, false], ["VDI 혈액 - 퇴행성관절 (OA)", "", 450000, false], ["VDI 혈액 - Complete Wellness", "", 450000, false], ["VDI 혈액 - Vitamin D", "", 300000, false], ["VDI 혈액 - Pre-stem Cell Therapy", "", 400000, false], ["★비뇨기 정밀 · 내시경", "", 660000, false], ["★치과 정밀 · CT", "", 385000, false], ["★비강 정밀 · 내시경", "", 660000, false], ["★비강 정밀 · CT", "", 385000, false], ["심장초음파 (정밀-초진)", "", 400000, false], ["심장초음파 (정밀-재진)", "", 300000, false], ["심장초음파 (간이-재진)", "", 250000, false], ["혈액형 (평생 한번)", "", 77000, false], ["유전자 (평생 한번)", "", 300000, false]]}, {"name": "검사 · 처치 · 줄기세포 · FMT", "items": [["부신자극 ACTH (4시간 소요)", "", 200000, false], ["부신자극 ACTH (8시간 소요)", "", 300000, false], ["치아 불소코팅", "", 40000, false], ["외이염 넵트라", "", 77000, false], ["♥관절 레이저", "", 60000, true], ["♥피부 레이저", "", 60000, true], ["♥피부 크라이오 줄기세포 (1회)", "4회 권장", 180000, false], ["♥튼튼수액 (1회)", "수술 시 39만원", 685000, false], ["♥튼튼수액 (4회 할인)", "", 2400000, false], ["♥튼튼주사 (1회)", "", 480000, false], ["♥튼튼주사 (4회 할인)", "", 1600000, false], ["★FMT 1달 캡슐 (강아지 S)", "", 590000, false], ["★FMT 1달 캡슐 (강아지 L)", "", 690000, false], ["★FMT 1달 캡슐 (고양이 S)", "", 690000, false], ["★FMT 1달 장내주사 (강아지)", "마취비 별도", 600000, false], ["★FMT 1달 장내주사 (고양이)", "마취비 별도", 700000, false]]}, {"name": "주사 · 접종 · 사상충 · 조제", "items": [["일반주사", "", 15000, true], ["♥피부 · 사이토포인트", "", 200000, true], ["PDRN주사", "", 150000, false], ["관절낭주사", "", 200000, true], ["♥관절통증 · 리브렐라", "", 110000, true], ["종합(고양이)", "", 50000, true], ["종합(강아지)", "", 35000, false], ["코로나", "", 35000, false], ["켄넬코프(오랄KC)", "", 40000, false], ["인플루엔자", "", 40000, false], ["광견병", "", 35000, false], ["넥스가드", "", 25000, true], ["심패리카", "", 22000, true], ["하트가드", "", 15000, true], ["레볼루션", "", 17000, true], ["애드보킷", "", 20000, true], ["캣콤보", "", 30000, true], ["레볼루션플러스", "", 19000, true], ["브라벡토", "", 40000, true], ["프론트라인", "", 18000, true], ["내복약", "", 3900, true], ["캡슐 개당", "", 1100, false]]}, {"name": "★수술 · 수술 관련 기본 비용", "items": [["중성화(남)", "", 350000, false], ["중성화(성견)", "", 450000, false], ["중성화(여)", "", 550000, false], ["중성화(남-잠복고환)", "", 550000, false], ["관절 수술", "", 1650000, true], ["결석 수술", "결석성분검사 개당 별도", 1100000, false], ["종양제거", "크기/깊이 따라 별도", 55000, true], ["내시경 (수면 / 5kg기준)", "", 880000, true], ["치과정밀 패키지 (수술혜택)", "정가 476,000 / 특별선물 86,000", 390000, false], ["수술 관련 기본 비용 패키지 (수술혜택)", "정가 1,126,000 / 특별선물 631,000", 495000, false]]}]}, "dog_checkup": {"title": "강아지 뚜아검진", "subtitle": "5세 이상 950,000원 / 5세 미만 850,000원 (5kg 기준)", "groups": [{"name": "패키지 총합계", "items": [["뚜아건강검진 (강아지 5세이상)", "정가 2,156,000 - 할인 1,206,000", 950000, false], ["뚜아건강검진 (강아지 5세미만)", "정가 1,903,000 - 할인 1,053,000", 850000, false], ["체중추가 (5kg기준)", "", 22000, true]]}, {"name": "세부 구성 항목 (개별 선택 참고)", "items": [["전해질 (기본 50종~)", "", 55000, false], ["혈구 (기본 50종~)", "", 55000, false], ["생화학 (기본 50종~)", "", 99000, false], ["SDMA (신부전 조기진단)", "", 77000, false], ["4DX (외내부사상충)", "", 55000, false], ["애니스캔 - 면역", "", 66000, false], ["애니스캔 - 염증(CRP)", "", 55000, false], ["애니스캔 - 종양", "", 110000, false], ["당뇨 (내분비계)", "", 66000, false], ["갑상선 호르몬 (5세이상 포함)", "", 77000, false], ["부신 호르몬 (5세이상 포함)", "", 66000, false], ["심장PROBNP (5세이상 포함)", "", 110000, false], ["췌장염", "", 66000, false], ["기생충PCR", "", 180000, false], ["장내균형-플러스(일반)", "", 150000, false], ["복부초음파", "", 250000, false], ["흉복부관절 X-RAY", "", 300000, false], ["분변/소변 (DIRECT/UPC 포함)", "", 99000, false], ["안과-안압", "", 33000, false], ["안과-직접검안경", "", 33000, false], ["안과-눈물분비량", "", 33000, false], ["치과 (세균성 치주염 진단)", "", 66000, false], ["기본-촉진/혹/진료", "", 55000, false]]}]}, "cat_checkup": {"title": "고양이 뚜아검진", "subtitle": "5세 이상 950,000원 / 5세 미만 850,000원 (5kg 기준)", "groups": [{"name": "패키지 총합계", "items": [["뚜아건강검진 (고양이 5세이상)", "정가 2,013,000 - 할인 1,063,000", 950000, false], ["뚜아건강검진 (고양이 5세미만)", "정가 1,793,000 - 할인 943,000", 850000, false], ["체중추가 (5kg기준)", "", 22000, true]]}, {"name": "세부 구성 항목 (개별 선택 참고)", "items": [["전해질 (기본 50종~)", "", 55000, false], ["혈구 (기본 50종~)", "", 55000, false], ["생화학 (기본 50종~)", "", 99000, false], ["SDMA (신부전 조기진단)", "", 77000, false], ["트리플 (사상충·면역결핍·백혈병)", "", 77000, false], ["FSAA (고양이 급성염증수치)", "", 55000, false], ["심장PROBNP", "", 110000, false], ["칼리시/허피스 (호흡기전염병)", "", 66000, false], ["애니스캔 면역 (5세이상 포함)", "", 66000, false], ["T4 갑상선 호르몬 (5세이상 포함)", "", 77000, false], ["췌장염 (5세이상 포함)", "", 77000, false], ["기생충PCR", "", 180000, false], ["장내균형-플러스(일반)", "", 150000, false], ["복부초음파", "", 250000, false], ["흉복부관절 X-RAY", "", 300000, false], ["분변/소변 (DIRECT/UPC 포함)", "", 99000, false], ["안과-안압", "", 33000, false], ["안과-직접검안경", "", 33000, false], ["안과-눈물분비량", "", 33000, false], ["치과 (세균성 치주염 진단)", "", 66000, false], ["기본-촉진/혹/진료", "", 55000, false]]}]}, "extra_dog": {"title": "추가검사 (DOG)", "subtitle": "예방의학 추천검사 항목 (5kg 기준)", "groups": [{"name": "♥필수검사", "items": [["뚜아검진 5세미만", "정가 1,903,000 / 특별선물 1,053,000", 850000, false], ["뚜아검진 5세이상", "정가 2,156,000 / 특별선물 1,206,000", 950000, false], ["체중추가 (5kg기준)", "", 22000, true], ["항체검사 (종합/코로나/켄넬/인플/광견병)", "", 120000, false]]}, {"name": "간 / 소화 정밀", "items": [["AFP (간정밀·혈액)", "", 110000, false], ["VDI GI-Lymphoma", "", 450000, false], ["VDI Advanced GI", "", 500000, false], ["캡슐내시경 (S) · 비수면", "", 550000, false], ["캡슐내시경 (M) · 비수면", "", 660000, false], ["헬리코박터 (분변·일반)", "", 100000, false], ["기생충PCR (분변·정밀)", "", 180000, false], ["장내미생물-프로(상세)", "", 350000, false], ["FMT (캡슐급여 S/O/L · 1달분)", "", 590000, true], ["FMT (장내주사/마취비별도) 강아지", "", 600000, false], ["FMT (장내주사/마취비별도) 고양이", "", 700000, false]]}, {"name": "줄기세포 · 알러지/피부 · 인지 · 종양 · VDI · 정밀", "items": [["튼튼수액 (1회)", "기력증진/면역/관절", 685000, false], ["튼튼수액 (4회 할인)", "", 2400000, false], ["튼튼주사 (1회)", "기력증진/면역/몸 순환", 480000, false], ["튼튼주사 (4회 할인)", "", 1600000, false], ["알러지GA (120종+지연57종)", "", 750000, false], ["알러지GB (120종)", "", 550000, false], ["건강상태체크 (식이)", "", 300000, false], ["감수성 (피부 정밀)", "", 250000, true], ["곰팡이 (피부 정밀)", "", 40000, false], ["AI조기치매 (인지기능·외래)", "", 200000, false], ["세포검사 (원내)", "", 88000, false], ["조직/성분검사 (외래·개당)", "", 350000, false], ["VDI 혈액 - 종양+관절+비타민3종", "", 550000, false], ["VDI 혈액 - 종양정밀 (Cancer)", "", 400000, false], ["VDI 혈액 - 퇴행성관절 (OA)", "", 450000, false], ["VDI 혈액 - Complete Wellness", "", 450000, false], ["VDI 혈액 - Vitamin D", "", 300000, false], ["VDI 혈액 - Pre-stem Cell Therapy", "", 400000, false], ["★비뇨기 정밀 · 내시경", "", 660000, false], ["★치과 정밀 · CT", "", 385000, false], ["★비강 정밀 · 내시경", "", 660000, false], ["★비강 정밀 · CT", "", 385000, false], ["방사선-심장초음파 (정밀-초진)", "", 400000, false], ["방사선-심장초음파 (정밀-재진)", "", 300000, false], ["방사선-심장초음파 (간이-재진)", "", 250000, false], ["혈액형 (평생 한번)", "", 77000, false], ["유전자 (평생 한번)", "", 300000, false]]}]}};
+const IMG_LINKS = [{"title": "전체 비용안내 (통합표)", "url": "https://drive.google.com/file/d/1wmA1zyCEtw_ZbMVyde8BA7VqByLY-AHz/view"}, {"title": "강아지 뚜아건강검진 (5세 이상/미만)", "url": "https://drive.google.com/file/d/1IxkrW0bCntcrBKK4rPfLABb-scKECeVB/view"}, {"title": "고양이 뚜아건강검진 (5세 이상/미만)", "url": "https://drive.google.com/file/d/1g7dmSPEsH36QYkqX1Tu3MhUFXPyt0bRM/view"}, {"title": "예방의학 추가검사 안내 (DOG)", "url": "https://drive.google.com/file/d/12LLkaPSb-JIz5-8XYMR7ddVJA3kEe3HM/view"}];
+const TAB_KEYS = Object.keys(DATA);
+let currentTab = "all";
+const selected = new Map();
+
+function fmt(n) {
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = "";
+  TAB_KEYS.forEach(k => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (currentTab === k ? " active" : "");
+    b.textContent = DATA[k].title;
+    b.onclick = () => { currentTab = k; renderTabs(); renderContent(); };
+    el.appendChild(b);
+  });
+  const imgBtn = document.createElement("button");
+  imgBtn.className = "tab-btn" + (currentTab === "images" ? " active" : "");
+  imgBtn.textContent = "원본 이미지 보기";
+  imgBtn.onclick = () => { currentTab = "images"; renderTabs(); renderContent(); };
+  el.appendChild(imgBtn);
+}
+
+function renderContent() {
+  const c = document.getElementById("content");
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  if (currentTab === "images") {
+    c.innerHTML = '<div class="img-grid">' + IMG_LINKS.map(x =>
+      `<div class="img-card"><h3>${x.title}</h3><a href="${x.url}" target="_blank" rel="noopener">드라이브 원본 열기</a></div>`
+    ).join("") + '</div>';
+    return;
+  }
+  const tab = DATA[currentTab];
+  let html = "";
+  tab.groups.forEach((g, gi) => {
+    const rows = g.items.map((it, ii) => {
+      const [name, note, price, tilde] = it;
+      const hay = (name + " " + note + " " + g.name).toLowerCase();
+      if (q && !hay.includes(q)) return "";
+      const key = `${currentTab}|${gi}|${ii}`;
+      const isChk = selected.has(key);
+      return `<label class="item-row${isChk ? ' checked' : ''}" data-key="${key}">
+        <input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleItem('${key}')">
+        <div>
+          <div class="item-name">${name}</div>
+          ${note ? `<div class="item-note">${note}</div>` : ""}
+        </div>
+        <div class="item-price">${price.toLocaleString("ko-KR")}원${tilde ? "~" : ""}</div>
+      </label>`;
+    }).filter(Boolean).join("");
+    if (rows) {
+      html += `<div class="group"><div class="group-title">${g.name}</div>${rows}</div>`;
+    }
+  });
+  c.innerHTML = html || `<div class="group"><div class="group-title">검색 결과 없음</div></div>`;
+}
+
+function toggleItem(key) {
+  if (selected.has(key)) {
+    selected.delete(key);
+  } else {
+    const [tk, gi, ii] = key.split("|");
+    const it = DATA[tk].groups[+gi].items[+ii];
+    selected.set(key, { name: it[0], price: it[2], tilde: it[3] });
+  }
+  updateBar();
+  const row = document.querySelector(`[data-key="${key}"]`);
+  if (row) row.classList.toggle("checked", selected.has(key));
+}
+
+function updateBar() {
+  let total = 0;
+  let hasTilde = false;
+  selected.forEach(v => {
+    total += v.price;
+    if (v.tilde) hasTilde = true;
+  });
+  document.getElementById("selCount").textContent = `선택 ${selected.size}건`;
+  document.getElementById("selTotal").textContent = fmt(total) + (hasTilde ? "~" : "");
+  document.getElementById("tildeNote").textContent = hasTilde ? " ('~' 포함 항목은 체중/상태에 따라 추가 가능)" : "";
+}
+
+function clearAll() {
+  selected.clear();
+  updateBar();
+  renderContent();
+}
+
+function copySelected() {
+  if (selected.size === 0) return;
+  let lines = ["[굿모닝펫 비용안내 선택 내역]"];
+  let total = 0;
+  let hasTilde = false;
+  selected.forEach(v => {
+    lines.push(`- ${v.name}: ${fmt(v.price)}${v.tilde ? "~" : ""}`);
+    total += v.price;
+    if (v.tilde) hasTilde = true;
+  });
+  lines.push(`합계(${selected.size}건): ${fmt(total)}${hasTilde ? "~" : ""}`);
+  const text = lines.join("\n");
+  const showToast = (msg) => {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 1800);
+  };
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      showToast(ok ? "복사되었습니다!" : "복사하지 못했습니다 — 내역을 직접 선택해 주세요");
+    } catch (e) {
+      showToast("복사하지 못했습니다 — 내역을 직접 선택해 주세요");
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("복사되었습니다!"), fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+document.getElementById("searchInput").addEventListener("input", renderContent);
+renderTabs();
+renderContent();
+updateBar();
+</script>
+</body>
+</html>
