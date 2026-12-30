@@ -1,3 +1,4 @@
+<!-- GCN v1230-1715 | 🩺📷 12/30 검사과 진료사진 6장 반영 — 백설(윤지영 님) `백설|윤지영` extra 맨 앞에 12/30 6장: 심장초음파(심낭수 1Dist 2.7mm · 10:08:26 ARIETTA 750 HR 193) · 흉부엑스레이 VD·측면(09:51:57·09:52:05) · 심장사이즈 VLAS 3.2·VHS 11.8(12/2 3.3·12.1 대비 조금 내려감 · 참고 VLAS 1.8~2.3 / VHS 8.7~10.7) · 타병원 영수증(24시폴 성남 12/27 심낭수 천자 등 총 648,600원·할인 54,000·결제 594,600원) · 원장님 코멘트 탭 백설 10/7 이후 신규 없음 · LUMPV v1230-1715 (5개 화면: 원장님 뷰 lumps.html 포함) -->
 <!-- GCN v1230-1220 | 🩺📷 12/30 검사과 신규 2건 반영 — ① 금동(강효경 김대현 님) 조제약 1장: lumps/index.json `금동|강효경김대현` 신설(extra) — 심장약·2회·30일분·식사 무관, 조제일 2026-12-30, 12/30 09:50 진료(항체·뚜혈s 재검·생화학·심장bnp ★6시간금식) 후 조제 ② 비비(김민자 님) GHN 접수 사진 1장: `비비|김민자` 신설(extra) — 12/29 21:11:30 GHN 접수, 파일명은 혹사진1이나 실제는 구토물·이물 사진(12/20 담배꽁초 섭취 → 폴병원 구토 유도제 후 구토), 12/30 08:50 예약 · 도래·칸 12/30 문의는 v1230-1015·v1230-0920 기 반영분 유지 · LUMPV v1230-1220 (5개 화면: 원장님 뷰 lumps.html 포함) -->
 <!-- GCN v1230-1015 | ✅ 12/30 도래(최희라 님) 유산균 문의 답변 완료 — 12/29 베티옴만 vs 생균 병행 문의 → 12/30 웰케어 G/I 사진 → 10:10 실장님 답변(웰케어+베티옴 함께 급여 추천): lumps/index.json `도래|최희라 최원미` extra 맨 앞에 카톡 답변 캡처·웰케어 사진 · today.json inq 답변 완료(근거: 12/21 장내 21점) · LUMPV v1230-1015 (5개 화면) -->
 <!-- GCN v1230-0920 | 🩺📷 12/30 보호자 문의 — 칸(안경은 이용설 님) 12/26(토) 아침 베개 적갈색 마른 자국(약 3cm)·자다가 켁켁 소리: lumps/index.json `칸|안경은 이용설` extra 맨 앞에 사진 2장(베개 자국·카톡 캡처) · today.json inq 답변만(⏳ 답변 대기, 원장님 판정 전이라 진단명 없이 확인 포인트만) · 다음 예약 2027-01-26 08:50 · LUMPV v1230-0920 (5개 화면: 원장님 뷰 lumps.html 포함) -->
@@ -1186,7 +1187,7 @@ var S = {data:null, xdata:[], inq:[], meta:{}, date:null, day:'today', view:'doc
 var PAT = {};
 var LUMP = {};   /* 혹 기록(부위·수술·세포검사) — 사이트 같은 위치의 lump.json */
 var LUMPIMG = {}; /* 혹 마킹 그림 파일명 — lumps/index.json */
-var LUMPV = '1230-1220'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
+var LUMPV = '1230-1715'; /* 혹 그림 파일 캐시 버전(같은 파일명으로 교체해도 바로 반영) */
 var NEXT = {};   /* 앞으로의 예약(아이|보호자) — next.json */
 var ENDS = {};   /* ⏱ 예약 종료시각 — ends.json(차트 예약데이터 시작·종료시간) */
 var ENDSL = {};  /* 날짜|시작|아이 → 끝 */
@@ -2408,7 +2409,7 @@ function load(){
   $('#err').innerHTML='';
   Promise.all([fetchSheet(TAB_APPTS), fetchSheet(TAB_INQ), fetchSheet(TAB_META).catch(function(){return [];}),
     fetch('lump.json?v=1124-1555',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-    fetch('lumps/index.json?v=1228-1758',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+    fetch('lumps/index.json?v=1230-1715',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetch('gcnU/next.json?v=1216-1820',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
     fetchSheet(TAB_GROOM).catch(function(){return [];}),
     fetchSheet('미용소견').catch(function(){return [];}),
