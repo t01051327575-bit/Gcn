@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍚 식이상담 모음 | GCN</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f6f7f5;color:#1f2a25;word-break:keep-all}
+.w{max-width:900px;margin:0 auto;padding:14px 14px 40px}
+.top{background:#a8530b;color:#fff;border-radius:18px;padding:15px 18px;margin:0 0 12px}
+.top h1{margin:0;font-size:21px;font-weight:900}.top p{margin:3px 0 0;font-size:13.5px;opacity:.92;font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bar input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #e2d6c9;border-radius:12px}
+.bar a{font-weight:900;font-size:14.5px;text-decoration:none;background:#2f7d5b;color:#fff;border-radius:12px;padding:10px 14px}
+.rc{background:#fff;border:1px solid #eadfd3;border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.rc h2{margin:0;font-size:19px;font-weight:900}.rc h2 small{font-size:13.5px;color:#7a6a5c;font-weight:700;margin-left:6px}
+.meta{font-size:13px;color:#7a6a5c;font-weight:700;margin:2px 0 8px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.lk a{font-size:13.5px;font-weight:900;text-decoration:none;border:1.5px solid #f3b27a;color:#a8530b;border-radius:10px;padding:6px 10px;background:#fffaf4}
+.old summary{font-weight:800;cursor:pointer;color:#7a6a5c;margin-top:8px}
+.empty{background:#fff;border:1.5px dashed #e2d6c9;border-radius:14px;padding:18px;text-align:center;color:#7a6a5c;font-weight:700}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><h1>🍚 식이상담 모음</h1><p>GFN 식이·영양 면담 기록 · 원장님·근무자 확인용 (원내 대외비) · 근거(원장님 코멘트·결과지·영수증)와 보호자에게 나간 식단</p></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="아이 이름 또는 보호자 성함">
+    <a href="https://t01051327575-bit.github.io/petmate-guide/gfn-diet.html" target="_blank" rel="noopener" title="GFN 식이·영양 면담 화면을 엽니다 — 새 면담을 적고 카톡 문구·저장">＋ 새 면담</a>
+  </div>
+  <div id="out"><div class="empty">불러오는 중…</div></div>
+</div>
+<script>window.DIET_KEEP_BASE = 1;</script>
+<script src="https://t01051327575-bit.github.io/petmate-guide/assets/diet-common.js?v=20261230a"></script>
+<script>
+(function () {
+  var D = window.DIET, $ = function (s) { return document.querySelector(s); };
+  var ALL = [];
+  var q0 = new URLSearchParams(location.search).get('q') || '';
+  $('#q').value = q0;
+  function draw() {
+    var q = D.norm($('#q').value);
+    var by = {};
+    ALL.forEach(function (r) { var k = D.pk(r.p, r.g); (by[k] = by[k] || []).push(r); });
+    var keys = Object.keys(by).filter(function (k) { return !q || k.indexOf(q) >= 0; });
+    keys.sort(function (a, b) { return String(by[b][0].d).localeCompare(String(by[a][0].d)); });
+    if (!keys.length) { $('#out').innerHTML = '<div class="empty">' + (q ? '찾는 아이의 식이상담 기록이 없어요' : '아직 식이상담 기록이 없어요') + '</div>'; return; }
+    $('#out').innerHTML = keys.map(function (k) {
+      var L = D.merge(by[k]), r = L[0];
+      var t30 = D.BASE + 'diet30.html#guardian=' + encodeURIComponent(r.g) + '&pet=' + encodeURIComponent(r.p);
+      return '<section class="rc"><h2>' + D.esc(r.p) + ' <small>(' + D.esc(r.g) + ')' + (r.br ? ' · ' + D.esc(r.br) : '') + (r.kg ? ' · ' + r.kg + 'kg' : '') + '</small></h2>' +
+        '<div class="meta">📅 ' + D.ymd(r.d) + ' 식이 상담 · ' + D.esc(r.by || '') + (r.sent ? ' · ' + D.esc(r.sent) : '') + '</div>' +
+        D.planHtml(r, { staff: true }) +
+        '<div class="lk">' + (r.ghn ? '<a href="' + D.esc(r.ghn) + '" target="_blank" rel="noopener">📋 보호자 GHN</a>' : '') +
+        '<a href="' + t30 + '" target="_blank" rel="noopener">📅 30일 식이표</a>' +
+        (r.col && r.col.u ? '<a href="' + D.esc(r.col.u) + '" target="_blank" rel="noopener">📖 원장님 칼럼</a>' : '') +
+        '<a href="lumps.html?q=' + encodeURIComponent(r.p) + '" target="_blank" rel="noopener">🩺 혹 모음</a></div>' +
+        (L.length > 1 ? '<div class="old">' + L.slice(1).map(function (o) { return '<details><summary>📅 ' + D.ymd(o.d) + ' 지난 면담</summary>' + D.planHtml(o, { staff: true }) + '</details>'; }).join('') + '</div>' : '') +
+        '</section>';
+    }).join('');
+  }
+  $('#q').addEventListener('input', draw);
+  D.css();
+  Promise.all([
+    fetch('diet.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (x) { return x.list || []; }).catch(function () { return []; }),
+    D.sv({ action: 'diet_list' }).then(function (x) { return (x && x.list) || []; })
+  ]).then(function (r) { ALL = r[0].concat(r[1]); draw(); });
+})();
+</script>
+<script src="assets/g-tip.js?v=20261216e" defer></script>
+</body>
+</html>
