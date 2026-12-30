@@ -31,7 +31,7 @@ body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD 
   <div id="out"><div class="empty">불러오는 중…</div></div>
 </div>
 <script>window.DIET_KEEP_BASE = 1;</script>
-<script src="https://t01051327575-bit.github.io/petmate-guide/assets/diet-common.js?v=20261230a"></script>
+<script src="https://t01051327575-bit.github.io/petmate-guide/assets/diet-common.js?v=20261231a"></script>
 <script>
 (function () {
   var D = window.DIET, $ = function (s) { return document.querySelector(s); };
@@ -63,7 +63,15 @@ body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD 
   D.css();
   Promise.all([
     fetch('diet.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (x) { return x.list || []; }).catch(function () { return []; }),
-    D.sv({ action: 'diet_list' }).then(function (x) { return (x && x.list) || []; })
+    D.sv({ action: 'diet_list' }).then(function (x) {
+      if (x && x.need === 'key') {          /* 공유 서버 면담은 직원 키가 있어야 보여요 */
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
+        b.textContent = '🔑 직원 키 넣고 새 면담도 보기';
+        b.onclick = function () { if (D.askKey()) location.reload(); };
+        $('#q').insertAdjacentElement('afterend', b);
+      }
+      return (x && x.list) || [];
+    })
   ]).then(function (r) { ALL = r[0].concat(r[1]); draw(); });
 })();
 </script>
